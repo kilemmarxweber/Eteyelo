@@ -213,7 +213,7 @@
     "seats": "Lugares: {occupied} / {capacity}",
     "defineCapacityFirst": "Defina primeiro a capacidade do(a) {classLabel}",
     "createParallelFirst": "Crie uma paralela antes de confirmar",
-    "duplicateProtected": "Registo protegido contra duplicados"
+    "duplicateProtected": "Proteção contra duplicados de inscrição (email, telefone, matrícula) — homónimos são permitidos"
   },
   "history": {
     "new": "Novo {student}",

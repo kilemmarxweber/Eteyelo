@@ -2624,6 +2624,14 @@ export function RegistrationForm({
                   {studentResults.map((item) => {
                     const user = userOf(item);
                     const last = item.classEnrollment?.[0];
+                    const matricule = user?.username?.trim();
+                    const classLine = last
+                      ? tReg("lastClass", {
+                          classLabel,
+                          name: last.classe?.nameClasse,
+                          year: last.schoolYear.nameYear,
+                        })
+                      : tReg("noPreviousEnrollment");
                     return (
                       <ResultButton
                         key={item.id}
@@ -2631,9 +2639,9 @@ export function RegistrationForm({
                         onClick={() => chooseStudent(item)}
                         title={`${user?.name ?? ""} ${user?.postnom ?? ""} ${user?.prenom ?? ""}`}
                         subtitle={
-                          last
-                            ? tReg("lastClass", { classLabel, name: last.classe?.nameClasse, year: last.schoolYear.nameYear })
-                            : tReg("noPreviousEnrollment")
+                          matricule
+                            ? `${matricule} — ${classLine}`
+                            : classLine
                         }
                       />
                     );
@@ -2813,6 +2821,8 @@ export function RegistrationForm({
                     ) : null}
                     {parentResults.map((item) => {
                       const user = userOf(item);
+                      const matricule = user?.username?.trim();
+                      const contact = `${user?.telephone ?? tReg("summary.noPhone")} — ${user?.email ?? tReg("summary.noEmail")}`;
                       return (
                         <ResultButton
                           key={item.id}
@@ -2832,7 +2842,9 @@ export function RegistrationForm({
                             });
                           }}
                           title={`${user?.name ?? ""} ${user?.postnom ?? ""} ${user?.prenom ?? ""}`}
-                          subtitle={`${user?.telephone ?? tReg("summary.noPhone")} — ${user?.email ?? tReg("summary.noEmail")}`}
+                          subtitle={
+                            matricule ? `${matricule} — ${contact}` : contact
+                          }
                         />
                       );
                     })}

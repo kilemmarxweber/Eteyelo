@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { ITeaching } from "./Teaching";
 import { IUser } from "./User";
+import {
+  personFamilyNameSchema,
+  personPostnomSchema,
+  personPrenomSchema,
+  personUsernameSchema,
+} from "./person-name";
 
 export interface ITeacher
   extends Omit<IUser, "password" | "memberId" | "userId" | "role"> {
@@ -35,10 +41,12 @@ export const teacherSchema = z
   .object({
     id: z.string().optional(),
     teacherId: z.string().optional(),
-    username: z.string(),
-    nom: z.string(),
-    postnom: z.string(),
-    prenom: z.string(),
+    // Matricule : format seul — unicité résolue serveur (homonymes autorisés).
+    username: personUsernameSchema,
+    // Nom / postnom / prénom : jamais uniques.
+    nom: personFamilyNameSchema,
+    postnom: personPostnomSchema,
+    prenom: personPrenomSchema,
     dateOfBirth: z.date({
       required_error: "Veuillez saisir la date de naissance",
       invalid_type_error: "Veuillez saisir la date de naissance",

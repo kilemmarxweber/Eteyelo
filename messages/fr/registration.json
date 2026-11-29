@@ -213,7 +213,7 @@
     "seats": "Places : {occupied} / {capacity}",
     "defineCapacityFirst": "Définissez d'abord la capacité du {classLabel}",
     "createParallelFirst": "Créez une parallèle avant de confirmer",
-    "duplicateProtected": "Inscription protégée contre les doublons"
+    "duplicateProtected": "Protection des doublons d'inscription (email, téléphone, matricule) — les homonymes sont autorisés"
   },
   "history": {
     "new": "Nouvel {student}",

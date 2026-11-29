@@ -336,12 +336,88 @@
       "logsTitle": "Registos de notificações salariais",
       "scaleTitle": "Tabela",
       "creditsTitle": "Crédito",
+      "sessionsTitle": "Pagamentos de sessão",
       "monthlyTitle": "Recibos mensais",
       "payslipTitle": "Recibo de vencimento",
       "draft": "Rascunho",
       "scale": "Tabela",
+      "sessions": "Sessões",
       "credits": "Crédito",
       "logs": "Registos"
+    },
+    "sessionPay": {
+      "formTitle": "Novo pagamento por sessão / hora",
+      "formHint": "Indique a hora real de chegada: o desconto proporcional (tolerância de 5 min) e o líquido são calculados automaticamente.",
+      "historyTitle": "Histórico de pagamentos de sessão",
+      "historyHint": "Cada confirmação é imutável. Para corrigir, anule e depois crie um novo pagamento.",
+      "includeVoided": "Incluir anulados",
+      "loading": "A carregar…",
+      "empty": "Nenhum pagamento de sessão registado.",
+      "fields": {
+        "agent": "Colaborador",
+        "agentPlaceholder": "Selecionar um colaborador",
+        "agentSearch": "Pesquisar colaborador…",
+        "payType": "Tipo de remuneração",
+        "initialAmount": "Montante inicial",
+        "hourlyRate": "Tarifa horária",
+        "duration": "Duração prevista (min)",
+        "sessionDate": "Data da sessão",
+        "scheduledStart": "Hora prevista de início",
+        "actualArrival": "Hora real de chegada"
+      },
+      "payTypes": {
+        "SESSION": "Por sessão",
+        "HOURLY": "Horário"
+      },
+      "preview": {
+        "initial": "Montante inicial",
+        "late": "Atraso registado",
+        "grace": "Tolerância aplicada",
+        "deductible": "Minutos dedutíveis",
+        "rate": "Tarifa por minuto",
+        "deduction": "Montante do desconto",
+        "net": "Líquido a pagar",
+        "correction": "Correção do pagamento …{id}"
+      },
+      "table": {
+        "date": "Data",
+        "agent": "Colaborador",
+        "type": "Tipo",
+        "schedule": "Horários",
+        "late": "Atraso",
+        "initial": "Inicial",
+        "deduction": "Desconto",
+        "net": "Líquido",
+        "status": "Estado",
+        "validatedBy": "Validado por",
+        "actions": "Ações",
+        "deductibleShort": "dedut.",
+        "graceShort": "tolerância"
+      },
+      "status": {
+        "CONFIRMED": "Confirmado",
+        "VOIDED": "Anulado"
+      },
+      "actions": {
+        "confirm": "Confirmar pagamento",
+        "cancelCorrection": "Cancelar correção",
+        "refresh": "Atualizar",
+        "void": "Anular / corrigir",
+        "cancel": "Fechar",
+        "confirmVoid": "Anular pagamento"
+      },
+      "voidDialog": {
+        "title": "Anular este pagamento de sessão?",
+        "description": "O pagamento não será editado em silêncio: será marcado como anulado e será criada uma estorno de caixa. Depois pode registar a correção.",
+        "reason": "Motivo da anulação",
+        "reasonPlaceholder": "Ex. hora de chegada incorrecta"
+      },
+      "toast": {
+        "pickAgent": "Selecione um colaborador",
+        "incomplete": "Complete o montante, a duração e os horários",
+        "created": "Pagamento de sessão confirmado",
+        "voided": "Pagamento anulado — formulário pré-preenchido para correção"
+      }
     },
     "filters": {
       "schoolYear": "Ano letivo",

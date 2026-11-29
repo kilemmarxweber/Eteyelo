@@ -100,6 +100,7 @@ export const ModelName = {
   BranchPayrollPolicy: 'BranchPayrollPolicy',
   TeacherPayslip: 'TeacherPayslip',
   TeacherPayslipLine: 'TeacherPayslipLine',
+  PayrollSessionPayment: 'PayrollSessionPayment',
   SalaryAdvance: 'SalaryAdvance',
   SalaryAdvanceInstallment: 'SalaryAdvanceInstallment',
   Session: 'Session',
@@ -1047,6 +1048,40 @@ export const TeacherPayslipLineScalarFieldEnum = {
 } as const
 
 export type TeacherPayslipLineScalarFieldEnum = (typeof TeacherPayslipLineScalarFieldEnum)[keyof typeof TeacherPayslipLineScalarFieldEnum]
+
+
+export const PayrollSessionPaymentScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  branchMemberId: 'branchMemberId',
+  teacherId: 'teacherId',
+  personnelId: 'personnelId',
+  payType: 'payType',
+  sessionDate: 'sessionDate',
+  scheduledStart: 'scheduledStart',
+  actualArrival: 'actualArrival',
+  durationMinutes: 'durationMinutes',
+  graceMinutes: 'graceMinutes',
+  initialAmount: 'initialAmount',
+  rawLateMinutes: 'rawLateMinutes',
+  deductibleMinutes: 'deductibleMinutes',
+  ratePerMinute: 'ratePerMinute',
+  deductionAmount: 'deductionAmount',
+  netAmount: 'netAmount',
+  currency: 'currency',
+  status: 'status',
+  expenseRef: 'expenseRef',
+  validatedById: 'validatedById',
+  validatedAt: 'validatedAt',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  replacesId: 'replacesId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollSessionPaymentScalarFieldEnum = (typeof PayrollSessionPaymentScalarFieldEnum)[keyof typeof PayrollSessionPaymentScalarFieldEnum]
 
 
 export const SalaryAdvanceScalarFieldEnum = {

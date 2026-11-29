@@ -1,23 +1,24 @@
 import { z } from "zod";
 
 import { isCentreFormationBranch } from "@/lib/branch-capabilities";
+import {
+  optionalPersonNamePartSchema,
+  personFamilyNameSchema,
+  personUsernameSchema,
+} from "@/src/interfaces/person-name";
 
 const optionalEmailSchema = z.union([
   z.literal(""),
   z.string().trim().email("Adresse email invalide"),
 ]);
 
-const optionalNamePartSchema = z
-  .string()
-  .trim()
-  .optional()
-  .or(z.literal(""));
-
 const personSchema = z.object({
-  username: z.string().trim().min(4, "Code d'accès requis").optional(),
-  name: z.string().trim().min(2, "Nom requis"),
-  postnom: optionalNamePartSchema,
-  prenom: optionalNamePartSchema,
+  // Matricule optionnel à l'inscription — unicité résolue serveur.
+  username: personUsernameSchema.optional(),
+  // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+  name: personFamilyNameSchema,
+  postnom: optionalPersonNamePartSchema,
+  prenom: optionalPersonNamePartSchema,
   email: optionalEmailSchema.optional(),
   telephone: z.string().trim().optional().or(z.literal("")),
   sexe: z.enum(["masculin", "feminin"]),

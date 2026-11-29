@@ -1,5 +1,11 @@
 import { IUser, phoneRegex } from "./User";
 import { z } from "zod";
+import {
+  personFamilyNameSchema,
+  personPostnomSchema,
+  personPrenomSchema,
+  personUsernameSchema,
+} from "./person-name";
 
 export interface IPersonnel extends Omit<
   IUser,
@@ -19,12 +25,12 @@ export interface IPersonnel extends Omit<
 }
 
 export const userSchema = z.object({
-  username: z.string().min(4, {
-    message: "Veuillez saisir votre Code d'acces",
-  }),
-  name: z.string().min(3, { message: "Veuillez saisir le nom" }),
-  postnom: z.string().min(3, { message: "Veuillez saisir le postnom" }),
-  prenom: z.string().min(3, { message: "Veuillez saisir le prenom" }),
+  // Matricule : format seul — unicité résolue serveur (homonymes autorisés).
+  username: personUsernameSchema,
+  // Nom / postnom / prénom : jamais uniques.
+  name: personFamilyNameSchema,
+  postnom: personPostnomSchema,
+  prenom: personPrenomSchema,
   dateOfBirth: z.date(),
   sexe: z.string().min(4, { message: "Veuillez saisir le sexe" }),
   telephone: z.string().regex(phoneRegex, "Invalid Number!"),

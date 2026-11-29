@@ -7,11 +7,16 @@ import { Prisma } from "@/prisma/generated/prisma/client";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { sendProfileUpdatedEmail } from "@/lib/email/send-profile-updated-email";
+import {
+  optionalPersonNamePartSchema,
+  personFamilyNameSchema,
+} from "@/src/interfaces/person-name";
 
 const profileUpdateSchema = z.object({
-  name: z.string().trim().min(2, "Le nom doit contenir au moins 2 caracteres."),
-  prenom: z.string().trim().optional(),
-  postnom: z.string().trim().optional(),
+  // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+  name: personFamilyNameSchema,
+  prenom: optionalPersonNamePartSchema,
+  postnom: optionalPersonNamePartSchema,
   sexe: z.string().trim().optional(),
   telephone: z.string().trim().optional(),
   address: z.string().trim().optional(),

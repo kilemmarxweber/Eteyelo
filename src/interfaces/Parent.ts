@@ -1,6 +1,12 @@
 import { IUser, userSchema } from "./User"; // Importer l'interface IUser
 import { IStudent } from "./Student"; // Importer l'interface IStudent
 import { z } from "zod";
+import {
+  personFamilyNameSchema,
+  personPostnomSchema,
+  personPrenomSchema,
+  personUsernameSchema,
+} from "./person-name";
 
 export interface IParent extends Omit<
   IUser,
@@ -48,12 +54,12 @@ const optionalNumber = z.preprocess(
 );
 
 export const parentSchema = z.object({
-  username: z.string().min(4, {
-    message: "Veuillez saisir votre Code d'acces",
-  }),
-  name: z.string().min(3, { message: "Veuillez saisir le nom" }),
-  postnom: z.string().min(3, { message: "Veuillez saisir le postnom" }),
-  prenom: z.string().min(3, { message: "Veuillez saisir le prenom" }),
+  // Matricule : format seul — unicité résolue serveur (homonymes autorisés).
+  username: personUsernameSchema,
+  // Nom / postnom / prénom : jamais uniques.
+  name: personFamilyNameSchema,
+  postnom: personPostnomSchema,
+  prenom: personPrenomSchema,
   dateOfBirth: z.date({
     required_error: "Veuillez saisir la date de naissance",
     invalid_type_error: "Veuillez saisir la date de naissance",

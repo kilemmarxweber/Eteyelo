@@ -36,6 +36,12 @@ import { IconCalendar } from "@tabler/icons-react";
 import { Calendar } from "@/components/ui/calendar";
 import { PhoneInput } from "@/components/ui/phone-input";
 import generateUsername from "@/src/hooks/generateUsername";
+import {
+  personFamilyNameSchema,
+  personPostnomSchema,
+  personPrenomSchema,
+  personUsernameSchema,
+} from "@/src/interfaces/person-name";
 import { useLocale, useTranslations } from "next-intl";
 import { useBranchPeopleLabels } from "@/hooks/use-branch-people-labels";
 
@@ -47,10 +53,11 @@ export const enrollmentSchema = z.object({
   id: z.string().optional(),
   memberId: z.string().optional(),
   organizationId: z.string(),
-  username: z.string().optional(),
-  nom: z.string().min(3, { message: "Veuillez saisir le nom" }),
-  postnom: z.string().min(3, { message: "Veuillez saisir le postnom" }),
-  prenom: z.string().min(3, { message: "Veuillez saisir le prenom" }),
+  username: personUsernameSchema.optional(),
+  // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+  nom: personFamilyNameSchema,
+  postnom: personPostnomSchema,
+  prenom: personPrenomSchema,
   dateOfBirth: z.date(),
   sexe: z.string().min(4, { message: "Veuillez saisir le sexe" }),
   telephone: z.string().regex(phoneRegex, "Invalid Number!"),

@@ -24,6 +24,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import SalaryCreditsClient from "../credits/credits-client";
 import PayrollNotificationLogs from "./payroll-notification-logs";
+import SessionPaymentClient from "./session-payment-client";
 import { exportPayrollRegisterPdf } from "./export-payroll-register-pdf";
 import { exportPayrollRegisterExcel } from "./export-payroll-register-excel";
 import { formatPayrollHoursValue } from "@/lib/payroll/payslip-hours";
@@ -64,7 +65,7 @@ import {
   getPayrollReportContextAction,
 } from "../payroll.action";
 
-type PayrollTab = "brouillon" | "bareme" | "credit" | "logs";
+type PayrollTab = "brouillon" | "bareme" | "credit" | "logs" | "seances";
 
 function readPayrollTab(): PayrollTab {
   if (typeof window === "undefined") return "brouillon";
@@ -73,7 +74,8 @@ function readPayrollTab(): PayrollTab {
     value === "bareme" ||
     value === "credit" ||
     value === "brouillon" ||
-    value === "logs"
+    value === "logs" ||
+    value === "seances"
   ) {
     return value;
   }
@@ -263,7 +265,11 @@ export default function PayrollClient() {
 
   function selectTab(value: string) {
     const next: PayrollTab =
-      (value === "bareme" || value === "credit" || value === "logs") && isManager
+      (value === "bareme" ||
+        value === "credit" ||
+        value === "logs" ||
+        value === "seances") &&
+      isManager
         ? value
         : "brouillon";
     setTab(next);
@@ -362,7 +368,14 @@ export default function PayrollClient() {
 
   useEffect(() => {
     if (!hydrated || isPending || isManager) return;
-    if (tab !== "credit" && tab !== "logs" && tab !== "bareme") return;
+    if (
+      tab !== "credit" &&
+      tab !== "logs" &&
+      tab !== "bareme" &&
+      tab !== "seances"
+    ) {
+      return;
+    }
     setTab("brouillon");
     const search = new URLSearchParams(window.location.search);
     search.delete("tab");
@@ -742,16 +755,18 @@ export default function PayrollClient() {
                 ? t("tabs.scaleTitle")
                 : tab === "credit"
                   ? t("tabs.creditsTitle")
-                  : isManager
-                    ? t("tabs.monthlyTitle")
-                    : t("tabs.payslipTitle")}
+                  : tab === "seances"
+                    ? t("tabs.sessionsTitle")
+                    : isManager
+                      ? t("tabs.monthlyTitle")
+                      : t("tabs.payslipTitle")}
           </CardTitle>
           {isManager ? (
           <Tabs value={tab} onValueChange={selectTab} className="w-full sm:w-auto">
             <TabsList
               className={cn(
                 "grid h-auto min-h-10 w-full border border-primary/20 bg-primary/10 sm:w-auto",
-                "grid-cols-2 sm:grid-cols-4",
+                "grid-cols-2 sm:grid-cols-5",
               )}
             >
               <TabsTrigger
@@ -765,6 +780,12 @@ export default function PayrollClient() {
                 className="px-4 py-2 text-sm text-primary/70 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
               >
                 {t("tabs.scale")}
+              </TabsTrigger>
+              <TabsTrigger
+                value="seances"
+                className="px-4 py-2 text-sm text-primary/70 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              >
+                {t("tabs.sessions")}
               </TabsTrigger>
               {isManager ? (
                 <TabsTrigger
@@ -1408,6 +1429,11 @@ export default function PayrollClient() {
               </table>
             </div>
           </div>
+        </CardContent>
+      ) : null}
+      {tab === "seances" && isManager ? (
+        <CardContent>
+          <SessionPaymentClient />
         </CardContent>
       ) : null}
       {tab === "credit" && isManager ? (

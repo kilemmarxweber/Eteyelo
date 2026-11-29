@@ -340,6 +340,8 @@ export type UserWhereInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchListRelationFilter
   familyPaymentsCreated?: Prisma.FamilyPaymentListRelationFilter
   cashierExpensesCreated?: Prisma.CashierExpenseListRelationFilter
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentListRelationFilter
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentListRelationFilter
   conversationsCreated?: Prisma.ConversationListRelationFilter
   conversationParticipants?: Prisma.ConversationParticipantListRelationFilter
   sentMessages?: Prisma.MessageListRelationFilter
@@ -395,6 +397,8 @@ export type UserOrderByWithRelationInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchOrderByRelationAggregateInput
   familyPaymentsCreated?: Prisma.FamilyPaymentOrderByRelationAggregateInput
   cashierExpensesCreated?: Prisma.CashierExpenseOrderByRelationAggregateInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentOrderByRelationAggregateInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentOrderByRelationAggregateInput
   conversationsCreated?: Prisma.ConversationOrderByRelationAggregateInput
   conversationParticipants?: Prisma.ConversationParticipantOrderByRelationAggregateInput
   sentMessages?: Prisma.MessageOrderByRelationAggregateInput
@@ -453,6 +457,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchListRelationFilter
   familyPaymentsCreated?: Prisma.FamilyPaymentListRelationFilter
   cashierExpensesCreated?: Prisma.CashierExpenseListRelationFilter
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentListRelationFilter
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentListRelationFilter
   conversationsCreated?: Prisma.ConversationListRelationFilter
   conversationParticipants?: Prisma.ConversationParticipantListRelationFilter
   sentMessages?: Prisma.MessageListRelationFilter
@@ -566,6 +572,8 @@ export type UserCreateInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -621,6 +629,8 @@ export type UserUncheckedCreateInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -676,6 +686,8 @@ export type UserUpdateInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -731,6 +743,8 @@ export type UserUncheckedUpdateInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1056,6 +1070,36 @@ export type UserUpdateOneRequiredWithoutAppNotificationsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutAppNotificationsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAppNotificationsInput, Prisma.UserUpdateWithoutAppNotificationsInput>, Prisma.UserUncheckedUpdateWithoutAppNotificationsInput>
+}
+
+export type UserCreateNestedOneWithoutSessionPaymentsValidatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionPaymentsValidatedInput, Prisma.UserUncheckedCreateWithoutSessionPaymentsValidatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionPaymentsValidatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutSessionPaymentsVoidedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionPaymentsVoidedInput, Prisma.UserUncheckedCreateWithoutSessionPaymentsVoidedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionPaymentsVoidedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSessionPaymentsValidatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionPaymentsValidatedInput, Prisma.UserUncheckedCreateWithoutSessionPaymentsValidatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionPaymentsValidatedInput
+  upsert?: Prisma.UserUpsertWithoutSessionPaymentsValidatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionPaymentsValidatedInput, Prisma.UserUpdateWithoutSessionPaymentsValidatedInput>, Prisma.UserUncheckedUpdateWithoutSessionPaymentsValidatedInput>
+}
+
+export type UserUpdateOneWithoutSessionPaymentsVoidedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionPaymentsVoidedInput, Prisma.UserUncheckedCreateWithoutSessionPaymentsVoidedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionPaymentsVoidedInput
+  upsert?: Prisma.UserUpsertWithoutSessionPaymentsVoidedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionPaymentsVoidedInput, Prisma.UserUpdateWithoutSessionPaymentsVoidedInput>, Prisma.UserUncheckedUpdateWithoutSessionPaymentsVoidedInput>
 }
 
 export type UserCreateNestedOneWithoutSalaryAdvancesRequestedInput = {
@@ -1393,6 +1437,8 @@ export type UserCreateWithoutParentSatisfactionDispatchesInput = {
   appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1447,6 +1493,8 @@ export type UserUncheckedCreateWithoutParentSatisfactionDispatchesInput = {
   appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1517,6 +1565,8 @@ export type UserUpdateWithoutParentSatisfactionDispatchesInput = {
   appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1571,6 +1621,8 @@ export type UserUncheckedUpdateWithoutParentSatisfactionDispatchesInput = {
   appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1625,6 +1677,8 @@ export type UserCreateWithoutFamilyPaymentsCreatedInput = {
   appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1679,6 +1733,8 @@ export type UserUncheckedCreateWithoutFamilyPaymentsCreatedInput = {
   appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1749,6 +1805,8 @@ export type UserUpdateWithoutFamilyPaymentsCreatedInput = {
   appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1803,6 +1861,8 @@ export type UserUncheckedUpdateWithoutFamilyPaymentsCreatedInput = {
   appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1857,6 +1917,8 @@ export type UserCreateWithoutCashierExpensesCreatedInput = {
   appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1911,6 +1973,8 @@ export type UserUncheckedCreateWithoutCashierExpensesCreatedInput = {
   appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1981,6 +2045,8 @@ export type UserUpdateWithoutCashierExpensesCreatedInput = {
   appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2035,6 +2101,8 @@ export type UserUncheckedUpdateWithoutCashierExpensesCreatedInput = {
   appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2089,6 +2157,8 @@ export type UserCreateWithoutGradeModificationRequestsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2143,6 +2213,8 @@ export type UserUncheckedCreateWithoutGradeModificationRequestsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2202,6 +2274,8 @@ export type UserCreateWithoutReviewedGradeModificationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2256,6 +2330,8 @@ export type UserUncheckedCreateWithoutReviewedGradeModificationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2326,6 +2402,8 @@ export type UserUpdateWithoutGradeModificationRequestsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2380,6 +2458,8 @@ export type UserUncheckedUpdateWithoutGradeModificationRequestsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2445,6 +2525,8 @@ export type UserUpdateWithoutReviewedGradeModificationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2499,6 +2581,8 @@ export type UserUncheckedUpdateWithoutReviewedGradeModificationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2553,6 +2637,8 @@ export type UserCreateWithoutAbsenceCasesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2607,6 +2693,8 @@ export type UserUncheckedCreateWithoutAbsenceCasesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2666,6 +2754,8 @@ export type UserCreateWithoutReviewedAbsenceCasesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2720,6 +2810,8 @@ export type UserUncheckedCreateWithoutReviewedAbsenceCasesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2790,6 +2882,8 @@ export type UserUpdateWithoutAbsenceCasesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2844,6 +2938,8 @@ export type UserUncheckedUpdateWithoutAbsenceCasesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2909,6 +3005,8 @@ export type UserUpdateWithoutReviewedAbsenceCasesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2963,6 +3061,8 @@ export type UserUncheckedUpdateWithoutReviewedAbsenceCasesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3017,6 +3117,8 @@ export type UserCreateWithoutAppNotificationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -3071,6 +3173,8 @@ export type UserUncheckedCreateWithoutAppNotificationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3141,6 +3245,8 @@ export type UserUpdateWithoutAppNotificationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -3195,6 +3301,488 @@ export type UserUncheckedUpdateWithoutAppNotificationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUncheckedUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSessionPaymentsValidatedInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSessionPaymentsValidatedInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceUncheckedCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSessionPaymentsValidatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionPaymentsValidatedInput, Prisma.UserUncheckedCreateWithoutSessionPaymentsValidatedInput>
+}
+
+export type UserCreateWithoutSessionPaymentsVoidedInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSessionPaymentsVoidedInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceUncheckedCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSessionPaymentsVoidedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionPaymentsVoidedInput, Prisma.UserUncheckedCreateWithoutSessionPaymentsVoidedInput>
+}
+
+export type UserUpsertWithoutSessionPaymentsValidatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionPaymentsValidatedInput, Prisma.UserUncheckedUpdateWithoutSessionPaymentsValidatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionPaymentsValidatedInput, Prisma.UserUncheckedCreateWithoutSessionPaymentsValidatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSessionPaymentsValidatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionPaymentsValidatedInput, Prisma.UserUncheckedUpdateWithoutSessionPaymentsValidatedInput>
+}
+
+export type UserUpdateWithoutSessionPaymentsValidatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSessionPaymentsValidatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUncheckedUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutSessionPaymentsVoidedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionPaymentsVoidedInput, Prisma.UserUncheckedUpdateWithoutSessionPaymentsVoidedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionPaymentsVoidedInput, Prisma.UserUncheckedCreateWithoutSessionPaymentsVoidedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSessionPaymentsVoidedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionPaymentsVoidedInput, Prisma.UserUncheckedUpdateWithoutSessionPaymentsVoidedInput>
+}
+
+export type UserUpdateWithoutSessionPaymentsVoidedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSessionPaymentsVoidedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3250,6 +3838,8 @@ export type UserCreateWithoutSalaryAdvancesRequestedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -3304,6 +3894,8 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRequestedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3363,6 +3955,8 @@ export type UserCreateWithoutSalaryAdvancesReviewedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -3417,6 +4011,8 @@ export type UserUncheckedCreateWithoutSalaryAdvancesReviewedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3487,6 +4083,8 @@ export type UserUpdateWithoutSalaryAdvancesRequestedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -3541,6 +4139,8 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRequestedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3606,6 +4206,8 @@ export type UserUpdateWithoutSalaryAdvancesReviewedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -3660,6 +4262,8 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesReviewedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3713,6 +4317,8 @@ export type UserCreateWithoutSessionsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -3767,6 +4373,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -3837,6 +4445,8 @@ export type UserUpdateWithoutSessionsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -3891,6 +4501,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -3945,6 +4557,8 @@ export type UserCreateWithoutAccountsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -3999,6 +4613,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4069,6 +4685,8 @@ export type UserUpdateWithoutAccountsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -4123,6 +4741,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4177,6 +4797,8 @@ export type UserCreateWithoutMembersInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -4231,6 +4853,8 @@ export type UserUncheckedCreateWithoutMembersInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4301,6 +4925,8 @@ export type UserUpdateWithoutMembersInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -4355,6 +4981,8 @@ export type UserUncheckedUpdateWithoutMembersInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4409,6 +5037,8 @@ export type UserCreateWithoutInvitationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -4463,6 +5093,8 @@ export type UserUncheckedCreateWithoutInvitationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4533,6 +5165,8 @@ export type UserUpdateWithoutInvitationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -4587,6 +5221,8 @@ export type UserUncheckedUpdateWithoutInvitationsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4641,6 +5277,8 @@ export type UserCreateWithoutPlatformSupportAgentInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -4695,6 +5333,8 @@ export type UserUncheckedCreateWithoutPlatformSupportAgentInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4765,6 +5405,8 @@ export type UserUpdateWithoutPlatformSupportAgentInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -4819,6 +5461,8 @@ export type UserUncheckedUpdateWithoutPlatformSupportAgentInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -4873,6 +5517,8 @@ export type UserCreateWithoutPlatformEscalationsRequestedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -4927,6 +5573,8 @@ export type UserUncheckedCreateWithoutPlatformEscalationsRequestedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -4997,6 +5645,8 @@ export type UserUpdateWithoutPlatformEscalationsRequestedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -5051,6 +5701,8 @@ export type UserUncheckedUpdateWithoutPlatformEscalationsRequestedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -5106,6 +5758,8 @@ export type UserCreateWithoutConversationsCreatedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
@@ -5160,6 +5814,8 @@ export type UserUncheckedCreateWithoutConversationsCreatedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
@@ -5230,6 +5886,8 @@ export type UserUpdateWithoutConversationsCreatedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
@@ -5284,6 +5942,8 @@ export type UserUncheckedUpdateWithoutConversationsCreatedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
@@ -5338,6 +5998,8 @@ export type UserCreateWithoutConversationParticipantsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
@@ -5392,6 +6054,8 @@ export type UserUncheckedCreateWithoutConversationParticipantsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
@@ -5462,6 +6126,8 @@ export type UserUpdateWithoutConversationParticipantsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
@@ -5516,6 +6182,8 @@ export type UserUncheckedUpdateWithoutConversationParticipantsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
@@ -5570,6 +6238,8 @@ export type UserCreateWithoutSentMessagesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
@@ -5624,6 +6294,8 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
@@ -5694,6 +6366,8 @@ export type UserUpdateWithoutSentMessagesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
@@ -5748,6 +6422,8 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
@@ -5802,6 +6478,8 @@ export type UserCreateWithoutNoticeAcksInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -5856,6 +6534,8 @@ export type UserUncheckedCreateWithoutNoticeAcksInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -5926,6 +6606,8 @@ export type UserUpdateWithoutNoticeAcksInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -5980,6 +6662,8 @@ export type UserUncheckedUpdateWithoutNoticeAcksInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6034,6 +6718,8 @@ export type UserCreateWithoutMessageDeliveryReceiptsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -6088,6 +6774,8 @@ export type UserUncheckedCreateWithoutMessageDeliveryReceiptsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6158,6 +6846,8 @@ export type UserUpdateWithoutMessageDeliveryReceiptsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -6212,6 +6902,8 @@ export type UserUncheckedUpdateWithoutMessageDeliveryReceiptsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6266,6 +6958,8 @@ export type UserCreateWithoutMessageArchivesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -6320,6 +7014,8 @@ export type UserUncheckedCreateWithoutMessageArchivesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6390,6 +7086,8 @@ export type UserUpdateWithoutMessageArchivesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -6444,6 +7142,8 @@ export type UserUncheckedUpdateWithoutMessageArchivesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6498,6 +7198,8 @@ export type UserCreateWithoutMessagingAuditLogsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -6552,6 +7254,8 @@ export type UserUncheckedCreateWithoutMessagingAuditLogsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6622,6 +7326,8 @@ export type UserUpdateWithoutMessagingAuditLogsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -6676,6 +7382,8 @@ export type UserUncheckedUpdateWithoutMessagingAuditLogsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6730,6 +7438,8 @@ export type UserCreateWithoutUserPresencesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -6784,6 +7494,8 @@ export type UserUncheckedCreateWithoutUserPresencesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -6854,6 +7566,8 @@ export type UserUpdateWithoutUserPresencesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -6908,6 +7622,8 @@ export type UserUncheckedUpdateWithoutUserPresencesInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -6962,6 +7678,8 @@ export type UserCreateWithoutCallsStartedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -7016,6 +7734,8 @@ export type UserUncheckedCreateWithoutCallsStartedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7075,6 +7795,8 @@ export type UserCreateWithoutCallsReceivedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -7129,6 +7851,8 @@ export type UserUncheckedCreateWithoutCallsReceivedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7199,6 +7923,8 @@ export type UserUpdateWithoutCallsStartedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -7253,6 +7979,8 @@ export type UserUncheckedUpdateWithoutCallsStartedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7318,6 +8046,8 @@ export type UserUpdateWithoutCallsReceivedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -7372,6 +8102,8 @@ export type UserUncheckedUpdateWithoutCallsReceivedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7426,6 +8158,8 @@ export type UserCreateWithoutTemporaryGrantsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -7480,6 +8214,8 @@ export type UserUncheckedCreateWithoutTemporaryGrantsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7539,6 +8275,8 @@ export type UserCreateWithoutGrantsGivenInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -7593,6 +8331,8 @@ export type UserUncheckedCreateWithoutGrantsGivenInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7652,6 +8392,8 @@ export type UserCreateWithoutGrantsRevokedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -7706,6 +8448,8 @@ export type UserUncheckedCreateWithoutGrantsRevokedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -7776,6 +8520,8 @@ export type UserUpdateWithoutTemporaryGrantsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -7830,6 +8576,8 @@ export type UserUncheckedUpdateWithoutTemporaryGrantsInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -7895,6 +8643,8 @@ export type UserUpdateWithoutGrantsGivenInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -7949,6 +8699,8 @@ export type UserUncheckedUpdateWithoutGrantsGivenInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -8014,6 +8766,8 @@ export type UserUpdateWithoutGrantsRevokedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -8068,6 +8822,8 @@ export type UserUncheckedUpdateWithoutGrantsRevokedInput = {
   parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
   familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
   cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
   conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -8103,6 +8859,8 @@ export type UserCountOutputType = {
   parentSatisfactionDispatches: number
   familyPaymentsCreated: number
   cashierExpensesCreated: number
+  sessionPaymentsValidated: number
+  sessionPaymentsVoided: number
   conversationsCreated: number
   conversationParticipants: number
   sentMessages: number
@@ -8134,6 +8892,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   parentSatisfactionDispatches?: boolean | UserCountOutputTypeCountParentSatisfactionDispatchesArgs
   familyPaymentsCreated?: boolean | UserCountOutputTypeCountFamilyPaymentsCreatedArgs
   cashierExpensesCreated?: boolean | UserCountOutputTypeCountCashierExpensesCreatedArgs
+  sessionPaymentsValidated?: boolean | UserCountOutputTypeCountSessionPaymentsValidatedArgs
+  sessionPaymentsVoided?: boolean | UserCountOutputTypeCountSessionPaymentsVoidedArgs
   conversationsCreated?: boolean | UserCountOutputTypeCountConversationsCreatedArgs
   conversationParticipants?: boolean | UserCountOutputTypeCountConversationParticipantsArgs
   sentMessages?: boolean | UserCountOutputTypeCountSentMessagesArgs
@@ -8250,6 +9010,20 @@ export type UserCountOutputTypeCountFamilyPaymentsCreatedArgs<ExtArgs extends ru
  */
 export type UserCountOutputTypeCountCashierExpensesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CashierExpenseWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionPaymentsValidatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollSessionPaymentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionPaymentsVoidedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollSessionPaymentWhereInput
 }
 
 /**
@@ -8396,6 +9170,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   parentSatisfactionDispatches?: boolean | Prisma.User$parentSatisfactionDispatchesArgs<ExtArgs>
   familyPaymentsCreated?: boolean | Prisma.User$familyPaymentsCreatedArgs<ExtArgs>
   cashierExpensesCreated?: boolean | Prisma.User$cashierExpensesCreatedArgs<ExtArgs>
+  sessionPaymentsValidated?: boolean | Prisma.User$sessionPaymentsValidatedArgs<ExtArgs>
+  sessionPaymentsVoided?: boolean | Prisma.User$sessionPaymentsVoidedArgs<ExtArgs>
   conversationsCreated?: boolean | Prisma.User$conversationsCreatedArgs<ExtArgs>
   conversationParticipants?: boolean | Prisma.User$conversationParticipantsArgs<ExtArgs>
   sentMessages?: boolean | Prisma.User$sentMessagesArgs<ExtArgs>
@@ -8508,6 +9284,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   parentSatisfactionDispatches?: boolean | Prisma.User$parentSatisfactionDispatchesArgs<ExtArgs>
   familyPaymentsCreated?: boolean | Prisma.User$familyPaymentsCreatedArgs<ExtArgs>
   cashierExpensesCreated?: boolean | Prisma.User$cashierExpensesCreatedArgs<ExtArgs>
+  sessionPaymentsValidated?: boolean | Prisma.User$sessionPaymentsValidatedArgs<ExtArgs>
+  sessionPaymentsVoided?: boolean | Prisma.User$sessionPaymentsVoidedArgs<ExtArgs>
   conversationsCreated?: boolean | Prisma.User$conversationsCreatedArgs<ExtArgs>
   conversationParticipants?: boolean | Prisma.User$conversationParticipantsArgs<ExtArgs>
   sentMessages?: boolean | Prisma.User$sentMessagesArgs<ExtArgs>
@@ -8545,6 +9323,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     parentSatisfactionDispatches: Prisma.$ParentSatisfactionDispatchPayload<ExtArgs>[]
     familyPaymentsCreated: Prisma.$FamilyPaymentPayload<ExtArgs>[]
     cashierExpensesCreated: Prisma.$CashierExpensePayload<ExtArgs>[]
+    sessionPaymentsValidated: Prisma.$PayrollSessionPaymentPayload<ExtArgs>[]
+    sessionPaymentsVoided: Prisma.$PayrollSessionPaymentPayload<ExtArgs>[]
     conversationsCreated: Prisma.$ConversationPayload<ExtArgs>[]
     conversationParticipants: Prisma.$ConversationParticipantPayload<ExtArgs>[]
     sentMessages: Prisma.$MessagePayload<ExtArgs>[]
@@ -8999,6 +9779,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   parentSatisfactionDispatches<T extends Prisma.User$parentSatisfactionDispatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$parentSatisfactionDispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParentSatisfactionDispatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   familyPaymentsCreated<T extends Prisma.User$familyPaymentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$familyPaymentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FamilyPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cashierExpensesCreated<T extends Prisma.User$cashierExpensesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cashierExpensesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashierExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessionPaymentsValidated<T extends Prisma.User$sessionPaymentsValidatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionPaymentsValidatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollSessionPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessionPaymentsVoided<T extends Prisma.User$sessionPaymentsVoidedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionPaymentsVoidedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollSessionPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversationsCreated<T extends Prisma.User$conversationsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversationParticipants<T extends Prisma.User$conversationParticipantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sentMessages<T extends Prisma.User$sentMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -9787,6 +10569,54 @@ export type User$cashierExpensesCreatedArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.CashierExpenseScalarFieldEnum | Prisma.CashierExpenseScalarFieldEnum[]
+}
+
+/**
+ * User.sessionPaymentsValidated
+ */
+export type User$sessionPaymentsValidatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollSessionPayment
+   */
+  select?: Prisma.PayrollSessionPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollSessionPayment
+   */
+  omit?: Prisma.PayrollSessionPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollSessionPaymentInclude<ExtArgs> | null
+  where?: Prisma.PayrollSessionPaymentWhereInput
+  orderBy?: Prisma.PayrollSessionPaymentOrderByWithRelationInput | Prisma.PayrollSessionPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollSessionPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollSessionPaymentScalarFieldEnum | Prisma.PayrollSessionPaymentScalarFieldEnum[]
+}
+
+/**
+ * User.sessionPaymentsVoided
+ */
+export type User$sessionPaymentsVoidedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollSessionPayment
+   */
+  select?: Prisma.PayrollSessionPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollSessionPayment
+   */
+  omit?: Prisma.PayrollSessionPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollSessionPaymentInclude<ExtArgs> | null
+  where?: Prisma.PayrollSessionPaymentWhereInput
+  orderBy?: Prisma.PayrollSessionPaymentOrderByWithRelationInput | Prisma.PayrollSessionPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollSessionPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollSessionPaymentScalarFieldEnum | Prisma.PayrollSessionPaymentScalarFieldEnum[]
 }
 
 /**

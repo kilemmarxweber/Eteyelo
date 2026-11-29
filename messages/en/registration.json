@@ -213,7 +213,7 @@
     "seats": "Seats: {occupied} / {capacity}",
     "defineCapacityFirst": "Set the {classLabel} capacity first",
     "createParallelFirst": "Create a parallel before confirming",
-    "duplicateProtected": "Registration protected against duplicates"
+    "duplicateProtected": "Guards against enrollment duplicates (email, phone, ID) — identical names are allowed"
   },
   "history": {
     "new": "New {student}",

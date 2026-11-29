@@ -13,14 +13,19 @@ import {
   familyExtraInfoSchema,
   studentExtraInfoSchema,
 } from "@/lib/registration-extra-info";
+import {
+  optionalPersonNamePartSchema,
+  personFamilyNameSchema,
+} from "@/src/interfaces/person-name";
 
 const PRIMARY_MIN_AGE = 5;
 const MAX_CHILDREN_PER_SUBMISSION = 8;
 
 const guardianSchema = z.object({
-  name: z.string().trim().min(2, "Nom du responsable requis"),
-  postnom: z.string().trim().optional().or(z.literal("")),
-  prenom: z.string().trim().optional().or(z.literal("")),
+  // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+  name: personFamilyNameSchema,
+  postnom: optionalPersonNamePartSchema,
+  prenom: optionalPersonNamePartSchema,
   relationship: z.string().trim().min(1, "Lien de parente requis"),
   sexe: z.enum(["masculin", "feminin"]),
   telephone: z.string().trim().min(7, "Telephone du responsable requis"),
@@ -30,9 +35,10 @@ const guardianSchema = z.object({
 });
 
 const studentEntrySchema = z.object({
-  name: z.string().trim().min(2, "Nom de l'eleve requis"),
-  postnom: z.string().trim().optional().or(z.literal("")),
-  prenom: z.string().trim().optional().or(z.literal("")),
+  // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+  name: personFamilyNameSchema,
+  postnom: optionalPersonNamePartSchema,
+  prenom: optionalPersonNamePartSchema,
   sexe: z.enum(["masculin", "feminin"]),
   dateOfBirth: z.string().min(1, "Date de naissance requise"),
   placeOfBirth: z.string().trim().min(2, "Lieu de naissance requis"),

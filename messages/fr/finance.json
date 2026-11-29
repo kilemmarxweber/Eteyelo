@@ -336,12 +336,88 @@
       "logsTitle": "Logs notifications paie",
       "scaleTitle": "Barème",
       "creditsTitle": "Crédit",
+      "sessionsTitle": "Paiements séance",
       "monthlyTitle": "Bulletins mensuels",
       "payslipTitle": "Bulletin de paie",
       "draft": "Brouillon",
       "scale": "Barème",
+      "sessions": "Séances",
       "credits": "Crédit",
       "logs": "Logs"
+    },
+    "sessionPay": {
+      "formTitle": "Nouveau paiement séance / horaire",
+      "formHint": "Saisissez l'heure d'arrivée : la retenue proportionnelle (franchise 5 min) et le net se calculent automatiquement.",
+      "historyTitle": "Historique des paiements séance",
+      "historyHint": "Chaque confirmation est figée. Pour corriger, annulez puis créez un nouveau paiement.",
+      "includeVoided": "Inclure les annulés",
+      "loading": "Chargement…",
+      "empty": "Aucun paiement séance enregistré.",
+      "fields": {
+        "agent": "Employé concerné",
+        "agentPlaceholder": "Choisir un employé",
+        "agentSearch": "Rechercher un employé…",
+        "payType": "Type de rémunération",
+        "initialAmount": "Montant initial",
+        "hourlyRate": "Tarif horaire",
+        "duration": "Durée prévue (min)",
+        "sessionDate": "Date de la séance",
+        "scheduledStart": "Heure prévue de début",
+        "actualArrival": "Heure réelle d'arrivée"
+      },
+      "payTypes": {
+        "SESSION": "Par séance",
+        "HOURLY": "Horaire"
+      },
+      "preview": {
+        "initial": "Montant initial",
+        "late": "Retard constaté",
+        "grace": "Tolérance appliquée",
+        "deductible": "Minutes déductibles",
+        "rate": "Tarif par minute",
+        "deduction": "Montant de la retenue",
+        "net": "Montant net à payer",
+        "correction": "Correction du paiement …{id}"
+      },
+      "table": {
+        "date": "Date",
+        "agent": "Employé",
+        "type": "Type",
+        "schedule": "Horaires",
+        "late": "Retard",
+        "initial": "Initial",
+        "deduction": "Retenue",
+        "net": "Net",
+        "status": "Statut",
+        "validatedBy": "Validé par",
+        "actions": "Actions",
+        "deductibleShort": "déduct.",
+        "graceShort": "tolérance"
+      },
+      "status": {
+        "CONFIRMED": "Confirmé",
+        "VOIDED": "Annulé"
+      },
+      "actions": {
+        "confirm": "Confirmer le paiement",
+        "cancelCorrection": "Annuler la correction",
+        "refresh": "Actualiser",
+        "void": "Annuler / corriger",
+        "cancel": "Fermer",
+        "confirmVoid": "Annuler le paiement"
+      },
+      "voidDialog": {
+        "title": "Annuler ce paiement séance ?",
+        "description": "Le paiement ne sera pas modifié silencieusement : il sera marqué annulé et une contrepassation caisse sera créée. Vous pourrez ensuite enregistrer la correction.",
+        "reason": "Motif d'annulation",
+        "reasonPlaceholder": "Ex. erreur d'heure d'arrivée"
+      },
+      "toast": {
+        "pickAgent": "Sélectionnez un employé",
+        "incomplete": "Complétez le montant, la durée et les horaires",
+        "created": "Paiement séance confirmé",
+        "voided": "Paiement annulé — formulaire prérempli pour la correction"
+      }
     },
     "filters": {
       "schoolYear": "Année scolaire",

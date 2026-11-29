@@ -840,6 +840,40 @@ export type EnumTeacherPayslipLineKindWithAggregatesFilter<$PrismaModel = never>
   _max?: Prisma.NestedEnumTeacherPayslipLineKindFilter<$PrismaModel>
 }
 
+export type EnumPayrollSessionPayTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayrollSessionPayType | Prisma.EnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PayrollSessionPayType[] | Prisma.ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayrollSessionPayType[] | Prisma.ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayrollSessionPayTypeFilter<$PrismaModel> | $Enums.PayrollSessionPayType
+}
+
+export type EnumPayrollSessionPaymentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayrollSessionPaymentStatus | Prisma.EnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PayrollSessionPaymentStatus[] | Prisma.ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayrollSessionPaymentStatus[] | Prisma.ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayrollSessionPaymentStatusFilter<$PrismaModel> | $Enums.PayrollSessionPaymentStatus
+}
+
+export type EnumPayrollSessionPayTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayrollSessionPayType | Prisma.EnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PayrollSessionPayType[] | Prisma.ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayrollSessionPayType[] | Prisma.ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayrollSessionPayTypeWithAggregatesFilter<$PrismaModel> | $Enums.PayrollSessionPayType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPayrollSessionPayTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPayrollSessionPayTypeFilter<$PrismaModel>
+}
+
+export type EnumPayrollSessionPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayrollSessionPaymentStatus | Prisma.EnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PayrollSessionPaymentStatus[] | Prisma.ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayrollSessionPaymentStatus[] | Prisma.ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayrollSessionPaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.PayrollSessionPaymentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPayrollSessionPaymentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPayrollSessionPaymentStatusFilter<$PrismaModel>
+}
+
 export type EnumSalaryAdvanceStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.SalaryAdvanceStatus | Prisma.EnumSalaryAdvanceStatusFieldRefInput<$PrismaModel>
   in?: $Enums.SalaryAdvanceStatus[] | Prisma.ListEnumSalaryAdvanceStatusFieldRefInput<$PrismaModel>
@@ -2138,6 +2172,40 @@ export type NestedEnumTeacherPayslipLineKindWithAggregatesFilter<$PrismaModel = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumTeacherPayslipLineKindFilter<$PrismaModel>
   _max?: Prisma.NestedEnumTeacherPayslipLineKindFilter<$PrismaModel>
+}
+
+export type NestedEnumPayrollSessionPayTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayrollSessionPayType | Prisma.EnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PayrollSessionPayType[] | Prisma.ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayrollSessionPayType[] | Prisma.ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayrollSessionPayTypeFilter<$PrismaModel> | $Enums.PayrollSessionPayType
+}
+
+export type NestedEnumPayrollSessionPaymentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayrollSessionPaymentStatus | Prisma.EnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PayrollSessionPaymentStatus[] | Prisma.ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayrollSessionPaymentStatus[] | Prisma.ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayrollSessionPaymentStatusFilter<$PrismaModel> | $Enums.PayrollSessionPaymentStatus
+}
+
+export type NestedEnumPayrollSessionPayTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayrollSessionPayType | Prisma.EnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PayrollSessionPayType[] | Prisma.ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayrollSessionPayType[] | Prisma.ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayrollSessionPayTypeWithAggregatesFilter<$PrismaModel> | $Enums.PayrollSessionPayType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPayrollSessionPayTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPayrollSessionPayTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumPayrollSessionPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayrollSessionPaymentStatus | Prisma.EnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PayrollSessionPaymentStatus[] | Prisma.ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayrollSessionPaymentStatus[] | Prisma.ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayrollSessionPaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.PayrollSessionPaymentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPayrollSessionPaymentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPayrollSessionPaymentStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumSalaryAdvanceStatusFilter<$PrismaModel = never> = {

@@ -289,6 +289,11 @@ export type TeacherPayslip = Prisma.TeacherPayslipModel
  */
 export type TeacherPayslipLine = Prisma.TeacherPayslipLineModel
 /**
+ * Model PayrollSessionPayment
+ * Paiement manuel séance / horaire avec retenue retard proportionnelle (immutable).
+ */
+export type PayrollSessionPayment = Prisma.PayrollSessionPaymentModel
+/**
  * Model SalaryAdvance
  * Avance / crédit sur salaire : dépense à l’acceptation, remboursement par mensualités.
  */

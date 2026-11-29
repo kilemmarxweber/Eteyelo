@@ -270,6 +270,22 @@ export const SalaryAdvanceInstallmentStatus = {
 export type SalaryAdvanceInstallmentStatus = (typeof SalaryAdvanceInstallmentStatus)[keyof typeof SalaryAdvanceInstallmentStatus]
 
 
+export const PayrollSessionPayType = {
+  SESSION: 'SESSION',
+  HOURLY: 'HOURLY'
+} as const
+
+export type PayrollSessionPayType = (typeof PayrollSessionPayType)[keyof typeof PayrollSessionPayType]
+
+
+export const PayrollSessionPaymentStatus = {
+  CONFIRMED: 'CONFIRMED',
+  VOIDED: 'VOIDED'
+} as const
+
+export type PayrollSessionPaymentStatus = (typeof PayrollSessionPaymentStatus)[keyof typeof PayrollSessionPaymentStatus]
+
+
 export const StudentCategory = {
   NORMAL: 'NORMAL',
   ORPHAN: 'ORPHAN',

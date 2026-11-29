@@ -205,6 +205,7 @@ export type BranchMemberWhereInput = {
   student?: Prisma.StudentListRelationFilter
   memberCycles?: Prisma.BranchMemberCycleListRelationFilter
   teacherPayslips?: Prisma.TeacherPayslipListRelationFilter
+  sessionPayments?: Prisma.PayrollSessionPaymentListRelationFilter
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   member?: Prisma.XOR<Prisma.MemberScalarRelationFilter, Prisma.MemberWhereInput>
 }
@@ -224,6 +225,7 @@ export type BranchMemberOrderByWithRelationInput = {
   student?: Prisma.StudentOrderByRelationAggregateInput
   memberCycles?: Prisma.BranchMemberCycleOrderByRelationAggregateInput
   teacherPayslips?: Prisma.TeacherPayslipOrderByRelationAggregateInput
+  sessionPayments?: Prisma.PayrollSessionPaymentOrderByRelationAggregateInput
   branch?: Prisma.BranchOrderByWithRelationInput
   member?: Prisma.MemberOrderByWithRelationInput
 }
@@ -247,6 +249,7 @@ export type BranchMemberWhereUniqueInput = Prisma.AtLeast<{
   student?: Prisma.StudentListRelationFilter
   memberCycles?: Prisma.BranchMemberCycleListRelationFilter
   teacherPayslips?: Prisma.TeacherPayslipListRelationFilter
+  sessionPayments?: Prisma.PayrollSessionPaymentListRelationFilter
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   member?: Prisma.XOR<Prisma.MemberScalarRelationFilter, Prisma.MemberWhereInput>
 }, "id" | "branchId_memberId">
@@ -290,6 +293,7 @@ export type BranchMemberCreateInput = {
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
@@ -309,6 +313,7 @@ export type BranchMemberUncheckedCreateInput = {
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberUpdateInput = {
@@ -324,6 +329,7 @@ export type BranchMemberUpdateInput = {
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
@@ -343,6 +349,7 @@ export type BranchMemberUncheckedUpdateInput = {
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberCreateManyInput = {
@@ -520,6 +527,20 @@ export type BranchMemberUpdateOneRequiredWithoutTeacherPayslipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchMemberUpdateToOneWithWhereWithoutTeacherPayslipsInput, Prisma.BranchMemberUpdateWithoutTeacherPayslipsInput>, Prisma.BranchMemberUncheckedUpdateWithoutTeacherPayslipsInput>
 }
 
+export type BranchMemberCreateNestedOneWithoutSessionPaymentsInput = {
+  create?: Prisma.XOR<Prisma.BranchMemberCreateWithoutSessionPaymentsInput, Prisma.BranchMemberUncheckedCreateWithoutSessionPaymentsInput>
+  connectOrCreate?: Prisma.BranchMemberCreateOrConnectWithoutSessionPaymentsInput
+  connect?: Prisma.BranchMemberWhereUniqueInput
+}
+
+export type BranchMemberUpdateOneRequiredWithoutSessionPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchMemberCreateWithoutSessionPaymentsInput, Prisma.BranchMemberUncheckedCreateWithoutSessionPaymentsInput>
+  connectOrCreate?: Prisma.BranchMemberCreateOrConnectWithoutSessionPaymentsInput
+  upsert?: Prisma.BranchMemberUpsertWithoutSessionPaymentsInput
+  connect?: Prisma.BranchMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchMemberUpdateToOneWithWhereWithoutSessionPaymentsInput, Prisma.BranchMemberUpdateWithoutSessionPaymentsInput>, Prisma.BranchMemberUncheckedUpdateWithoutSessionPaymentsInput>
+}
+
 export type BranchMemberCreateNestedManyWithoutMemberInput = {
   create?: Prisma.XOR<Prisma.BranchMemberCreateWithoutMemberInput, Prisma.BranchMemberUncheckedCreateWithoutMemberInput> | Prisma.BranchMemberCreateWithoutMemberInput[] | Prisma.BranchMemberUncheckedCreateWithoutMemberInput[]
   connectOrCreate?: Prisma.BranchMemberCreateOrConnectWithoutMemberInput | Prisma.BranchMemberCreateOrConnectWithoutMemberInput[]
@@ -634,6 +655,7 @@ export type BranchMemberCreateWithoutParentInput = {
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
@@ -652,6 +674,7 @@ export type BranchMemberUncheckedCreateWithoutParentInput = {
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutParentInput = {
@@ -682,6 +705,7 @@ export type BranchMemberUpdateWithoutParentInput = {
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
@@ -700,6 +724,7 @@ export type BranchMemberUncheckedUpdateWithoutParentInput = {
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberCreateWithoutStudentInput = {
@@ -714,6 +739,7 @@ export type BranchMemberCreateWithoutStudentInput = {
   personel?: Prisma.PersonnelCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
@@ -732,6 +758,7 @@ export type BranchMemberUncheckedCreateWithoutStudentInput = {
   personel?: Prisma.PersonnelUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutStudentInput = {
@@ -762,6 +789,7 @@ export type BranchMemberUpdateWithoutStudentInput = {
   personel?: Prisma.PersonnelUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
@@ -780,6 +808,7 @@ export type BranchMemberUncheckedUpdateWithoutStudentInput = {
   personel?: Prisma.PersonnelUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberCreateWithoutPersonelInput = {
@@ -794,6 +823,7 @@ export type BranchMemberCreateWithoutPersonelInput = {
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
@@ -812,6 +842,7 @@ export type BranchMemberUncheckedCreateWithoutPersonelInput = {
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutPersonelInput = {
@@ -842,6 +873,7 @@ export type BranchMemberUpdateWithoutPersonelInput = {
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
@@ -860,6 +892,7 @@ export type BranchMemberUncheckedUpdateWithoutPersonelInput = {
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberCreateWithoutTeacherInput = {
@@ -874,6 +907,7 @@ export type BranchMemberCreateWithoutTeacherInput = {
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
@@ -892,6 +926,7 @@ export type BranchMemberUncheckedCreateWithoutTeacherInput = {
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutTeacherInput = {
@@ -922,6 +957,7 @@ export type BranchMemberUpdateWithoutTeacherInput = {
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
@@ -940,6 +976,7 @@ export type BranchMemberUncheckedUpdateWithoutTeacherInput = {
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberCreateWithoutScheduleInput = {
@@ -954,6 +991,7 @@ export type BranchMemberCreateWithoutScheduleInput = {
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
@@ -972,6 +1010,7 @@ export type BranchMemberUncheckedCreateWithoutScheduleInput = {
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutScheduleInput = {
@@ -1002,6 +1041,7 @@ export type BranchMemberUpdateWithoutScheduleInput = {
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
@@ -1020,6 +1060,7 @@ export type BranchMemberUncheckedUpdateWithoutScheduleInput = {
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberCreateWithoutTeacherPayslipsInput = {
@@ -1034,6 +1075,7 @@ export type BranchMemberCreateWithoutTeacherPayslipsInput = {
   personel?: Prisma.PersonnelCreateNestedManyWithoutBranchMemberInput
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
@@ -1052,6 +1094,7 @@ export type BranchMemberUncheckedCreateWithoutTeacherPayslipsInput = {
   personel?: Prisma.PersonnelUncheckedCreateNestedManyWithoutBranchMemberInput
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutTeacherPayslipsInput = {
@@ -1082,6 +1125,7 @@ export type BranchMemberUpdateWithoutTeacherPayslipsInput = {
   personel?: Prisma.PersonnelUpdateManyWithoutBranchMemberNestedInput
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
@@ -1100,6 +1144,91 @@ export type BranchMemberUncheckedUpdateWithoutTeacherPayslipsInput = {
   personel?: Prisma.PersonnelUncheckedUpdateManyWithoutBranchMemberNestedInput
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
+}
+
+export type BranchMemberCreateWithoutSessionPaymentsInput = {
+  id?: string
+  role: $Enums.BranchRole
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  teacher?: Prisma.TeacherCreateNestedManyWithoutBranchMemberInput
+  parent?: Prisma.ParentCreateNestedManyWithoutBranchMemberInput
+  schedule?: Prisma.ScheduleCreateNestedManyWithoutBranchMemberInput
+  personel?: Prisma.PersonnelCreateNestedManyWithoutBranchMemberInput
+  student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
+  memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
+  teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
+  member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
+}
+
+export type BranchMemberUncheckedCreateWithoutSessionPaymentsInput = {
+  id?: string
+  branchId: string
+  memberId: string
+  role: $Enums.BranchRole
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  teacher?: Prisma.TeacherUncheckedCreateNestedManyWithoutBranchMemberInput
+  parent?: Prisma.ParentUncheckedCreateNestedManyWithoutBranchMemberInput
+  schedule?: Prisma.ScheduleUncheckedCreateNestedManyWithoutBranchMemberInput
+  personel?: Prisma.PersonnelUncheckedCreateNestedManyWithoutBranchMemberInput
+  student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
+  memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+}
+
+export type BranchMemberCreateOrConnectWithoutSessionPaymentsInput = {
+  where: Prisma.BranchMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchMemberCreateWithoutSessionPaymentsInput, Prisma.BranchMemberUncheckedCreateWithoutSessionPaymentsInput>
+}
+
+export type BranchMemberUpsertWithoutSessionPaymentsInput = {
+  update: Prisma.XOR<Prisma.BranchMemberUpdateWithoutSessionPaymentsInput, Prisma.BranchMemberUncheckedUpdateWithoutSessionPaymentsInput>
+  create: Prisma.XOR<Prisma.BranchMemberCreateWithoutSessionPaymentsInput, Prisma.BranchMemberUncheckedCreateWithoutSessionPaymentsInput>
+  where?: Prisma.BranchMemberWhereInput
+}
+
+export type BranchMemberUpdateToOneWithWhereWithoutSessionPaymentsInput = {
+  where?: Prisma.BranchMemberWhereInput
+  data: Prisma.XOR<Prisma.BranchMemberUpdateWithoutSessionPaymentsInput, Prisma.BranchMemberUncheckedUpdateWithoutSessionPaymentsInput>
+}
+
+export type BranchMemberUpdateWithoutSessionPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumBranchRoleFieldUpdateOperationsInput | $Enums.BranchRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacher?: Prisma.TeacherUpdateManyWithoutBranchMemberNestedInput
+  parent?: Prisma.ParentUpdateManyWithoutBranchMemberNestedInput
+  schedule?: Prisma.ScheduleUpdateManyWithoutBranchMemberNestedInput
+  personel?: Prisma.PersonnelUpdateManyWithoutBranchMemberNestedInput
+  student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
+  memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
+  member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
+}
+
+export type BranchMemberUncheckedUpdateWithoutSessionPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  memberId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumBranchRoleFieldUpdateOperationsInput | $Enums.BranchRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacher?: Prisma.TeacherUncheckedUpdateManyWithoutBranchMemberNestedInput
+  parent?: Prisma.ParentUncheckedUpdateManyWithoutBranchMemberNestedInput
+  schedule?: Prisma.ScheduleUncheckedUpdateManyWithoutBranchMemberNestedInput
+  personel?: Prisma.PersonnelUncheckedUpdateManyWithoutBranchMemberNestedInput
+  student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
+  memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberCreateWithoutMemberInput = {
@@ -1115,6 +1244,7 @@ export type BranchMemberCreateWithoutMemberInput = {
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
 }
 
@@ -1132,6 +1262,7 @@ export type BranchMemberUncheckedCreateWithoutMemberInput = {
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutMemberInput = {
@@ -1186,6 +1317,7 @@ export type BranchMemberCreateWithoutBranchInput = {
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
 
@@ -1203,6 +1335,7 @@ export type BranchMemberUncheckedCreateWithoutBranchInput = {
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutBranchInput = {
@@ -1243,6 +1376,7 @@ export type BranchMemberCreateWithoutMemberCyclesInput = {
   personel?: Prisma.PersonnelCreateNestedManyWithoutBranchMemberInput
   student?: Prisma.StudentCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchMemberInput
   branch: Prisma.BranchCreateNestedOneWithoutBranchemembersInput
   member: Prisma.MemberCreateNestedOneWithoutBranchMemberInput
 }
@@ -1261,6 +1395,7 @@ export type BranchMemberUncheckedCreateWithoutMemberCyclesInput = {
   personel?: Prisma.PersonnelUncheckedCreateNestedManyWithoutBranchMemberInput
   student?: Prisma.StudentUncheckedCreateNestedManyWithoutBranchMemberInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchMemberInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchMemberInput
 }
 
 export type BranchMemberCreateOrConnectWithoutMemberCyclesInput = {
@@ -1291,6 +1426,7 @@ export type BranchMemberUpdateWithoutMemberCyclesInput = {
   personel?: Prisma.PersonnelUpdateManyWithoutBranchMemberNestedInput
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
@@ -1309,6 +1445,7 @@ export type BranchMemberUncheckedUpdateWithoutMemberCyclesInput = {
   personel?: Prisma.PersonnelUncheckedUpdateManyWithoutBranchMemberNestedInput
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberCreateManyMemberInput = {
@@ -1333,6 +1470,7 @@ export type BranchMemberUpdateWithoutMemberInput = {
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutBranchemembersNestedInput
 }
 
@@ -1350,6 +1488,7 @@ export type BranchMemberUncheckedUpdateWithoutMemberInput = {
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberUncheckedUpdateManyWithoutMemberInput = {
@@ -1383,6 +1522,7 @@ export type BranchMemberUpdateWithoutBranchInput = {
   student?: Prisma.StudentUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchMemberNestedInput
   member?: Prisma.MemberUpdateOneRequiredWithoutBranchMemberNestedInput
 }
 
@@ -1400,6 +1540,7 @@ export type BranchMemberUncheckedUpdateWithoutBranchInput = {
   student?: Prisma.StudentUncheckedUpdateManyWithoutBranchMemberNestedInput
   memberCycles?: Prisma.BranchMemberCycleUncheckedUpdateManyWithoutBranchMemberNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchMemberNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchMemberNestedInput
 }
 
 export type BranchMemberUncheckedUpdateManyWithoutBranchInput = {
@@ -1424,6 +1565,7 @@ export type BranchMemberCountOutputType = {
   student: number
   memberCycles: number
   teacherPayslips: number
+  sessionPayments: number
 }
 
 export type BranchMemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1434,6 +1576,7 @@ export type BranchMemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   student?: boolean | BranchMemberCountOutputTypeCountStudentArgs
   memberCycles?: boolean | BranchMemberCountOutputTypeCountMemberCyclesArgs
   teacherPayslips?: boolean | BranchMemberCountOutputTypeCountTeacherPayslipsArgs
+  sessionPayments?: boolean | BranchMemberCountOutputTypeCountSessionPaymentsArgs
 }
 
 /**
@@ -1495,6 +1638,13 @@ export type BranchMemberCountOutputTypeCountTeacherPayslipsArgs<ExtArgs extends 
   where?: Prisma.TeacherPayslipWhereInput
 }
 
+/**
+ * BranchMemberCountOutputType without action
+ */
+export type BranchMemberCountOutputTypeCountSessionPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollSessionPaymentWhereInput
+}
+
 
 export type BranchMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1511,6 +1661,7 @@ export type BranchMemberSelect<ExtArgs extends runtime.Types.Extensions.Internal
   student?: boolean | Prisma.BranchMember$studentArgs<ExtArgs>
   memberCycles?: boolean | Prisma.BranchMember$memberCyclesArgs<ExtArgs>
   teacherPayslips?: boolean | Prisma.BranchMember$teacherPayslipsArgs<ExtArgs>
+  sessionPayments?: boolean | Prisma.BranchMember$sessionPaymentsArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.BranchMemberCountOutputTypeDefaultArgs<ExtArgs>
@@ -1559,6 +1710,7 @@ export type BranchMemberInclude<ExtArgs extends runtime.Types.Extensions.Interna
   student?: boolean | Prisma.BranchMember$studentArgs<ExtArgs>
   memberCycles?: boolean | Prisma.BranchMember$memberCyclesArgs<ExtArgs>
   teacherPayslips?: boolean | Prisma.BranchMember$teacherPayslipsArgs<ExtArgs>
+  sessionPayments?: boolean | Prisma.BranchMember$sessionPaymentsArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.BranchMemberCountOutputTypeDefaultArgs<ExtArgs>
@@ -1582,6 +1734,7 @@ export type $BranchMemberPayload<ExtArgs extends runtime.Types.Extensions.Intern
     student: Prisma.$StudentPayload<ExtArgs>[]
     memberCycles: Prisma.$BranchMemberCyclePayload<ExtArgs>[]
     teacherPayslips: Prisma.$TeacherPayslipPayload<ExtArgs>[]
+    sessionPayments: Prisma.$PayrollSessionPaymentPayload<ExtArgs>[]
     branch: Prisma.$BranchPayload<ExtArgs>
     member: Prisma.$MemberPayload<ExtArgs>
   }
@@ -1998,6 +2151,7 @@ export interface Prisma__BranchMemberClient<T, Null = never, ExtArgs extends run
   student<T extends Prisma.BranchMember$studentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchMember$studentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberCycles<T extends Prisma.BranchMember$memberCyclesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchMember$memberCyclesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchMemberCyclePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teacherPayslips<T extends Prisma.BranchMember$teacherPayslipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchMember$teacherPayslipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherPayslipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessionPayments<T extends Prisma.BranchMember$sessionPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchMember$sessionPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollSessionPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   member<T extends Prisma.MemberDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MemberDefaultArgs<ExtArgs>>): Prisma.Prisma__MemberClient<runtime.Types.Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -2602,6 +2756,30 @@ export type BranchMember$teacherPayslipsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.TeacherPayslipScalarFieldEnum | Prisma.TeacherPayslipScalarFieldEnum[]
+}
+
+/**
+ * BranchMember.sessionPayments
+ */
+export type BranchMember$sessionPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollSessionPayment
+   */
+  select?: Prisma.PayrollSessionPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollSessionPayment
+   */
+  omit?: Prisma.PayrollSessionPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollSessionPaymentInclude<ExtArgs> | null
+  where?: Prisma.PayrollSessionPaymentWhereInput
+  orderBy?: Prisma.PayrollSessionPaymentOrderByWithRelationInput | Prisma.PayrollSessionPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollSessionPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollSessionPaymentScalarFieldEnum | Prisma.PayrollSessionPaymentScalarFieldEnum[]
 }
 
 /**

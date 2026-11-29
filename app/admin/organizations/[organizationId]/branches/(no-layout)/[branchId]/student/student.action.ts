@@ -46,6 +46,7 @@ import {
   primaryOrgRoleFromSession,
   resolveAccessibleCycles,
 } from "@/lib/auth/cycle-scope";
+import { resolveAvailableUsername } from "@/lib/generated-identifiers";
 import { z } from "zod";
 import {
   familyExtraInfoSchema,
@@ -149,16 +150,19 @@ function errMessage(err: unknown): string {
   return "Une erreur est survenue.";
 }
 
-async function getAvailableUsername(username: string): Promise<string> {
-  let candidate = username;
-  let suffix = 1;
-
-  while (await prisma.user.findUnique({ where: { username: candidate } })) {
-    suffix += 1;
-    candidate = `${username}-${suffix}`;
-  }
-
-  return candidate;
+async function getAvailableUsername(
+  username: string,
+  excludeUserId?: string | null,
+): Promise<string> {
+  return resolveAvailableUsername({
+    username,
+    excludeUserId,
+    isTaken: (candidate) =>
+      prisma.user.findUnique({
+        where: { username: candidate },
+        select: { id: true },
+      }),
+  });
 }
 
 function revalidateStudentPages(organizationId: string, branchId: string) {
@@ -873,10 +877,12 @@ export const updateStudentAction = action
         F: "F",
       };
 
+      const username = await getAvailableUsername(rest.username, userId);
+
       await prisma.user.update({
         where: { id: userId },
         data: {
-          username: rest.username,
+          username,
           email: rest.email || undefined,
           name: rest.name,
           postnom: rest.postnom,

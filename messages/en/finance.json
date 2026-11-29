@@ -336,12 +336,88 @@
       "logsTitle": "Payroll notification logs",
       "scaleTitle": "Scale",
       "creditsTitle": "Credits",
+      "sessionsTitle": "Session payments",
       "monthlyTitle": "Monthly payslips",
       "payslipTitle": "Payslip",
       "draft": "Draft",
       "scale": "Scale",
+      "sessions": "Sessions",
       "credits": "Credits",
       "logs": "Logs"
+    },
+    "sessionPay": {
+      "formTitle": "New session / hourly payment",
+      "formHint": "Enter the actual arrival time: the proportional deduction (5 min grace) and net amount are calculated automatically.",
+      "historyTitle": "Session payment history",
+      "historyHint": "Each confirmation is immutable. To correct, void then create a new payment.",
+      "includeVoided": "Include voided",
+      "loading": "Loading…",
+      "empty": "No session payments recorded.",
+      "fields": {
+        "agent": "Employee",
+        "agentPlaceholder": "Select an employee",
+        "agentSearch": "Search an employee…",
+        "payType": "Pay type",
+        "initialAmount": "Initial amount",
+        "hourlyRate": "Hourly rate",
+        "duration": "Planned duration (min)",
+        "sessionDate": "Session date",
+        "scheduledStart": "Scheduled start",
+        "actualArrival": "Actual arrival"
+      },
+      "payTypes": {
+        "SESSION": "Per session",
+        "HOURLY": "Hourly"
+      },
+      "preview": {
+        "initial": "Initial amount",
+        "late": "Recorded lateness",
+        "grace": "Applied grace",
+        "deductible": "Deductible minutes",
+        "rate": "Rate per minute",
+        "deduction": "Deduction amount",
+        "net": "Net payable",
+        "correction": "Correction of payment …{id}"
+      },
+      "table": {
+        "date": "Date",
+        "agent": "Employee",
+        "type": "Type",
+        "schedule": "Schedule",
+        "late": "Late",
+        "initial": "Initial",
+        "deduction": "Deduction",
+        "net": "Net",
+        "status": "Status",
+        "validatedBy": "Validated by",
+        "actions": "Actions",
+        "deductibleShort": "deduct.",
+        "graceShort": "grace"
+      },
+      "status": {
+        "CONFIRMED": "Confirmed",
+        "VOIDED": "Voided"
+      },
+      "actions": {
+        "confirm": "Confirm payment",
+        "cancelCorrection": "Cancel correction",
+        "refresh": "Refresh",
+        "void": "Void / correct",
+        "cancel": "Close",
+        "confirmVoid": "Void payment"
+      },
+      "voidDialog": {
+        "title": "Void this session payment?",
+        "description": "The payment will not be silently edited: it will be marked voided and a cash reversal will be created. You can then record the correction.",
+        "reason": "Void reason",
+        "reasonPlaceholder": "E.g. wrong arrival time"
+      },
+      "toast": {
+        "pickAgent": "Select an employee",
+        "incomplete": "Complete amount, duration and times",
+        "created": "Session payment confirmed",
+        "voided": "Payment voided — form prefilled for correction"
+      }
     },
     "filters": {
       "schoolYear": "School year",

@@ -137,8 +137,11 @@ export function ParentUpForm({
     };
   }, []);
 
-  // Auto-generate username
+  // Suggestion de matricule uniquement à la création.
+  // En modification, le matricule reste stable même si le nom change
+  // (plusieurs personnes peuvent partager le même nom complet).
   useEffect(() => {
+    if (mode !== "create") return;
     const nom = form.getValues("name");
     const prenom = form.getValues("prenom");
 
@@ -146,7 +149,7 @@ export function ParentUpForm({
       const username = generateUsername("Parent", nom, prenom);
       form.setValue("username", username);
     }
-  }, [form.watch("name"), form.watch("prenom")]);
+  }, [form.watch("name"), form.watch("prenom"), mode, form]);
 
   async function onSubmit(data: z.output<typeof parentSchema>) {
     setIsLoading(true);

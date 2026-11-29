@@ -73,3 +73,30 @@ export async function ensureUniqueIdentifier(params: {
 
   throw new Error("Impossible de generer un identifiant unique.");
 }
+
+/**
+ * Garantit un username/matricule unique.
+ * Les noms/prénoms/postnoms ne sont jamais une condition d'unicité :
+ * en cas de collision, un suffixe numérique est ajouté.
+ * @param excludeUserId — en modification, autorise de conserver son propre matricule.
+ */
+export async function resolveAvailableUsername(params: {
+  username: string;
+  excludeUserId?: string | null;
+  isTaken: (candidate: string) => Promise<{ id: string } | null>;
+}): Promise<string> {
+  const base = params.username.trim();
+  if (!base) {
+    throw new Error("Identifiant (matricule) requis.");
+  }
+  return ensureUniqueIdentifier({
+    base,
+    separator: "-",
+    exists: async (candidate) => {
+      const row = await params.isTaken(candidate);
+      if (!row) return false;
+      if (params.excludeUserId && row.id === params.excludeUserId) return false;
+      return true;
+    },
+  });
+}

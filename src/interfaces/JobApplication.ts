@@ -1,5 +1,10 @@
 import { z } from "zod";
 import { ORG_ROLE } from "@/lib/permissions";
+import {
+  personFamilyNameSchema,
+  personPostnomSchema,
+  personPrenomSchema,
+} from "./person-name";
 
 export const PUBLIC_PERSONNEL_ROLE_SLUGS = [
   ORG_ROLE.GESTIONNAIRE,
@@ -17,9 +22,10 @@ export const jobApplicationInputSchema = z
     applicationType: z.enum(["TEACHER", "PERSONNEL"], {
       required_error: "Veuillez choisir le type de candidature",
     }),
-    nom: z.string().trim().min(2, "Nom requis"),
-    postnom: z.string().trim().min(2, "Postnom requis"),
-    prenom: z.string().trim().min(2, "Prénom requis"),
+    // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+    nom: personFamilyNameSchema,
+    postnom: personPostnomSchema,
+    prenom: personPrenomSchema,
     sexe: z.enum(["masculin", "feminin"], {
       required_error: "Sexe requis",
     }),

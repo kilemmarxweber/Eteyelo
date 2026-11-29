@@ -26,6 +26,10 @@ import { isAngolaPrimarySystem } from "@/lib/angola-primary-structure";
 import { buildClassCode, buildClassName, validateClassInput } from "@/lib/class-structure";
 import { ensureUniqueIdentifier, generateSlug } from "@/lib/generated-identifiers";
 import { registrationSchema } from "@/src/interfaces/registration";
+import {
+  optionalPersonNamePartSchema,
+  personFamilyNameSchema,
+} from "@/src/interfaces/person-name";
 import { creneauSchema } from "@/src/interfaces/creneau";
 import { normalizeCreneauWorkingDays } from "@/lib/creneau-working-days";
 import { createOrganizationMemberAction } from "../../../../members/actions";
@@ -257,9 +261,10 @@ const STUDENT_EMAIL_DOMAIN = "klambocore.com";
 
 const requestStudentSchema = z
   .object({
-    name: z.string(),
-    postnom: z.string().optional().or(z.literal("")),
-    prenom: z.string().optional().or(z.literal("")),
+    // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+    name: personFamilyNameSchema,
+    postnom: optionalPersonNamePartSchema,
+    prenom: optionalPersonNamePartSchema,
     sexe: z.enum(["masculin", "feminin"]),
     dateOfBirth: z.string(),
     placeOfBirth: z.string(),
@@ -270,9 +275,10 @@ const requestStudentSchema = z
   })
   .passthrough();
 const requestGuardianSchema = z.object({
-  name: z.string(),
-  postnom: z.string().optional().or(z.literal("")),
-  prenom: z.string().optional().or(z.literal("")),
+  // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+  name: personFamilyNameSchema,
+  postnom: optionalPersonNamePartSchema,
+  prenom: optionalPersonNamePartSchema,
   relationship: z.string(),
   sexe: z.enum(["masculin", "feminin"]),
   telephone: z.string(),
@@ -662,8 +668,68 @@ function optionalPhone(value?: string | null) {
 
 const personSelect = {
   id: true,
-  branchMember: { select: { member: { select: { user: { select: { name: true, postnom: true, prenom: true, email: true, telephone: true } } } } } },
+  branchMember: {
+    select: {
+      member: {
+        select: {
+          user: {
+            select: {
+              name: true,
+              postnom: true,
+              prenom: true,
+              email: true,
+              telephone: true,
+              username: true,
+            },
+          },
+        },
+      },
+    },
+  },
 } as const;
+
+function personSearchOr(query: string) {
+  return [
+    {
+      branchMember: {
+        member: { user: { name: { contains: query, mode: "insensitive" as const } } },
+      },
+    },
+    {
+      branchMember: {
+        member: {
+          user: { postnom: { contains: query, mode: "insensitive" as const } },
+        },
+      },
+    },
+    {
+      branchMember: {
+        member: {
+          user: { prenom: { contains: query, mode: "insensitive" as const } },
+        },
+      },
+    },
+    {
+      branchMember: {
+        member: {
+          user: { username: { contains: query, mode: "insensitive" as const } },
+        },
+      },
+    },
+    {
+      branchMember: {
+        member: {
+          user: { email: { contains: query, mode: "insensitive" as const } },
+        },
+      },
+    },
+    {
+      branchMember: {
+        member: { user: { telephone: { contains: query } } },
+      },
+    },
+  ];
+}
 
 export const findParentForRegistrationAction = action
   .input(z.object({ query: z.string().trim().min(2) }))
@@ -672,14 +738,10 @@ export const findParentForRegistrationAction = action
     return prisma.parent.findMany({
       where: {
         branchMember: { branchId, member: { organizationId } },
-        OR: [
-          { branchMember: { member: { user: { name: { contains: input.query, mode: "insensitive" } } } } },
-          { branchMember: { member: { user: { email: { contains: input.query, mode: "insensitive" } } } } },
-          { branchMember: { member: { user: { telephone: { contains: input.query } } } } },
-        ],
+        OR: personSearchOr(input.query),
       },
       select: { ...personSelect, profession: true },
-      take: 10,
+      take: 20,
     });
   });
 
@@ -1349,11 +1411,7 @@ export const findStudentHistoryAction = action
     return prisma.student.findMany({
       where: {
         branchMember: { branchId, member: { organizationId } },
-        OR: [
-          { branchMember: { member: { user: { name: { contains: input.query, mode: "insensitive" } } } } },
-          { branchMember: { member: { user: { email: { contains: input.query, mode: "insensitive" } } } } },
-          { branchMember: { member: { user: { telephone: { contains: input.query } } } } },
-        ],
+        OR: personSearchOr(input.query),
       },
       select: {
         ...personSelect,
@@ -1375,6 +1433,7 @@ export const findStudentHistoryAction = action
                         telephone: true,
                         address: true,
                         sexe: true,
+                        username: true,
                       },
                     },
                   },
@@ -1400,7 +1459,9 @@ export const findStudentHistoryAction = action
           },
         },
       },
-      take: 10,
+      // Plusieurs personnes peuvent partager le même nom complet :
+      // on renvoie chaque fiche séparément (matricule pour les distinguer).
+      take: 20,
     });
   });
 
@@ -1778,20 +1839,28 @@ export const createRegistrationFlowAction = action
       let generatedParentEmail: string | null = null;
       if (!usesDefaultParent && input.parentMode === "new" && input.parent) {
         const parentPhone = optionalPhone(input.parent.telephone);
+        const providedParentEmail = optionalTrimmed(input.parent.email);
         generatedParentEmail =
-          optionalTrimmed(input.parent.email) ??
+          providedParentEmail ??
           (await buildParentEmail(input.parent.name, input.parent.prenom));
 
+        // Unicité email/téléphone uniquement — jamais nom/prénom/postnom.
         const duplicate = await prisma.user.findFirst({
           where: {
             OR: [
-              { email: generatedParentEmail.toLowerCase() },
+              ...(providedParentEmail
+                ? [{ email: providedParentEmail.toLowerCase() }]
+                : []),
               ...(parentPhone ? [{ telephone: parentPhone }] : []),
             ],
           },
           select: { id: true },
         });
-        if (duplicate) throw new Error("Un compte parent existe déjà avec cet email ou téléphone. Recherchez-le avant de continuer.");
+        if (duplicate) {
+          throw new Error(
+            "Un compte parent existe déjà avec cet email ou téléphone. Recherchez-le avant de continuer.",
+          );
+        }
         const parentUsername = await buildParentUsername(input.parent.name, input.parent.prenom);
         const created = await createOrganizationMemberAction({
           name: input.parent.name,
@@ -1816,12 +1885,11 @@ export const createRegistrationFlowAction = action
       let newStudentUserId: string | null = null;
       let generatedStudentEmail: string | null = null;
       if (input.studentMode === "new" && input.student) {
-        generatedStudentEmail = await buildStudentEmail(input.student.name, input.student.prenom);
-        const duplicate = await prisma.user.findFirst({
-          where: { email: generatedStudentEmail.toLowerCase() },
-          select: { id: true },
-        });
-        if (duplicate) throw new Error(`Un compte ${peopleLabels.studentLower} existe déjà avec cet email. Recherchez-le avant de continuer.`);
+        // Email généré unique même si nom/prénom/postnom sont déjà utilisés.
+        generatedStudentEmail = await buildStudentEmail(
+          input.student.name,
+          input.student.prenom,
+        );
         const created = await createOrganizationMemberAction({
           name: input.student.name,
           postnom: optionalTrimmed(input.student.postnom) ?? undefined,

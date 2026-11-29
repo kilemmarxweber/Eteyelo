@@ -1,14 +1,13 @@
 import { z } from "zod";
 import { memberHasImplicitAllBranchAccess } from "@/lib/auth/role-labels";
 import { phoneRegex } from "@/src/interfaces/User";
+import {
+  personFamilyNameSchema,
+  personPostnomSchema,
+  personPrenomSchema,
+} from "@/src/interfaces/person-name";
 
 const orgRoleRefine = (role: string) => /^[a-z][a-z0-9_]*$/.test(role.trim());
-
-const namePart = z
-  .string()
-  .trim()
-  .min(2, "Au moins 2 caractères.")
-  .max(80, "Trop long.");
 
 /** Cycles choisis par établissement (branchId → cycle values). */
 const branchCyclesSchema = z
@@ -28,12 +27,8 @@ export const createOrgMemberSchema = z.object({
     .trim()
     .min(1, "L’email est requis.")
     .email("Adresse email invalide."),
-  /** Nom de famille (comme pour un élève). */
-  name: z
-    .string()
-    .trim()
-    .min(2, "Le nom doit contenir au moins 2 caractères.")
-    .max(120, "Le nom est trop long."),
+  /** Nom de famille — non unique (homonymes autorisés). */
+  name: personFamilyNameSchema,
   orgRole: z.string().refine(orgRoleRefine, "Rôle d’organisation invalide."),
   postnom: z
     .string()
@@ -70,9 +65,9 @@ export const updateOrgMemberSchema = z
       .trim()
       .min(1, "L’email est requis.")
       .email("Adresse email invalide."),
-    nom: namePart,
-    postnom: namePart,
-    prenom: namePart,
+    nom: personFamilyNameSchema,
+    postnom: personPostnomSchema,
+    prenom: personPrenomSchema,
     image: z.string().trim().max(2000).optional().or(z.literal("")),
     dateOfBirth: z.date({
       required_error: "Veuillez saisir la date de naissance",
@@ -94,9 +89,9 @@ export const updateOrgMemberSchema = z
 export const createOrgMemberFormSchema = createOrgMemberSchema
   .omit({ name: true })
   .extend({
-    nom: namePart,
-    postnom: namePart,
-    prenom: namePart,
+    nom: personFamilyNameSchema,
+    postnom: personPostnomSchema,
+    prenom: personPrenomSchema,
     dateOfBirth: z.date({
       required_error: "Veuillez saisir la date de naissance",
       invalid_type_error: "Veuillez saisir la date de naissance",
@@ -135,9 +130,10 @@ export const resetOrgMemberPasswordSchema = z.object({
 
 export const updateUserSchema = z.object({
   id: z.string().optional(),
-  nom: z.string().min(3, { message: "Veuillez saisir le nom" }),
-  postnom: z.string().min(3, { message: "Veuillez saisir le postnom" }),
-  prenom: z.string().min(3, { message: "Veuillez saisir le prenom" }),
+  // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+  nom: personFamilyNameSchema,
+  postnom: personPostnomSchema,
+  prenom: personPrenomSchema,
   dateOfBirth: z.date(),
   sexe: z.string().min(4, { message: "Veuillez saisir le sexe" }),
   telephone: z.string().regex(phoneRegex, "Invalid Number!"),

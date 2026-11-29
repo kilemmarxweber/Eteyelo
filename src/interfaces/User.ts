@@ -1,4 +1,11 @@
 import { z } from "zod";
+import {
+  optionalPersonNamePartSchema,
+  personFamilyNameSchema,
+  personPostnomSchema,
+  personPrenomSchema,
+  personUsernameSchema,
+} from "./person-name";
 export const phoneRegex = new RegExp(
   /^([+]?[\s0-9]+)?(\d{3}|[(]?[0-9]+[)])?([-]?[\s]?[0-9])+$/,
 );
@@ -23,13 +30,12 @@ export interface IUser {
 export const userSchema = z.object({
   id: z.string().optional(),
   studentId: z.string().optional(),
-  username: z.string().min(4, {
-    message: "Veuillez saisir votre Code d'acces",
-  }),
+  username: personUsernameSchema,
   email: z.string().optional(),
-  nom: z.string().min(3, { message: "Veuillez saisir nom" }),
-  postnom: z.string().min(3, { message: "Veuillez saisir le postnom" }),
-  prenom: z.string().min(3, { message: "Veuillez saisir le prenom" }),
+  // Nom / postnom / prénom : jamais uniques (homonymes autorisés).
+  nom: personFamilyNameSchema,
+  postnom: personPostnomSchema,
+  prenom: personPrenomSchema,
   dateOfBirth: z.date().optional(),
   sexe: z.string().min(4, { message: "Veuillez saisir le sexe" }),
   telephone: z.string().optional(),
@@ -40,11 +46,11 @@ export const userSchema = z.object({
 });
 export const updateUserSchema = z.object({
   id: z.string(),
-  username: z.string().optional(),
+  username: personUsernameSchema.optional(),
   email: z.string().email().optional(),
-  nom: z.string().optional(),
-  postnom: z.string().optional(),
-  prenom: z.string().optional(),
+  nom: optionalPersonNamePartSchema,
+  postnom: optionalPersonNamePartSchema,
+  prenom: optionalPersonNamePartSchema,
   dateOfBirth: z.date().optional(),
   sexe: z.string().optional(),
   telephone: z.string().optional(),

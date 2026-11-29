@@ -14,6 +14,7 @@ import {
   stashAdminCreatedUserPlainPassword,
 } from "@/lib/admin-created-user-password";
 import { generateSecurePassword } from "@/lib/generate-password";
+import { resolveAvailableUsername } from "@/lib/generated-identifiers";
 import { assignBranchMemberCycles } from "@/lib/auth/cycle-scope";
 import {
   buildBranchMemberDirectoryWhere,
@@ -57,16 +58,19 @@ function isValidEmail(email: string | null | undefined): email is string {
   return !!email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-async function getAvailableUsername(username: string): Promise<string> {
-  let candidate = username;
-  let suffix = 1;
-
-  while (await prisma.user.findUnique({ where: { username: candidate } })) {
-    suffix += 1;
-    candidate = `${username}-${suffix}`;
-  }
-
-  return candidate;
+async function getAvailableUsername(
+  username: string,
+  excludeUserId?: string | null,
+): Promise<string> {
+  return resolveAvailableUsername({
+    username,
+    excludeUserId,
+    isTaken: (candidate) =>
+      prisma.user.findUnique({
+        where: { username: candidate },
+        select: { id: true },
+      }),
+  });
 }
 
 export async function getCurrentBranch() {

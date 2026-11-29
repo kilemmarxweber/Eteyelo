@@ -421,6 +421,7 @@ export type BranchWhereInput = {
   payrollPolicy?: Prisma.XOR<Prisma.BranchPayrollPolicyNullableScalarRelationFilter, Prisma.BranchPayrollPolicyWhereInput> | null
   teacherPayslips?: Prisma.TeacherPayslipListRelationFilter
   salaryAdvances?: Prisma.SalaryAdvanceListRelationFilter
+  sessionPayments?: Prisma.PayrollSessionPaymentListRelationFilter
   supportTickets?: Prisma.PlatformSupportEscalationListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
   primaryDomains?: Prisma.BranchPrimaryDomainListRelationFilter
@@ -512,6 +513,7 @@ export type BranchOrderByWithRelationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyOrderByWithRelationInput
   teacherPayslips?: Prisma.TeacherPayslipOrderByRelationAggregateInput
   salaryAdvances?: Prisma.SalaryAdvanceOrderByRelationAggregateInput
+  sessionPayments?: Prisma.PayrollSessionPaymentOrderByRelationAggregateInput
   supportTickets?: Prisma.PlatformSupportEscalationOrderByRelationAggregateInput
   onlineAssignments?: Prisma.OnlineAssignmentOrderByRelationAggregateInput
   primaryDomains?: Prisma.BranchPrimaryDomainOrderByRelationAggregateInput
@@ -607,6 +609,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   payrollPolicy?: Prisma.XOR<Prisma.BranchPayrollPolicyNullableScalarRelationFilter, Prisma.BranchPayrollPolicyWhereInput> | null
   teacherPayslips?: Prisma.TeacherPayslipListRelationFilter
   salaryAdvances?: Prisma.SalaryAdvanceListRelationFilter
+  sessionPayments?: Prisma.PayrollSessionPaymentListRelationFilter
   supportTickets?: Prisma.PlatformSupportEscalationListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
   primaryDomains?: Prisma.BranchPrimaryDomainListRelationFilter
@@ -759,6 +762,7 @@ export type BranchCreateInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -849,6 +853,7 @@ export type BranchUncheckedCreateInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -939,6 +944,7 @@ export type BranchUpdateInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -1029,6 +1035,7 @@ export type BranchUncheckedUpdateInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -1802,6 +1809,20 @@ export type BranchUpdateOneRequiredWithoutTeacherPayslipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutTeacherPayslipsInput, Prisma.BranchUpdateWithoutTeacherPayslipsInput>, Prisma.BranchUncheckedUpdateWithoutTeacherPayslipsInput>
 }
 
+export type BranchCreateNestedOneWithoutSessionPaymentsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutSessionPaymentsInput, Prisma.BranchUncheckedCreateWithoutSessionPaymentsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutSessionPaymentsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutSessionPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutSessionPaymentsInput, Prisma.BranchUncheckedCreateWithoutSessionPaymentsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutSessionPaymentsInput
+  upsert?: Prisma.BranchUpsertWithoutSessionPaymentsInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutSessionPaymentsInput, Prisma.BranchUpdateWithoutSessionPaymentsInput>, Prisma.BranchUncheckedUpdateWithoutSessionPaymentsInput>
+}
+
 export type BranchCreateNestedOneWithoutSalaryAdvancesInput = {
   create?: Prisma.XOR<Prisma.BranchCreateWithoutSalaryAdvancesInput, Prisma.BranchUncheckedCreateWithoutSalaryAdvancesInput>
   connectOrCreate?: Prisma.BranchCreateOrConnectWithoutSalaryAdvancesInput
@@ -2260,6 +2281,7 @@ export type BranchCreateWithoutAttendanceSessionsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -2349,6 +2371,7 @@ export type BranchUncheckedCreateWithoutAttendanceSessionsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -2454,6 +2477,7 @@ export type BranchUpdateWithoutAttendanceSessionsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -2543,6 +2567,7 @@ export type BranchUncheckedUpdateWithoutAttendanceSessionsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -2632,6 +2657,7 @@ export type BranchCreateWithoutStudentAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -2721,6 +2747,7 @@ export type BranchUncheckedCreateWithoutStudentAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -2826,6 +2853,7 @@ export type BranchUpdateWithoutStudentAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -2915,6 +2943,7 @@ export type BranchUncheckedUpdateWithoutStudentAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -3004,6 +3033,7 @@ export type BranchCreateWithoutTeacherAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -3093,6 +3123,7 @@ export type BranchUncheckedCreateWithoutTeacherAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -3198,6 +3229,7 @@ export type BranchUpdateWithoutTeacherAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -3287,6 +3319,7 @@ export type BranchUncheckedUpdateWithoutTeacherAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -3376,6 +3409,7 @@ export type BranchCreateWithoutPersonnelAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -3465,6 +3499,7 @@ export type BranchUncheckedCreateWithoutPersonnelAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -3570,6 +3605,7 @@ export type BranchUpdateWithoutPersonnelAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -3659,6 +3695,7 @@ export type BranchUncheckedUpdateWithoutPersonnelAttendanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -3748,6 +3785,7 @@ export type BranchCreateWithoutParentFeedbackInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -3837,6 +3875,7 @@ export type BranchUncheckedCreateWithoutParentFeedbackInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -3942,6 +3981,7 @@ export type BranchUpdateWithoutParentFeedbackInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -4031,6 +4071,7 @@ export type BranchUncheckedUpdateWithoutParentFeedbackInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -4120,6 +4161,7 @@ export type BranchCreateWithoutStudentGradeInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -4209,6 +4251,7 @@ export type BranchUncheckedCreateWithoutStudentGradeInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -4314,6 +4357,7 @@ export type BranchUpdateWithoutStudentGradeInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -4403,6 +4447,7 @@ export type BranchUncheckedUpdateWithoutStudentGradeInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -4492,6 +4537,7 @@ export type BranchCreateWithoutFraisInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -4581,6 +4627,7 @@ export type BranchUncheckedCreateWithoutFraisInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -4686,6 +4733,7 @@ export type BranchUpdateWithoutFraisInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -4775,6 +4823,7 @@ export type BranchUncheckedUpdateWithoutFraisInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -4864,6 +4913,7 @@ export type BranchCreateWithoutTypeFraisInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -4953,6 +5003,7 @@ export type BranchUncheckedCreateWithoutTypeFraisInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -5058,6 +5109,7 @@ export type BranchUpdateWithoutTypeFraisInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -5147,6 +5199,7 @@ export type BranchUncheckedUpdateWithoutTypeFraisInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -5236,6 +5289,7 @@ export type BranchCreateWithoutClassesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -5325,6 +5379,7 @@ export type BranchUncheckedCreateWithoutClassesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -5430,6 +5485,7 @@ export type BranchUpdateWithoutClassesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -5519,6 +5575,7 @@ export type BranchUncheckedUpdateWithoutClassesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -5608,6 +5665,7 @@ export type BranchCreateWithoutCreneauInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -5697,6 +5755,7 @@ export type BranchUncheckedCreateWithoutCreneauInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -5802,6 +5861,7 @@ export type BranchUpdateWithoutCreneauInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -5891,6 +5951,7 @@ export type BranchUncheckedUpdateWithoutCreneauInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -5980,6 +6041,7 @@ export type BranchCreateWithoutOptionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -6069,6 +6131,7 @@ export type BranchUncheckedCreateWithoutOptionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -6174,6 +6237,7 @@ export type BranchUpdateWithoutOptionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -6263,6 +6327,7 @@ export type BranchUncheckedUpdateWithoutOptionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -6352,6 +6417,7 @@ export type BranchCreateWithoutSectionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -6441,6 +6507,7 @@ export type BranchUncheckedCreateWithoutSectionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -6546,6 +6613,7 @@ export type BranchUpdateWithoutSectionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -6635,6 +6703,7 @@ export type BranchUncheckedUpdateWithoutSectionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -6724,6 +6793,7 @@ export type BranchCreateWithoutSchoolYearInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -6813,6 +6883,7 @@ export type BranchUncheckedCreateWithoutSchoolYearInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -6918,6 +6989,7 @@ export type BranchUpdateWithoutSchoolYearInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -7007,6 +7079,7 @@ export type BranchUncheckedUpdateWithoutSchoolYearInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -7096,6 +7169,7 @@ export type BranchCreateWithoutClassEnrollmentInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -7185,6 +7259,7 @@ export type BranchUncheckedCreateWithoutClassEnrollmentInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -7290,6 +7365,7 @@ export type BranchUpdateWithoutClassEnrollmentInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -7379,6 +7455,7 @@ export type BranchUncheckedUpdateWithoutClassEnrollmentInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -7468,6 +7545,7 @@ export type BranchCreateWithoutTeacherProfileDocumentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -7557,6 +7635,7 @@ export type BranchUncheckedCreateWithoutTeacherProfileDocumentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -7662,6 +7741,7 @@ export type BranchUpdateWithoutTeacherProfileDocumentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -7751,6 +7831,7 @@ export type BranchUncheckedUpdateWithoutTeacherProfileDocumentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -7840,6 +7921,7 @@ export type BranchCreateWithoutTeachingInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -7929,6 +8011,7 @@ export type BranchUncheckedCreateWithoutTeachingInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -8034,6 +8117,7 @@ export type BranchUpdateWithoutTeachingInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -8123,6 +8207,7 @@ export type BranchUncheckedUpdateWithoutTeachingInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -8212,6 +8297,7 @@ export type BranchCreateWithoutCoursInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -8301,6 +8387,7 @@ export type BranchUncheckedCreateWithoutCoursInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -8406,6 +8493,7 @@ export type BranchUpdateWithoutCoursInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -8495,6 +8583,7 @@ export type BranchUncheckedUpdateWithoutCoursInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -8584,6 +8673,7 @@ export type BranchCreateWithoutAtelierCourseLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -8673,6 +8763,7 @@ export type BranchUncheckedCreateWithoutAtelierCourseLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -8778,6 +8869,7 @@ export type BranchUpdateWithoutAtelierCourseLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -8867,6 +8959,7 @@ export type BranchUncheckedUpdateWithoutAtelierCourseLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -8956,6 +9049,7 @@ export type BranchCreateWithoutCoursPonderationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -9045,6 +9139,7 @@ export type BranchUncheckedCreateWithoutCoursPonderationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -9150,6 +9245,7 @@ export type BranchUpdateWithoutCoursPonderationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -9239,6 +9335,7 @@ export type BranchUncheckedUpdateWithoutCoursPonderationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -9328,6 +9425,7 @@ export type BranchCreateWithoutCalendarEventInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -9417,6 +9515,7 @@ export type BranchUncheckedCreateWithoutCalendarEventInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -9522,6 +9621,7 @@ export type BranchUpdateWithoutCalendarEventInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -9611,6 +9711,7 @@ export type BranchUncheckedUpdateWithoutCalendarEventInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -9700,6 +9801,7 @@ export type BranchCreateWithoutEventTypeInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -9789,6 +9891,7 @@ export type BranchUncheckedCreateWithoutEventTypeInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -9894,6 +9997,7 @@ export type BranchUpdateWithoutEventTypeInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -9983,6 +10087,7 @@ export type BranchUncheckedUpdateWithoutEventTypeInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -10072,6 +10177,7 @@ export type BranchCreateWithoutSemesterInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -10161,6 +10267,7 @@ export type BranchUncheckedCreateWithoutSemesterInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -10266,6 +10373,7 @@ export type BranchUpdateWithoutSemesterInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -10355,6 +10463,7 @@ export type BranchUncheckedUpdateWithoutSemesterInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -10444,6 +10553,7 @@ export type BranchCreateWithoutPeriodInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -10533,6 +10643,7 @@ export type BranchUncheckedCreateWithoutPeriodInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -10638,6 +10749,7 @@ export type BranchUpdateWithoutPeriodInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -10727,6 +10839,7 @@ export type BranchUncheckedUpdateWithoutPeriodInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -10816,6 +10929,7 @@ export type BranchCreateWithoutPeriodResultLockInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -10905,6 +11019,7 @@ export type BranchUncheckedCreateWithoutPeriodResultLockInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -11010,6 +11125,7 @@ export type BranchUpdateWithoutPeriodResultLockInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -11099,6 +11215,7 @@ export type BranchUncheckedUpdateWithoutPeriodResultLockInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -11188,6 +11305,7 @@ export type BranchCreateWithoutFicheInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -11277,6 +11395,7 @@ export type BranchUncheckedCreateWithoutFicheInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -11382,6 +11501,7 @@ export type BranchUpdateWithoutFicheInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -11471,6 +11591,7 @@ export type BranchUncheckedUpdateWithoutFicheInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -11560,6 +11681,7 @@ export type BranchCreateWithoutInvoiceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -11649,6 +11771,7 @@ export type BranchUncheckedCreateWithoutInvoiceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -11754,6 +11877,7 @@ export type BranchUpdateWithoutInvoiceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -11843,6 +11967,7 @@ export type BranchUncheckedUpdateWithoutInvoiceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -11932,6 +12057,7 @@ export type BranchCreateWithoutPaymentBatchInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -12021,6 +12147,7 @@ export type BranchUncheckedCreateWithoutPaymentBatchInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -12126,6 +12253,7 @@ export type BranchUpdateWithoutPaymentBatchInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -12215,6 +12343,7 @@ export type BranchUncheckedUpdateWithoutPaymentBatchInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -12304,6 +12433,7 @@ export type BranchCreateWithoutFamilyPaymentInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -12393,6 +12523,7 @@ export type BranchUncheckedCreateWithoutFamilyPaymentInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -12498,6 +12629,7 @@ export type BranchUpdateWithoutFamilyPaymentInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -12587,6 +12719,7 @@ export type BranchUncheckedUpdateWithoutFamilyPaymentInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -12676,6 +12809,7 @@ export type BranchCreateWithoutCashierExpenseInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -12765,6 +12899,7 @@ export type BranchUncheckedCreateWithoutCashierExpenseInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -12870,6 +13005,7 @@ export type BranchUpdateWithoutCashierExpenseInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -12959,6 +13095,7 @@ export type BranchUncheckedUpdateWithoutCashierExpenseInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -13048,6 +13185,7 @@ export type BranchCreateWithoutCashierOpeningBalanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -13137,6 +13275,7 @@ export type BranchUncheckedCreateWithoutCashierOpeningBalanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -13242,6 +13381,7 @@ export type BranchUpdateWithoutCashierOpeningBalanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -13331,6 +13471,7 @@ export type BranchUncheckedUpdateWithoutCashierOpeningBalanceInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -13420,6 +13561,7 @@ export type BranchCreateWithoutPaymentAllocationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -13509,6 +13651,7 @@ export type BranchUncheckedCreateWithoutPaymentAllocationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -13614,6 +13757,7 @@ export type BranchUpdateWithoutPaymentAllocationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -13703,6 +13847,7 @@ export type BranchUncheckedUpdateWithoutPaymentAllocationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -13792,6 +13937,7 @@ export type BranchCreateWithoutMobileMoneyTransactionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -13881,6 +14027,7 @@ export type BranchUncheckedCreateWithoutMobileMoneyTransactionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -13986,6 +14133,7 @@ export type BranchUpdateWithoutMobileMoneyTransactionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -14075,6 +14223,7 @@ export type BranchUncheckedUpdateWithoutMobileMoneyTransactionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -14164,6 +14313,7 @@ export type BranchCreateWithoutPaymentEventInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -14253,6 +14403,7 @@ export type BranchUncheckedCreateWithoutPaymentEventInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -14358,6 +14509,7 @@ export type BranchUpdateWithoutPaymentEventInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -14447,6 +14599,7 @@ export type BranchUncheckedUpdateWithoutPaymentEventInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -14536,6 +14689,7 @@ export type BranchCreateWithoutDiscountRuleInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -14625,6 +14779,7 @@ export type BranchUncheckedCreateWithoutDiscountRuleInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -14730,6 +14885,7 @@ export type BranchUpdateWithoutDiscountRuleInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -14819,6 +14975,7 @@ export type BranchUncheckedUpdateWithoutDiscountRuleInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -14908,6 +15065,7 @@ export type BranchCreateWithoutTransactionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -14997,6 +15155,7 @@ export type BranchUncheckedCreateWithoutTransactionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -15102,6 +15261,7 @@ export type BranchUpdateWithoutTransactionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -15191,6 +15351,7 @@ export type BranchUncheckedUpdateWithoutTransactionInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -15281,6 +15442,7 @@ export type BranchCreateWithoutGradeModificationRequestsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -15370,6 +15532,7 @@ export type BranchUncheckedCreateWithoutGradeModificationRequestsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -15475,6 +15638,7 @@ export type BranchUpdateWithoutGradeModificationRequestsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -15564,6 +15728,7 @@ export type BranchUncheckedUpdateWithoutGradeModificationRequestsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -15653,6 +15818,7 @@ export type BranchCreateWithoutAbsenceCasesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -15742,6 +15908,7 @@ export type BranchUncheckedCreateWithoutAbsenceCasesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -15847,6 +16014,7 @@ export type BranchUpdateWithoutAbsenceCasesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -15936,6 +16104,7 @@ export type BranchUncheckedUpdateWithoutAbsenceCasesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -16025,6 +16194,7 @@ export type BranchCreateWithoutAppNotificationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -16114,6 +16284,7 @@ export type BranchUncheckedCreateWithoutAppNotificationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -16219,6 +16390,7 @@ export type BranchUpdateWithoutAppNotificationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -16308,6 +16480,7 @@ export type BranchUncheckedUpdateWithoutAppNotificationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -16396,6 +16569,7 @@ export type BranchCreateWithoutPayrollPolicyInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -16485,6 +16659,7 @@ export type BranchUncheckedCreateWithoutPayrollPolicyInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -16590,6 +16765,7 @@ export type BranchUpdateWithoutPayrollPolicyInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -16679,6 +16855,7 @@ export type BranchUncheckedUpdateWithoutPayrollPolicyInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -16768,6 +16945,7 @@ export type BranchCreateWithoutTeacherPayslipsInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -16857,6 +17035,7 @@ export type BranchUncheckedCreateWithoutTeacherPayslipsInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -16962,6 +17141,7 @@ export type BranchUpdateWithoutTeacherPayslipsInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -17050,6 +17230,383 @@ export type BranchUncheckedUpdateWithoutTeacherPayslipsInput = {
   libraryBooks?: Prisma.LibraryBookUncheckedUpdateManyWithoutBranchNestedInput
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutSessionPaymentsInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  cycles?: Prisma.BranchCycleCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
+  transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutSessionPaymentsInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  organizationId: string
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberUncheckedCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseUncheckedCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeUncheckedCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodUncheckedCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursUncheckedCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearUncheckedCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisUncheckedCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionUncheckedCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionUncheckedCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterUncheckedCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisUncheckedCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauUncheckedCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
+  transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookUncheckedCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutSessionPaymentsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutSessionPaymentsInput, Prisma.BranchUncheckedCreateWithoutSessionPaymentsInput>
+}
+
+export type BranchUpsertWithoutSessionPaymentsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutSessionPaymentsInput, Prisma.BranchUncheckedUpdateWithoutSessionPaymentsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutSessionPaymentsInput, Prisma.BranchUncheckedCreateWithoutSessionPaymentsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutSessionPaymentsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutSessionPaymentsInput, Prisma.BranchUncheckedUpdateWithoutSessionPaymentsInput>
+}
+
+export type BranchUpdateWithoutSessionPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  cycles?: Prisma.BranchCycleUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
+  transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutSessionPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUncheckedUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUncheckedUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUncheckedUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUncheckedUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUncheckedUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUncheckedUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUncheckedUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUncheckedUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUncheckedUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUncheckedUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUncheckedUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUncheckedUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUncheckedUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
+  transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUncheckedUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
@@ -17140,6 +17697,7 @@ export type BranchCreateWithoutSalaryAdvancesInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -17229,6 +17787,7 @@ export type BranchUncheckedCreateWithoutSalaryAdvancesInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -17334,6 +17893,7 @@ export type BranchUpdateWithoutSalaryAdvancesInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -17423,6 +17983,7 @@ export type BranchUncheckedUpdateWithoutSalaryAdvancesInput = {
   libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -17512,6 +18073,7 @@ export type BranchCreateWithoutOrganizationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -17601,6 +18163,7 @@ export type BranchUncheckedCreateWithoutOrganizationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -17747,6 +18310,7 @@ export type BranchCreateWithoutPracticalDomainsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -17836,6 +18400,7 @@ export type BranchUncheckedCreateWithoutPracticalDomainsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -17941,6 +18506,7 @@ export type BranchUpdateWithoutPracticalDomainsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -18030,6 +18596,7 @@ export type BranchUncheckedUpdateWithoutPracticalDomainsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -18119,6 +18686,7 @@ export type BranchCreateWithoutRoomsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -18208,6 +18776,7 @@ export type BranchUncheckedCreateWithoutRoomsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -18313,6 +18882,7 @@ export type BranchUpdateWithoutRoomsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -18402,6 +18972,7 @@ export type BranchUncheckedUpdateWithoutRoomsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -18491,6 +19062,7 @@ export type BranchCreateWithoutRotationSlotsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -18580,6 +19152,7 @@ export type BranchUncheckedCreateWithoutRotationSlotsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -18685,6 +19258,7 @@ export type BranchUpdateWithoutRotationSlotsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -18774,6 +19348,7 @@ export type BranchUncheckedUpdateWithoutRotationSlotsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -18863,6 +19438,7 @@ export type BranchCreateWithoutAttendanceFaceDescriptorsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -18952,6 +19528,7 @@ export type BranchUncheckedCreateWithoutAttendanceFaceDescriptorsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -19057,6 +19634,7 @@ export type BranchUpdateWithoutAttendanceFaceDescriptorsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -19146,6 +19724,7 @@ export type BranchUncheckedUpdateWithoutAttendanceFaceDescriptorsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -19234,6 +19813,7 @@ export type BranchCreateWithoutCyclesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -19323,6 +19903,7 @@ export type BranchUncheckedCreateWithoutCyclesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -19428,6 +20009,7 @@ export type BranchUpdateWithoutCyclesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -19517,6 +20099,7 @@ export type BranchUncheckedUpdateWithoutCyclesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -19607,6 +20190,7 @@ export type BranchCreateWithoutPrimaryDomainsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
@@ -19696,6 +20280,7 @@ export type BranchUncheckedCreateWithoutPrimaryDomainsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -19801,6 +20386,7 @@ export type BranchUpdateWithoutPrimaryDomainsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
@@ -19890,6 +20476,7 @@ export type BranchUncheckedUpdateWithoutPrimaryDomainsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -19978,6 +20565,7 @@ export type BranchCreateWithoutRegistrationInfosInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -20067,6 +20655,7 @@ export type BranchUncheckedCreateWithoutRegistrationInfosInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -20172,6 +20761,7 @@ export type BranchUpdateWithoutRegistrationInfosInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -20261,6 +20851,7 @@ export type BranchUncheckedUpdateWithoutRegistrationInfosInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -20350,6 +20941,7 @@ export type BranchCreateWithoutRegistrationRequestsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -20439,6 +21031,7 @@ export type BranchUncheckedCreateWithoutRegistrationRequestsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -20544,6 +21137,7 @@ export type BranchUpdateWithoutRegistrationRequestsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -20633,6 +21227,7 @@ export type BranchUncheckedUpdateWithoutRegistrationRequestsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -20722,6 +21317,7 @@ export type BranchCreateWithoutJobApplicationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -20811,6 +21407,7 @@ export type BranchUncheckedCreateWithoutJobApplicationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -20916,6 +21513,7 @@ export type BranchUpdateWithoutJobApplicationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -21005,6 +21603,7 @@ export type BranchUncheckedUpdateWithoutJobApplicationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -21094,6 +21693,7 @@ export type BranchCreateWithoutPartnairesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -21183,6 +21783,7 @@ export type BranchUncheckedCreateWithoutPartnairesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -21288,6 +21889,7 @@ export type BranchUpdateWithoutPartnairesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -21377,6 +21979,7 @@ export type BranchUncheckedUpdateWithoutPartnairesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -21466,6 +22069,7 @@ export type BranchCreateWithoutBranchemembersInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -21555,6 +22159,7 @@ export type BranchUncheckedCreateWithoutBranchemembersInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -21660,6 +22265,7 @@ export type BranchUpdateWithoutBranchemembersInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -21749,6 +22355,7 @@ export type BranchUncheckedUpdateWithoutBranchemembersInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -21838,6 +22445,7 @@ export type BranchCreateWithoutTargetStudentLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -21927,6 +22535,7 @@ export type BranchUncheckedCreateWithoutTargetStudentLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -22021,6 +22630,7 @@ export type BranchCreateWithoutSourceStudentLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -22110,6 +22720,7 @@ export type BranchUncheckedCreateWithoutSourceStudentLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -22215,6 +22826,7 @@ export type BranchUpdateWithoutTargetStudentLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -22304,6 +22916,7 @@ export type BranchUncheckedUpdateWithoutTargetStudentLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -22404,6 +23017,7 @@ export type BranchUpdateWithoutSourceStudentLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -22493,6 +23107,7 @@ export type BranchUncheckedUpdateWithoutSourceStudentLinksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -22582,6 +23197,7 @@ export type BranchCreateWithoutIssuedDocumentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -22671,6 +23287,7 @@ export type BranchUncheckedCreateWithoutIssuedDocumentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -22776,6 +23393,7 @@ export type BranchUpdateWithoutIssuedDocumentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -22865,6 +23483,7 @@ export type BranchUncheckedUpdateWithoutIssuedDocumentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -22954,6 +23573,7 @@ export type BranchCreateWithoutBranchInvitationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -23043,6 +23663,7 @@ export type BranchUncheckedCreateWithoutBranchInvitationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -23148,6 +23769,7 @@ export type BranchUpdateWithoutBranchInvitationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -23237,6 +23859,7 @@ export type BranchUncheckedUpdateWithoutBranchInvitationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -23326,6 +23949,7 @@ export type BranchCreateWithoutLibraryCatalogSourcesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -23415,6 +24039,7 @@ export type BranchUncheckedCreateWithoutLibraryCatalogSourcesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -23520,6 +24145,7 @@ export type BranchUpdateWithoutLibraryCatalogSourcesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -23609,6 +24235,7 @@ export type BranchUncheckedUpdateWithoutLibraryCatalogSourcesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -23698,6 +24325,7 @@ export type BranchCreateWithoutLibraryBooksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -23787,6 +24415,7 @@ export type BranchUncheckedCreateWithoutLibraryBooksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -23892,6 +24521,7 @@ export type BranchUpdateWithoutLibraryBooksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -23981,6 +24611,7 @@ export type BranchUncheckedUpdateWithoutLibraryBooksInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -24070,6 +24701,7 @@ export type BranchCreateWithoutOrganizationSupportBranchScopesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -24159,6 +24791,7 @@ export type BranchUncheckedCreateWithoutOrganizationSupportBranchScopesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -24264,6 +24897,7 @@ export type BranchUpdateWithoutOrganizationSupportBranchScopesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -24353,6 +24987,7 @@ export type BranchUncheckedUpdateWithoutOrganizationSupportBranchScopesInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -24443,6 +25078,7 @@ export type BranchCreateWithoutSupportTicketsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
@@ -24532,6 +25168,7 @@ export type BranchUncheckedCreateWithoutSupportTicketsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -24637,6 +25274,7 @@ export type BranchUpdateWithoutSupportTicketsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
@@ -24726,6 +25364,7 @@ export type BranchUncheckedUpdateWithoutSupportTicketsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -24815,6 +25454,7 @@ export type BranchCreateWithoutOnlineAssignmentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
@@ -24904,6 +25544,7 @@ export type BranchUncheckedCreateWithoutOnlineAssignmentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -25009,6 +25650,7 @@ export type BranchUpdateWithoutOnlineAssignmentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
@@ -25098,6 +25740,7 @@ export type BranchUncheckedUpdateWithoutOnlineAssignmentsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -25187,6 +25830,7 @@ export type BranchCreateWithoutSourceConversationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -25276,6 +25920,7 @@ export type BranchUncheckedCreateWithoutSourceConversationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -25381,6 +26026,7 @@ export type BranchUpdateWithoutSourceConversationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -25470,6 +26116,7 @@ export type BranchUncheckedUpdateWithoutSourceConversationsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -25558,6 +26205,7 @@ export type BranchCreateWithoutTemporaryGrantsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
@@ -25647,6 +26295,7 @@ export type BranchUncheckedCreateWithoutTemporaryGrantsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
@@ -25752,6 +26401,7 @@ export type BranchUpdateWithoutTemporaryGrantsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -25841,6 +26491,7 @@ export type BranchUncheckedUpdateWithoutTemporaryGrantsInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -25956,6 +26607,7 @@ export type BranchUpdateWithoutOrganizationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
@@ -26045,6 +26697,7 @@ export type BranchUncheckedUpdateWithoutOrganizationInput = {
   payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
   teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
@@ -26141,6 +26794,7 @@ export type BranchCountOutputType = {
   libraryCatalogSources: number
   teacherPayslips: number
   salaryAdvances: number
+  sessionPayments: number
   supportTickets: number
   onlineAssignments: number
   primaryDomains: number
@@ -26206,6 +26860,7 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   libraryCatalogSources?: boolean | BranchCountOutputTypeCountLibraryCatalogSourcesArgs
   teacherPayslips?: boolean | BranchCountOutputTypeCountTeacherPayslipsArgs
   salaryAdvances?: boolean | BranchCountOutputTypeCountSalaryAdvancesArgs
+  sessionPayments?: boolean | BranchCountOutputTypeCountSessionPaymentsArgs
   supportTickets?: boolean | BranchCountOutputTypeCountSupportTicketsArgs
   onlineAssignments?: boolean | BranchCountOutputTypeCountOnlineAssignmentsArgs
   primaryDomains?: boolean | BranchCountOutputTypeCountPrimaryDomainsArgs
@@ -26589,6 +27244,13 @@ export type BranchCountOutputTypeCountSalaryAdvancesArgs<ExtArgs extends runtime
 /**
  * BranchCountOutputType without action
  */
+export type BranchCountOutputTypeCountSessionPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollSessionPaymentWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
 export type BranchCountOutputTypeCountSupportTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PlatformSupportEscalationWhereInput
 }
@@ -26742,6 +27404,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   payrollPolicy?: boolean | Prisma.Branch$payrollPolicyArgs<ExtArgs>
   teacherPayslips?: boolean | Prisma.Branch$teacherPayslipsArgs<ExtArgs>
   salaryAdvances?: boolean | Prisma.Branch$salaryAdvancesArgs<ExtArgs>
+  sessionPayments?: boolean | Prisma.Branch$sessionPaymentsArgs<ExtArgs>
   supportTickets?: boolean | Prisma.Branch$supportTicketsArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Branch$onlineAssignmentsArgs<ExtArgs>
   primaryDomains?: boolean | Prisma.Branch$primaryDomainsArgs<ExtArgs>
@@ -26894,6 +27557,7 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   payrollPolicy?: boolean | Prisma.Branch$payrollPolicyArgs<ExtArgs>
   teacherPayslips?: boolean | Prisma.Branch$teacherPayslipsArgs<ExtArgs>
   salaryAdvances?: boolean | Prisma.Branch$salaryAdvancesArgs<ExtArgs>
+  sessionPayments?: boolean | Prisma.Branch$sessionPaymentsArgs<ExtArgs>
   supportTickets?: boolean | Prisma.Branch$supportTicketsArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Branch$onlineAssignmentsArgs<ExtArgs>
   primaryDomains?: boolean | Prisma.Branch$primaryDomainsArgs<ExtArgs>
@@ -26970,6 +27634,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     payrollPolicy: Prisma.$BranchPayrollPolicyPayload<ExtArgs> | null
     teacherPayslips: Prisma.$TeacherPayslipPayload<ExtArgs>[]
     salaryAdvances: Prisma.$SalaryAdvancePayload<ExtArgs>[]
+    sessionPayments: Prisma.$PayrollSessionPaymentPayload<ExtArgs>[]
     supportTickets: Prisma.$PlatformSupportEscalationPayload<ExtArgs>[]
     onlineAssignments: Prisma.$OnlineAssignmentPayload<ExtArgs>[]
     primaryDomains: Prisma.$BranchPrimaryDomainPayload<ExtArgs>[]
@@ -27466,6 +28131,7 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   payrollPolicy<T extends Prisma.Branch$payrollPolicyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$payrollPolicyArgs<ExtArgs>>): Prisma.Prisma__BranchPayrollPolicyClient<runtime.Types.Result.GetResult<Prisma.$BranchPayrollPolicyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   teacherPayslips<T extends Prisma.Branch$teacherPayslipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$teacherPayslipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherPayslipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salaryAdvances<T extends Prisma.Branch$salaryAdvancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$salaryAdvancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalaryAdvancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessionPayments<T extends Prisma.Branch$sessionPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$sessionPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollSessionPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   supportTickets<T extends Prisma.Branch$supportTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$supportTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformSupportEscalationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   onlineAssignments<T extends Prisma.Branch$onlineAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$onlineAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   primaryDomains<T extends Prisma.Branch$primaryDomainsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$primaryDomainsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchPrimaryDomainPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -29171,6 +29837,30 @@ export type Branch$salaryAdvancesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.SalaryAdvanceScalarFieldEnum | Prisma.SalaryAdvanceScalarFieldEnum[]
+}
+
+/**
+ * Branch.sessionPayments
+ */
+export type Branch$sessionPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollSessionPayment
+   */
+  select?: Prisma.PayrollSessionPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollSessionPayment
+   */
+  omit?: Prisma.PayrollSessionPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollSessionPaymentInclude<ExtArgs> | null
+  where?: Prisma.PayrollSessionPaymentWhereInput
+  orderBy?: Prisma.PayrollSessionPaymentOrderByWithRelationInput | Prisma.PayrollSessionPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollSessionPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollSessionPaymentScalarFieldEnum | Prisma.PayrollSessionPaymentScalarFieldEnum[]
 }
 
 /**

@@ -130,20 +130,29 @@ export function useStudentColumns(
     ),
     meta: { label: tPerson("lastName") },
     cell: ({ row }) => (
-      <span className="font-semibold text-foreground">
-        {row.original.nom ?? "N/A"}
-      </span>
+      <div className="flex min-w-0 flex-col">
+        <span className="font-semibold text-foreground">
+          {row.original.nom ?? "N/A"}
+        </span>
+        {row.original.username ? (
+          <span className="truncate text-[11px] text-muted-foreground">
+            {row.original.username}
+          </span>
+        ) : null}
+      </div>
     ),
     filterFn: (row, id, value) => {
       const search = String(value).toLowerCase().trim();
       const nom = String(row.getValue(id) ?? "").toLowerCase();
       const postnom = String(row.getValue("postnom") ?? "").toLowerCase();
       const prenom = String(row.getValue("prenom") ?? "").toLowerCase();
+      const username = String(row.original.username ?? "").toLowerCase();
 
       return (
         nom.includes(search) ||
         postnom.includes(search) ||
-        prenom.includes(search)
+        prenom.includes(search) ||
+        username.includes(search)
       );
     },
   },

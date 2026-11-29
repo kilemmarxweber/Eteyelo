@@ -252,6 +252,7 @@ export type PersonnelWhereInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceListRelationFilter
   payslips?: Prisma.TeacherPayslipListRelationFilter
   salaryAdvances?: Prisma.SalaryAdvanceListRelationFilter
+  sessionPayments?: Prisma.PayrollSessionPaymentListRelationFilter
 }
 
 export type PersonnelOrderByWithRelationInput = {
@@ -268,6 +269,7 @@ export type PersonnelOrderByWithRelationInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceOrderByRelationAggregateInput
   payslips?: Prisma.TeacherPayslipOrderByRelationAggregateInput
   salaryAdvances?: Prisma.SalaryAdvanceOrderByRelationAggregateInput
+  sessionPayments?: Prisma.PayrollSessionPaymentOrderByRelationAggregateInput
 }
 
 export type PersonnelWhereUniqueInput = Prisma.AtLeast<{
@@ -287,6 +289,7 @@ export type PersonnelWhereUniqueInput = Prisma.AtLeast<{
   personnelAttendance?: Prisma.PersonnelAttendanceListRelationFilter
   payslips?: Prisma.TeacherPayslipListRelationFilter
   salaryAdvances?: Prisma.SalaryAdvanceListRelationFilter
+  sessionPayments?: Prisma.PayrollSessionPaymentListRelationFilter
 }, "id" | "branchMemberId">
 
 export type PersonnelOrderByWithAggregationInput = {
@@ -334,6 +337,7 @@ export type PersonnelCreateInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutPersonnelInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutPersonnelInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelUncheckedCreateInput = {
@@ -349,6 +353,7 @@ export type PersonnelUncheckedCreateInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutPersonnelInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutPersonnelInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelUpdateInput = {
@@ -364,6 +369,7 @@ export type PersonnelUpdateInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutPersonnelNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutPersonnelNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelUncheckedUpdateInput = {
@@ -379,6 +385,7 @@ export type PersonnelUncheckedUpdateInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutPersonnelNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutPersonnelNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelCreateManyInput = {
@@ -518,6 +525,22 @@ export type PersonnelUpdateOneWithoutPayslipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PersonnelUpdateToOneWithWhereWithoutPayslipsInput, Prisma.PersonnelUpdateWithoutPayslipsInput>, Prisma.PersonnelUncheckedUpdateWithoutPayslipsInput>
 }
 
+export type PersonnelCreateNestedOneWithoutSessionPaymentsInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutSessionPaymentsInput, Prisma.PersonnelUncheckedCreateWithoutSessionPaymentsInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutSessionPaymentsInput
+  connect?: Prisma.PersonnelWhereUniqueInput
+}
+
+export type PersonnelUpdateOneWithoutSessionPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutSessionPaymentsInput, Prisma.PersonnelUncheckedCreateWithoutSessionPaymentsInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutSessionPaymentsInput
+  upsert?: Prisma.PersonnelUpsertWithoutSessionPaymentsInput
+  disconnect?: Prisma.PersonnelWhereInput | boolean
+  delete?: Prisma.PersonnelWhereInput | boolean
+  connect?: Prisma.PersonnelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonnelUpdateToOneWithWhereWithoutSessionPaymentsInput, Prisma.PersonnelUpdateWithoutSessionPaymentsInput>, Prisma.PersonnelUncheckedUpdateWithoutSessionPaymentsInput>
+}
+
 export type PersonnelCreateNestedOneWithoutSalaryAdvancesInput = {
   create?: Prisma.XOR<Prisma.PersonnelCreateWithoutSalaryAdvancesInput, Prisma.PersonnelUncheckedCreateWithoutSalaryAdvancesInput>
   connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutSalaryAdvancesInput
@@ -588,6 +611,7 @@ export type PersonnelCreateWithoutPersonnelAttendanceInput = {
   branchMember?: Prisma.BranchMemberCreateNestedOneWithoutPersonelInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutPersonnelInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelUncheckedCreateWithoutPersonnelAttendanceInput = {
@@ -602,6 +626,7 @@ export type PersonnelUncheckedCreateWithoutPersonnelAttendanceInput = {
   updatedAt?: Date | string
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutPersonnelInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelCreateOrConnectWithoutPersonnelAttendanceInput = {
@@ -632,6 +657,7 @@ export type PersonnelUpdateWithoutPersonnelAttendanceInput = {
   branchMember?: Prisma.BranchMemberUpdateOneWithoutPersonelNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutPersonnelNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelUncheckedUpdateWithoutPersonnelAttendanceInput = {
@@ -646,6 +672,7 @@ export type PersonnelUncheckedUpdateWithoutPersonnelAttendanceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutPersonnelNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelCreateWithoutPayslipsInput = {
@@ -660,6 +687,7 @@ export type PersonnelCreateWithoutPayslipsInput = {
   branchMember?: Prisma.BranchMemberCreateNestedOneWithoutPersonelInput
   personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutPersonnelInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelUncheckedCreateWithoutPayslipsInput = {
@@ -674,6 +702,7 @@ export type PersonnelUncheckedCreateWithoutPayslipsInput = {
   updatedAt?: Date | string
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutPersonnelInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelCreateOrConnectWithoutPayslipsInput = {
@@ -704,6 +733,7 @@ export type PersonnelUpdateWithoutPayslipsInput = {
   branchMember?: Prisma.BranchMemberUpdateOneWithoutPersonelNestedInput
   personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutPersonnelNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelUncheckedUpdateWithoutPayslipsInput = {
@@ -717,6 +747,83 @@ export type PersonnelUncheckedUpdateWithoutPayslipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutPersonnelNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutPersonnelNestedInput
+}
+
+export type PersonnelCreateWithoutSessionPaymentsInput = {
+  id?: string
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  monthlyForfait?: number | null
+  payrollStartedOn?: Date | string | null
+  canRequestSalaryAdvance?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchMember?: Prisma.BranchMemberCreateNestedOneWithoutPersonelInput
+  personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutPersonnelInput
+  payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutPersonnelInput
+  salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutPersonnelInput
+}
+
+export type PersonnelUncheckedCreateWithoutSessionPaymentsInput = {
+  id?: string
+  branchMemberId: string
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  monthlyForfait?: number | null
+  payrollStartedOn?: Date | string | null
+  canRequestSalaryAdvance?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutPersonnelInput
+  payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutPersonnelInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutPersonnelInput
+}
+
+export type PersonnelCreateOrConnectWithoutSessionPaymentsInput = {
+  where: Prisma.PersonnelWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonnelCreateWithoutSessionPaymentsInput, Prisma.PersonnelUncheckedCreateWithoutSessionPaymentsInput>
+}
+
+export type PersonnelUpsertWithoutSessionPaymentsInput = {
+  update: Prisma.XOR<Prisma.PersonnelUpdateWithoutSessionPaymentsInput, Prisma.PersonnelUncheckedUpdateWithoutSessionPaymentsInput>
+  create: Prisma.XOR<Prisma.PersonnelCreateWithoutSessionPaymentsInput, Prisma.PersonnelUncheckedCreateWithoutSessionPaymentsInput>
+  where?: Prisma.PersonnelWhereInput
+}
+
+export type PersonnelUpdateToOneWithWhereWithoutSessionPaymentsInput = {
+  where?: Prisma.PersonnelWhereInput
+  data: Prisma.XOR<Prisma.PersonnelUpdateWithoutSessionPaymentsInput, Prisma.PersonnelUncheckedUpdateWithoutSessionPaymentsInput>
+}
+
+export type PersonnelUpdateWithoutSessionPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  monthlyForfait?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  payrollStartedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canRequestSalaryAdvance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchMember?: Prisma.BranchMemberUpdateOneWithoutPersonelNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutPersonnelNestedInput
+  payslips?: Prisma.TeacherPayslipUpdateManyWithoutPersonnelNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutPersonnelNestedInput
+}
+
+export type PersonnelUncheckedUpdateWithoutSessionPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  monthlyForfait?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  payrollStartedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canRequestSalaryAdvance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutPersonnelNestedInput
+  payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutPersonnelNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutPersonnelNestedInput
 }
 
@@ -732,6 +839,7 @@ export type PersonnelCreateWithoutSalaryAdvancesInput = {
   branchMember?: Prisma.BranchMemberCreateNestedOneWithoutPersonelInput
   personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutPersonnelInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelUncheckedCreateWithoutSalaryAdvancesInput = {
@@ -746,6 +854,7 @@ export type PersonnelUncheckedCreateWithoutSalaryAdvancesInput = {
   updatedAt?: Date | string
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutPersonnelInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelCreateOrConnectWithoutSalaryAdvancesInput = {
@@ -776,6 +885,7 @@ export type PersonnelUpdateWithoutSalaryAdvancesInput = {
   branchMember?: Prisma.BranchMemberUpdateOneWithoutPersonelNestedInput
   personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutPersonnelNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelUncheckedUpdateWithoutSalaryAdvancesInput = {
@@ -790,6 +900,7 @@ export type PersonnelUncheckedUpdateWithoutSalaryAdvancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutPersonnelNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelCreateWithoutBranchMemberInput = {
@@ -804,6 +915,7 @@ export type PersonnelCreateWithoutBranchMemberInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutPersonnelInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutPersonnelInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelUncheckedCreateWithoutBranchMemberInput = {
@@ -818,6 +930,7 @@ export type PersonnelUncheckedCreateWithoutBranchMemberInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutPersonnelInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutPersonnelInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutPersonnelInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelCreateOrConnectWithoutBranchMemberInput = {
@@ -884,6 +997,7 @@ export type PersonnelUpdateWithoutBranchMemberInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutPersonnelNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutPersonnelNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelUncheckedUpdateWithoutBranchMemberInput = {
@@ -898,6 +1012,7 @@ export type PersonnelUncheckedUpdateWithoutBranchMemberInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutPersonnelNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutPersonnelNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutPersonnelNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelUncheckedUpdateManyWithoutBranchMemberInput = {
@@ -920,12 +1035,14 @@ export type PersonnelCountOutputType = {
   personnelAttendance: number
   payslips: number
   salaryAdvances: number
+  sessionPayments: number
 }
 
 export type PersonnelCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   personnelAttendance?: boolean | PersonnelCountOutputTypeCountPersonnelAttendanceArgs
   payslips?: boolean | PersonnelCountOutputTypeCountPayslipsArgs
   salaryAdvances?: boolean | PersonnelCountOutputTypeCountSalaryAdvancesArgs
+  sessionPayments?: boolean | PersonnelCountOutputTypeCountSessionPaymentsArgs
 }
 
 /**
@@ -959,6 +1076,13 @@ export type PersonnelCountOutputTypeCountSalaryAdvancesArgs<ExtArgs extends runt
   where?: Prisma.SalaryAdvanceWhereInput
 }
 
+/**
+ * PersonnelCountOutputType without action
+ */
+export type PersonnelCountOutputTypeCountSessionPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollSessionPaymentWhereInput
+}
+
 
 export type PersonnelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -974,6 +1098,7 @@ export type PersonnelSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   personnelAttendance?: boolean | Prisma.Personnel$personnelAttendanceArgs<ExtArgs>
   payslips?: boolean | Prisma.Personnel$payslipsArgs<ExtArgs>
   salaryAdvances?: boolean | Prisma.Personnel$salaryAdvancesArgs<ExtArgs>
+  sessionPayments?: boolean | Prisma.Personnel$sessionPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.PersonnelCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["personnel"]>
 
@@ -1021,6 +1146,7 @@ export type PersonnelInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   personnelAttendance?: boolean | Prisma.Personnel$personnelAttendanceArgs<ExtArgs>
   payslips?: boolean | Prisma.Personnel$payslipsArgs<ExtArgs>
   salaryAdvances?: boolean | Prisma.Personnel$salaryAdvancesArgs<ExtArgs>
+  sessionPayments?: boolean | Prisma.Personnel$sessionPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.PersonnelCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PersonnelIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1037,6 +1163,7 @@ export type $PersonnelPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     personnelAttendance: Prisma.$PersonnelAttendancePayload<ExtArgs>[]
     payslips: Prisma.$TeacherPayslipPayload<ExtArgs>[]
     salaryAdvances: Prisma.$SalaryAdvancePayload<ExtArgs>[]
+    sessionPayments: Prisma.$PayrollSessionPaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1455,6 +1582,7 @@ export interface Prisma__PersonnelClient<T, Null = never, ExtArgs extends runtim
   personnelAttendance<T extends Prisma.Personnel$personnelAttendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Personnel$personnelAttendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PersonnelAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payslips<T extends Prisma.Personnel$payslipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Personnel$payslipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherPayslipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salaryAdvances<T extends Prisma.Personnel$salaryAdvancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Personnel$salaryAdvancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalaryAdvancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessionPayments<T extends Prisma.Personnel$sessionPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Personnel$sessionPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollSessionPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1982,6 +2110,30 @@ export type Personnel$salaryAdvancesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.SalaryAdvanceScalarFieldEnum | Prisma.SalaryAdvanceScalarFieldEnum[]
+}
+
+/**
+ * Personnel.sessionPayments
+ */
+export type Personnel$sessionPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollSessionPayment
+   */
+  select?: Prisma.PayrollSessionPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollSessionPayment
+   */
+  omit?: Prisma.PayrollSessionPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollSessionPaymentInclude<ExtArgs> | null
+  where?: Prisma.PayrollSessionPaymentWhereInput
+  orderBy?: Prisma.PayrollSessionPaymentOrderByWithRelationInput | Prisma.PayrollSessionPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollSessionPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollSessionPaymentScalarFieldEnum | Prisma.PayrollSessionPaymentScalarFieldEnum[]
 }
 
 /**

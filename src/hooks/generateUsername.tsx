@@ -1,3 +1,9 @@
+/**
+ * Propose un matricule/username à partir du type et des noms.
+ * Ce n'est qu'une suggestion : le backend doit toujours appeler
+ * getAvailableUsername pour garantir l'unicité du matricule seul.
+ * Nom + prénom + postnom ne constituent jamais une contrainte d'unicité.
+ */
 export default function generateUsername(
   userType: string,
   nom: string,
@@ -23,5 +29,7 @@ export default function generateUsername(
     default:
       prefix = "USR"; // Unknown type
   }
-  return `${prefix}-${nom.toUpperCase()}${prenom.toUpperCase()}`;
+  const compactNom = nom.trim().toUpperCase().replace(/\s+/g, "");
+  const compactPrenom = prenom.trim().toUpperCase().replace(/\s+/g, "");
+  return `${prefix}-${compactNom}${compactPrenom}`;
 }

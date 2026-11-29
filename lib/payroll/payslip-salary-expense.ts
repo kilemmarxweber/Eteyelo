@@ -4,6 +4,7 @@ import { Prisma } from "@/prisma/generated/prisma/client";
 
 export const PAYROLL_SALARY_CATEGORY = "Paiement salaire";
 export const PAYROLL_ADVANCE_CATEGORY = "Avance sur salaire";
+export const PAYROLL_SESSION_CATEGORY = "Paiement séance";
 
 const MONTHS_FR = [
   "janvier",
@@ -134,6 +135,164 @@ export async function recordPayslipSalaryExpense(
 
 export function salaryAdvanceTransactionRef(advanceId: string) {
   return `ADV-${advanceId}`;
+}
+
+export function payrollSessionPaymentTransactionRef(paymentId: string) {
+  return `SES-${paymentId}`;
+}
+
+export function payrollSessionPaymentVoidTransactionRef(paymentId: string) {
+  return `SES-VOID-${paymentId}`;
+}
+
+export function payrollSessionExpenseDescription(params: {
+  teacherName: string;
+  sessionDate: Date;
+}) {
+  const name = params.teacherName.trim() || "agent";
+  const dateLabel = params.sessionDate.toISOString().slice(0, 10);
+  return `Paiement séance · ${name} · ${dateLabel}`;
+}
+
+export function payrollSessionVoidExpenseDescription(params: {
+  teacherName: string;
+  sessionDate: Date;
+}) {
+  const name = params.teacherName.trim() || "agent";
+  const dateLabel = params.sessionDate.toISOString().slice(0, 10);
+  return `Annulation paiement séance · ${name} · ${dateLabel}`;
+}
+
+/** Crée la dépense caisse du paiement séance, ou la réutilise si elle existe déjà. */
+export async function recordSessionPaymentExpense(
+  db: ExpenseDb,
+  params: {
+    branchId: string;
+    userId: string;
+    paymentId: string;
+    amount: number;
+    teacherName: string;
+    sessionDate: Date;
+  },
+): Promise<{ transactionRef: string; expenseId: string; created: boolean }> {
+  const transactionRef = payrollSessionPaymentTransactionRef(params.paymentId);
+  const existing = await db.cashierExpense.findUnique({
+    where: {
+      branchId_transactionRef: {
+        branchId: params.branchId,
+        transactionRef,
+      },
+    },
+    select: { id: true },
+  });
+  if (existing) {
+    return { transactionRef, expenseId: existing.id, created: false };
+  }
+
+  if (params.amount <= 0) {
+    return { transactionRef, expenseId: "", created: false };
+  }
+
+  try {
+    await db.transaction.create({
+      data: { reference: transactionRef, branchId: params.branchId },
+    });
+    const expense = await db.cashierExpense.create({
+      data: {
+        amount: params.amount,
+        transactionRef,
+        description: payrollSessionExpenseDescription(params),
+        category: PAYROLL_SESSION_CATEGORY,
+        branchId: params.branchId,
+        createdByUserId: params.userId,
+      },
+      select: { id: true },
+    });
+    return { transactionRef, expenseId: expense.id, created: true };
+  } catch (error) {
+    if (!isUniqueConflict(error)) throw error;
+    const conflict = await db.cashierExpense.findUnique({
+      where: {
+        branchId_transactionRef: {
+          branchId: params.branchId,
+          transactionRef,
+        },
+      },
+      select: { id: true },
+    });
+    if (conflict) {
+      return { transactionRef, expenseId: conflict.id, created: false };
+    }
+    throw error;
+  }
+}
+
+/**
+ * Contrepassation caisse : dépense négative (ou 0) pour annuler un paiement séance.
+ * Montant stocké positif avec description d’annulation — on enregistre un montant
+ * négatif pour rétablir le solde.
+ */
+export async function recordSessionPaymentVoidExpense(
+  db: ExpenseDb,
+  params: {
+    branchId: string;
+    userId: string;
+    paymentId: string;
+    amount: number;
+    teacherName: string;
+    sessionDate: Date;
+  },
+): Promise<{ transactionRef: string; expenseId?: string }> {
+  const transactionRef = payrollSessionPaymentVoidTransactionRef(params.paymentId);
+  const existing = await db.cashierExpense.findUnique({
+    where: {
+      branchId_transactionRef: {
+        branchId: params.branchId,
+        transactionRef,
+      },
+    },
+    select: { id: true },
+  });
+  if (existing) {
+    return { transactionRef, expenseId: existing.id };
+  }
+
+  if (params.amount <= 0) {
+    return { transactionRef };
+  }
+
+  try {
+    await db.transaction.create({
+      data: { reference: transactionRef, branchId: params.branchId },
+    });
+    const expense = await db.cashierExpense.create({
+      data: {
+        amount: -Math.abs(params.amount),
+        transactionRef,
+        description: payrollSessionVoidExpenseDescription(params),
+        category: PAYROLL_SESSION_CATEGORY,
+        branchId: params.branchId,
+        createdByUserId: params.userId,
+      },
+      select: { id: true },
+    });
+    return { transactionRef, expenseId: expense.id };
+  } catch (error) {
+    if (!isUniqueConflict(error)) throw error;
+    const conflict = await db.cashierExpense.findUnique({
+      where: {
+        branchId_transactionRef: {
+          branchId: params.branchId,
+          transactionRef,
+        },
+      },
+      select: { id: true },
+    });
+    if (conflict) {
+      return { transactionRef, expenseId: conflict.id };
+    }
+    throw error;
+  }
 }
 
 export function salaryAdvanceExpenseDescription(params: {

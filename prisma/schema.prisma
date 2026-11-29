@@ -53,6 +53,8 @@ model User {
   parentSatisfactionDispatches ParentSatisfactionDispatch[]
   familyPaymentsCreated        FamilyPayment[]             @relation("FamilyPaymentCreatedBy")
   cashierExpensesCreated       CashierExpense[]            @relation("CashierExpenseCreatedBy")
+  sessionPaymentsValidated     PayrollSessionPayment[]     @relation("SessionPaymentValidatedBy")
+  sessionPaymentsVoided        PayrollSessionPayment[]     @relation("SessionPaymentVoidedBy")
   conversationsCreated         Conversation[]              @relation("ConversationCreator")
   conversationParticipants     ConversationParticipant[]
   sentMessages                 Message[]                   @relation("SentMessages")
@@ -327,6 +329,7 @@ model Personnel {
   personnelAttendance PersonnelAttendance[]
   payslips            TeacherPayslip[]
   salaryAdvances      SalaryAdvance[]
+  sessionPayments     PayrollSessionPayment[]
 
   @@unique([branchMemberId])
   @@index([isActive])
@@ -588,6 +591,7 @@ model Teacher {
   canRequestSalaryAdvance Boolean                  @default(false)
   payslips                TeacherPayslip[]
   salaryAdvances          SalaryAdvance[]
+  sessionPayments         PayrollSessionPayment[]
   rotationSlots           RotationSlot[]
   rotationSlotItems       RotationSlotItem[]
 
@@ -1467,6 +1471,16 @@ enum SalaryAdvanceInstallmentStatus {
   SKIPPED
 }
 
+enum PayrollSessionPayType {
+  SESSION
+  HOURLY
+}
+
+enum PayrollSessionPaymentStatus {
+  CONFIRMED
+  VOIDED
+}
+
 /// Barème de paie configurable par branche, sans devise propre.
 model BranchPayrollPolicy {
   id                               String           @id @default(cuid())
@@ -1559,6 +1573,53 @@ model TeacherPayslipLine {
 
   @@index([payslipId])
   @@index([sessionId])
+}
+
+/// Paiement manuel séance / horaire avec retenue retard proportionnelle (immutable).
+model PayrollSessionPayment {
+  id                 String                       @id @default(cuid())
+  branchId           String
+  branch             Branch                       @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  branchMemberId     String
+  branchMember       BranchMember                 @relation(fields: [branchMemberId], references: [id], onDelete: Cascade)
+  teacherId          String?
+  teacher            Teacher?                     @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  personnelId        String?
+  personnel          Personnel?                   @relation(fields: [personnelId], references: [id], onDelete: SetNull)
+  payType            PayrollSessionPayType
+  sessionDate        DateTime                     @db.Date
+  scheduledStart     DateTime
+  actualArrival      DateTime
+  durationMinutes    Int
+  graceMinutes       Int                          @default(5)
+  initialAmount      Float
+  rawLateMinutes     Float                        @default(0)
+  deductibleMinutes  Float                        @default(0)
+  ratePerMinute      Float                        @default(0)
+  deductionAmount    Float                        @default(0)
+  netAmount          Float                        @default(0)
+  currency           CurrencyCode
+  status             PayrollSessionPaymentStatus  @default(CONFIRMED)
+  expenseRef         String?
+  validatedById      String
+  validatedBy        User                         @relation("SessionPaymentValidatedBy", fields: [validatedById], references: [id], onDelete: Restrict)
+  validatedAt        DateTime                     @default(now())
+  voidedAt           DateTime?
+  voidedById         String?
+  voidedBy           User?                        @relation("SessionPaymentVoidedBy", fields: [voidedById], references: [id], onDelete: SetNull)
+  voidReason         String?
+  /// Correction : nouvelle ligne qui remplace celle voidée.
+  replacesId         String?
+  replaces           PayrollSessionPayment?       @relation("SessionPaymentReplaces", fields: [replacesId], references: [id], onDelete: SetNull)
+  replacedBy         PayrollSessionPayment[]      @relation("SessionPaymentReplaces")
+  createdAt          DateTime                     @default(now())
+  updatedAt          DateTime                     @updatedAt
+
+  @@index([branchId, sessionDate])
+  @@index([branchId, status, sessionDate])
+  @@index([branchMemberId, sessionDate])
+  @@index([expenseRef])
+  @@index([replacesId])
 }
 
 /// Avance / crédit sur salaire : dépense à l’acceptation, remboursement par mensualités.
@@ -1886,6 +1947,7 @@ model Branch {
   payrollPolicy                   BranchPayrollPolicy?
   teacherPayslips                 TeacherPayslip[]
   salaryAdvances                  SalaryAdvance[]
+  sessionPayments                 PayrollSessionPayment[]
   supportTickets                  PlatformSupportEscalation[]
   onlineAssignments               OnlineAssignment[]
   primaryDomains                  BranchPrimaryDomain[]
@@ -2263,6 +2325,7 @@ model BranchMember {
   student         Student[]
   memberCycles    BranchMemberCycle[]
   teacherPayslips TeacherPayslip[]
+  sessionPayments PayrollSessionPayment[]
   branch          Branch              @relation(fields: [branchId], references: [id], onDelete: Cascade)
   member          Member              @relation(fields: [memberId], references: [id], onDelete: Cascade)
 

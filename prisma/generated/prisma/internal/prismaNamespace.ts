@@ -446,6 +446,7 @@ export const ModelName = {
   BranchPayrollPolicy: 'BranchPayrollPolicy',
   TeacherPayslip: 'TeacherPayslip',
   TeacherPayslipLine: 'TeacherPayslipLine',
+  PayrollSessionPayment: 'PayrollSessionPayment',
   SalaryAdvance: 'SalaryAdvance',
   SalaryAdvanceInstallment: 'SalaryAdvanceInstallment',
   Session: 'Session',
@@ -511,7 +512,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "parent" | "student" | "attendanceSession" | "studentAttendance" | "teacherAttendance" | "personnelAttendance" | "parentFeedback" | "parentSatisfactionDispatch" | "studentGrade" | "personnel" | "frais" | "typeFrais" | "classe" | "creneau" | "option" | "section" | "schoolYear" | "classEnrollment" | "teacher" | "teacherProfileDocument" | "teaching" | "cours" | "atelierCourseLink" | "coursOptionPonderation" | "schedule" | "calendarEvent" | "eventType" | "semester" | "period" | "periodResultLock" | "fiche" | "invoice" | "paymentBatch" | "familyPayment" | "cashierExpense" | "cashierOpeningBalance" | "exchangeRate" | "paymentAllocation" | "mobileMoneyTransaction" | "paymentEvent" | "discountRule" | "transaction" | "gradeModificationRequest" | "absenceCase" | "appNotification" | "branchPayrollPolicy" | "teacherPayslip" | "teacherPayslipLine" | "salaryAdvance" | "salaryAdvanceInstallment" | "session" | "account" | "verification" | "organization" | "organizationRole" | "member" | "invitation" | "branch" | "practicalDomain" | "room" | "practicalDomainCours" | "rotationSlot" | "rotationSlotItem" | "attendanceFaceDescriptor" | "branchCycle" | "branchPrimaryDomain" | "branchRegistrationInfo" | "registrationRequest" | "jobApplication" | "partnaire" | "branchMember" | "branchMemberCycle" | "studentBranchLink" | "issuedDocument" | "branchInvitation" | "libraryCatalogSource" | "libraryBook" | "platformSupportAgent" | "organizationSupportAgent" | "organizationSupportBranchScope" | "platformSupportEscalation" | "onlineAssignment" | "onlineQuestion" | "onlineQuestionOption" | "onlineSubmission" | "onlineAnswer" | "onlineSubmissionFile" | "conversation" | "conversationParticipant" | "message" | "noticeAck" | "messageDeliveryReceipt" | "userMessageArchive" | "messagingAuditLog" | "messageAttachment" | "userPresence" | "callSession" | "temporaryGrant"
+    modelProps: "user" | "parent" | "student" | "attendanceSession" | "studentAttendance" | "teacherAttendance" | "personnelAttendance" | "parentFeedback" | "parentSatisfactionDispatch" | "studentGrade" | "personnel" | "frais" | "typeFrais" | "classe" | "creneau" | "option" | "section" | "schoolYear" | "classEnrollment" | "teacher" | "teacherProfileDocument" | "teaching" | "cours" | "atelierCourseLink" | "coursOptionPonderation" | "schedule" | "calendarEvent" | "eventType" | "semester" | "period" | "periodResultLock" | "fiche" | "invoice" | "paymentBatch" | "familyPayment" | "cashierExpense" | "cashierOpeningBalance" | "exchangeRate" | "paymentAllocation" | "mobileMoneyTransaction" | "paymentEvent" | "discountRule" | "transaction" | "gradeModificationRequest" | "absenceCase" | "appNotification" | "branchPayrollPolicy" | "teacherPayslip" | "teacherPayslipLine" | "payrollSessionPayment" | "salaryAdvance" | "salaryAdvanceInstallment" | "session" | "account" | "verification" | "organization" | "organizationRole" | "member" | "invitation" | "branch" | "practicalDomain" | "room" | "practicalDomainCours" | "rotationSlot" | "rotationSlotItem" | "attendanceFaceDescriptor" | "branchCycle" | "branchPrimaryDomain" | "branchRegistrationInfo" | "registrationRequest" | "jobApplication" | "partnaire" | "branchMember" | "branchMemberCycle" | "studentBranchLink" | "issuedDocument" | "branchInvitation" | "libraryCatalogSource" | "libraryBook" | "platformSupportAgent" | "organizationSupportAgent" | "organizationSupportBranchScope" | "platformSupportEscalation" | "onlineAssignment" | "onlineQuestion" | "onlineQuestionOption" | "onlineSubmission" | "onlineAnswer" | "onlineSubmissionFile" | "conversation" | "conversationParticipant" | "message" | "noticeAck" | "messageDeliveryReceipt" | "userMessageArchive" | "messagingAuditLog" | "messageAttachment" | "userPresence" | "callSession" | "temporaryGrant"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4138,6 +4139,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TeacherPayslipLineCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TeacherPayslipLineCountAggregateOutputType> | number
+        }
+      }
+    }
+    PayrollSessionPayment: {
+      payload: Prisma.$PayrollSessionPaymentPayload<ExtArgs>
+      fields: Prisma.PayrollSessionPaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PayrollSessionPaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PayrollSessionPaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.PayrollSessionPaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PayrollSessionPaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>
+        }
+        findMany: {
+          args: Prisma.PayrollSessionPaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>[]
+        }
+        create: {
+          args: Prisma.PayrollSessionPaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>
+        }
+        createMany: {
+          args: Prisma.PayrollSessionPaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PayrollSessionPaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.PayrollSessionPaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>
+        }
+        update: {
+          args: Prisma.PayrollSessionPaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PayrollSessionPaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PayrollSessionPaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PayrollSessionPaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.PayrollSessionPaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollSessionPaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.PayrollSessionPaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePayrollSessionPayment>
+        }
+        groupBy: {
+          args: Prisma.PayrollSessionPaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayrollSessionPaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PayrollSessionPaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayrollSessionPaymentCountAggregateOutputType> | number
         }
       }
     }
@@ -8761,6 +8836,40 @@ export const TeacherPayslipLineScalarFieldEnum = {
 export type TeacherPayslipLineScalarFieldEnum = (typeof TeacherPayslipLineScalarFieldEnum)[keyof typeof TeacherPayslipLineScalarFieldEnum]
 
 
+export const PayrollSessionPaymentScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  branchMemberId: 'branchMemberId',
+  teacherId: 'teacherId',
+  personnelId: 'personnelId',
+  payType: 'payType',
+  sessionDate: 'sessionDate',
+  scheduledStart: 'scheduledStart',
+  actualArrival: 'actualArrival',
+  durationMinutes: 'durationMinutes',
+  graceMinutes: 'graceMinutes',
+  initialAmount: 'initialAmount',
+  rawLateMinutes: 'rawLateMinutes',
+  deductibleMinutes: 'deductibleMinutes',
+  ratePerMinute: 'ratePerMinute',
+  deductionAmount: 'deductionAmount',
+  netAmount: 'netAmount',
+  currency: 'currency',
+  status: 'status',
+  expenseRef: 'expenseRef',
+  validatedById: 'validatedById',
+  validatedAt: 'validatedAt',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  replacesId: 'replacesId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollSessionPaymentScalarFieldEnum = (typeof PayrollSessionPaymentScalarFieldEnum)[keyof typeof PayrollSessionPaymentScalarFieldEnum]
+
+
 export const SalaryAdvanceScalarFieldEnum = {
   id: 'id',
   branchId: 'branchId',
@@ -10109,6 +10218,34 @@ export type ListEnumTeacherPayslipLineKindFieldRefInput<$PrismaModel> = FieldRef
 
 
 /**
+ * Reference to a field of type 'PayrollSessionPayType'
+ */
+export type EnumPayrollSessionPayTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayrollSessionPayType'>
+    
+
+
+/**
+ * Reference to a field of type 'PayrollSessionPayType[]'
+ */
+export type ListEnumPayrollSessionPayTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayrollSessionPayType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PayrollSessionPaymentStatus'
+ */
+export type EnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayrollSessionPaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PayrollSessionPaymentStatus[]'
+ */
+export type ListEnumPayrollSessionPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayrollSessionPaymentStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'SalaryAdvanceStatus'
  */
 export type EnumSalaryAdvanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SalaryAdvanceStatus'>
@@ -10727,6 +10864,7 @@ export type GlobalOmitConfig = {
   branchPayrollPolicy?: Prisma.BranchPayrollPolicyOmit
   teacherPayslip?: Prisma.TeacherPayslipOmit
   teacherPayslipLine?: Prisma.TeacherPayslipLineOmit
+  payrollSessionPayment?: Prisma.PayrollSessionPaymentOmit
   salaryAdvance?: Prisma.SalaryAdvanceOmit
   salaryAdvanceInstallment?: Prisma.SalaryAdvanceInstallmentOmit
   session?: Prisma.SessionOmit
