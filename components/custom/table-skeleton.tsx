@@ -3,10 +3,12 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { useIsMobileLayout } from "@/hooks/use-is-mobile-layout";
 
 interface TableSkeletonProps {
   rows?: number;
   columns?: number;
+  /** Forcer la vue ; par défaut, détectée (cartes sur téléphone). */
   isMobile?: boolean;
   className?: string;
 }
@@ -14,14 +16,17 @@ interface TableSkeletonProps {
 export function TableSkeleton({ 
   rows = 5, 
   columns = 4, 
-  isMobile = false,
+  isMobile: isMobileProp,
   className 
 }: TableSkeletonProps) {
+  const detectedMobile = useIsMobileLayout();
+  // Même forme que le contenu final : pas de squelette « tableau » puis cartes.
+  const isMobile = isMobileProp ?? detectedMobile;
   if (isMobile) {
     return (
       <div className={cn("space-y-4", className)}>
         {Array.from({ length: rows }).map((_, index) => (
-          <Card key={index} className="animate-pulse">
+          <Card key={index} className="gap-0 py-0">
             <CardContent className="p-4">
               <div className="space-y-3">
                 {/* Header avec titre et actions */}
@@ -65,7 +70,7 @@ export function TableSkeleton({
   return (
     <div className={cn("space-y-4", className)}>
       {/* Header du tableau */}
-      <div className="rounded-md border">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-card">
         <div className="p-4 border-b">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">

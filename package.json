@@ -211,6 +211,8 @@
     "zsa-react": "^0.2.3"
   },
   "devDependencies": {
+    "@csstools/postcss-cascade-layers": "^6.0.2",
+    "@csstools/postcss-oklab-function": "^5.0.17",
     "@tailwindcss/postcss": "^4.1.11",
     "@types/bcrypt": "^5.0.2",
     "@types/bcryptjs": "^3.0.0",
@@ -240,5 +242,12 @@
     "tw-animate-css": "^1.3.4",
     "typescript": "^5.8.3",
     "ua-parser-js": "^2.0.4"
-  }
+  },
+  "browserslist": [
+    "chrome 64",
+    "edge 79",
+    "firefox 67",
+    "opera 51",
+    "safari 12"
+  ]
 }

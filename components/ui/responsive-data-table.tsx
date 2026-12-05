@@ -19,6 +19,7 @@ import { TableSkeleton } from "./table-skeleton";
 import { EmptyTableState } from "./empty-table-state";
 import { tableStyles } from "./table";
 import { cn } from "@/lib/utils";
+import { useIsMobileLayout } from "@/hooks/use-is-mobile-layout";
 
 interface ResponsiveDataTableFooterCell {
   content?: React.ReactNode;
@@ -102,7 +103,7 @@ export function ResponsiveDataTable<TData>({
   onSelectionChange,
   pageSize = DEFAULT_PAGE_SIZE,
 }: ResponsiveDataTableProps<TData>) {
-  const [isMobile, setIsMobile] = React.useState(false);
+  const isMobile = useIsMobileLayout();
   const [pageIndex, setPageIndex] = React.useState(0);
   const selectable = Boolean(onSelectionChange);
 
@@ -160,20 +161,22 @@ export function ResponsiveDataTable<TData>({
   };
 
   const paginationBar = paginated ? (
-    <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
-      <div className="text-sm text-muted-foreground tabular-nums">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3 max-md:flex-col-reverse max-md:items-stretch">
+      <div className="text-sm text-muted-foreground tabular-nums max-md:text-center max-md:text-xs">
         {pageStart + 1}–{Math.min(pageStart + pageSize, data.length)} sur{" "}
         {data.length}
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 max-md:justify-between">
         <Button
           variant="outline"
           size="sm"
+          className="max-md:h-10 max-md:min-w-10"
           onClick={() => setPageIndex(Math.max(0, currentPage - 1))}
           disabled={currentPage === 0}
+          aria-label="Page précédente"
         >
           <ChevronLeft />
-          Précédent
+          <span className="max-sm:sr-only">Précédent</span>
         </Button>
         <span className="px-1 text-sm text-muted-foreground tabular-nums">
           Page{" "}
@@ -183,10 +186,12 @@ export function ResponsiveDataTable<TData>({
         <Button
           variant="outline"
           size="sm"
+          className="max-md:h-10 max-md:min-w-10"
           onClick={() => setPageIndex(Math.min(pageCount - 1, currentPage + 1))}
           disabled={currentPage >= pageCount - 1}
+          aria-label="Page suivante"
         >
-          Suivant
+          <span className="max-sm:sr-only">Suivant</span>
           <ChevronRight />
         </Button>
       </div>
@@ -198,16 +203,6 @@ export function ResponsiveDataTable<TData>({
       ? [{ content: null as React.ReactNode }, ...footer.cells]
       : footer?.cells;
 
-  // Détection responsive
-  React.useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
 
   if (loading) {
     return <TableSkeleton />;
@@ -232,82 +227,99 @@ export function ResponsiveDataTable<TData>({
         {pageData.map((item, index) => {
           const rowId = resolveId(item, index);
           const checked = selectedSet.has(rowId);
+          const actions = cardConfig.actions(item);
+          // ≤ 2 actions : boutons pleine largeur en bas (pouce) ; sinon un seul menu « ⋯ ».
+          const inlineActions = actions.length > 0 && actions.length <= 2;
           return (
           <Card
             key={rowId}
             className={cn(
-              "gap-0 overflow-hidden py-0 transition-[box-shadow,border-color] hover:shadow-card-hover",
+              "touch-manipulation gap-0 overflow-hidden py-0 transition-[box-shadow,border-color]",
+              "[@media(hover:hover)]:hover:shadow-card-hover",
               checked && "border-primary/40 ring-1 ring-primary/30",
             )}
           >
             <CardHeader className="gap-0 border-b px-4 py-3">
               <div className="flex items-start justify-between gap-2">
                 {selectable ? (
-                  <Checkbox
-                    checked={checked}
-                    onCheckedChange={(value) => toggleOne(rowId, value === true)}
-                    aria-label="Sélectionner"
-                    className="mt-1"
-                  />
+                  <label className="-my-2 -ml-2 flex shrink-0 cursor-pointer items-center justify-center p-2.5">
+                    <Checkbox
+                      checked={checked}
+                      onCheckedChange={(value) => toggleOne(rowId, value === true)}
+                      aria-label="Sélectionner"
+                    />
+                  </label>
                 ) : null}
-                <div className="flex-1 min-w-0">
-                  <CardTitle className="truncate text-base font-semibold">
+                <div className="min-w-0 flex-1">
+                  <CardTitle className="line-clamp-2 text-[15px] leading-snug font-semibold break-words">
                     {cardConfig.title(item)}
                   </CardTitle>
-                  <p className="mt-0.5 text-sm text-muted-foreground">
+                  <p className="mt-0.5 text-[13px] leading-snug break-words text-muted-foreground">
                     {cardConfig.subtitle(item)}
                   </p>
                 </div>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon-sm" aria-label="Actions">
-                      <MoreHorizontal className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    {cardConfig.actions(item).map((action, actionIndex) => (
-                      <DropdownMenuItem 
-                        key={actionIndex}
-                        onClick={action.onClick}
-                        className={action.variant === "destructive" ? "text-destructive" : ""}
+                {actions.length > 2 ? (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="-mr-1.5 -mt-1 size-9 shrink-0"
+                        aria-label="Actions"
                       >
-                        <action.icon className="mr-2 h-4 w-4" />
-                        {action.label}
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      {actions.map((action, actionIndex) => (
+                        <DropdownMenuItem
+                          key={actionIndex}
+                          onClick={action.onClick}
+                          className={cn(
+                            "min-h-10",
+                            action.variant === "destructive" && "text-destructive",
+                          )}
+                        >
+                          <action.icon className="mr-2 h-4 w-4" />
+                          {action.label}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : null}
               </div>
             </CardHeader>
-            
-            <CardContent className="px-4 py-3">
-              <div className="space-y-1">
+
+            <CardContent className="px-4 py-2">
+              <div className="divide-y divide-border/60">
                 {cardConfig.details(item).map((detail, detailIndex) => (
-                  <div key={detailIndex} className="flex items-start justify-between gap-3 py-1">
-                    <span className="shrink-0 pt-0.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                      {detail.label}:
+                  <div key={detailIndex} className="flex items-start justify-between gap-3 py-1.5">
+                    <span className="max-w-[45%] shrink-0 pt-0.5 text-[11px] leading-tight font-medium tracking-wide break-words text-muted-foreground uppercase">
+                      {detail.label}
                     </span>
-                    <span className="min-w-0 flex-1 text-right text-sm">
+                    <span className="min-w-0 flex-1 text-right text-sm break-words">
                       {detail.value}
                     </span>
                   </div>
                 ))}
               </div>
-              
-              <div className="mt-3 flex flex-wrap gap-2 border-t pt-3">
-                {cardConfig.actions(item).map((action, actionIndex) => (
-                  <Button
-                    key={actionIndex}
-                    variant={action.variant || "outline"}
-                    size="sm"
-                    onClick={action.onClick}
-                    className="flex-1"
-                  >
-                    <action.icon className="mr-2 h-4 w-4" />
-                    {action.label}
-                  </Button>
-                ))}
-              </div>
+
+              {inlineActions ? (
+                <div className="mt-2 mb-1 flex gap-2 border-t pt-3">
+                  {actions.map((action, actionIndex) => (
+                    <Button
+                      key={actionIndex}
+                      variant={action.variant || "outline"}
+                      size="sm"
+                      onClick={action.onClick}
+                      className="h-10 flex-1"
+                    >
+                      <action.icon className="mr-2 h-4 w-4" />
+                      {action.label}
+                    </Button>
+                  ))}
+                </div>
+              ) : null}
             </CardContent>
           </Card>
           );

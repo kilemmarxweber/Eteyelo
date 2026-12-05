@@ -41,6 +41,7 @@ import {
   Inbox,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useIsMobileLayout } from "@/hooks/use-is-mobile-layout";
 
 interface ResponsiveDataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -148,18 +149,7 @@ export function ResponsiveDataTable<TData, TValue>({
     [],
   );
   const [sorting, setSorting] = React.useState<SortingState>([]);
-  const [isMobile, setIsMobile] = React.useState(false);
-
-  // Détection responsive
-  React.useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  const isMobile = useIsMobileLayout();
 
   const table = useReactTable({
     data,
@@ -229,10 +219,26 @@ export function ResponsiveDataTable<TData, TValue>({
   const hasSelectColumn = table
     .getAllColumns()
     .some((column) => column.id === "select");
+  const hasActionsColumn = table
+    .getAllColumns()
+    .some((column) => column.id === "actions");
+  const actionsCell = hasActionsColumn
+    ? (row: Row<TData>) =>
+        row.getAllCells().find((cell) => cell.column.id === "actions")!
+    : null;
 
   return (
     <div className={cn("space-y-4", className)}>
-      <ToolbarComponent table={table} />
+      {/*
+        Barres d'outils écrites page par page : sur téléphone, la recherche prend
+        toute la largeur et les boutons gardent une cible tactile ≥ 36 px.
+      */}
+      <div
+        data-slot="table-toolbar"
+        className="max-md:[&_input:not([type=checkbox])]:!w-full max-md:[&_input:not([type=checkbox])]:min-w-0 max-md:[&_input:not([type=checkbox])]:basis-full max-md:[&_input:not([type=checkbox])]:text-base max-md:[&_button]:min-h-9"
+      >
+        <ToolbarComponent table={table} />
+      </div>
 
       {isMobile ? (
         <div className="space-y-3">
@@ -243,8 +249,11 @@ export function ResponsiveDataTable<TData, TValue>({
                 <Card
                   key={row.id}
                   className={cn(
-                    "gap-0 overflow-hidden py-0 transition-[box-shadow,border-color] hover:shadow-card-hover",
-                    onRowClick && "cursor-pointer hover:border-primary/30",
+                    "touch-manipulation gap-0 overflow-hidden py-0 transition-[box-shadow,border-color,background-color]",
+                    // Survol seulement sur souris : sur iOS / Android il reste « collé » après le toucher.
+                    "[@media(hover:hover)]:hover:shadow-card-hover",
+                    onRowClick &&
+                      "cursor-pointer active:bg-muted/40 [@media(hover:hover)]:hover:border-primary/30",
                     row.getIsSelected() && "border-primary/40 ring-1 ring-primary/30",
                   )}
                   onClick={(event) => handleRowNavigate(event, rowData)}
@@ -252,30 +261,49 @@ export function ResponsiveDataTable<TData, TValue>({
                   <CardHeader className="gap-0 border-b px-4 py-3">
                     <div className="flex items-start justify-between gap-2">
                       {hasSelectColumn ? (
-                        <Checkbox
-                          checked={row.getIsSelected()}
-                          disabled={!row.getCanSelect()}
-                          onCheckedChange={(value) =>
-                            row.toggleSelected(!!value)
-                          }
-                          aria-label="Sélectionner"
-                          className="mt-1"
+                        // Zone de toucher élargie (~40 px) autour de la case 16 px.
+                        <label
+                          className="-my-2 -ml-2 flex shrink-0 cursor-pointer items-center justify-center p-2.5"
                           onClick={(event) => event.stopPropagation()}
-                        />
+                        >
+                          <Checkbox
+                            checked={row.getIsSelected()}
+                            disabled={!row.getCanSelect()}
+                            onCheckedChange={(value) =>
+                              row.toggleSelected(!!value)
+                            }
+                            aria-label="Sélectionner"
+                          />
+                        </label>
                       ) : null}
-                      <div className="flex-1 min-w-0">
-                        <CardTitle className="truncate text-base font-semibold">
+                      <div className="min-w-0 flex-1">
+                        <CardTitle className="line-clamp-2 text-[15px] leading-snug font-semibold break-words">
                           {mobileCardTitle
                             ? mobileCardTitle(rowData)
                             : `Item ${row.id}`}
                         </CardTitle>
                         {mobileCardSubtitle && (
-                          <p className="mt-0.5 text-sm text-muted-foreground">
+                          <p className="mt-0.5 text-[13px] leading-snug break-words text-muted-foreground">
                             {mobileCardSubtitle(rowData)}
                           </p>
                         )}
                       </div>
-                      {mobileCardActions ? mobileCardActions(rowData) : null}
+                      {/*
+                        Menu de la colonne « actions » (modifier, supprimer…) :
+                        auparavant masqué sur mobile quand la page ne fournissait
+                        pas `mobileCardActions`.
+                      */}
+                      {!mobileCardActions && actionsCell ? (
+                        <div
+                          data-no-row-nav="true"
+                          className="-mr-1.5 -mt-1 shrink-0 [&_button]:size-9"
+                        >
+                          {flexRender(
+                            actionsCell(row).column.columnDef.cell,
+                            actionsCell(row).getContext(),
+                          )}
+                        </div>
+                      ) : null}
                     </div>
 
                     {mobileCardBadges && (
@@ -293,7 +321,7 @@ export function ResponsiveDataTable<TData, TValue>({
                   </CardHeader>
 
                   <CardContent className="px-4 py-3">
-                    <div className="space-y-1">
+                    <div className="divide-y divide-border/60">
                       {row.getVisibleCells().map((cell) => {
                         const column = cell.column;
                         const columnDef = column.columnDef;
@@ -316,12 +344,12 @@ export function ResponsiveDataTable<TData, TValue>({
                         return (
                           <div
                             key={cell.id}
-                            className="flex items-start justify-between gap-3 py-1"
+                            className="flex items-start justify-between gap-3 py-1.5"
                           >
-                            <span className="shrink-0 pt-0.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                            <span className="max-w-[45%] shrink-0 pt-0.5 text-[11px] leading-tight font-medium tracking-wide break-words text-muted-foreground uppercase">
                               {label}
                             </span>
-                            <div className="min-w-0 flex-1 text-right text-sm">
+                            <div className="flex min-w-0 flex-1 justify-end text-right text-sm break-words [&>*]:max-w-full">
                               {flexRender(columnDef.cell, cell.getContext())}
                             </div>
                           </div>
@@ -330,7 +358,10 @@ export function ResponsiveDataTable<TData, TValue>({
                     </div>
 
                     {mobileCardActions && (
-                      <div className="mt-3 flex flex-wrap gap-2 border-t pt-3">
+                      <div
+                        data-no-row-nav="true"
+                        className="mt-3 flex flex-wrap gap-2 border-t pt-3 [&_a]:min-h-10 [&_button]:min-h-10"
+                      >
                         {mobileCardActions(rowData)}
                       </div>
                     )}
@@ -405,20 +436,22 @@ export function ResponsiveDataTable<TData, TValue>({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="text-sm text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 max-md:flex-col-reverse max-md:items-stretch">
+        <div className="text-sm text-muted-foreground max-md:text-center max-md:text-xs">
           {table.getFilteredSelectedRowModel().rows.length} sur{" "}
           {table.getFilteredRowModel().rows.length} ligne(s) sélectionnée(s).
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-md:justify-between">
           <Button
             variant="outline"
             size="sm"
+            className="max-md:h-10 max-md:min-w-10"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
+            aria-label="Page précédente"
           >
             <ChevronLeft />
-            Précédent
+            <span className="max-sm:sr-only">Précédent</span>
           </Button>
           <span className="px-1 text-sm text-muted-foreground tabular-nums">
             Page{" "}
@@ -430,10 +463,12 @@ export function ResponsiveDataTable<TData, TValue>({
           <Button
             variant="outline"
             size="sm"
+            className="max-md:h-10 max-md:min-w-10"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
+            aria-label="Page suivante"
           >
-            Suivant
+            <span className="max-sm:sr-only">Suivant</span>
             <ChevronRight />
           </Button>
         </div>

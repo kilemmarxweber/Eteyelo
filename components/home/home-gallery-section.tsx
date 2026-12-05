@@ -233,7 +233,7 @@ export function HomeGallerySection({
   if (visibleItems.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-8">
+    <section className="sm-fade-up mx-auto max-w-7xl px-6 py-8">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Camera className="h-4 w-4 text-blue-950" />

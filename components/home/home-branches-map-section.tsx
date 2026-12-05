@@ -49,7 +49,7 @@ export function HomeBranchesMapSection({
   if (locations.length === 0) return null;
 
   return (
-    <section className="bg-slate-50 py-14">
+    <section className="sm-fade-up bg-slate-50 py-14">
       <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-6 lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col justify-center">
           <Badge className="w-fit bg-sky-100 text-sky-700 hover:bg-sky-100">

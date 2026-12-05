@@ -6,7 +6,9 @@ const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
 >(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto">
+  // overscroll-x-contain : le glissement horizontal du tableau ne déclenche pas
+  // le « retour arrière » par balayage de Safari iOS / Chrome Android.
+  <div className="relative w-full overflow-auto overscroll-x-contain">
     <table
       ref={ref}
       className={cn("w-full caption-bottom text-sm", className)}
@@ -114,7 +116,7 @@ const tableStyles = {
   /** Conteneur : carte arrondie qui porte le tableau. */
   shell: "overflow-hidden rounded-xl border border-border bg-card shadow-card",
   /** Défilement horizontal à l’intérieur du conteneur. */
-  scroll: "relative w-full overflow-x-auto",
+  scroll: "relative w-full overflow-x-auto overscroll-x-contain",
   table: "w-full caption-bottom text-sm",
   thead: "bg-muted/50",
   headRow: "border-b border-border",

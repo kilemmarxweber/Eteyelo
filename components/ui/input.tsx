@@ -22,7 +22,8 @@ const inputVariants = cva(
           "border-destructive hover:border-destructive/80 focus-visible:border-destructive focus-visible:ring-destructive/20",
       },
       inputSize: {
-        sm: "h-8 px-2.5 text-xs md:text-xs",
+        // 16 px sur mobile : en dessous, Safari iOS zoome la page au focus.
+        sm: "h-8 px-2.5 text-base md:text-xs",
         default: "h-9",
         lg: "h-11 px-4 text-base md:text-base",
         xl: "h-12 px-5 text-lg md:text-lg",

@@ -26,6 +26,8 @@ import { HomeBranchVideoPromo } from "@/components/home/home-branch-video-promo"
 import { HomeResultsRotator } from "@/components/home/home-results-rotator";
 import { galleryImages, getHomeData } from "@/lib/home/home-data";
 import { socialLinks } from "@/lib/home/social-links";
+import { RevealWords } from "@/components/site-motion/reveal-words";
+import "@/components/site-motion/site-motion.css";
 import {
   JsonLd,
   organizationJsonLd,
@@ -112,6 +114,7 @@ export default async function HomePage() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+      <div aria-hidden className="sm-progress" />
       {/* TOP BAR */}
       <div className="bg-blue-950 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-3 py-2 text-[11px] sm:grid sm:grid-cols-3 sm:px-6 sm:text-xs">
@@ -128,11 +131,11 @@ export default async function HomePage() {
       <HomeNavbar />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 text-white">
+      <section className="sm-hero relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.25),transparent_35%)]" />
 
         <div className="relative mx-auto grid max-w-7xl gap-6 px-4 pt-4 pb-10 sm:px-6 sm:pt-5 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(360px,520px)] lg:items-center lg:gap-8 lg:pt-6 lg:pb-14">
-          <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
+          <div className="sm-hero-exit mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
             <HeroRotatingContent
               segments={stats.segments}
               verified={stats.verified}
@@ -147,7 +150,7 @@ export default async function HomePage() {
             </HeroRotatingContent>
           </div>
           {/* Ecole images schools*/}
-          <div className="mx-auto w-full rounded-[1.5rem] bg-white/15 p-2 shadow-2xl backdrop-blur sm:w-[36rem] sm:rounded-[2rem] sm:p-3 lg:w-full">
+          <div className="sm-hero-media mx-auto w-full rounded-[1.5rem] bg-white/15 p-2 shadow-2xl backdrop-blur sm:w-[36rem] sm:rounded-[2rem] sm:p-3 lg:w-full">
             <div className="relative min-h-[260px] overflow-hidden rounded-[1.25rem] bg-blue-950 sm:min-h-[340px] sm:rounded-[1.5rem] lg:min-h-[400px]">
               <HeroSchoolRotator slides={schoolImageSlides} intervalMs={5000} />
             </div>
@@ -157,7 +160,7 @@ export default async function HomePage() {
 
       {/* QUICK SERVICES */}
       <section className="mx-auto -mt-10 max-w-7xl px-4 sm:px-6">
-        <div className="relative z-10 grid gap-4 rounded-[2rem] border border-blue-100 bg-white/95 p-4 shadow-2xl shadow-blue-950/10 backdrop-blur md:grid-cols-3">
+        <div className="sm-stagger relative z-10 grid gap-4 rounded-[2rem] border border-blue-100 bg-white/95 p-4 shadow-2xl shadow-blue-950/10 backdrop-blur md:grid-cols-3">
           {quickServices.map((item, index) => (
             <Link
               key={item.title}
@@ -201,7 +204,7 @@ export default async function HomePage() {
 
       {/* À LA UNE + IMAGE DROITE */}
       <section id="etablissements" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="sm-rise mb-6 flex flex-wrap items-end justify-between gap-4">
           <HomeFeaturedSectionHeader segments={stats.segments} />
 
           <Link
@@ -215,7 +218,7 @@ export default async function HomePage() {
 
         <div className="grid gap-6 lg:grid-cols-[1.75fr_0.85fr] lg:items-start">
           {/* Image école + 4 petites cartes événements */}
-          <div>
+          <div className="sm-fade-up">
             <HomeFeaturedEventsGrid
               schools={schools}
               events={events}
@@ -225,7 +228,7 @@ export default async function HomePage() {
           </div>
 
           {/* BLOC IMAGE DROITE — photos d’événements, sinon photos d’établissement */}
-          <div className="relative h-[320px] self-start overflow-hidden rounded-3xl sm:h-[420px] lg:h-[500px] bg-slate-100 shadow-2xl shadow-blue-950/15">
+          <div className="sm-unveil relative h-[320px] self-start overflow-hidden rounded-3xl sm:h-[420px] lg:h-[500px] bg-slate-100 shadow-2xl shadow-blue-950/15">
             <HomeSideImageRotator
               images={rightSliderImages}
               intervalMs={6000}
@@ -238,16 +241,16 @@ export default async function HomePage() {
       <section id="services" className="scroll-mt-24 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center">
-            <Badge className="bg-cyan-100 text-cyan-700">
+            <Badge className="sm-rise bg-cyan-100 text-cyan-700">
               Solutions informatiques
             </Badge>
 
             <h2 className="mt-3 text-3xl font-black text-blue-950 sm:text-4xl">
-              Digitalisez la gestion de votre établissement
+              <RevealWords text="Digitalisez la gestion de votre établissement" />
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="sm-stagger mt-12 grid gap-6 md:grid-cols-3">
             {[
               {
                 icon: Users,
@@ -317,7 +320,7 @@ export default async function HomePage() {
 
       {/* INSCRIPTION */}
       <section className="bg-gradient-to-br from-blue-700 to-cyan-500 py-10 text-white sm:py-14">
-        <div className="mx-auto grid max-w-7xl items-stretch gap-5 px-4 sm:px-6 lg:grid-cols-2">
+        <div className="sm-stagger mx-auto grid max-w-7xl items-stretch gap-5 px-4 sm:px-6 lg:grid-cols-2">
           {/* Gauche */}
           <div className="rounded-3xl bg-white/15 p-5 backdrop-blur sm:p-8">
             <h2 className="text-2xl font-black leading-tight sm:text-3xl">
@@ -355,7 +358,7 @@ export default async function HomePage() {
 
       {/* RESULTATS + ANNIVERSAIRES */}
       <section id="resultats" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="sm-stagger grid gap-6 lg:grid-cols-2">
           <div className="rounded-3xl bg-blue-950 p-8 text-white sm:p-10">
             <Badge className="bg-white/10 text-cyan-300">Résultats</Badge>
 
@@ -380,7 +383,7 @@ export default async function HomePage() {
               <div
                 role="img"
                 aria-label={`Taux de réussite : ${successRate} %`}
-                className="relative mx-auto flex h-36 w-36 items-center justify-center rounded-full bg-cyan-400/20"
+                className="sm-spin-in relative mx-auto flex h-36 w-36 items-center justify-center rounded-full bg-cyan-400/20"
               >
                 <div
                   className="absolute inset-0 rounded-full"
@@ -425,7 +428,7 @@ export default async function HomePage() {
               Nos partenaires officiels
             </h2>
 
-            <ul className="mt-8 flex flex-wrap items-start justify-center gap-x-10 gap-y-6">
+            <ul className="sm-stagger mt-8 flex flex-wrap items-start justify-center gap-x-10 gap-y-6">
               {partners.map((partner, index) => {
                 const logo = partner.logo || partner.image;
                 const content = (
@@ -483,13 +486,13 @@ export default async function HomePage() {
       <section className="bg-slate-50 py-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
           <h2 className="text-3xl font-black text-blue-950">
-            Suivez la vie des écoles
+            <RevealWords text="Suivez la vie des écoles" />
           </h2>
-          <p className="mt-3 text-slate-500">
+          <p className="sm-rise mt-3 text-slate-500">
             Photos, annonces, événements, résultats et nouvelles inscriptions.
           </p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="sm-stagger mt-8 flex flex-wrap justify-center gap-3">
             {socialLinks.map(({ icon: Icon, label, className, href }) =>
               href ? (
                 <Button

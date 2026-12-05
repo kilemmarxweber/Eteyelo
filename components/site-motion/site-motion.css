@@ -1,0 +1,187 @@
+/*
+ * Animations au défilement du site public (accueil).
+ * Importé uniquement par app/accueil/page.tsx : jamais chargé dans /admin.
+ *
+ * Technique : animations CSS pilotées par le défilement (animation-timeline).
+ * Aucun JavaScript, aucun saut au chargement. Navigateurs sans support
+ * (Firefox à ce jour) ou « réduire les animations » activé : contenu affiché
+ * normalement, sans animation.
+ *
+ * Règle : on n'ajoute que des classes d'animation, sans toucher à la mise en
+ * page. Un ancêtre en `overflow: hidden` deviendrait le conteneur de view() et
+ * figerait l'animation : dans ce cas, on nomme la timeline sur l'élément
+ * (ex. `.sm-hero`) et les enfants l'utilisent.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* ── Barre de progression de lecture ───────────────────────────── */
+    .sm-progress {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 3px;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb 45%, #22d3ee);
+      pointer-events: none;
+      animation: sm-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* ── Hero : s'éloigne en douceur quand on descend ──────────────── */
+    /* Timeline nommée sur la section (qui reste en overflow: hidden). */
+    .sm-hero {
+      view-timeline: --sm-hero block;
+    }
+    .sm-hero-exit {
+      animation: sm-hero-exit linear both;
+      animation-timeline: --sm-hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .sm-hero-media {
+      animation: sm-hero-media linear both;
+      animation-timeline: --sm-hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* ── Apparition : monte, se précise, se pose ───────────────────── */
+    .sm-rise {
+      animation: sm-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    /* Variante sans flou pour les grands blocs (plus légère). */
+    .sm-fade-up {
+      animation: sm-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    /* Enfants décalés les uns après les autres. */
+    .sm-stagger > * {
+      animation: sm-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--sm-i, 0) * 7%) cover calc(26% + var(--sm-i, 0) * 7%);
+    }
+    .sm-stagger > :nth-child(2) { --sm-i: 1; }
+    .sm-stagger > :nth-child(3) { --sm-i: 2; }
+    .sm-stagger > :nth-child(4) { --sm-i: 3; }
+    .sm-stagger > :nth-child(5) { --sm-i: 4; }
+    .sm-stagger > :nth-child(6) { --sm-i: 5; }
+    .sm-stagger > :nth-child(n + 7) { --sm-i: 6; }
+
+    /* ── Titres révélés mot par mot ────────────────────────────────── */
+    .sm-word {
+      display: inline-block;
+      animation: sm-word linear both;
+      animation-timeline: view();
+      animation-range: entry calc(10% + var(--sm-i, 0) * 3%) cover calc(30% + var(--sm-i, 0) * 3%);
+    }
+
+    /* ── Média qui s'ouvre (cadre qui s'élargit) ───────────────────── */
+    .sm-unveil {
+      animation: sm-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    /* ── Léger parallaxe ───────────────────────────────────────────── */
+    .sm-parallax {
+      animation: sm-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* ── Anneau de réussite qui se remplit ─────────────────────────── */
+    .sm-spin-in {
+      animation: sm-spin-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+@keyframes sm-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes sm-hero-exit {
+  to {
+    opacity: 0.15;
+    transform: translate3d(0, -64px, 0) scale(0.97);
+    filter: blur(6px);
+  }
+}
+
+@keyframes sm-hero-media {
+  to {
+    transform: perspective(1200px) translate3d(0, -24px, 0) rotateX(10deg) scale(0.9);
+    opacity: 0.4;
+  }
+}
+
+@keyframes sm-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) scale(0.96);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes sm-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 72px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm-word {
+  from {
+    opacity: 0.06;
+    transform: translate3d(0, 0.45em, 0);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Négatif à la fin : l'ombre portée du bloc n'est plus rognée. */
+@keyframes sm-unveil {
+  from {
+    clip-path: inset(14% 12% 14% 12% round 2.5rem);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(-80px -80px -80px -80px round 0);
+    transform: none;
+  }
+}
+
+@keyframes sm-parallax {
+  from { transform: translate3d(0, 48px, 0); }
+  to { transform: translate3d(0, -48px, 0); }
+}
+
+@keyframes sm-spin-in {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
