@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Headphones, Mail, MessageCircle } from "lucide-react";
 import type { SupportAgentPublic } from "@/lib/support/types";
 import ContactForm from "@/app/contact/contact-form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 
 type SupportTeamSectionProps = {
   team: SupportAgentPublic[];

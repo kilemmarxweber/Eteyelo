@@ -98,15 +98,15 @@ function MetricCard({
   delayClass?: string;
 }) {
   const toneClass = {
-    neutral: "from-slate-500/10 to-transparent text-foreground",
-    income: "from-emerald-500/12 to-transparent text-emerald-700 dark:text-emerald-400",
+    neutral: "from-muted-foreground/10 to-transparent text-foreground",
+    income: "from-success/12 to-transparent text-success-ink",
     expense: "from-rose-500/12 to-transparent text-rose-700 dark:text-rose-400",
     net: "from-primary/15 to-transparent text-primary",
   }[tone];
 
   const iconWrap = {
     neutral: "bg-muted text-muted-foreground",
-    income: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+    income: "bg-success/15 text-success-ink",
     expense: "bg-rose-500/15 text-rose-700 dark:text-rose-400",
     net: "bg-primary/15 text-primary",
   }[tone];
@@ -133,7 +133,7 @@ function MetricCard({
           <p
             className={cn(
               "mt-2 text-xl font-semibold tabular-nums tracking-tight sm:text-2xl",
-              tone === "income" && "text-emerald-700 dark:text-emerald-400",
+              tone === "income" && "text-success-ink",
               tone === "expense" && "text-rose-700 dark:text-rose-400",
               tone === "net" && "text-primary",
             )}
@@ -315,7 +315,7 @@ export default function CashierReport({
             title={t("cashier.expenseAria")}
             className={cn(
               "size-8 shrink-0 border-transparent p-0 text-white shadow-sm transition-transform active:scale-95",
-              "bg-red-900 hover:bg-red-950 focus-visible:ring-red-900/40",
+              "bg-destructive hover:bg-destructive/90 focus-visible:ring-destructive/40",
             )}
           >
             <HandCoins className="size-4" />
@@ -405,7 +405,7 @@ export default function CashierReport({
       >
         <SheetHeader className="shrink-0 space-y-1.5 border-b px-5 py-4 pr-12 text-left sm:px-6">
           <SheetTitle className="flex items-center gap-2">
-            <IconListDetails className="size-5 text-emerald-700 dark:text-emerald-400" />
+            <IconListDetails className="size-5 text-success-ink" />
             {t("cashier.incomeDetail")}
           </SheetTitle>
           <SheetDescription>
@@ -438,10 +438,10 @@ export default function CashierReport({
                   const label = methodLabel(group.method);
                   return (
                     <Fragment key={group.method}>
-                      <TableRow className="bg-emerald-50 hover:bg-emerald-50 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/40">
+                      <TableRow className="bg-success/8 hover:bg-success/8">
                         <TableCell
                           colSpan={6}
-                          className="px-3 py-2 text-sm font-semibold text-emerald-800 dark:text-emerald-300"
+                          className="px-3 py-2 text-sm font-semibold text-success-ink"
                         >
                           {label}
                         </TableCell>

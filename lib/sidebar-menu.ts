@@ -38,6 +38,8 @@ type StaticMenuItem = {
   icon: string;
   roles: string[];
   sub?: StaticMenuItem[];
+  /** Rôles appliqués même en menu DAC strict (lien partagé avec un autre groupe). */
+  strictRoles?: boolean;
 };
 
 const PLATFORM_MENU_ROLES = [APP_ROLE.OWNER, APP_ROLE.PLATFORM_SUPPORT];
@@ -255,6 +257,14 @@ const staticSidebarMenu: StaticMenuItem[] = [
     roles: SCHOOL_ADMIN_ROLES,
     sub: [
       {
+        // Cours / réunions en direct (live) — enseignant & élève : sous Cursus.
+        title: "onlineCourses",
+        href: "/admin/cours-en-ligne",
+        icon: "live",
+        roles: SCHOOL_ADMIN_ROLES,
+        strictRoles: true,
+      },
+      {
         title: "courses",
         href: "/admin/cours",
         icon: "cours",
@@ -380,6 +390,14 @@ const staticSidebarMenu: StaticMenuItem[] = [
         href: "/admin/devoirs",
         icon: "devoirs",
         roles: DEVOIRS_ROLES,
+      },
+      {
+        // Enseignant / élève : le groupe Enseignement leur est masqué.
+        // Parent : pas d'accès, il est alerté par la messagerie.
+        title: "onlineCourses",
+        href: "/admin/cours-en-ligne",
+        icon: "live",
+        roles: [...TEACHER_ROLES, ...STUDENT_ROLES],
       },
       {
         title: "library",
@@ -545,6 +563,10 @@ function mapMenuItem(
   const dacStrict = Boolean(
     dacReady && dacStrictMenu && branchBasePath && !fullBranchAccess,
   );
+
+  if (item.strictRoles && !fullBranchAccess && !canSeeMenu(item, roles)) {
+    return null;
+  }
 
   const sub = item.sub
     ?.map((child) =>
@@ -714,7 +736,7 @@ export function buildStaticSideLinks(
   const dacReady = Boolean(options?.dacReady);
   const dacStrictMenu = Boolean(options?.dacStrictMenu);
 
-  return staticSidebarMenu
+  const links = staticSidebarMenu
     .map((item) => {
       const dacTop = isDacMappedHref(item.href);
       if (
@@ -739,6 +761,28 @@ export function buildStaticSideLinks(
       );
     })
     .filter(Boolean) as SideLink[];
+  return dedupeSubHrefs(links);
+}
+
+/** Un même lien (ex. Cours en ligne) peut figurer dans deux groupes : garder le premier. */
+function dedupeSubHrefs(links: SideLink[]): SideLink[] {
+  const seen = new Set<string>();
+  const out: SideLink[] = [];
+  for (const link of links) {
+    if (!link.sub?.length) {
+      out.push(link);
+      continue;
+    }
+    const sub = link.sub.filter((child) => {
+      if (!child.href || child.href === "#") return true;
+      if (seen.has(child.href)) return false;
+      seen.add(child.href);
+      return true;
+    });
+    if (sub.length === 0) continue;
+    out.push({ ...link, sub } as SideLink);
+  }
+  return out;
 }
 
 export function getPrimaryRoleLabel(session: any) {

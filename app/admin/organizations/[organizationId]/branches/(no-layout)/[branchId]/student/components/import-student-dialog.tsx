@@ -511,7 +511,7 @@ export function ImportStudentDialog({
                             Classe source : {groupe.sourceClasseName}
                           </span>
                         ) : (
-                          <span className="text-xs text-amber-600">
+                          <span className="text-xs text-warning-ink">
                             Pas de classe source
                           </span>
                         )}
@@ -521,12 +521,12 @@ export function ImportStudentDialog({
                 </SelectContent>
               </Select>
               {!selectedGroupeId ? (
-                <p className="text-xs text-amber-700 dark:text-amber-400">
+                <p className="text-xs text-warning-ink">
                   L&apos;import est bloque tant qu&apos;aucun groupe n&apos;est
                   selectionne.
                 </p>
               ) : !selectedSourceClasseId ? (
-                <p className="text-xs text-amber-700 dark:text-amber-400">
+                <p className="text-xs text-warning-ink">
                   Ce groupe n&apos;a pas de classe source. Associez une classe
                   secondaire au groupe avant d&apos;importer.
                 </p>

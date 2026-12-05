@@ -70,10 +70,10 @@ export default async function OrganizationSupportPage({ params }: PageProps) {
         label="Retour organisation"
       />
 
-      <section className="rounded-2xl bg-blue-950 p-5 text-white shadow-lg shadow-blue-950/10 sm:p-6">
+      <section className="rounded-2xl bg-primary p-5 text-white shadow-lg shadow-primary/10 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-card/15 px-3 py-1 text-xs font-semibold text-blue-50">
+            <div className="inline-flex items-center gap-2 rounded-full bg-card/15 px-3 py-1 text-xs font-semibold text-primary-foreground">
               <HeadphonesIcon className="size-3.5" />
               Support {organization.name}
             </div>
@@ -82,7 +82,7 @@ export default async function OrganizationSupportPage({ params }: PageProps) {
               Support établissement
             </h1>
 
-            <p className="mt-2 text-sm leading-6 text-blue-50">
+            <p className="mt-2 text-sm leading-6 text-primary-foreground">
               {canManage
                 ? "Gérez les agents internes qui assistent les utilisateurs de votre organisation et escaladez vers Klambocore si nécessaire."
                 : "Recevez les signalements de votre établissement et escaladez vers Klambocore lorsque l’intervention plateforme est nécessaire."}
@@ -93,7 +93,7 @@ export default async function OrganizationSupportPage({ params }: PageProps) {
             <Button
               size="sm"
               variant="secondary"
-              className="rounded-full bg-card text-foreground hover:bg-blue-50"
+              className="rounded-full bg-card text-foreground hover:bg-primary/8"
               asChild
             >
               <Link
@@ -117,7 +117,7 @@ export default async function OrganizationSupportPage({ params }: PageProps) {
       )}
 
       {canEscalate && (
-        <section className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 shadow-sm sm:p-5">
+        <section className="rounded-2xl border border-primary/22 bg-primary/6 p-4 shadow-sm sm:p-5">
           <div className="flex items-center gap-3">
             <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <LifeBuoy className="size-4" />
@@ -181,7 +181,7 @@ export default async function OrganizationSupportPage({ params }: PageProps) {
                       {item.subject}
                     </h3>
 
-                    <span className="rounded-full bg-blue-950/10 px-2 py-0.5 text-xs font-semibold text-foreground">
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-foreground">
                       {statusLabel}
                     </span>
                   </div>
@@ -190,7 +190,7 @@ export default async function OrganizationSupportPage({ params }: PageProps) {
                     {item.requesterUser.name} · Priorité {priorityLabel}
                   </p>
 
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {channelLabel}
                     {item.branch?.name ? ` · ${item.branch.name}` : ""} ·{" "}
                     {new Date(item.createdAt).toLocaleDateString("fr-FR")}

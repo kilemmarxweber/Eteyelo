@@ -232,7 +232,7 @@ export default function AttendanceSettingsPage() {
             <p
               className={
                 liveCheck.allowed
-                  ? "text-sm text-emerald-700"
+                  ? "text-sm text-success-ink"
                   : "text-sm text-destructive"
               }
             >

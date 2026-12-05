@@ -56,3 +56,8 @@ next-env.d.ts
 
 # local database dumps
 /backups/
+# Serveur local (secrets générés par scripts/node-init.mjs)
+.env.node
+
+# Copie des variables du VPS (jamais dans public/, jamais commitée)
+.env.vps

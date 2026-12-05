@@ -16,8 +16,10 @@ export function EmptyTableState({
 }: EmptyTableStateProps) {
   if (searchTerm) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-center">
-        <Search className="h-12 w-12 text-muted-foreground mb-4" />
+      <div className="flex flex-col items-center justify-center rounded-xl border border-dashed bg-card px-4 py-12 text-center">
+        <div className="mb-4 rounded-full bg-primary/10 p-3">
+          <Search className="size-6 text-primary" />
+        </div>
         <h3 className="text-lg font-semibold mb-2">
           Aucun résultat trouvé
         </h3>
@@ -34,8 +36,10 @@ export function EmptyTableState({
   }
 
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-center">
-      <Inbox className="h-12 w-12 text-muted-foreground mb-4" />
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed bg-card px-4 py-12 text-center">
+      <div className="mb-4 rounded-full bg-primary/10 p-3">
+        <Inbox className="size-6 text-primary" />
+      </div>
       <h3 className="text-lg font-semibold mb-2">
         {message}
       </h3>

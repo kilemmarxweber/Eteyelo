@@ -31,20 +31,20 @@ export function StatusBadge({ status, label, className }: StatusBadgeProps) {
 
   const getColor = () => {
     switch (status) {
+      // Teintes douces issues des couleurs du thème (clair et sombre).
       case "active":
-        return "bg-green-100 text-green-800 border-green-200";
+        return "border-success/25 bg-success/12 text-success";
       case "inactive":
-        return "bg-gray-100 text-gray-800 border-gray-200";
+        return "border-border bg-muted text-muted-foreground";
       case "pending":
-        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+        return "border-warning/35 bg-warning/15 text-[color-mix(in_oklch,var(--warning)_55%,var(--foreground))] dark:text-warning";
       case "completed":
-        return "bg-blue-100 text-blue-800 border-blue-200";
+        return "border-primary/25 bg-primary/10 text-primary";
       case "cancelled":
-        return "bg-red-100 text-red-800 border-red-200";
       case "error":
-        return "bg-red-100 text-red-800 border-red-200";
+        return "border-destructive/25 bg-destructive/10 text-destructive";
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200";
+        return "border-border bg-muted text-muted-foreground";
     }
   };
 

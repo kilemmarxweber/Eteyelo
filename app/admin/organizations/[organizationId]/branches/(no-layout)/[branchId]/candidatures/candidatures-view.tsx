@@ -146,23 +146,23 @@ function statusTone(status: string) {
     case "PENDING":
       return {
         badge:
-          "border-amber-400/60 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300",
+          "border-warning/36 bg-warning/8 text-warning-ink",
         icon: Clock3,
-        card: "border-l-amber-400",
+        card: "border-l-warning/60",
       };
     case "REVIEWED":
       return {
         badge:
-          "border-sky-400/60 bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300",
+          "border-info/36 bg-info/8 text-info-ink",
         icon: Eye,
-        card: "border-l-sky-400",
+        card: "border-l-info/60",
       };
     case "ACCEPTED":
       return {
         badge:
-          "border-emerald-400/60 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300",
+          "border-success/36 bg-success/8 text-success-ink",
         icon: CheckCircle2,
-        card: "border-l-emerald-400",
+        card: "border-l-success/60",
       };
     case "HIRED":
       return {
@@ -174,16 +174,16 @@ function statusTone(status: string) {
     case "REJECTED":
       return {
         badge:
-          "border-red-400/60 bg-red-50 text-red-800 dark:bg-red-950/40 dark:text-red-300",
+          "border-destructive/36 bg-destructive/8 text-destructive",
         icon: XCircle,
-        card: "border-l-red-400",
+        card: "border-l-destructive/60",
       };
     default:
       return {
         badge:
-          "border-slate-300 bg-slate-50 text-slate-700 dark:bg-slate-900/40 dark:text-slate-300",
+          "border-border bg-muted/60 text-foreground",
         icon: Briefcase,
-        card: "border-l-slate-300",
+        card: "border-l-border",
       };
   }
 }
@@ -822,7 +822,7 @@ export function CandidaturesView({
               ) : null}
 
               {detail.status === "REJECTED" && detail.rejectedReason ? (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+                <div className="rounded-xl border border-destructive/22 bg-destructive/8 px-4 py-3 text-sm text-destructive">
                   <p className="text-xs font-semibold uppercase tracking-wide">
                     {t("rejectReasonTitle")}
                   </p>

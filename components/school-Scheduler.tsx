@@ -93,7 +93,7 @@
 //               </div>
 //               <div className="flex-grow">
 //                 <p className="font-semibold text-lg">{course.name}</p>
-//                 <p className="text-sm text-gray-600">{`${course.startTime} - ${course.endTime}`}</p>
+//                 <p className="text-sm text-muted-foreground">{`${course.startTime} - ${course.endTime}`}</p>
 //               </div>
 //             </div>
 //           ))}

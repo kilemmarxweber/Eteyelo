@@ -4,7 +4,10 @@ import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { action } from "@/lib/zsa";
 import { IOption, optionSchema } from "@/src/interfaces/Option";
-import { requireBranchContext } from "@/lib/auth/require-branch-context";
+import {
+  requireBranchAreaActionContext,
+  requireBranchContext,
+} from "@/lib/auth/require-branch-context";
 import { assertSectionOptionBranchFeatures, usesSectionOptionForBranch } from "@/lib/branch-capabilities";
 import { anyCycle } from "@/lib/cycle";
 import { z } from "zod";
@@ -26,7 +29,7 @@ function revalidateOptionPages(organizationId: string, branchId: string) {
 export const createOptionAction = action
   .input(optionSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId, typebranch, cycles } = await requireBranchContext();
+    const { branchId, organizationId, typebranch, cycles } = await requireBranchAreaActionContext("options", "create");
     if (!anyCycle(cycles, usesSectionOptionForBranch)) {
       assertSectionOptionBranchFeatures(typebranch);
     }
@@ -98,7 +101,7 @@ export const createOptionAction = action
 export const updateOptionAction = action
   .input(optionSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId, typebranch } = await requireBranchContext();
+    const { branchId, organizationId, typebranch } = await requireBranchAreaActionContext("options", "update");
     assertSectionOptionBranchFeatures(typebranch);
     const { id, nameOption, sectionId, statusOption } = input;
 
@@ -154,7 +157,7 @@ export const updateOptionAction = action
 export const archiveOptionAction = action
   .input(optionSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("options", "delete");
     const { id } = input;
 
     if (!id) throw new Error("ID requis");
@@ -181,7 +184,7 @@ export const deleteOptionAction = archiveOptionAction;
 export const deleteOptionPermanentlyAction = action
   .input(z.object({ id: z.string().min(1) }))
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("options", "delete");
     const exist = await prisma.option.findFirst({
       where: { id: input.id, branchId },
       select: { id: true },
@@ -301,7 +304,7 @@ export const statusOptionAction = action
     }),
   )
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("options", "update");
     const { id, statusOption } = input;
 
     const option = await prisma.option.findFirst({
@@ -357,7 +360,7 @@ export const upsertOptionPonderationAction = action
     }),
   )
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("options", "update");
 
     const [option, cours] = await Promise.all([
       prisma.option.findFirst({

@@ -43,11 +43,11 @@ export function AttendanceWeekdayChart({
   return (
     <section className="h-full min-w-0 space-y-3">
       <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-        <IconChartBar size={16} className="shrink-0 text-blue-600" />
+        <IconChartBar size={16} className="shrink-0 text-primary" />
         {t("dashboard.weekdayChartTitle")}
       </div>
 
-      <div className="rounded-xl border border-blue-500/15 bg-gradient-to-b from-blue-500/5 to-transparent px-2 py-4 sm:px-3">
+      <div className="rounded-xl border border-primary/15 bg-gradient-to-b from-primary/5 to-transparent px-2 py-4 sm:px-3">
         {chartData.length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
             {t("pdf.noDataPeriod")}

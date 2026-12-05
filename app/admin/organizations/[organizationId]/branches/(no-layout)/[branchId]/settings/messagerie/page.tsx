@@ -99,14 +99,14 @@ export default function MessagingSettingsPage() {
             <div className="rounded-lg border bg-muted/30 px-4 py-3 text-sm">
               {enabled ? (
                 <p>
-                  <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="font-medium text-success-ink">
                     Messagerie disponible.
                   </span>{" "}
                   Les membres autorisés peuvent écrire et créer des groupes.
                 </p>
               ) : (
                 <p>
-                  <span className="font-medium text-amber-700 dark:text-amber-400">
+                  <span className="font-medium text-warning-ink">
                     Messagerie coupée.
                   </span>{" "}
                   Le menu et les envois restent bloqués tant que vous

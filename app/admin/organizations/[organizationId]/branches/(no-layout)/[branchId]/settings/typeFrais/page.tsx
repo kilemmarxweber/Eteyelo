@@ -117,26 +117,26 @@ export default function TypeFraisSettingsPage() {
           </SheetContent>
         </Sheet>
 
-        <div className="overflow-hidden rounded-md border">
+        <div className="overflow-hidden border rounded-xl border-border bg-card shadow-card">
           <table className="w-full text-sm">
-            <thead className="bg-muted/50 text-left">
+            <thead className="text-left bg-muted/50">
               <tr>
-                <th className="px-3 py-2 font-medium">Code</th>
-                <th className="px-3 py-2 font-medium">Nom</th>
-                <th className="px-3 py-2 font-medium">Description</th>
-                <th className="px-3 py-2 font-medium">Statut</th>
-                <th className="px-3 py-2 text-right font-medium">Actions</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Code</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Nom</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Description</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Statut</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-t">
-                  <td className="px-3 py-2 font-medium">{item.codeType}</td>
-                  <td className="px-3 py-2">{item.nameType}</td>
-                  <td className="px-3 py-2 text-muted-foreground">
+                <tr key={item.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                  <td className="px-3 py-2.5 font-medium">{item.codeType}</td>
+                  <td className="px-3 py-2.5">{item.nameType}</td>
+                  <td className="px-3 py-2.5 text-muted-foreground">
                     {item.description || "-"}
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5">
                     <Badge
                       variant={item.statusType ? "default" : "secondary"}
                       className="rounded-full"
@@ -144,7 +144,7 @@ export default function TypeFraisSettingsPage() {
                       {item.statusType ? "Actif" : "Inactif"}
                     </Badge>
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5">
                     <div className="flex justify-end gap-2">
                       <Button
                         type="button"

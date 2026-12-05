@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/site-ui/badge";
 import { HomeNavbar } from "@/components/home-navbar";
 import { HomeFooter } from "@/components/home-footer";
 type Props = {};

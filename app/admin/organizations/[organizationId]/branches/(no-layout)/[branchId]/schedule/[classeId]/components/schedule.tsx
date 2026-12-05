@@ -916,7 +916,7 @@ export default function Schedule({
                                       {horaire.cours.nameCours}
                                     </span>
                                     {horaire.isRotation ? (
-                                      <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                                      <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wide text-warning-ink">
                                         Rotation
                                       </span>
                                     ) : null}

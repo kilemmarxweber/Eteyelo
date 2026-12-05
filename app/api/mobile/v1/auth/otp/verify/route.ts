@@ -8,6 +8,13 @@ import {
 import { buildMePayload, jsonError, jsonOk } from "@/lib/mobile/http";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { clientIp } from "@/lib/security/client-ip";
+import {
+  enforceIpRateLimit,
+  RATE_LIMITS,
+  RateLimitError,
+  rateLimitResponse,
+} from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -24,6 +31,8 @@ export async function POST(request: Request) {
       return jsonError("Code OTP invalide.", 400);
     }
 
+    await enforceIpRateLimit(RATE_LIMITS.otpVerifyIp, clientIp(request));
+
     await verifyMobileOtp(phone, code);
     const user = await ensureUserForPhone(phone);
 
@@ -31,8 +40,7 @@ export async function POST(request: Request) {
       return jsonError("Compte suspendu.", 403);
     }
 
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+    const ip = clientIp(request);
     const userAgent = request.headers.get("user-agent");
 
     const session = await createMobileSession({
@@ -80,9 +88,11 @@ export async function POST(request: Request) {
       },
     );
   } catch (error) {
+    if (error instanceof RateLimitError) return rateLimitResponse(error);
     const message =
       error instanceof Error ? error.message : "Vérification échouée.";
-    const status = message.includes("incorrect") ? 401 : 500;
-    return jsonError(message, status);
+    if (message.includes("incorrect")) return jsonError(message, 401);
+    console.error("[mobile-otp-verify]", error);
+    return jsonError("Vérification échouée.", 500);
   }
 }

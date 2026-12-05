@@ -41,7 +41,7 @@ export function StudentListPhotoCell({
 
   return (
     <div className={cn("flex items-center justify-center", className)}>
-      <div className="relative flex size-11 items-center justify-center overflow-hidden rounded-full border border-border bg-blue-50 ring-2 ring-white">
+      <div className="relative flex size-11 items-center justify-center overflow-hidden rounded-full border border-border bg-primary/8 ring-2 ring-white">
         {showPhoto && photoUrl ? (
           <Image
             src={photoUrl}

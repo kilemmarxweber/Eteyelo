@@ -32,7 +32,7 @@ export default function TeacherAttendanceAutoModal({
           className="
             w-full
             max-w-md
-            bg-white
+            bg-card
             rounded-xl
             shadow-lg
             ring-1 ring-black/5

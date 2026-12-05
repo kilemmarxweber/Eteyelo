@@ -47,37 +47,37 @@ const getStatusConfig = (status: StatusType) => {
       label: "Actif",
       variant: "default",
       icon: <CheckCircle className="h-3 w-3" />,
-      className: "bg-green-100 text-green-800 border-green-200"
+      className: "bg-success/14 text-success-ink border-success/22"
     },
     inactive: {
       label: "Inactif",
       variant: "secondary",
       icon: <XCircle className="h-3 w-3" />,
-      className: "bg-gray-100 text-gray-800 border-gray-200"
+      className: "bg-muted text-foreground border-border"
     },
     pending: {
       label: "En attente",
       variant: "outline",
       icon: <Clock className="h-3 w-3" />,
-      className: "bg-yellow-100 text-yellow-800 border-yellow-200"
+      className: "bg-warning/14 text-warning-ink border-warning/22"
     },
     completed: {
       label: "Terminé",
       variant: "default",
       icon: <CheckCircle className="h-3 w-3" />,
-      className: "bg-green-100 text-green-800 border-green-200"
+      className: "bg-success/14 text-success-ink border-success/22"
     },
     cancelled: {
       label: "Annulé",
       variant: "destructive",
       icon: <XCircle className="h-3 w-3" />,
-      className: "bg-red-100 text-red-800 border-red-200"
+      className: "bg-destructive/14 text-destructive border-destructive/22"
     },
     draft: {
       label: "Brouillon",
       variant: "outline",
       icon: <AlertCircle className="h-3 w-3" />,
-      className: "bg-gray-100 text-gray-800 border-gray-200"
+      className: "bg-muted text-foreground border-border"
     },
 
     // Statuts financiers
@@ -85,13 +85,13 @@ const getStatusConfig = (status: StatusType) => {
       label: "Payé",
       variant: "default",
       icon: <DollarSign className="h-3 w-3" />,
-      className: "bg-green-100 text-green-800 border-green-200"
+      className: "bg-success/14 text-success-ink border-success/22"
     },
     unpaid: {
       label: "Non payé",
       variant: "destructive",
       icon: <CreditCard className="h-3 w-3" />,
-      className: "bg-red-100 text-red-800 border-red-200"
+      className: "bg-destructive/14 text-destructive border-destructive/22"
     },
     overdue: {
       label: "En retard",
@@ -103,7 +103,7 @@ const getStatusConfig = (status: StatusType) => {
       label: "Partiel",
       variant: "outline",
       icon: <DollarSign className="h-3 w-3" />,
-      className: "bg-blue-100 text-blue-800 border-blue-200"
+      className: "bg-primary/14 text-primary border-primary/22"
     },
 
     // Statuts étudiants
@@ -111,7 +111,7 @@ const getStatusConfig = (status: StatusType) => {
       label: "Inscrit",
       variant: "default",
       icon: <UserCheck className="h-3 w-3" />,
-      className: "bg-green-100 text-green-800 border-green-200"
+      className: "bg-success/14 text-success-ink border-success/22"
     },
     graduated: {
       label: "Diplômé",
@@ -123,13 +123,13 @@ const getStatusConfig = (status: StatusType) => {
       label: "Suspendu",
       variant: "destructive",
       icon: <Pause className="h-3 w-3" />,
-      className: "bg-red-100 text-red-800 border-red-200"
+      className: "bg-destructive/14 text-destructive border-destructive/22"
     },
     withdrawn: {
       label: "Retiré",
       variant: "secondary",
       icon: <UserX className="h-3 w-3" />,
-      className: "bg-gray-100 text-gray-800 border-gray-200"
+      className: "bg-muted text-foreground border-border"
     },
 
     // Statuts de contenu
@@ -137,13 +137,13 @@ const getStatusConfig = (status: StatusType) => {
       label: "Publié",
       variant: "default",
       icon: <BookOpen className="h-3 w-3" />,
-      className: "bg-green-100 text-green-800 border-green-200"
+      className: "bg-success/14 text-success-ink border-success/22"
     },
     archived: {
       label: "Archivé",
       variant: "secondary",
       icon: <Settings className="h-3 w-3" />,
-      className: "bg-gray-100 text-gray-800 border-gray-200"
+      className: "bg-muted text-foreground border-border"
     },
 
     // Statuts système
@@ -151,19 +151,19 @@ const getStatusConfig = (status: StatusType) => {
       label: "En ligne",
       variant: "default",
       icon: <CheckCircle className="h-3 w-3" />,
-      className: "bg-green-100 text-green-800 border-green-200"
+      className: "bg-success/14 text-success-ink border-success/22"
     },
     offline: {
       label: "Hors ligne",
       variant: "secondary",
       icon: <XCircle className="h-3 w-3" />,
-      className: "bg-gray-100 text-gray-800 border-gray-200"
+      className: "bg-muted text-foreground border-border"
     },
     maintenance: {
       label: "Maintenance",
       variant: "outline",
       icon: <Settings className="h-3 w-3" />,
-      className: "bg-yellow-100 text-yellow-800 border-yellow-200"
+      className: "bg-warning/14 text-warning-ink border-warning/22"
     },
 
     // Statuts de notification
@@ -171,25 +171,25 @@ const getStatusConfig = (status: StatusType) => {
       label: "Succès",
       variant: "default",
       icon: <CheckCircle className="h-3 w-3" />,
-      className: "bg-green-100 text-green-800 border-green-200"
+      className: "bg-success/14 text-success-ink border-success/22"
     },
     error: {
       label: "Erreur",
       variant: "destructive",
       icon: <XCircle className="h-3 w-3" />,
-      className: "bg-red-100 text-red-800 border-red-200"
+      className: "bg-destructive/14 text-destructive border-destructive/22"
     },
     warning: {
       label: "Attention",
       variant: "outline",
       icon: <AlertCircle className="h-3 w-3" />,
-      className: "bg-yellow-100 text-yellow-800 border-yellow-200"
+      className: "bg-warning/14 text-warning-ink border-warning/22"
     },
     info: {
       label: "Info",
       variant: "outline",
       icon: <AlertCircle className="h-3 w-3" />,
-      className: "bg-blue-100 text-blue-800 border-blue-200"
+      className: "bg-primary/14 text-primary border-primary/22"
     }
   };
 

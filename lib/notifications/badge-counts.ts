@@ -45,7 +45,7 @@ export async function getNotificationBadgeCounts() {
     canSeeCandidatures,
   } = await requireNotificationContext();
 
-  const [registrationCount, jobCount, absenceCount, messagingCount] =
+  const [registrationCount, jobCount, absenceCount, messagingCount, latestRows] =
     await Promise.all([
       canSeeInscriptions
         ? prisma.$queryRaw<Array<{ count: bigint }>>(Prisma.sql`
@@ -70,10 +70,54 @@ export async function getNotificationBadgeCounts() {
         organizationId,
       }),
       countUnreadMessageNotifications({ userId, organizationId }),
+      // Dernières notifications non lues (messages de l'organisation + alertes
+      // de la branche) : alimente les alertes navigateur / barre des tâches.
+      prisma.appNotification.findMany({
+        where: {
+          userId,
+          readAt: null,
+          createdAt: { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) },
+          OR: [
+            { type: "MESSAGE", organizationId },
+            { type: { not: "MESSAGE" }, branchId },
+          ],
+        },
+        select: {
+          id: true,
+          type: true,
+          title: true,
+          body: true,
+          href: true,
+          conversationId: true,
+          createdAt: true,
+          gradeModificationRequest: { select: { requestedById: true } },
+        },
+        orderBy: { createdAt: "desc" },
+        take: 15,
+      }),
     ]);
 
+  const requestCount = Number(registrationCount[0]?.count ?? 0) + jobCount;
+  const latest = latestRows
+    .filter(
+      (row) =>
+        row.type !== "GRADE_MODIFICATION_SUBMITTED" ||
+        row.gradeModificationRequest?.requestedById !== userId,
+    )
+    .map((row) => ({
+      id: row.id,
+      type: row.type as string,
+      title: row.title,
+      body: row.body,
+      href: row.href,
+      conversationId: row.conversationId,
+      createdAt: row.createdAt.toISOString(),
+    }));
+
   return {
-    count: Number(registrationCount[0]?.count ?? 0) + jobCount + absenceCount,
+    count: requestCount + absenceCount,
     messagingCount,
+    requestCount,
+    latest,
   };
 }

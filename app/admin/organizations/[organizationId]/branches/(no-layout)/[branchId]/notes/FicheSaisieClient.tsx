@@ -809,12 +809,12 @@ export default function FicheSaisieClient({
                 variant="outline"
                 onClick={handleExport}
                 size="sm"
-                className="h-8 gap-1 border-sky-600 px-2 text-xs text-sky-600! hover:bg-sky-600/10 focus-visible:border-sky-600 focus-visible:ring-sky-600/20 dark:border-sky-400 dark:text-sky-400! dark:hover:bg-sky-400/10 dark:focus-visible:border-sky-400 dark:focus-visible:ring-sky-400/40"
+                className="h-8 gap-1 border-info px-2 text-xs text-sky-600! hover:bg-info/10 focus-visible:border-info focus-visible:ring-info/20 dark:text-sky-400!"
               >
                 <FaFileExcel className="size-3.5" />
                 Export
               </Button>
-              <label className="inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-md border border-sky-600 bg-background px-2 text-xs font-medium text-sky-600 shadow-xs transition-colors hover:bg-sky-600/10 dark:border-sky-400 dark:text-sky-400 dark:hover:bg-sky-400/10">
+              <label className="inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-md border border-info bg-background px-2 text-xs font-medium text-info-ink shadow-xs transition-colors hover:bg-info/10">
                 <CircleFadingArrowUpIcon className="size-3.5" />
                 Import
                 <Input
@@ -841,12 +841,12 @@ export default function FicheSaisieClient({
                   </p>
                 </div>
                 <div className="relative">
-                  <IconSearch className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-sky-600 dark:text-sky-400" />
+                  <IconSearch className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-info-ink" />
                   <Input
                     value={lessonSearch}
                     onChange={(e) => setLessonSearch(e.target.value)}
                     placeholder={tNotes("searchCourse")}
-                    className="h-8 border-sky-300 bg-sky-50/40 pl-8 text-xs hover:border-sky-400 focus-visible:border-sky-500 focus-visible:ring-sky-300/40 dark:border-sky-700 dark:bg-sky-950/30 dark:hover:border-sky-500 dark:focus-visible:border-sky-400 dark:focus-visible:ring-sky-700/40"
+                    className="h-8 border-info/35 bg-info/3 pl-8 text-xs hover:border-info/60 focus-visible:border-info focus-visible:ring-info/14"
                     disabled={!selectedTeacher}
                   />
                 </div>
@@ -946,7 +946,7 @@ export default function FicheSaisieClient({
                 <div className="h-1.5 w-24 shrink-0 overflow-hidden rounded-full bg-muted sm:w-32">
                   <div
                     className={`h-full ${
-                      percentage === 100 ? "bg-green-500" : "bg-blue-500"
+                      percentage === 100 ? "bg-success" : "bg-primary"
                     }`}
                     style={{ width: `${percentage}%` }}
                   />

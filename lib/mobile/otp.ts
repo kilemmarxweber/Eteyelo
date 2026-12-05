@@ -1,4 +1,10 @@
-import { randomInt } from "node:crypto";
+import { randomInt, timingSafeEqual } from "node:crypto";
+import {
+  hitRateLimit,
+  RATE_LIMITS,
+  RateLimitError,
+  resetRateLimit,
+} from "@/lib/security/rate-limit";
 import { prisma } from "@/lib/prisma";
 import {
   MessagingApiError,
@@ -215,7 +221,29 @@ export async function requestMobileOtp(phoneE164: string) {
   };
 }
 
+function sameCode(expected: string, given: string) {
+  const a = Buffer.from(expected);
+  const b = Buffer.from(given);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+/**
+ * Vérifie le code OTP. Au-delà de RATE_LIMITS.otpVerifyPhone essais ratés
+ * (5 par défaut), le code en cours est détruit : un nouveau code doit être
+ * demandé. Sans cette limite, un code à 6 chiffres se devine par force brute.
+ */
 export async function verifyMobileOtp(phoneE164: string, code: string) {
+  const attempt = await hitRateLimit(RATE_LIMITS.otpVerifyPhone, phoneE164);
+  if (!attempt.allowed) {
+    await prisma.verification.deleteMany({
+      where: { identifier: otpIdentifier(phoneE164) },
+    });
+    throw new RateLimitError(
+      attempt.retryAfterMs,
+      "Trop d'essais. Demandez un nouveau code plus tard.",
+    );
+  }
+
   const row = await prisma.verification.findFirst({
     where: {
       identifier: otpIdentifier(phoneE164),
@@ -224,13 +252,21 @@ export async function verifyMobileOtp(phoneE164: string, code: string) {
     orderBy: { createdAt: "desc" },
   });
 
-  if (!row || row.value !== code.trim()) {
+  if (!row || !sameCode(row.value, code.trim())) {
     throw new Error("Code incorrect ou expiré.");
   }
 
+  // Usage unique : seul le premier appel qui supprime la ligne gagne.
+  const consumed = await prisma.verification.deleteMany({
+    where: { id: row.id },
+  });
+  if (consumed.count === 0) {
+    throw new Error("Code incorrect ou expiré.");
+  }
   await prisma.verification.deleteMany({
     where: { identifier: otpIdentifier(phoneE164) },
   });
+  await resetRateLimit(RATE_LIMITS.otpVerifyPhone, phoneE164);
 
   return true;
 }

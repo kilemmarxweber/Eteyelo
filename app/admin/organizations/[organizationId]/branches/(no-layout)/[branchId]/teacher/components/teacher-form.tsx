@@ -688,7 +688,7 @@ export function TeacherUpForm({
             </div>
 
             {errorMessage ? (
-              <p className="text-center text-xs text-red-500 sm:col-span-2">
+              <p className="text-center text-xs text-destructive sm:col-span-2">
                 {errorMessage}
               </p>
             ) : null}

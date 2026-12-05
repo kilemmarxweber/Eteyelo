@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 
 import { AnimatedCounter } from "@/components/animated-counter";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 import type { HomeStatsSegment } from "@/lib/home/home-data";
 import { pluralizeLabel } from "@/lib/people-labels";
 

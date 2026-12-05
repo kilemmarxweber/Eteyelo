@@ -172,6 +172,7 @@ export const SIDEBAR_HREF_BRANCH_AREA: Record<string, BranchArea> = {
   "/admin/transactions": "transactions",
   "/admin/results": "results",
   "/admin/devoirs": "devoirs",
+  "/admin/cours-en-ligne": "devoirs",
   "/admin/bibliotheque": "library",
   "/admin/notes": "notes",
   "/admin/ficheCentrales": "fiche_centrale",

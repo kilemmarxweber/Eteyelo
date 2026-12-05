@@ -23,12 +23,12 @@ function UnreadBadge({ count }: { count: number }) {
   if (count <= 0) return null;
   return (
     <span className="absolute -right-1 -top-1 flex h-4 min-w-4">
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />
       <span
         aria-label={`${count} conversation${count > 1 ? "s" : ""} non lue${count > 1 ? "s" : ""}`}
         className={cn(
           "relative inline-flex h-4 min-w-4 items-center justify-center",
-          "rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white",
+          "rounded-full bg-destructive px-1 text-[10px] font-bold leading-none text-white",
           "ring-2 ring-background",
         )}
       >

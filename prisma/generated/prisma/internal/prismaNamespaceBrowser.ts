@@ -93,6 +93,7 @@ export const ModelName = {
   MobileMoneyTransaction: 'MobileMoneyTransaction',
   PaymentEvent: 'PaymentEvent',
   DiscountRule: 'DiscountRule',
+  IdempotencyRecord: 'IdempotencyRecord',
   Transaction: 'Transaction',
   GradeModificationRequest: 'GradeModificationRequest',
   AbsenceCase: 'AbsenceCase',
@@ -150,7 +151,20 @@ export const ModelName = {
   MessageAttachment: 'MessageAttachment',
   UserPresence: 'UserPresence',
   CallSession: 'CallSession',
-  TemporaryGrant: 'TemporaryGrant'
+  TemporaryGrant: 'TemporaryGrant',
+  SyncDevice: 'SyncDevice',
+  SyncNode: 'SyncNode',
+  NodeChange: 'NodeChange',
+  NodeConflict: 'NodeConflict',
+  SyncNodeSnapshot: 'SyncNodeSnapshot',
+  SyncNodeScope: 'SyncNodeScope',
+  SyncMutation: 'SyncMutation',
+  SyncChange: 'SyncChange',
+  SyncMeta: 'SyncMeta',
+  OnlineLive: 'OnlineLive',
+  OnlineLiveClass: 'OnlineLiveClass',
+  OnlineLiveAttendance: 'OnlineLiveAttendance',
+  OnlineLiveMessage: 'OnlineLiveMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -253,6 +267,7 @@ export const AttendanceSessionScalarFieldEnum = {
   closedAt: 'closedAt',
   schoolYearId: 'schoolYearId',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   branchId: 'branchId'
 } as const
 
@@ -272,6 +287,7 @@ export const StudentAttendanceScalarFieldEnum = {
   exitReason: 'exitReason',
   exitReasonCode: 'exitReasonCode',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   recordedAt: 'recordedAt',
   branchId: 'branchId'
 } as const
@@ -292,6 +308,7 @@ export const TeacherAttendanceScalarFieldEnum = {
   exitReason: 'exitReason',
   exitReasonCode: 'exitReasonCode',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   branchId: 'branchId'
 } as const
 
@@ -310,6 +327,7 @@ export const PersonnelAttendanceScalarFieldEnum = {
   exitReason: 'exitReason',
   exitReasonCode: 'exitReasonCode',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   branchId: 'branchId'
 } as const
 
@@ -888,6 +906,21 @@ export const DiscountRuleScalarFieldEnum = {
 } as const
 
 export type DiscountRuleScalarFieldEnum = (typeof DiscountRuleScalarFieldEnum)[keyof typeof DiscountRuleScalarFieldEnum]
+
+
+export const IdempotencyRecordScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  branchId: 'branchId',
+  actorId: 'actorId',
+  operationType: 'operationType',
+  requestHash: 'requestHash',
+  response: 'response',
+  createdAt: 'createdAt',
+  processedAt: 'processedAt'
+} as const
+
+export type IdempotencyRecordScalarFieldEnum = (typeof IdempotencyRecordScalarFieldEnum)[keyof typeof IdempotencyRecordScalarFieldEnum]
 
 
 export const TransactionScalarFieldEnum = {
@@ -1962,6 +1995,220 @@ export const TemporaryGrantScalarFieldEnum = {
 } as const
 
 export type TemporaryGrantScalarFieldEnum = (typeof TemporaryGrantScalarFieldEnum)[keyof typeof TemporaryGrantScalarFieldEnum]
+
+
+export const SyncDeviceScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  label: 'label',
+  platform: 'platform',
+  keyHash: 'keyHash',
+  branchId: 'branchId',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  createdById: 'createdById',
+  appVersion: 'appVersion',
+  schemaVersion: 'schemaVersion',
+  lastPullCursor: 'lastPullCursor',
+  lastPullAt: 'lastPullAt',
+  lastSeenAt: 'lastSeenAt',
+  revokedAt: 'revokedAt',
+  revokedById: 'revokedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SyncDeviceScalarFieldEnum = (typeof SyncDeviceScalarFieldEnum)[keyof typeof SyncDeviceScalarFieldEnum]
+
+
+export const SyncNodeScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  label: 'label',
+  keyHash: 'keyHash',
+  createdById: 'createdById',
+  schemaHash: 'schemaHash',
+  appVersion: 'appVersion',
+  idBlock: 'idBlock',
+  pushedCursor: 'pushedCursor',
+  pullCursor: 'pullCursor',
+  lastPushAt: 'lastPushAt',
+  lastPullAt: 'lastPullAt',
+  lastSeenAt: 'lastSeenAt',
+  revokedAt: 'revokedAt',
+  revokedById: 'revokedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SyncNodeScalarFieldEnum = (typeof SyncNodeScalarFieldEnum)[keyof typeof SyncNodeScalarFieldEnum]
+
+
+export const NodeChangeScalarFieldEnum = {
+  id: 'id',
+  txid: 'txid',
+  tbl: 'tbl',
+  rowKey: 'rowKey',
+  op: 'op',
+  origin: 'origin',
+  at: 'at'
+} as const
+
+export type NodeChangeScalarFieldEnum = (typeof NodeChangeScalarFieldEnum)[keyof typeof NodeChangeScalarFieldEnum]
+
+
+export const NodeConflictScalarFieldEnum = {
+  id: 'id',
+  source: 'source',
+  tbl: 'tbl',
+  rowKey: 'rowKey',
+  op: 'op',
+  reason: 'reason',
+  detail: 'detail',
+  incoming: 'incoming',
+  current: 'current',
+  at: 'at',
+  resolvedAt: 'resolvedAt'
+} as const
+
+export type NodeConflictScalarFieldEnum = (typeof NodeConflictScalarFieldEnum)[keyof typeof NodeConflictScalarFieldEnum]
+
+
+export const SyncNodeSnapshotScalarFieldEnum = {
+  id: 'id',
+  nodeId: 'nodeId',
+  organizationId: 'organizationId',
+  state: 'state',
+  error: 'error',
+  headCursor: 'headCursor',
+  tables: 'tables',
+  createdAt: 'createdAt',
+  readyAt: 'readyAt'
+} as const
+
+export type SyncNodeSnapshotScalarFieldEnum = (typeof SyncNodeSnapshotScalarFieldEnum)[keyof typeof SyncNodeSnapshotScalarFieldEnum]
+
+
+export const SyncNodeScopeScalarFieldEnum = {
+  snapshotId: 'snapshotId',
+  tbl: 'tbl',
+  rowKey: 'rowKey'
+} as const
+
+export type SyncNodeScopeScalarFieldEnum = (typeof SyncNodeScopeScalarFieldEnum)[keyof typeof SyncNodeScopeScalarFieldEnum]
+
+
+export const SyncMutationScalarFieldEnum = {
+  id: 'id',
+  mutationId: 'mutationId',
+  deviceId: 'deviceId',
+  userId: 'userId',
+  branchId: 'branchId',
+  type: 'type',
+  status: 'status',
+  occurredAt: 'occurredAt',
+  clockSkewMs: 'clockSkewMs',
+  flagged: 'flagged',
+  result: 'result',
+  error: 'error',
+  attempts: 'attempts',
+  receivedAt: 'receivedAt',
+  processedAt: 'processedAt'
+} as const
+
+export type SyncMutationScalarFieldEnum = (typeof SyncMutationScalarFieldEnum)[keyof typeof SyncMutationScalarFieldEnum]
+
+
+export const SyncChangeScalarFieldEnum = {
+  id: 'id',
+  txid: 'txid',
+  branchId: 'branchId',
+  entity: 'entity',
+  entityId: 'entityId',
+  op: 'op',
+  changedAt: 'changedAt'
+} as const
+
+export type SyncChangeScalarFieldEnum = (typeof SyncChangeScalarFieldEnum)[keyof typeof SyncChangeScalarFieldEnum]
+
+
+export const SyncMetaScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SyncMetaScalarFieldEnum = (typeof SyncMetaScalarFieldEnum)[keyof typeof SyncMetaScalarFieldEnum]
+
+
+export const OnlineLiveScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  branchId: 'branchId',
+  schoolYearId: 'schoolYearId',
+  kind: 'kind',
+  status: 'status',
+  title: 'title',
+  description: 'description',
+  courseId: 'courseId',
+  teacherId: 'teacherId',
+  hostUserId: 'hostUserId',
+  scheduledAt: 'scheduledAt',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt',
+  chatEnabled: 'chatEnabled',
+  notifiedAt: 'notifiedAt',
+  registerSyncedAt: 'registerSyncedAt',
+  registerSyncedById: 'registerSyncedById',
+  videoFilter: 'videoFilter',
+  stageRequestsEnabled: 'stageRequestsEnabled',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OnlineLiveScalarFieldEnum = (typeof OnlineLiveScalarFieldEnum)[keyof typeof OnlineLiveScalarFieldEnum]
+
+
+export const OnlineLiveClassScalarFieldEnum = {
+  id: 'id',
+  liveId: 'liveId',
+  classeId: 'classeId'
+} as const
+
+export type OnlineLiveClassScalarFieldEnum = (typeof OnlineLiveClassScalarFieldEnum)[keyof typeof OnlineLiveClassScalarFieldEnum]
+
+
+export const OnlineLiveAttendanceScalarFieldEnum = {
+  id: 'id',
+  liveId: 'liveId',
+  studentId: 'studentId',
+  userId: 'userId',
+  classeId: 'classeId',
+  status: 'status',
+  selfReportedAt: 'selfReportedAt',
+  markedById: 'markedById',
+  markedAt: 'markedAt',
+  firstJoinedAt: 'firstJoinedAt',
+  lastSeenAt: 'lastSeenAt',
+  watchedSeconds: 'watchedSeconds',
+  handRaisedAt: 'handRaisedAt',
+  canSpeak: 'canSpeak',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OnlineLiveAttendanceScalarFieldEnum = (typeof OnlineLiveAttendanceScalarFieldEnum)[keyof typeof OnlineLiveAttendanceScalarFieldEnum]
+
+
+export const OnlineLiveMessageScalarFieldEnum = {
+  id: 'id',
+  liveId: 'liveId',
+  userId: 'userId',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type OnlineLiveMessageScalarFieldEnum = (typeof OnlineLiveMessageScalarFieldEnum)[keyof typeof OnlineLiveMessageScalarFieldEnum]
 
 
 export const SortOrder = {

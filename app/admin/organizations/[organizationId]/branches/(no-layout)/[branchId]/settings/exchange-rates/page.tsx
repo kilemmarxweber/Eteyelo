@@ -447,15 +447,15 @@ export default function ExchangeRatesSettingsPage() {
           ) : null}
         </div>
 
-        <div className="hidden overflow-x-auto rounded-xl border md:block">
+        <div className="hidden overflow-x-auto border md:block rounded-xl border-border bg-card shadow-card">
           <table className="w-full min-w-[640px] text-sm">
-            <thead className="bg-muted/50 text-left">
+            <thead className="text-left bg-muted/50">
               <tr>
-                <th className="px-3 py-2">Paire</th>
-                <th className="px-3 py-2">Taux</th>
-                <th className="px-3 py-2">Actif</th>
-                <th className="px-3 py-2">Base</th>
-                <th className="px-3 py-2 text-right">Action</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Paire</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Taux</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Actif</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Base</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground text-right">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -467,7 +467,7 @@ export default function ExchangeRatesSettingsPage() {
                     key={row.id}
                     className={`border-t ${isSelected ? "bg-primary/5" : ""}`}
                   >
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2.5">
                       <div className="flex flex-wrap items-center gap-2 font-medium">
                         <span>
                           {row.fromCurrency} → {row.toCurrency}
@@ -485,7 +485,7 @@ export default function ExchangeRatesSettingsPage() {
                         Base si sélectionné : {row.fromCurrency}
                       </p>
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2.5">
                       <Input
                         className="h-9 w-36"
                         inputMode="decimal"
@@ -495,7 +495,7 @@ export default function ExchangeRatesSettingsPage() {
                         }
                       />
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2.5">
                       <Switch
                         checked={draft?.isActive ?? row.isActive}
                         onCheckedChange={(checked) =>
@@ -503,7 +503,7 @@ export default function ExchangeRatesSettingsPage() {
                         }
                       />
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2.5">
                       <Button
                         type="button"
                         size="sm"
@@ -522,7 +522,7 @@ export default function ExchangeRatesSettingsPage() {
                             : "Utiliser"}
                       </Button>
                     </td>
-                    <td className="px-3 py-3 text-right">
+                    <td className="px-3 py-2.5 text-right">
                       <Button
                         type="button"
                         size="sm"

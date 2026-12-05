@@ -13,6 +13,14 @@ import {
 } from "@/lib/auth/require-branch-context";
 import { resolveCashierSelfScope } from "@/lib/auth/session-roles";
 import { randomUUID } from "node:crypto";
+import { idempotencyKeySchema } from "@/src/interfaces/Paiement";
+import {
+  findIdempotentReplay,
+  hashRequest,
+  lockResource,
+  withIdempotencyInTx,
+  type IdempotencyClaim,
+} from "@/lib/security/idempotency";
 import { Prisma, CurrencyCode } from "@/prisma/generated/prisma/client";
 import {
   buildLocalizedSchoolReportContext,
@@ -36,6 +44,7 @@ import {
   computeScopedDiscountAmount,
   EMPTY_DISCOUNT,
   getBestDiscountInfo,
+  getBestDiscountInfoByParentIds,
   parentAccessibleInBranchWhere,
   studentAccessibleInBranchWhere,
   type DiscountInfo,
@@ -593,6 +602,7 @@ export const createPaiementAction = action
       receivedCurrency: rawReceivedCurrency,
       receivedAmount: rawReceivedAmount,
       exchangeRateUsed: rawExchangeRateUsed,
+      idempotencyKey,
     } = input;
 
     if (!classEnrollIds.length) throw new Error("❌ Aucun élève sélectionné");
@@ -702,7 +712,32 @@ export const createPaiementAction = action
     const uniqueClassEnrollIds = Array.from(new Set(classEnrollIds));
     const uniqueFraisIds = Array.from(new Set(fraisIds));
 
-    const result = await prisma.$transaction(async (tx) => {
+    /* Idempotence : un réessai (double clic, coupure réseau) avec la même clé
+       renvoie le premier résultat au lieu d'encaisser une seconde fois. */
+    const idempotency: IdempotencyClaim | null = idempotencyKey
+      ? {
+          key: idempotencyKey,
+          branchId,
+          actorId: userId,
+          operationType: "paiement.create",
+          requestHash: hashRequest({
+            parentId,
+            classEnrollIds: [...uniqueClassEnrollIds].sort(),
+            fraisIds: [...uniqueFraisIds].sort(),
+            amount: Number(amount),
+            modePaiement,
+            status,
+            receivedCurrency: rawReceivedCurrency ?? null,
+            receivedAmount: rawReceivedAmount ?? null,
+          }),
+        }
+      : null;
+
+    const runPayment = () => prisma.$transaction(async (tx) => {
+      /* Un parent à la fois : deux caisses ne peuvent pas lire le même solde
+         restant simultanément et encaisser deux fois le même frais. */
+      await lockResource(tx, `paiement:${branchId}:${parentId}`);
+      return withIdempotencyInTx(tx, idempotency, async () => {
       /* Référence UUID : sûre entre requêtes concurrentes et données historiques. */
       const reference = buildUniqueReference("TRNS");
       const transaction = await tx.transaction.create({
@@ -1185,7 +1220,26 @@ export const createPaiementAction = action
         receipt,
         createdPaymentIds,
       };
-    }).catch((error: unknown) => {
+      });
+    });
+
+    type PaymentResult = Awaited<ReturnType<typeof runPayment>>;
+    let result: PaymentResult;
+    try {
+      result = await runPayment();
+    } catch (error) {
+      const replay = await findIdempotentReplay<PaymentResult>(idempotency);
+      if (replay) {
+        // Déjà encaissé par un envoi précédent : pas de nouvelle notification.
+        return (
+          replay.response ?? {
+            success: false,
+            isSolded: false,
+            totalPaid: 0,
+            message: "Ce paiement a déjà été enregistré.",
+          }
+        ) as PaymentResult;
+      }
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
@@ -1195,7 +1249,7 @@ export const createPaiementAction = action
         );
       }
       throw error;
-    });
+    }
 
     if (result.success) {
       revalidatePaiementPages(organizationId, branchId);
@@ -1226,14 +1280,26 @@ export const createCashierExpenseAction = action
       amount: z.coerce.number().min(0.01),
       description: z.string().optional(),
       category: z.string().optional(),
+      idempotencyKey: idempotencyKeySchema,
     }),
   )
   .handler(async ({ input }) => {
-    const { amount, description, category } = input;
+    const { amount, description, category, idempotencyKey } = input;
     const { branchId, organizationId, userId } =
       await requireFinanceCollectBranchContext();
 
-    const result = await prisma.$transaction(async (tx) => {
+    const idempotency: IdempotencyClaim | null = idempotencyKey
+      ? {
+          key: idempotencyKey,
+          branchId,
+          actorId: userId,
+          operationType: "caisse.depense.create",
+          requestHash: hashRequest({ amount: Number(amount), description, category }),
+        }
+      : null;
+
+    const runExpense = () => prisma.$transaction(async (tx) =>
+      withIdempotencyInTx(tx, idempotency, async () => {
       const reference = buildUniqueReference("EXP");
 
       await tx.transaction.create({
@@ -1264,7 +1330,18 @@ export const createCashierExpenseAction = action
           updatedAt: expense.updatedAt.toISOString(),
         },
       };
-    });
+    }));
+
+    type ExpenseResult = Awaited<ReturnType<typeof runExpense>>;
+    let result: ExpenseResult;
+    try {
+      result = await runExpense();
+    } catch (error) {
+      const replay = await findIdempotentReplay<ExpenseResult>(idempotency);
+      if (replay?.response) return replay.response;
+      if (replay) throw new Error("Cette dépense a déjà été enregistrée.");
+      throw error;
+    }
 
     revalidatePaiementPages(organizationId, branchId);
     return result;
@@ -2292,15 +2369,9 @@ export const getUnpaidReportAction = action
       ),
     );
 
-    const discountByParentId = new Map<string, DiscountInfo>();
-    await Promise.all(
-      parentIds.map(async (parentId) => {
-        discountByParentId.set(
-          parentId,
-          await getBestDiscountInfo(prisma, parentId, branchId),
-        );
-      }),
-    );
+    // Une requête groupée pour tous les parents (évite N+1 / saturation du pool).
+    const discountByParentId: Map<string, DiscountInfo> =
+      await getBestDiscountInfoByParentIds(prisma, parentIds, branchId);
 
     const rows: UnpaidReportRow[] = enrollments.map((enrollment) => {
       const studentUser = getLinkedUser(enrollment.student);

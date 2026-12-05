@@ -11,7 +11,7 @@ import {
   getInvitationPreviewAction,
   type InvitationPreview,
 } from "@/app/accept-invitation/invitation-preview.action";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 import { buildChangePasswordUrl } from "@/lib/auth/safe-callback-url";
 import { INVITATION_MESSAGES } from "@/lib/invitations/messages";
 import { authClient } from "@/lib/auth-client";

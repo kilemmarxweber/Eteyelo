@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Sidebar from "@/components/sidebar";
 import { LayoutHeader } from "@/components/custom/layout";
 import { ThemeToggle } from "@/src/theme/ThemeToggle";
@@ -8,6 +9,7 @@ import { UserNav } from "@/components/user-nav";
 import { Search } from "@/components/search";
 import { NotificationBell } from "@/components/notification-bell";
 import { MessagingDrawer } from "@/components/messaging/messaging-drawer";
+import { DesktopNotificationWatcher } from "@/components/desktop-notification-watcher";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { OwnerBranchesLink } from "@/components/owner-branches-link";
 import { AttendanceKioskLink } from "@/components/attendance-kiosk-link";
@@ -21,7 +23,12 @@ import { RefreshProvider, useRefresh } from "@/src/hooks/RefreshContext";
 import type { UserLocale } from "@/lib/user-locale";
 import { cn } from "@/lib/utils";
 
+/** Salle live d'un cours en ligne : plein écran, sans menu ni en-tête. */
+const IMMERSIVE_ROUTE = /\/cours-en-ligne\/[^/]+\/?$/;
+
 function BranchShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const immersive = IMMERSIVE_ROUTE.test(pathname ?? "");
   const { data: session, isPending } = authClient.useSession();
   const { refreshKey } = useRefresh();
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -38,6 +45,16 @@ function BranchShell({ children }: { children: React.ReactNode }) {
 
     return () => window.clearTimeout(timeout);
   }, [session, isPending]);
+
+  if (immersive) {
+    return (
+      <div className="relative h-dvh overflow-hidden bg-black">
+        <RouteChangeLoader />
+        <BranchSessionResume />
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="relative h-dvh overflow-hidden bg-background">
@@ -79,6 +96,7 @@ function BranchShell({ children }: { children: React.ReactNode }) {
 
       <MobileNav />
       <MessagingDrawer />
+      <DesktopNotificationWatcher />
     </div>
   );
 }

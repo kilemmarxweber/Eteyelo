@@ -180,9 +180,9 @@ export default function Students() {
           label={t("students.gender")}
           value={
             <span>
-              <span className="text-blue-700">{stats.masculin}M</span>
+              <span className="text-primary">{stats.masculin}M</span>
               <span className="mx-1.5 text-muted-foreground">/</span>
-              <span className="text-sky-800">{stats.feminin}F</span>
+              <span className="text-info-ink">{stats.feminin}F</span>
             </span>
           }
           icon={IconGenderBigender}
@@ -195,11 +195,11 @@ export default function Students() {
               <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                 <div className="flex h-full">
                   <div
-                    className="bg-blue-700 transition-all"
+                    className="bg-primary transition-all"
                     style={{ width: `${masculinPercent}%` }}
                   />
                   <div
-                    className="bg-sky-800 transition-all"
+                    className="bg-info transition-all"
                     style={{ width: `${femininPercent}%` }}
                   />
                 </div>

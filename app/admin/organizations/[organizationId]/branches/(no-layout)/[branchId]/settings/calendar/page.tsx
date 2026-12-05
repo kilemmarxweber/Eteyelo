@@ -420,23 +420,23 @@ export default function CalendarSettingsPage() {
           </TabsContent>
 
           <TabsContent value="types" className="mt-0 space-y-3">
-            <div className="overflow-hidden rounded-xl border">
+            <div className="overflow-hidden border rounded-xl border-border bg-card shadow-card">
               <table className="w-full text-sm">
-                <thead className="bg-muted/50 text-left">
+                <thead className="text-left bg-muted/50">
                   <tr>
-                    <th className="px-3 py-2">Type d&apos;evenement</th>
-                    <th className="px-3 py-2">Evenements</th>
-                    <th className="px-3 py-2 text-right">Action</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Type d&apos;evenement</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Evenements</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {eventTypes.map((item) => (
-                    <tr key={item.id} className="border-t">
-                      <td className="px-3 py-3 font-medium">{item.name}</td>
-                      <td className="px-3 py-3 text-muted-foreground">
+                    <tr key={item.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                      <td className="px-3 py-2.5 font-medium">{item.name}</td>
+                      <td className="px-3 py-2.5 text-muted-foreground">
                         {item._count.events}
                       </td>
-                      <td className="px-3 py-3 text-right">
+                      <td className="px-3 py-2.5 text-right">
                         {canManage ? (
                           <Button
                             type="button"

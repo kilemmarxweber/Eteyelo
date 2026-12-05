@@ -11,7 +11,7 @@ import Link from "next/link";
 import QRCode from "qrcode";
 
 import { HomeNavbar } from "@/components/home-navbar";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 import { publicPageMetadata } from "@/lib/seo/page-metadata";
 import { absoluteUrl } from "@/lib/seo/site";
 import { publicUploadPath } from "@/lib/upload-paths";

@@ -30,9 +30,9 @@
 //         <span>
 //           {row.original.TypeFiche ? (
 //             // 👉 Si typeFiche existe → texte simple
-//             <span className="text-blue-500 flex items-center gap-1">
+//             <span className="text-primary flex items-center gap-1">
 //               {row.original.name}{" "}
-//               <FileText size={16} className="text-red-500" />
+//               <FileText size={16} className="text-destructive" />
 //             </span>
 //           ) : (
 //             // 👉 Sinon → lien
@@ -41,7 +41,7 @@
 //               href={`/admin/results/${encodeURIComponent(
 //                 row.original.name,
 //               )}?studentId=${row.original.id}&period=${row.original.periodName}`}
-//               className="text-blue-600 hover:underline font-medium"
+//               className="text-primary hover:underline font-medium"
 //             >
 //               {row.original.name}
 //             </Link>
@@ -55,7 +55,7 @@
 //       header: "Statut",
 //       cell: ({ row }) =>
 //         row.original.status ? (
-//           <span className="px-2 py-1 text-xs bg-blue-100 rounded-full">
+//           <span className="px-2 py-1 text-xs bg-primary/14 rounded-full">
 //             {row.original.status}
 //           </span>
 //         ) : null,
@@ -69,8 +69,8 @@
 //           <span
 //             className={
 //               note >= row.original.total / 2
-//                 ? "text-green-600 font-medium"
-//                 : "text-red-500 font-medium"
+//                 ? "text-success-ink font-medium"
+//                 : "text-destructive font-medium"
 //             }
 //           >
 //             {note}
@@ -86,7 +86,7 @@
 //         <span>
 //           {row.original.TypeFiche ? (
 //             // 👉 Si typeFiche existe → texte simple
-//             <span className="text-blue-500 flex items-center gap-1">
+//             <span className="text-primary flex items-center gap-1">
 //               {row.original.Comment}
 //             </span>
 //           ) : (
@@ -94,13 +94,13 @@
 //               {/* Submit */}
 //               <Eye
 //                 size={16}
-//                 className="text-blue-500 hover:text-blue-500 cursor-pointer"
+//                 className="text-primary hover:text-primary cursor-pointer"
 //               />
 
 //               {/* Feedback */}
 //               <MessageSquare
 //                 size={16}
-//                 className="text-green-500 hover:text-green-500 cursor-pointer"
+//                 className="text-success hover:text-success cursor-pointer"
 //               />
 //             </div>
 //           )}
@@ -147,7 +147,7 @@
 //         <thead></thead>
 
 //         <tbody></tbody>
-//         <tfoot className="text-sm">
+//         <tfoot className="border-t border-border bg-muted/50 text-sm">
 //           {["Travaux Pratiques", "Exercices", "evaluations"].map((label, i) => {
 //             const group = groupedByType[label];
 
@@ -158,14 +158,14 @@
 //               totalMax > 0 ? ((totalNote / totalMax) * 100).toFixed(2) : "0.00";
 
 //             return (
-//               <tr key={i} className="border-b last:border-none">
-//                 <td className="py-2 font-medium text-gray-700">{label}</td>
+//               <tr key={i} className="border-border border-b last:border-none transition-colors hover:bg-muted/40">
+//                 <td className="px-3 py-2.5 font-medium text-foreground">{label}</td>
 //                 <td />
 //                 <td />
-//                 <td className="text-right font-medium text-gray-800">
+//                 <td className="px-3 py-2.5 text-right font-medium text-foreground">
 //                   {totalMax > 0 ? `${percentage}%` : "NA"}
 //                 </td>
-//                 <td className="text-right text-gray-500">
+//                 <td className="px-3 py-2.5 text-right text-muted-foreground">
 //                   {totalMax > 0
 //                     ? `${totalNote.toFixed(2)} / ${totalMax.toFixed(2)}`
 //                     : "0,00 / 0,00"}
@@ -175,25 +175,25 @@
 //           })}
 
 //           {/* TOTAL */}
-//           <tr className="border-t-2 font-semibold text-base">
-//             <td className="py-3">Total</td>
+//           <tr className="border-t border-border bg-muted/30 font-semibold text-base">
+//             <td className="px-3 py-2.5">Total</td>
 //             <td />
 //             <td />
 //             <td
 //               className={`text-right ${
-//                 Number(totalPercentage) < 50 ? "text-red-500" : "text-gray-800"
+//                 Number(totalPercentage) < 50 ? "text-destructive" : "text-foreground"
 //               }`}
 //             >
 //               {totalPercentage}%
 //             </td>
-//             <td className="text-right">
+//             <td className="px-3 py-2.5 text-right">
 //               {data[0]?.TypeFiche ? (
 //                 <>
 //                   <span
 //                     className={
 //                       (totalScore / totalMax) * maxscore < maxscore / 2
-//                         ? "text-red-500 font-semibold"
-//                         : "text-green-600 font-semibold"
+//                         ? "text-destructive font-semibold"
+//                         : "text-success-ink font-semibold"
 //                     }
 //                   >
 //                     {((totalScore / totalMax) * maxscore).toFixed(2)}
@@ -205,8 +205,8 @@
 //                   <span
 //                     className={
 //                       totalScore < totalMax / 2
-//                         ? "text-red-500 font-semibold"
-//                         : "text-green-600 font-semibold"
+//                         ? "text-destructive font-semibold"
+//                         : "text-success-ink font-semibold"
 //                     }
 //                   >
 //                     {totalScore.toFixed(1)}

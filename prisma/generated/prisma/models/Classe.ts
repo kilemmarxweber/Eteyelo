@@ -316,6 +316,7 @@ export type ClasseWhereInput = {
   CalendarEvent?: Prisma.CalendarEventListRelationFilter
   fiche?: Prisma.FicheListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
+  onlineLiveClasses?: Prisma.OnlineLiveClassListRelationFilter
   rotationSlots?: Prisma.RotationSlotListRelationFilter
 }
 
@@ -348,6 +349,7 @@ export type ClasseOrderByWithRelationInput = {
   CalendarEvent?: Prisma.CalendarEventOrderByRelationAggregateInput
   fiche?: Prisma.ficheOrderByRelationAggregateInput
   onlineAssignments?: Prisma.OnlineAssignmentOrderByRelationAggregateInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassOrderByRelationAggregateInput
   rotationSlots?: Prisma.RotationSlotOrderByRelationAggregateInput
 }
 
@@ -386,6 +388,7 @@ export type ClasseWhereUniqueInput = Prisma.AtLeast<{
   CalendarEvent?: Prisma.CalendarEventListRelationFilter
   fiche?: Prisma.FicheListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
+  onlineLiveClasses?: Prisma.OnlineLiveClassListRelationFilter
   rotationSlots?: Prisma.RotationSlotListRelationFilter
 }, "id" | "branchId_codeClasse" | "branchId_nameClasse" | "branchId_sourceClasseId">
 
@@ -459,6 +462,7 @@ export type ClasseCreateInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -486,6 +490,7 @@ export type ClasseUncheckedCreateInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -513,6 +518,7 @@ export type ClasseUpdateInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -540,6 +546,7 @@ export type ClasseUncheckedUpdateInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -1029,6 +1036,20 @@ export type ClasseUpdateOneRequiredWithoutOnlineAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClasseUpdateToOneWithWhereWithoutOnlineAssignmentsInput, Prisma.ClasseUpdateWithoutOnlineAssignmentsInput>, Prisma.ClasseUncheckedUpdateWithoutOnlineAssignmentsInput>
 }
 
+export type ClasseCreateNestedOneWithoutOnlineLiveClassesInput = {
+  create?: Prisma.XOR<Prisma.ClasseCreateWithoutOnlineLiveClassesInput, Prisma.ClasseUncheckedCreateWithoutOnlineLiveClassesInput>
+  connectOrCreate?: Prisma.ClasseCreateOrConnectWithoutOnlineLiveClassesInput
+  connect?: Prisma.ClasseWhereUniqueInput
+}
+
+export type ClasseUpdateOneRequiredWithoutOnlineLiveClassesNestedInput = {
+  create?: Prisma.XOR<Prisma.ClasseCreateWithoutOnlineLiveClassesInput, Prisma.ClasseUncheckedCreateWithoutOnlineLiveClassesInput>
+  connectOrCreate?: Prisma.ClasseCreateOrConnectWithoutOnlineLiveClassesInput
+  upsert?: Prisma.ClasseUpsertWithoutOnlineLiveClassesInput
+  connect?: Prisma.ClasseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClasseUpdateToOneWithWhereWithoutOnlineLiveClassesInput, Prisma.ClasseUpdateWithoutOnlineLiveClassesInput>, Prisma.ClasseUncheckedUpdateWithoutOnlineLiveClassesInput>
+}
+
 export type ClasseCreateWithoutFraisInput = {
   id?: string
   codeClasse: string
@@ -1052,6 +1073,7 @@ export type ClasseCreateWithoutFraisInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1078,6 +1100,7 @@ export type ClasseUncheckedCreateWithoutFraisInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1120,6 +1143,7 @@ export type ClasseUpdateWithoutFraisInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -1146,6 +1170,7 @@ export type ClasseUncheckedUpdateWithoutFraisInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -1172,6 +1197,7 @@ export type ClasseCreateWithoutAtelierLabGroupsInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1198,6 +1224,7 @@ export type ClasseUncheckedCreateWithoutAtelierLabGroupsInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1229,6 +1256,7 @@ export type ClasseCreateWithoutSourceClasseInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1255,6 +1283,7 @@ export type ClasseUncheckedCreateWithoutSourceClasseInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1302,6 +1331,7 @@ export type ClasseUpdateWithoutAtelierLabGroupsInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -1328,6 +1358,7 @@ export type ClasseUncheckedUpdateWithoutAtelierLabGroupsInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -1392,6 +1423,7 @@ export type ClasseCreateWithoutCreneauInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1418,6 +1450,7 @@ export type ClasseUncheckedCreateWithoutCreneauInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1470,6 +1503,7 @@ export type ClasseCreateWithoutOptionInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1496,6 +1530,7 @@ export type ClasseUncheckedCreateWithoutOptionInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1548,6 +1583,7 @@ export type ClasseCreateWithoutClassEnrollmentInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1574,6 +1610,7 @@ export type ClasseUncheckedCreateWithoutClassEnrollmentInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1616,6 +1653,7 @@ export type ClasseUpdateWithoutClassEnrollmentInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -1642,6 +1680,7 @@ export type ClasseUncheckedUpdateWithoutClassEnrollmentInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -1668,6 +1707,7 @@ export type ClasseCreateWithoutTeachingInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1694,6 +1734,7 @@ export type ClasseUncheckedCreateWithoutTeachingInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1736,6 +1777,7 @@ export type ClasseUpdateWithoutTeachingInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -1762,6 +1804,7 @@ export type ClasseUncheckedUpdateWithoutTeachingInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -1788,6 +1831,7 @@ export type ClasseCreateWithoutCalendarEventInput = {
   creneau?: Prisma.CreneauCreateNestedOneWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1814,6 +1858,7 @@ export type ClasseUncheckedCreateWithoutCalendarEventInput = {
   Frais?: Prisma.FraisUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1856,6 +1901,7 @@ export type ClasseUpdateWithoutCalendarEventInput = {
   creneau?: Prisma.CreneauUpdateOneWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -1882,6 +1928,7 @@ export type ClasseUncheckedUpdateWithoutCalendarEventInput = {
   Frais?: Prisma.FraisUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -1908,6 +1955,7 @@ export type ClasseCreateWithoutFicheInput = {
   creneau?: Prisma.CreneauCreateNestedOneWithoutClasseInput
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -1934,6 +1982,7 @@ export type ClasseUncheckedCreateWithoutFicheInput = {
   Frais?: Prisma.FraisUncheckedCreateNestedManyWithoutClasseInput
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -1976,6 +2025,7 @@ export type ClasseUpdateWithoutFicheInput = {
   creneau?: Prisma.CreneauUpdateOneWithoutClasseNestedInput
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -2002,6 +2052,7 @@ export type ClasseUncheckedUpdateWithoutFicheInput = {
   Frais?: Prisma.FraisUncheckedUpdateManyWithoutClasseNestedInput
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -2028,6 +2079,7 @@ export type ClasseCreateWithoutBranchInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -2054,6 +2106,7 @@ export type ClasseUncheckedCreateWithoutBranchInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -2106,6 +2159,7 @@ export type ClasseCreateWithoutPracticalDomainInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -2132,6 +2186,7 @@ export type ClasseUncheckedCreateWithoutPracticalDomainInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -2185,6 +2240,7 @@ export type ClasseCreateWithoutRotationSlotsInput = {
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
 }
 
 export type ClasseUncheckedCreateWithoutRotationSlotsInput = {
@@ -2211,6 +2267,7 @@ export type ClasseUncheckedCreateWithoutRotationSlotsInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
 }
 
 export type ClasseCreateOrConnectWithoutRotationSlotsInput = {
@@ -2253,6 +2310,7 @@ export type ClasseUpdateWithoutRotationSlotsInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
 }
 
 export type ClasseUncheckedUpdateWithoutRotationSlotsInput = {
@@ -2279,6 +2337,7 @@ export type ClasseUncheckedUpdateWithoutRotationSlotsInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
 }
 
 export type ClasseCreateWithoutOnlineAssignmentsInput = {
@@ -2304,6 +2363,7 @@ export type ClasseCreateWithoutOnlineAssignmentsInput = {
   creneau?: Prisma.CreneauCreateNestedOneWithoutClasseInput
   CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
 }
 
@@ -2330,6 +2390,7 @@ export type ClasseUncheckedCreateWithoutOnlineAssignmentsInput = {
   Frais?: Prisma.FraisUncheckedCreateNestedManyWithoutClasseInput
   CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutClasseInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
 }
 
@@ -2372,6 +2433,7 @@ export type ClasseUpdateWithoutOnlineAssignmentsInput = {
   creneau?: Prisma.CreneauUpdateOneWithoutClasseNestedInput
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -2398,6 +2460,131 @@ export type ClasseUncheckedUpdateWithoutOnlineAssignmentsInput = {
   Frais?: Prisma.FraisUncheckedUpdateManyWithoutClasseNestedInput
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
+  rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
+}
+
+export type ClasseCreateWithoutOnlineLiveClassesInput = {
+  id?: string
+  codeClasse: string
+  nameClasse: string
+  level?: string | null
+  parallel?: string | null
+  capacity?: number | null
+  statusClasse?: boolean | null
+  horaireType?: $Enums.HoraireType
+  cycle?: $Enums.Cycle | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sourceClasse?: Prisma.ClasseCreateNestedOneWithoutAtelierLabGroupsInput
+  atelierLabGroups?: Prisma.ClasseCreateNestedManyWithoutSourceClasseInput
+  practicalDomain?: Prisma.PracticalDomainCreateNestedOneWithoutClassesInput
+  branch: Prisma.BranchCreateNestedOneWithoutClassesInput
+  classEnrollment?: Prisma.ClassEnrollmentCreateNestedManyWithoutClasseInput
+  teaching?: Prisma.TeachingCreateNestedManyWithoutClasseInput
+  Frais?: Prisma.FraisCreateNestedManyWithoutClasseInput
+  option?: Prisma.OptionCreateNestedOneWithoutClasseInput
+  creneau?: Prisma.CreneauCreateNestedOneWithoutClasseInput
+  CalendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutClasseInput
+  fiche?: Prisma.ficheCreateNestedManyWithoutClassSectionInput
+  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutClasseInput
+  rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutClasseInput
+}
+
+export type ClasseUncheckedCreateWithoutOnlineLiveClassesInput = {
+  id?: string
+  codeClasse: string
+  nameClasse: string
+  level?: string | null
+  parallel?: string | null
+  capacity?: number | null
+  optionId?: string | null
+  statusClasse?: boolean | null
+  creneauId?: string | null
+  horaireType?: $Enums.HoraireType
+  cycle?: $Enums.Cycle | null
+  sourceClasseId?: string | null
+  practicalDomainId?: string | null
+  branchId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  atelierLabGroups?: Prisma.ClasseUncheckedCreateNestedManyWithoutSourceClasseInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedCreateNestedManyWithoutClasseInput
+  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutClasseInput
+  Frais?: Prisma.FraisUncheckedCreateNestedManyWithoutClasseInput
+  CalendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClasseInput
+  fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutClassSectionInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutClasseInput
+  rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutClasseInput
+}
+
+export type ClasseCreateOrConnectWithoutOnlineLiveClassesInput = {
+  where: Prisma.ClasseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClasseCreateWithoutOnlineLiveClassesInput, Prisma.ClasseUncheckedCreateWithoutOnlineLiveClassesInput>
+}
+
+export type ClasseUpsertWithoutOnlineLiveClassesInput = {
+  update: Prisma.XOR<Prisma.ClasseUpdateWithoutOnlineLiveClassesInput, Prisma.ClasseUncheckedUpdateWithoutOnlineLiveClassesInput>
+  create: Prisma.XOR<Prisma.ClasseCreateWithoutOnlineLiveClassesInput, Prisma.ClasseUncheckedCreateWithoutOnlineLiveClassesInput>
+  where?: Prisma.ClasseWhereInput
+}
+
+export type ClasseUpdateToOneWithWhereWithoutOnlineLiveClassesInput = {
+  where?: Prisma.ClasseWhereInput
+  data: Prisma.XOR<Prisma.ClasseUpdateWithoutOnlineLiveClassesInput, Prisma.ClasseUncheckedUpdateWithoutOnlineLiveClassesInput>
+}
+
+export type ClasseUpdateWithoutOnlineLiveClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codeClasse?: Prisma.StringFieldUpdateOperationsInput | string
+  nameClasse?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parallel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statusClasse?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  horaireType?: Prisma.EnumHoraireTypeFieldUpdateOperationsInput | $Enums.HoraireType
+  cycle?: Prisma.NullableEnumCycleFieldUpdateOperationsInput | $Enums.Cycle | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sourceClasse?: Prisma.ClasseUpdateOneWithoutAtelierLabGroupsNestedInput
+  atelierLabGroups?: Prisma.ClasseUpdateManyWithoutSourceClasseNestedInput
+  practicalDomain?: Prisma.PracticalDomainUpdateOneWithoutClassesNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutClassesNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUpdateManyWithoutClasseNestedInput
+  teaching?: Prisma.TeachingUpdateManyWithoutClasseNestedInput
+  Frais?: Prisma.FraisUpdateManyWithoutClasseNestedInput
+  option?: Prisma.OptionUpdateOneWithoutClasseNestedInput
+  creneau?: Prisma.CreneauUpdateOneWithoutClasseNestedInput
+  CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
+  fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
+}
+
+export type ClasseUncheckedUpdateWithoutOnlineLiveClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codeClasse?: Prisma.StringFieldUpdateOperationsInput | string
+  nameClasse?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parallel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusClasse?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  creneauId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  horaireType?: Prisma.EnumHoraireTypeFieldUpdateOperationsInput | $Enums.HoraireType
+  cycle?: Prisma.NullableEnumCycleFieldUpdateOperationsInput | $Enums.Cycle | null
+  sourceClasseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  practicalDomainId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atelierLabGroups?: Prisma.ClasseUncheckedUpdateManyWithoutSourceClasseNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedUpdateManyWithoutClasseNestedInput
+  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutClasseNestedInput
+  Frais?: Prisma.FraisUncheckedUpdateManyWithoutClasseNestedInput
+  CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
+  fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -2442,6 +2629,7 @@ export type ClasseUpdateWithoutSourceClasseInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -2468,6 +2656,7 @@ export type ClasseUncheckedUpdateWithoutSourceClasseInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -2530,6 +2719,7 @@ export type ClasseUpdateWithoutCreneauInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -2556,6 +2746,7 @@ export type ClasseUncheckedUpdateWithoutCreneauInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -2618,6 +2809,7 @@ export type ClasseUpdateWithoutOptionInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -2644,6 +2836,7 @@ export type ClasseUncheckedUpdateWithoutOptionInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -2706,6 +2899,7 @@ export type ClasseUpdateWithoutBranchInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -2732,6 +2926,7 @@ export type ClasseUncheckedUpdateWithoutBranchInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -2794,6 +2989,7 @@ export type ClasseUpdateWithoutPracticalDomainInput = {
   CalendarEvent?: Prisma.CalendarEventUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutClasseNestedInput
 }
 
@@ -2820,6 +3016,7 @@ export type ClasseUncheckedUpdateWithoutPracticalDomainInput = {
   CalendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutClasseNestedInput
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutClassSectionNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutClasseNestedInput
+  onlineLiveClasses?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutClasseNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutClasseNestedInput
 }
 
@@ -2854,6 +3051,7 @@ export type ClasseCountOutputType = {
   CalendarEvent: number
   fiche: number
   onlineAssignments: number
+  onlineLiveClasses: number
   rotationSlots: number
 }
 
@@ -2865,6 +3063,7 @@ export type ClasseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   CalendarEvent?: boolean | ClasseCountOutputTypeCountCalendarEventArgs
   fiche?: boolean | ClasseCountOutputTypeCountFicheArgs
   onlineAssignments?: boolean | ClasseCountOutputTypeCountOnlineAssignmentsArgs
+  onlineLiveClasses?: boolean | ClasseCountOutputTypeCountOnlineLiveClassesArgs
   rotationSlots?: boolean | ClasseCountOutputTypeCountRotationSlotsArgs
 }
 
@@ -2930,6 +3129,13 @@ export type ClasseCountOutputTypeCountOnlineAssignmentsArgs<ExtArgs extends runt
 /**
  * ClasseCountOutputType without action
  */
+export type ClasseCountOutputTypeCountOnlineLiveClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveClassWhereInput
+}
+
+/**
+ * ClasseCountOutputType without action
+ */
 export type ClasseCountOutputTypeCountRotationSlotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.RotationSlotWhereInput
 }
@@ -2964,6 +3170,7 @@ export type ClasseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   CalendarEvent?: boolean | Prisma.Classe$CalendarEventArgs<ExtArgs>
   fiche?: boolean | Prisma.Classe$ficheArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Classe$onlineAssignmentsArgs<ExtArgs>
+  onlineLiveClasses?: boolean | Prisma.Classe$onlineLiveClassesArgs<ExtArgs>
   rotationSlots?: boolean | Prisma.Classe$rotationSlotsArgs<ExtArgs>
   _count?: boolean | Prisma.ClasseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["classe"]>
@@ -3049,6 +3256,7 @@ export type ClasseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   CalendarEvent?: boolean | Prisma.Classe$CalendarEventArgs<ExtArgs>
   fiche?: boolean | Prisma.Classe$ficheArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Classe$onlineAssignmentsArgs<ExtArgs>
+  onlineLiveClasses?: boolean | Prisma.Classe$onlineLiveClassesArgs<ExtArgs>
   rotationSlots?: boolean | Prisma.Classe$rotationSlotsArgs<ExtArgs>
   _count?: boolean | Prisma.ClasseCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -3082,6 +3290,7 @@ export type $ClassePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     CalendarEvent: Prisma.$CalendarEventPayload<ExtArgs>[]
     fiche: Prisma.$fichePayload<ExtArgs>[]
     onlineAssignments: Prisma.$OnlineAssignmentPayload<ExtArgs>[]
+    onlineLiveClasses: Prisma.$OnlineLiveClassPayload<ExtArgs>[]
     rotationSlots: Prisma.$RotationSlotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -3519,6 +3728,7 @@ export interface Prisma__ClasseClient<T, Null = never, ExtArgs extends runtime.T
   CalendarEvent<T extends Prisma.Classe$CalendarEventArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classe$CalendarEventArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fiche<T extends Prisma.Classe$ficheArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classe$ficheArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$fichePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   onlineAssignments<T extends Prisma.Classe$onlineAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classe$onlineAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  onlineLiveClasses<T extends Prisma.Classe$onlineLiveClassesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classe$onlineLiveClassesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   rotationSlots<T extends Prisma.Classe$rotationSlotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classe$rotationSlotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RotationSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4207,6 +4417,30 @@ export type Classe$onlineAssignmentsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.OnlineAssignmentScalarFieldEnum | Prisma.OnlineAssignmentScalarFieldEnum[]
+}
+
+/**
+ * Classe.onlineLiveClasses
+ */
+export type Classe$onlineLiveClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLiveClass
+   */
+  select?: Prisma.OnlineLiveClassSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLiveClass
+   */
+  omit?: Prisma.OnlineLiveClassOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveClassInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveClassWhereInput
+  orderBy?: Prisma.OnlineLiveClassOrderByWithRelationInput | Prisma.OnlineLiveClassOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveClassWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveClassScalarFieldEnum | Prisma.OnlineLiveClassScalarFieldEnum[]
 }
 
 /**

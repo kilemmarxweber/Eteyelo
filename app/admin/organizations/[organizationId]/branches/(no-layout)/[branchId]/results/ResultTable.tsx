@@ -42,9 +42,9 @@ export default function ResultTable({
       cell: ({ row }) => (
         <span>
           {row.original.TypeFiche ? (
-            <span className="text-blue-500 flex items-center gap-1">
+            <span className="text-primary flex items-center gap-1">
               {row.original.name}
-              <FileText size={16} className="text-red-500" />
+              <FileText size={16} className="text-destructive" />
             </span>
           ) : resultsBaseHref ? (
             <Link
@@ -53,7 +53,7 @@ export default function ResultTable({
               )}?studentId=${encodeURIComponent(
                 row.original.studentId ?? row.original.id,
               )}&period=${encodeURIComponent(row.original.periodName)}`}
-              className="font-medium text-blue-600 hover:underline"
+              className="font-medium text-primary hover:underline"
             >
               {row.original.name}
             </Link>
@@ -69,7 +69,7 @@ export default function ResultTable({
       header: "Statut",
       cell: ({ row }) =>
         row.original.status ? (
-          <span className="rounded-full bg-blue-100 px-2 py-1 text-xs">
+          <span className="rounded-full bg-primary/14 px-2 py-1 text-xs">
             {row.original.status}
           </span>
         ) : null,
@@ -83,8 +83,8 @@ export default function ResultTable({
           <span
             className={
               note >= row.original.total / 2
-                ? "font-medium text-green-600"
-                : "font-medium text-red-500"
+                ? "font-medium text-success-ink"
+                : "font-medium text-destructive"
             }
           >
             {note}
@@ -98,7 +98,7 @@ export default function ResultTable({
       header: "",
       cell: ({ row }) =>
         row.original.TypeFiche ? (
-          <span className="flex items-center gap-1 text-blue-500">
+          <span className="flex items-center gap-1 text-primary">
             {row.original.Comment}
           </span>
         ) : resultsBaseHref ? (
@@ -110,11 +110,11 @@ export default function ResultTable({
                 row.original.studentId ?? row.original.id,
               )}&period=${encodeURIComponent(row.original.periodName)}`}
               title="Voir les interventions"
-              className="text-blue-500 hover:text-blue-600"
+              className="text-primary hover:text-primary"
             >
               <Eye size={16} />
             </Link>
-            <MessageSquare size={16} className="cursor-pointer text-green-500" />
+            <MessageSquare size={16} className="cursor-pointer text-success" />
           </div>
         ) : null,
     },
@@ -157,7 +157,7 @@ export default function ResultTable({
         {table.getHeaderGroups().map((headerGroup) => (
           <tr key={headerGroup.id} className="border-b">
             {headerGroup.headers.map((header) => (
-              <th key={header.id} className="py-2">
+              <th key={header.id} className="h-10 px-3 align-middle font-medium text-foreground">
                 {flexRender(
                   header.column.columnDef.header,
                   header.getContext(),
@@ -170,9 +170,9 @@ export default function ResultTable({
 
       <tbody>
         {table.getRowModel().rows.map((row) => (
-          <tr key={row.id} className="border-b">
+          <tr key={row.id} className="border-border border-b transition-colors hover:bg-muted/40">
             {row.getVisibleCells().map((cell) => (
-              <td key={cell.id} className="py-2">
+              <td key={cell.id} className="px-3 py-2.5">
                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
               </td>
             ))}
@@ -180,7 +180,7 @@ export default function ResultTable({
         ))}
       </tbody>
 
-      <tfoot className="text-sm">
+      <tfoot className="border-t border-border bg-muted/50 text-sm">
         {[
           "Place d'élève",
           "Sexe",
@@ -214,32 +214,32 @@ export default function ResultTable({
           if (label === "Sexe") {
             return (
               <Fragment key="sex-block">
-                <tr key="sex-m" className="border-b">
-                  <td className="py-2 font-medium text-gray-700">Sexe (M)</td>
+                <tr key="sex-m" className="border-border border-b transition-colors hover:bg-muted/40">
+                  <td className="px-3 py-2.5 font-medium text-foreground">Sexe (M)</td>
                   <td />
                   <td />
-                  <td className="text-right font-medium text-gray-800">
+                  <td className="px-3 py-2.5 text-right font-medium text-foreground">
                     {sexeStats.M.percent}%
-                    <div className="text-[10px] text-blue-500">
+                    <div className="text-[10px] text-primary">
                       Réussite: {sexeStats.M.successRate}%
                     </div>
                   </td>
-                  <td className="text-right text-gray-500">
+                  <td className="px-3 py-2.5 text-right text-muted-foreground">
                     {sexeStats.M.count} élèves
                   </td>
                 </tr>
 
-                <tr key="sex-f" className="border-b">
-                  <td className="py-2 font-medium text-gray-700">Sexe (F)</td>
+                <tr key="sex-f" className="border-border border-b transition-colors hover:bg-muted/40">
+                  <td className="px-3 py-2.5 font-medium text-foreground">Sexe (F)</td>
                   <td />
                   <td />
-                  <td className="text-right font-medium text-gray-800">
+                  <td className="px-3 py-2.5 text-right font-medium text-foreground">
                     {sexeStats.F.percent}%
                     <div className="text-[10px] text-pink-500">
                       Réussite: {sexeStats.F.successRate}%
                     </div>
                   </td>
-                  <td className="text-right text-gray-500">
+                  <td className="px-3 py-2.5 text-right text-muted-foreground">
                     {sexeStats.F.count} élèves
                   </td>
                 </tr>
@@ -248,14 +248,14 @@ export default function ResultTable({
           }
 
           return (
-            <tr key={i} className="border-b last:border-none">
-              <td className="py-2 font-medium text-gray-700">{label}</td>
+            <tr key={i} className="border-border border-b last:border-none transition-colors hover:bg-muted/40">
+              <td className="px-3 py-2.5 font-medium text-foreground">{label}</td>
               <td />
               <td />
-              <td className="text-right font-medium text-gray-800">
+              <td className="px-3 py-2.5 text-right font-medium text-foreground">
                 {displayValue}
               </td>
-              <td className="text-right text-gray-500">
+              <td className="px-3 py-2.5 text-right text-muted-foreground">
                 {groupMax > 0
                   ? `${totalNote.toFixed(2)} / ${groupMax.toFixed(2)}`
                   : "0,00 / 0,00"}
@@ -264,17 +264,17 @@ export default function ResultTable({
           );
         })}
 
-        <tr className="border-t-2 text-base font-semibold">
-          <td className="py-3">Total</td>
+        <tr className="border-t border-border bg-muted/30 text-base font-semibold">
+          <td className="px-3 py-2.5">Total</td>
           <td />
           <td />
-          <td className="text-right">{finalPercentage}%</td>
-          <td className="text-right">
+          <td className="px-3 py-2.5 text-right">{finalPercentage}%</td>
+          <td className="px-3 py-2.5 text-right">
             <span
               className={
                 totalScore < totalMax / 2
-                  ? "font-semibold text-red-500"
-                  : "font-semibold text-green-600"
+                  ? "font-semibold text-destructive"
+                  : "font-semibold text-success-ink"
               }
             >
               {totalScore.toFixed(1)}

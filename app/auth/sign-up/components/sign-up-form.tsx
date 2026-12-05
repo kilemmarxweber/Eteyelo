@@ -25,7 +25,7 @@ import { useAppRouter as useRouter } from "@/hooks/use-app-router";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "h-11 rounded-xl border-primary bg-input pl-10 text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/30";
+  "h-10 pl-10";
 
 type SignUpFormProps = {
   callbackUrl?: string;
@@ -105,7 +105,7 @@ export function SignUpForm({ callbackUrl }: SignUpFormProps) {
       </Link>
 
       <div className="mb-4 space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
           Créer un compte
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -125,7 +125,7 @@ export function SignUpForm({ callbackUrl }: SignUpFormProps) {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-muted-foreground">
+                <FormLabel>
                   Nom affiché
                 </FormLabel>
                 <FormControl>
@@ -151,7 +151,7 @@ export function SignUpForm({ callbackUrl }: SignUpFormProps) {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-muted-foreground">Email</FormLabel>
+                <FormLabel>Email</FormLabel>
                 <FormControl>
                   <div className="relative">
                     <Mail className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -177,7 +177,7 @@ export function SignUpForm({ callbackUrl }: SignUpFormProps) {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-muted-foreground">
+                <FormLabel>
                   Mot de passe
                 </FormLabel>
                 <FormControl>
@@ -215,7 +215,7 @@ export function SignUpForm({ callbackUrl }: SignUpFormProps) {
           />
 
           {form.formState.errors.root?.message ? (
-            <p className="text-xs text-rose-400" role="alert">
+            <p className="text-xs text-destructive" role="alert">
               {String(form.formState.errors.root.message)}
             </p>
           ) : null}
@@ -223,7 +223,7 @@ export function SignUpForm({ callbackUrl }: SignUpFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
           >
             {isSubmitting ? "Création…" : "Créer mon compte"}
           </button>

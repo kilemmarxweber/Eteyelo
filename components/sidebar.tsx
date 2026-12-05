@@ -277,7 +277,7 @@ export default function Sidebar({
       {navOpened ? (
         <div
           id="sidebar-menu"
-          className="fixed inset-x-0 top-20 bottom-[76px] z-40 overflow-y-auto border-b bg-background md:hidden"
+          className="fixed inset-x-0 top-20 bottom-[76px] z-40 overflow-y-auto border-b bg-sidebar text-sidebar-foreground md:hidden"
         >
           <Nav
             className="min-h-0 flex-1 border-b"
@@ -291,13 +291,13 @@ export default function Sidebar({
 
       <aside
         className={cn(
-          "fixed bottom-0 left-0 top-0 z-40 hidden border-r-2 border-r-muted bg-background md:block md:h-svh",
+          "fixed bottom-0 left-0 top-0 z-40 hidden border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:block md:h-svh",
           isCollapsed ? "md:w-14" : "md:w-52",
           className,
         )}
       >
         <Layout className="h-full">
-          <LayoutHeader className="sticky top-0 z-10 min-h-14 flex-col items-center gap-1 px-4 py-3 shadow">
+          <LayoutHeader className="sticky top-0 z-10 min-h-14 flex-col items-center gap-1 border-b border-sidebar-border bg-sidebar px-4 py-3">
             <div
               className={cn(
                 "flex w-full flex-col items-center",
@@ -315,12 +315,12 @@ export default function Sidebar({
                 height={120}
                 priority
                 className={cn(
-                  "object-contain transition-all duration-300",
-                  isCollapsed ? "w-full" : "ml-2 w-11 shrink-0",
+                  "rounded-lg bg-card object-contain p-1 shadow-sm transition-all duration-300",
+                  isCollapsed ? "w-full" : "w-12 shrink-0",
                 )}
               />
               {branchName && !isCollapsed && (
-                <span className="line-clamp-3 w-full px-1 text-center text-xs font-medium leading-tight text-muted-foreground">
+                <span className="line-clamp-3 w-full px-1 text-center text-xs font-semibold leading-tight text-white/90">
                   {branchName}
                 </span>
               )}

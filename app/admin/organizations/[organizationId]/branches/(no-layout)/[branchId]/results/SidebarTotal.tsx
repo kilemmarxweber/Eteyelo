@@ -217,7 +217,7 @@ export default function SidebarWithFilters({
           Total : {totalPercentage}%
         </div>
 
-        <button className="w-full border p-2 rounded-md text-left hover:bg-gray-100 transition">
+        <button className="w-full border p-2 rounded-md text-left hover:bg-muted transition">
           ☑️ Afficher les notes hypothétiques sauvegardées
         </button>
 
@@ -268,7 +268,7 @@ export default function SidebarWithFilters({
                   <div className="font-semibold text-foreground">
                     {stats.sexeStats.M.count} élèves
                   </div>
-                  <div className="text-[10px] font-medium text-blue-500 dark:text-blue-400">
+                  <div className="text-[10px] font-medium text-primary">
                     Part: {stats.sexeStats.M.percent}% | Réussite:{" "}
                     {stats.sexeStats.M.successRate}%
                   </div>

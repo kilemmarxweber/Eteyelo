@@ -1,6 +1,6 @@
 "use server";
 
-import { runAttendanceKiosk } from "@/lib/auth/attendance-kiosk-context";
+import { resolveKioskAccess, runAuthorizedKiosk } from "@/lib/auth/kiosk-access";
 import type { AttendanceGeoCoords } from "@/lib/attendance-geo";
 import {
   checkInByScanAction,
@@ -31,26 +31,31 @@ import type { AttendancePersonType } from "@/app/admin/organizations/[organizati
 import type { AttendanceExitReason } from "@/prisma/generated/prisma/client";
 import type { SchoolReportContext } from "@/lib/reports/types";
 
+/** Ce poste peut-il utiliser le kiosque en ligne ? (appareil activé ou responsable connecté) */
+export async function kioskAccessAction(branchId: string) {
+  return { access: await resolveKioskAccess(branchId) };
+}
+
 export async function kioskGetQuickCheckInBootstrapAction(branchId: string) {
-  return runAttendanceKiosk(branchId, () => getQuickCheckInBootstrapAction());
+  return runAuthorizedKiosk(branchId, () => getQuickCheckInBootstrapAction());
 }
 
 export async function kioskGetLiveCheckInStatesAction(branchId: string) {
-  return runAttendanceKiosk(branchId, () => getLiveCheckInStatesAction());
+  return runAuthorizedKiosk(branchId, () => getLiveCheckInStatesAction());
 }
 
 export async function kioskSearchPeopleForCheckInAction(
   branchId: string,
   query: string,
 ) {
-  return runAttendanceKiosk(branchId, () => searchPeopleForCheckInAction(query));
+  return runAuthorizedKiosk(branchId, () => searchPeopleForCheckInAction(query));
 }
 
 export async function kioskSearchPeopleForFaceEnrollAction(
   branchId: string,
   query: string,
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     searchPeopleForFaceEnrollAction(query),
   );
 }
@@ -59,13 +64,13 @@ export async function kioskListStudentsForClassCheckInAction(
   branchId: string,
   classeId: string,
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     listStudentsForClassCheckInAction(classeId),
   );
 }
 
 export async function kioskListPersonnelForCheckInAction(branchId: string) {
-  return runAttendanceKiosk(branchId, () => listPersonnelForCheckInAction());
+  return runAuthorizedKiosk(branchId, () => listPersonnelForCheckInAction());
 }
 
 export async function kioskCheckInByScanAction(
@@ -73,7 +78,7 @@ export async function kioskCheckInByScanAction(
   code: string,
   coords: AttendanceGeoCoords,
 ) {
-  return runAttendanceKiosk(branchId, () => checkInByScanAction(code, coords));
+  return runAuthorizedKiosk(branchId, () => checkInByScanAction(code, coords));
 }
 
 export async function kioskCheckInPersonByIdAction(
@@ -82,7 +87,7 @@ export async function kioskCheckInPersonByIdAction(
   personId: string,
   coords: AttendanceGeoCoords,
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     checkInPersonByIdAction(personType, personId, coords),
   );
 }
@@ -92,7 +97,7 @@ export async function kioskFindOpenCheckoutForPersonAction(
   personType: AttendancePersonType,
   personId: string,
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     findOpenCheckoutForPersonAction(personType, personId),
   );
 }
@@ -101,7 +106,7 @@ export async function kioskMatchFaceDescriptorAction(
   branchId: string,
   descriptor: number[],
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     matchFaceDescriptorAction(descriptor),
   );
 }
@@ -114,14 +119,14 @@ export async function kioskEnrollFaceDescriptorAction(
     descriptor: number[];
   },
 ) {
-  return runAttendanceKiosk(branchId, () => enrollFaceDescriptorAction(input));
+  return runAuthorizedKiosk(branchId, () => enrollFaceDescriptorAction(input));
 }
 
 export async function kioskRecordNormalCheckoutAction(
   branchId: string,
   input: { personType: AttendancePersonType; attendanceId: string },
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     Promise.resolve(recordNormalCheckoutAction(input)),
   );
 }
@@ -136,7 +141,7 @@ export async function kioskRecordStudentEarlyExitAction(
   branchId: string,
   input: EarlyExitInput,
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     Promise.resolve(recordStudentEarlyExitAction(input)),
   );
 }
@@ -145,7 +150,7 @@ export async function kioskRecordTeacherEarlyExitAction(
   branchId: string,
   input: EarlyExitInput,
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     Promise.resolve(recordTeacherEarlyExitAction(input)),
   );
 }
@@ -154,7 +159,7 @@ export async function kioskRecordPersonnelEarlyExitAction(
   branchId: string,
   input: EarlyExitInput,
 ) {
-  return runAttendanceKiosk(branchId, () =>
+  return runAuthorizedKiosk(branchId, () =>
     Promise.resolve(recordPersonnelEarlyExitAction(input)),
   );
 }
@@ -168,7 +173,7 @@ function unwrapZsaResult<T>(result: unknown, fallback: string): T {
 }
 
 export async function kioskGetAttendanceReportContextAction(branchId: string) {
-  return runAttendanceKiosk(branchId, async () =>
+  return runAuthorizedKiosk(branchId, async () =>
     unwrapZsaResult<SchoolReportContext>(
       await getAttendanceReportContextAction(),
       "Contexte PDF introuvable.",
@@ -185,7 +190,7 @@ export async function kioskGetTeacherSessionReportAction(
     classeId?: string | null;
   },
 ) {
-  return runAttendanceKiosk(branchId, async () =>
+  return runAuthorizedKiosk(branchId, async () =>
     unwrapZsaResult<TeacherSessionReport>(
       await getTeacherSessionReportAction(input),
       "Rapport enseignants introuvable.",
@@ -197,7 +202,7 @@ export async function kioskGetStudentRosterReportAction(
   branchId: string,
   input: { startDate: Date; endDate: Date; classeId?: string | null },
 ) {
-  return runAttendanceKiosk(branchId, async () =>
+  return runAuthorizedKiosk(branchId, async () =>
     unwrapZsaResult<PersonRosterReport>(
       await getStudentRosterReportAction(input),
       "Rapport élèves introuvable.",
@@ -209,7 +214,7 @@ export async function kioskGetPersonnelRosterReportAction(
   branchId: string,
   input: { startDate: Date; endDate: Date },
 ) {
-  return runAttendanceKiosk(branchId, async () =>
+  return runAuthorizedKiosk(branchId, async () =>
     unwrapZsaResult<PersonRosterReport>(
       await getPersonnelRosterReportAction(input),
       "Rapport personnel introuvable.",

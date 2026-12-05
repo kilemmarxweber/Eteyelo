@@ -806,9 +806,9 @@ export default function TeachingWorkspacePage() {
             </div>
             <div className="min-h-0 flex-1 overflow-auto">
               <table className="w-full min-w-[980px] text-sm">
-                <thead className="sticky top-0 bg-background text-left shadow-sm">
+                <thead className="sticky top-0 text-left bg-muted">
                   <tr>
-                    <th className="p-2">
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">
                       <label className="inline-flex cursor-pointer items-center gap-2">
                         <Checkbox
                           checked={
@@ -827,14 +827,14 @@ export default function TeachingWorkspacePage() {
                         </span>
                       </label>
                     </th>
-                    <th className="p-2">{t("courseColumn")}</th>
-                    <th className="p-2 w-[11rem]">{t("teacherColumn")}</th>
-                    <th className="p-2 w-[4.5rem]">{t("sessionDurationColumn")}</th>
-                    <th className="p-2 w-[4.5rem]">{t("interventionsColumn")}</th>
-                    <th className="p-2 w-[4.5rem]">{t("consecutiveColumn")}</th>
-                    <th className="p-2 w-[4.5rem]">{t("daysColumn")}</th>
-                    <th className="p-2 w-[6.5rem]">{t("stateColumn")}</th>
-                    <th className="p-2 w-[1%]">{tc("actions")}</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">{t("courseColumn")}</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-[11rem]">{t("teacherColumn")}</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-[4.5rem]">{t("sessionDurationColumn")}</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-[4.5rem]">{t("interventionsColumn")}</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-[4.5rem]">{t("consecutiveColumn")}</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-[4.5rem]">{t("daysColumn")}</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-[6.5rem]">{t("stateColumn")}</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-[1%]">{tc("actions")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -842,8 +842,8 @@ export default function TeachingWorkspacePage() {
                     const assignment = assignmentMap.get(course.id);
                     const isSaving = savingCourseId === course.id;
                     return (
-                      <tr key={course.id} className="border-t">
-                        <td className="p-2">
+                      <tr key={course.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                        <td className="px-3 py-2.5">
                           <Checkbox
                             checked={selectedCourses.includes(course.id)}
                             onCheckedChange={(checked) =>
@@ -855,7 +855,7 @@ export default function TeachingWorkspacePage() {
                             }
                           />
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           <p className="font-medium">{course.nameCours}</p>
                           <p className="text-xs text-muted-foreground">
                             {course.codeCours}
@@ -869,7 +869,7 @@ export default function TeachingWorkspacePage() {
                               : ""}
                           </p>
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           <TeacherPicker
                             teachers={teachersForClass}
                             value={assignment?.teacherId ?? ""}
@@ -896,7 +896,7 @@ export default function TeachingWorkspacePage() {
                             className="h-9 w-full max-w-[11rem]"
                           />
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           <span
                             className="text-xs tabular-nums text-muted-foreground"
                             title={t("sessionDurationTitle", {
@@ -908,7 +908,7 @@ export default function TeachingWorkspacePage() {
                             })}
                           </span>
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           {assignment ? (
                             <Input
                               type="number"
@@ -950,7 +950,7 @@ export default function TeachingWorkspacePage() {
                             <span className="text-xs text-muted-foreground">—</span>
                           )}
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           {assignment ? (
                             <Select
                               value={String(assignment.consecutiveSlots ?? 1)}
@@ -980,7 +980,7 @@ export default function TeachingWorkspacePage() {
                             <span className="text-xs text-muted-foreground">—</span>
                           )}
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           {assignment ? (
                             <MultiSelect
                               options={CRENEAU_WEEKDAY_OPTIONS.map((day) => ({
@@ -1011,7 +1011,7 @@ export default function TeachingWorkspacePage() {
                             <span className="text-xs text-muted-foreground">—</span>
                           )}
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           <Badge
                             variant={assignment ? "success" : "warning"}
                             icon={
@@ -1025,7 +1025,7 @@ export default function TeachingWorkspacePage() {
                             {assignment ? t("assignedBadge") : t("unassignedBadge")}
                           </Badge>
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           {assignment ? (
                             <Button
                               type="button"

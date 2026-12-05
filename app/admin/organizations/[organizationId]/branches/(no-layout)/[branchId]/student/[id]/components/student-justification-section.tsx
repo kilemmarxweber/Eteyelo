@@ -131,8 +131,8 @@ export function StudentJustificationSection({ studentId }: { studentId: string }
                   </div>
                 </div>
                 {row.status === "ACCEPTED" ? (
-                  <div className="mt-2 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-2">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                  <div className="mt-2 rounded-md border border-success/20 bg-success/10 px-2.5 py-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-success-ink">
                       {t("superiorResponse")}
                     </p>
                     {row.reviewerName ? (

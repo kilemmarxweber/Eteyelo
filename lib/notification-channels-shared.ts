@@ -13,6 +13,7 @@ export const NOTIFICATION_EVENT_KEYS = [
   "payroll",
   "emailVerification",
   "ownerDailyFinance",
+  "liveCourse",
 ] as const;
 
 export type NotificationEvent = (typeof NOTIFICATION_EVENT_KEYS)[number];
@@ -111,6 +112,11 @@ export const NOTIFICATION_EVENT_META: Array<{
     key: "ownerDailyFinance",
     label: "Situation quotidienne (propriétaire)",
     hint: "Caisse et nouveaux inscrits, toutes les branches, vers 17h55 — destinataires : owner/propriétaire, admin/gestionnaire et admin/propriétaire (jamais le dimanche ni un jour férié calendrier).",
+  },
+  {
+    key: "liveCourse",
+    label: "Cours en ligne (live)",
+    hint: "Alerte élèves et parents des classes concernées quand un live est programmé ou démarre.",
   },
 ];
 

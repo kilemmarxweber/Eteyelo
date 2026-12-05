@@ -1,12 +1,15 @@
-import { UploadResponse } from "@/lib/upload-file";
 import { saveUploadedFile } from "@/lib/upload-file.server";
 import { NextResponse } from "next/server";
+import { guardUpload, publicUploadError } from "@/lib/security/upload-guard";
 
 export const runtime = "nodejs";
 
 export async function POST(
   request: Request,
-): Promise<NextResponse<UploadResponse>> {
+): Promise<Response> {
+  const denied = await guardUpload(request, { allowAnonymous: true });
+  if (denied) return denied;
+
   try {
     const formData = await request.formData();
     const file = formData.get("file");
@@ -41,10 +44,7 @@ export async function POST(
     return NextResponse.json(
       {
         ok: false,
-        message:
-          error instanceof Error
-            ? error.message
-            : "Erreur lors de l'upload du fichier.",
+        message: publicUploadError(error, "Erreur lors de l'upload du fichier."),
       },
       {
         status: 500,

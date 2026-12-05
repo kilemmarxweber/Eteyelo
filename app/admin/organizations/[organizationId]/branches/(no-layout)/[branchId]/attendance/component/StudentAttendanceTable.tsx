@@ -68,10 +68,10 @@ export default function StudentAttendanceTable({ session }: { session?: any }) {
 
   function StatusBadge({ status }: { status: AttendanceStatus }) {
     const map: Record<AttendanceStatus, string> = {
-      PRESENT: "bg-green-100 text-green-700",
-      ABSENT: "bg-red-100 text-red-700",
-      LATE: "bg-yellow-100 text-yellow-700",
-      EXCUSED: "bg-blue-100 text-blue-700",
+      PRESENT: "bg-success/14 text-success-ink",
+      ABSENT: "bg-destructive/14 text-destructive",
+      LATE: "bg-warning/14 text-warning-ink",
+      EXCUSED: "bg-primary/14 text-primary",
     };
 
     const label: Record<AttendanceStatus, string> = {
@@ -186,7 +186,7 @@ export default function StudentAttendanceTable({ session }: { session?: any }) {
                     onClick={() => mark(studentId, "PRESENT")}
                     icon={<Check className="w-4 h-4" />}
                     label=""
-                    color="text-green-600"
+                    color="text-success-ink"
                   />
 
                   <StatusButton
@@ -194,7 +194,7 @@ export default function StudentAttendanceTable({ session }: { session?: any }) {
                     onClick={() => mark(studentId, "ABSENT")}
                     icon={<X className="w-4 h-4" />}
                     label=""
-                    color="text-red-600"
+                    color="text-destructive"
                   />
 
                   <StatusButton
@@ -202,7 +202,7 @@ export default function StudentAttendanceTable({ session }: { session?: any }) {
                     onClick={() => mark(studentId, "LATE")}
                     icon={<Clock className="w-4 h-4" />}
                     label=""
-                    color="text-yellow-600"
+                    color="text-warning-ink"
                   />
 
                   <StatusButton
@@ -210,7 +210,7 @@ export default function StudentAttendanceTable({ session }: { session?: any }) {
                     onClick={() => mark(studentId, "EXCUSED")}
                     icon={<FileText className="w-4 h-4" />}
                     label=""
-                    color="text-blue-600"
+                    color="text-primary"
                   />
                 </div>
               </div>

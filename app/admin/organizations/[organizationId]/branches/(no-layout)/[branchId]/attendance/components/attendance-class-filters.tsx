@@ -145,7 +145,7 @@ export function AttendanceClassFilters({
                     title={labels.printPdf}
                     disabled={printingClassId === classe.id}
                     onClick={() => onPrintClass(classe.id)}
-                    className="flex w-10 shrink-0 items-center justify-center border-l text-red-600 hover:bg-red-500/10 disabled:opacity-50"
+                    className="flex w-10 shrink-0 items-center justify-center border-l text-destructive hover:bg-destructive/10 disabled:opacity-50"
                   >
                     <IconFileTypePdf className="size-5" />
                   </button>

@@ -79,7 +79,7 @@ export default function Nav({
     <div
       data-collapsed={isCollapsed}
       className={cn(
-        "group overflow-x-hidden bg-background py-2 transition-all md:border-none",
+        "group overflow-x-hidden bg-sidebar px-2 py-2 text-sidebar-foreground transition-all md:border-none",
         className,
       )}
     >
@@ -159,16 +159,16 @@ function NavLink({
             variant: isActive ? "secondary" : "ghost",
             size: "sm",
           }),
-          "h-12 w-full justify-start px-3",
-          isActive && "bg-accent text-accent-foreground hover:bg-accent/90",
-          !isActive && "hover:bg-accent/50",
+          "h-10 w-full justify-start rounded-md px-3 text-sm font-medium text-sidebar-foreground/85 shadow-none hover:bg-card/10 hover:text-white",
+          isActive &&
+            "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
           isCollapsed && "justify-center px-2",
         )}
       >
         <Icon size={18} />
         {!isCollapsed && <span className="ml-2 truncate">{title}</span>}
         {!isCollapsed && label && (
-          <div className="ml-auto rounded-lg bg-primary px-1 text-[0.625rem] text-primary-foreground">
+          <div className="ml-auto rounded-full bg-sidebar-primary px-1.5 text-[0.625rem] text-sidebar-primary-foreground">
             {label}
           </div>
         )}
@@ -210,7 +210,9 @@ function NavLinkDropdown({
                 variant: isChildActive ? "secondary" : "ghost",
                 size: "sm",
               }),
-              "h-12 w-full justify-center px-2",
+              "h-10 w-full justify-start rounded-md px-3 text-sm font-medium text-sidebar-foreground/85 shadow-none hover:bg-card/10 hover:text-white",
+              "justify-center px-2",
+              isChildActive && "bg-card/12 text-white",
             )}
             aria-label={title}
           >
@@ -255,7 +257,9 @@ function NavLinkDropdown({
             variant: isOpen || isChildActive ? "secondary" : "ghost",
             size: "sm",
           }),
-          "group h-12 w-full justify-start px-3",
+          "h-10 w-full justify-start rounded-md px-3 text-sm font-medium text-sidebar-foreground/85 shadow-none hover:bg-card/10 hover:text-white",
+          "group",
+          (isOpen || isChildActive) && "bg-card/10 text-white",
         )}
       >
         <Icon size={18} />
@@ -277,7 +281,7 @@ function NavLinkDropdown({
             const isActive = checkActiveNav(sublink.href);
 
             return (
-              <li key={sublink.title} className="my-1 ml-8">
+              <li key={sublink.title} className="my-0.5 ml-5 border-l border-sidebar-border pl-2">
                 <NavLink
                   title={sublink.title}
                   icon={SubIcon}

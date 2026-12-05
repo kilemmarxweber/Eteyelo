@@ -109,20 +109,20 @@ type Props = {
 function statusBadge(status: string) {
   if (status === "PUBLISHED") {
     return (
-      <span className="inline-flex h-5 items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-1.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+      <span className="inline-flex h-5 items-center rounded-md border border-success/30 bg-success/10 px-1.5 text-[10px] font-medium text-success-ink">
         Publié
       </span>
     );
   }
   if (status === "CLOSED") {
     return (
-      <span className="inline-flex h-5 items-center rounded-md border border-slate-500/30 bg-slate-500/10 px-1.5 text-[10px] font-medium text-slate-700 dark:text-slate-300">
+      <span className="inline-flex h-5 items-center rounded-md border border-input/30 bg-muted-foreground/10 px-1.5 text-[10px] font-medium text-foreground">
         Fermé
       </span>
     );
   }
   return (
-    <span className="inline-flex h-5 items-center rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 text-[10px] font-medium text-amber-800 dark:text-amber-300">
+    <span className="inline-flex h-5 items-center rounded-md border border-warning/30 bg-warning/10 px-1.5 text-[10px] font-medium text-warning-ink">
       Brouillon
     </span>
   );
@@ -148,16 +148,16 @@ function learnerStatusLabel(status: string | null | undefined) {
 function learnerTone(status: string | null | undefined) {
   const label = learnerStatusLabel(status);
   if (label === "Noté") {
-    return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+    return "border-success/30 bg-success/10 text-success-ink";
   }
   if (label === "Rendu") {
-    return "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300";
+    return "border-info/30 bg-info/10 text-info-ink";
   }
   if (label === "En cours") {
-    return "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300";
+    return "border-warning/30 bg-warning/10 text-warning-ink";
   }
   if (label === "À venir") {
-    return "border-slate-500/30 bg-slate-500/10 text-slate-700 dark:text-slate-300";
+    return "border-input/30 bg-muted-foreground/10 text-foreground";
   }
   return "border-border bg-muted/40 text-muted-foreground";
 }
@@ -467,7 +467,7 @@ export function DevoirsClient({
             </div>
           </div>
           <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-background/70 px-2.5 py-2 backdrop-blur-sm">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-success/15 text-success-ink">
               <BookOpen className="size-3.5" />
             </div>
             <div>
@@ -485,7 +485,7 @@ export function DevoirsClient({
           {mode === "manage" ? (
             <>
               <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-background/70 px-2.5 py-2 backdrop-blur-sm">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                <div className="flex size-8 items-center justify-center rounded-lg bg-warning/15 text-warning-ink">
                   <FileText className="size-3.5" />
                 </div>
                 <div>
@@ -498,7 +498,7 @@ export function DevoirsClient({
                 </div>
               </div>
               <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-background/70 px-2.5 py-2 backdrop-blur-sm">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-slate-500/15 text-slate-700 dark:text-slate-300">
+                <div className="flex size-8 items-center justify-center rounded-lg bg-muted-foreground/15 text-foreground">
                   <Users className="size-3.5" />
                 </div>
                 <div>
@@ -514,7 +514,7 @@ export function DevoirsClient({
           ) : (
             <>
               <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-background/70 px-2.5 py-2 backdrop-blur-sm sm:col-span-2">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300">
+                <div className="flex size-8 items-center justify-center rounded-lg bg-info/15 text-info-ink">
                   <CalendarDays className="size-3.5" />
                 </div>
                 <div>
@@ -750,12 +750,12 @@ export function DevoirsClient({
                             </span>
                           ) : null}
                           {mode !== "manage" && a.isUpcoming ? (
-                            <span className="inline-flex h-5 items-center rounded-md border border-slate-500/30 bg-slate-500/10 px-1.5 text-[10px] font-medium text-slate-700 dark:text-slate-300">
+                            <span className="inline-flex h-5 items-center rounded-md border border-input/30 bg-muted-foreground/10 px-1.5 text-[10px] font-medium text-foreground">
                               Ouvre {formatShortDate(a.startAt)}
                             </span>
                           ) : null}
                           {mode !== "manage" && a.isOpen ? (
-                            <span className="inline-flex h-5 items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-1.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                            <span className="inline-flex h-5 items-center rounded-md border border-success/30 bg-success/10 px-1.5 text-[10px] font-medium text-success-ink">
                               Ouvert
                             </span>
                           ) : null}

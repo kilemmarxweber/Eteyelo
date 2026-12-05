@@ -1,5 +1,5 @@
 import { HomeNavbar } from "@/components/home-navbar";
-import { NotFoundView } from "@/components/not-found-view";
+import { NotFoundView } from "@/components/site-ui/not-found-view";
 
 export default function NotFoundPage() {
   return (

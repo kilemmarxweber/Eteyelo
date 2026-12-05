@@ -76,14 +76,14 @@ export default async function BranchTeamUsersPage({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-sm">
-                <thead className="bg-muted/40 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                <thead className="text-left bg-muted/50">
                   <tr>
-                    <th className="px-4 py-3 font-medium sm:px-5">Nom</th>
-                    <th className="px-4 py-3 font-medium">E-mail</th>
-                    <th className="px-4 py-3 font-medium">
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Nom</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">E-mail</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">
                       Rôle organisation
                     </th>
-                    <th className="px-4 py-3 font-medium sm:pr-5">
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">
                       Rôle établissement
                     </th>
                   </tr>
@@ -91,18 +91,18 @@ export default async function BranchTeamUsersPage({
                 <tbody className="divide-y">
                   {members.map((member) => (
                     <tr key={member.id}>
-                      <td className="px-4 py-3 font-medium sm:px-5">
+                      <td className="px-3 py-2.5 font-medium">
                         {member.name}
                       </td>
-                      <td className="px-4 py-3 text-muted-foreground">
+                      <td className="px-3 py-2.5 text-muted-foreground">
                         {member.email ?? "—"}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2.5">
                         <Badge variant="outline">
                           {orgRoleLabel(member.organizationRole)}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 sm:pr-5">
+                      <td className="px-3 py-2.5">
                         {BRANCH_ROLE_LABELS[member.branchRole] ??
                           member.branchRole}
                       </td>

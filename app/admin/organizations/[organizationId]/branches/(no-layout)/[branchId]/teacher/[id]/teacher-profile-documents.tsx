@@ -213,7 +213,7 @@ export function TeacherProfileDocuments({
           className="flex flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex min-w-0 items-start gap-2">
-            <FilePlus2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+            <FilePlus2 className="mt-0.5 size-4 shrink-0 text-success-ink" />
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">{document.title}</p>
               <p className="text-[11px] text-muted-foreground">
@@ -285,10 +285,10 @@ export function TeacherProfileDocuments({
           {body}
         </section>
       ) : (
-        <Card className="overflow-hidden rounded-xl border-emerald-200/80 bg-gradient-to-b from-emerald-500/[0.07] via-card to-card p-0 shadow-sm dark:border-emerald-900/40">
-          <div className="border-b border-emerald-500/10 bg-emerald-500/[0.06] px-4 py-3">
+        <Card className="overflow-hidden rounded-xl border-success/18 bg-gradient-to-b from-success/7 via-card to-card p-0 shadow-sm">
+          <div className="border-b border-success/10 bg-success/6 px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+              <div className="flex size-9 items-center justify-center rounded-lg bg-success/15 text-success-ink">
                 <FileText className="size-4" />
               </div>
               <div>

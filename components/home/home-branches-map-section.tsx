@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useMemo } from "react";
 import { MapPin } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/site-ui/badge";
 import type { HomeMapLocation } from "@/lib/home/home-data";
 
 const HomeBranchesMap = dynamic(

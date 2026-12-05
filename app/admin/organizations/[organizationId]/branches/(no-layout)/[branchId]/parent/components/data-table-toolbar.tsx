@@ -140,7 +140,7 @@ export function DataTableToolbar<TData>({
   };
 
   return (
-    <div className="flex flex-col gap-3 border-b pb-4 xl:flex-row xl:items-center xl:justify-between">
+    <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
       <div className="relative max-w-3xl">
         <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -149,7 +149,7 @@ export function DataTableToolbar<TData>({
           onChange={(event) =>
             table.getColumn("nom")?.setFilterValue(event.target.value)
           }
-          className="h-10 pl-9"
+          className="h-9 pl-9"
         />
       </div>
 

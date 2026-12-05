@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { EteyeloUiScope } from "@/components/layout/eteyelo-ui-scope";
 
 /** Auth — noindex (sign-in / sign-up ne doivent pas polluer la SERP). */
 export const metadata: Metadata = {
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <EteyeloUiScope>{children}</EteyeloUiScope>;
 }

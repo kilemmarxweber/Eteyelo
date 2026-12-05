@@ -313,7 +313,7 @@ export function SessionLock({ forceLocked = false }: SessionLockProps = {}) {
           <div className="grid grid-cols-1 gap-2 pt-1 min-[400px]:grid-cols-2">
             <Button
               type="button"
-              className="h-11 rounded-md bg-red-600 text-white hover:bg-red-700"
+              className="h-11 rounded-md bg-destructive text-white hover:bg-destructive/90"
               disabled={isPendingUnlock}
               onClick={() => void handleSignOut()}
             >

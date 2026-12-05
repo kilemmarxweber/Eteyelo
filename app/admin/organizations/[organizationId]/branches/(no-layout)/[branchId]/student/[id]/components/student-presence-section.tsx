@@ -135,7 +135,7 @@ export function StudentPresenceSection({ studentId }: StudentPresenceSectionProp
         <StatCard
           label="Presents"
           value={report.stats.present}
-          icon={<CheckCircle2 className="size-4 text-emerald-600" />}
+          icon={<CheckCircle2 className="size-4 text-success-ink" />}
         />
         <StatCard
           label="Absents"
@@ -145,12 +145,12 @@ export function StudentPresenceSection({ studentId }: StudentPresenceSectionProp
         <StatCard
           label="Retards"
           value={report.stats.late}
-          icon={<Clock3 className="size-4 text-amber-600" />}
+          icon={<Clock3 className="size-4 text-warning-ink" />}
         />
         <StatCard
           label="Excuses"
           value={report.stats.excused}
-          icon={<ShieldCheck className="size-4 text-sky-600" />}
+          icon={<ShieldCheck className="size-4 text-info-ink" />}
         />
       </div>
 
@@ -287,13 +287,13 @@ export function StudentPresenceSection({ studentId }: StudentPresenceSectionProp
 
         <div className="overflow-x-auto">
           <table className="min-w-full text-sm">
-            <thead className="bg-muted/30 text-left text-xs uppercase tracking-wide text-muted-foreground">
+            <thead className="text-left bg-muted/50">
               <tr>
-                <th className="px-5 py-3 font-medium">Jour</th>
-                <th className="px-5 py-3 font-medium">Cours</th>
-                <th className="px-5 py-3 font-medium">Statut</th>
-                <th className="px-5 py-3 font-medium">Heure debut</th>
-                <th className="px-5 py-3 font-medium">Heure fin</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Jour</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Cours</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Statut</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Heure debut</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Heure fin</th>
               </tr>
             </thead>
             <tbody>
@@ -301,32 +301,32 @@ export function StudentPresenceSection({ studentId }: StudentPresenceSectionProp
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-5 py-10 text-center text-muted-foreground"
+                    className="px-3 py-8 text-center text-muted-foreground"
                   >
                     Aucune presence enregistree pour cette periode.
                   </td>
                 </tr>
               ) : (
                 report.rows.map((row) => (
-                  <tr key={row.id} className="border-t">
-                    <td className="px-5 py-4 align-top">
+                  <tr key={row.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                    <td className="px-3 py-2.5 align-top">
                       <p className="font-semibold">
                         {new Date(row.date).toLocaleDateString("fr-FR")}
                       </p>
                       <p className="text-xs text-muted-foreground">{row.dayLabel}</p>
                     </td>
-                    <td className="px-5 py-4 align-top font-medium">
+                    <td className="px-3 py-2.5 align-top font-medium">
                       {row.courseName}
                     </td>
-                    <td className="px-5 py-4 align-top">
+                    <td className="px-3 py-2.5 align-top">
                       <Badge variant={statusVariant(row.status)}>
                         {row.statusLabel}
                       </Badge>
                     </td>
-                    <td className="px-5 py-4 align-top font-mono">
+                    <td className="px-3 py-2.5 align-top font-mono">
                       {row.arrival ?? "--:--:--"}
                     </td>
-                    <td className="px-5 py-4 align-top font-mono">
+                    <td className="px-3 py-2.5 align-top font-mono">
                       {row.departure ?? "--:--:--"}
                     </td>
                   </tr>

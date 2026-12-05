@@ -212,9 +212,9 @@ export function TemporaryPrivilegeBanner({ organizationId }: { organizationId?: 
   const primaryGrant = grants[0];
 
   return (
-    <div className="w-full bg-amber-500/15 border-b border-amber-500/30 text-amber-900 dark:text-amber-200 px-4 py-2 text-xs sm:text-sm flex items-center justify-between shadow-xs transition-all">
+    <div className="w-full bg-warning/15 border-b border-warning/30 text-warning-ink px-4 py-2 text-xs sm:text-sm flex items-center justify-between shadow-xs transition-all">
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="inline-flex items-center gap-1 font-semibold bg-amber-500/20 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded-md border border-amber-500/30">
+        <span className="inline-flex items-center gap-1 font-semibold bg-warning/20 text-warning-ink px-2 py-0.5 rounded-md border border-warning/30">
           <KeyRound className="h-3.5 w-3.5" /> Privilège Temporaire Actif
         </span>
         <span>
@@ -230,14 +230,14 @@ export function TemporaryPrivilegeBanner({ organizationId }: { organizationId?: 
       </div>
 
       <div className="flex items-center gap-3 shrink-0">
-        <div className="flex items-center gap-1 font-mono font-medium text-amber-800 dark:text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded">
+        <div className="flex items-center gap-1 font-mono font-medium text-warning-ink bg-warning/20 px-2 py-0.5 rounded">
           <Clock className="h-3.5 w-3.5 animate-pulse" />
           <span>{timeLeft}</span>
         </div>
 
         <button
           onClick={() => setDismissed(true)}
-          className="text-amber-800 dark:text-amber-300 hover:text-amber-950 dark:hover:text-white p-0.5 rounded transition-colors"
+          className="text-warning-ink hover:text-warning-ink dark:hover:text-white p-0.5 rounded transition-colors"
           title="Masquer le bandeau"
         >
           <X className="h-4 w-4" />

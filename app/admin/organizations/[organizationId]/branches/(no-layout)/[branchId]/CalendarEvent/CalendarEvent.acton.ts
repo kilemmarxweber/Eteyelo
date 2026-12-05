@@ -5,7 +5,10 @@ import { calendarEventSchema } from "@/src/interfaces/CalendarEvent";
 import { action } from "@/lib/zsa";
 import { ICalendarEvent } from "@/src/interfaces/CalendarEvent";
 import { Recurrence, Prisma } from "@/prisma/generated/prisma/client";
-import { requireBranchContext } from "@/lib/auth/require-branch-context";
+import {
+  requireBranchAreaActionContext,
+  requireBranchContext,
+} from "@/lib/auth/require-branch-context";
 import { buildIsArchivedUpdate } from "@/lib/archive";
 import { requireCurrentSchoolYear } from "@/lib/school-year";
 import {
@@ -293,7 +296,7 @@ export const createCalendarEvent = action
   .input(calendarEventSchema)
   .handler(async ({ input }) => {
     try {
-      const { branchId, userId, organizationId } = await requireBranchContext();
+      const { branchId, userId, organizationId } = await requireBranchAreaActionContext("school_calendar", "create");
 
       let targetBranchIds: string[];
       if (input.applyToAllBranches) {
@@ -422,7 +425,7 @@ export const getCalendarEvents = action.handler(
 export const updateCalendarEvent = action
   .input(calendarEventSchema)
   .handler(async ({ input }) => {
-    const { branchId, userId, organizationId } = await requireBranchContext();
+    const { branchId, userId, organizationId } = await requireBranchAreaActionContext("school_calendar", "update");
     if (!input.id) throw new Error("Identifiant evenement manquant");
 
     const event = await prisma.calendarEvent.findFirst({
@@ -452,7 +455,7 @@ export const updateCalendarEvent = action
 export const archiveCalendarEvent = action
   .input(z.object({ id: z.string().min(1) }))
   .handler(async ({ input }) => {
-    const { branchId, userId, organizationId } = await requireBranchContext();
+    const { branchId, userId, organizationId } = await requireBranchAreaActionContext("school_calendar", "delete");
     const event = await prisma.calendarEvent.findFirst({
       where: { id: input.id, branchId },
       select: { id: true },

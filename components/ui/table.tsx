@@ -20,7 +20,7 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("[&_tr]:border-b", className)} {...props} />
+  <thead ref={ref} className={cn("bg-muted/50 [&_tr]:border-b [&_tr]:hover:bg-transparent", className)} {...props} />
 ))
 TableHeader.displayName = "TableHeader"
 
@@ -73,7 +73,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+      "h-10 px-3 text-left align-middle font-medium text-foreground [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}
@@ -87,7 +87,7 @@ const TableCell = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <td
     ref={ref}
-    className={cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className)}
+    className={cn("px-3 py-2.5 align-middle [&:has([role=checkbox])]:pr-0", className)}
     {...props}
   />
 ))
@@ -105,7 +105,43 @@ const TableCaption = React.forwardRef<
 ))
 TableCaption.displayName = "TableCaption"
 
+/**
+ * Style de tableau partagé (modèle coccinelle) : carte blanche à bord fin,
+ * en-tête grisé, lignes aérées. À réutiliser pour les <table> écrits à la
+ * main dans les pages, afin que tous les menus aient le même rendu.
+ */
+const tableStyles = {
+  /** Conteneur : carte arrondie qui porte le tableau. */
+  shell: "overflow-hidden rounded-xl border border-border bg-card shadow-card",
+  /** Défilement horizontal à l’intérieur du conteneur. */
+  scroll: "relative w-full overflow-x-auto",
+  table: "w-full caption-bottom text-sm",
+  thead: "bg-muted/50",
+  headRow: "border-b border-border",
+  th: "h-10 px-3 text-left align-middle font-medium whitespace-nowrap text-foreground",
+  row: "border-b border-border transition-colors last:border-0 hover:bg-muted/40 data-[state=selected]:bg-muted",
+  td: "px-3 py-2.5 align-middle",
+  tfoot: "border-t border-border bg-muted/50 font-medium",
+  /** Ligne « aucune donnée ». */
+  empty: "h-24 text-center text-muted-foreground",
+} as const;
+
+/** Conteneur standard d’un tableau (carte + défilement horizontal). */
+function TableShell({
+  className,
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div data-slot="table-shell" className={cn(tableStyles.shell, className)} {...props}>
+      {children}
+    </div>
+  );
+}
+
 export {
+  tableStyles,
+  TableShell,
   Table,
   TableHeader,
   TableBody,

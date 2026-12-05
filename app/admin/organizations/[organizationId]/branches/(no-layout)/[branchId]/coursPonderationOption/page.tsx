@@ -763,21 +763,21 @@ export default function CoursPonderationOptionPage() {
                 <col className="w-[12%]" />
                 <col className="w-[14%]" />
               </colgroup>
-              <thead className="bg-muted/40 text-left">
+              <thead className="text-left bg-muted/50">
                 <tr>
-                  <th className="whitespace-nowrap px-3 py-2.5 font-medium">
+                  <th className="h-10 px-3 align-middle font-medium text-foreground whitespace-nowrap">
                     {t("columnCourse")}
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2.5 font-medium">
+                  <th className="h-10 px-3 align-middle font-medium text-foreground whitespace-nowrap">
                     {isLevelWeighted ? t("columnLevelClasses") : t("columnOptionClasses")}
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2.5 font-medium">
+                  <th className="h-10 px-3 align-middle font-medium text-foreground whitespace-nowrap">
                     {t("columnWeight")}
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2.5 font-medium">
+                  <th className="h-10 px-3 align-middle font-medium text-foreground whitespace-nowrap">
                     {tc("status")}
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2.5 font-medium">
+                  <th className="h-10 px-3 align-middle font-medium text-foreground whitespace-nowrap">
                     {t("columnModified")}
                   </th>
                 </tr>
@@ -863,9 +863,9 @@ function Summary({
       <p
         className={`mt-1 text-2xl font-bold ${
           tone === "warning"
-            ? "text-amber-600"
+            ? "text-warning-ink"
             : tone === "success"
-              ? "text-emerald-600"
+              ? "text-success-ink"
               : ""
         }`}
       >
@@ -970,7 +970,7 @@ function PonderationRow({
   return (
     <tr
       className={`border-t ${
-        !configured ? "bg-amber-50/40 dark:bg-amber-950/10" : ""
+        !configured ? "bg-warning/3" : ""
       }`}
     >
       <td className="px-3 py-2 align-middle">
@@ -1039,7 +1039,7 @@ function PonderationCard({
   const t = useTranslations("teaching.ponderation");
   const locale = useLocale();
   return (
-    <Card className={`space-y-3 p-4 ${!configured ? "border-amber-300" : ""}`}>
+    <Card className={`space-y-3 p-4 ${!configured ? "border-warning/35" : ""}`}>
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate font-medium">{course.nameCours}</p>

@@ -5,7 +5,10 @@ import { revalidatePath } from "next/cache";
 import { action } from "@/lib/zsa";
 import { ISection, sectionSchema } from "@/src/interfaces/Section";
 import { Prisma } from "@/prisma/generated/prisma/client";
-import { requireBranchContext } from "@/lib/auth/require-branch-context";
+import {
+  requireBranchAreaActionContext,
+  requireBranchContext,
+} from "@/lib/auth/require-branch-context";
 import { z } from "zod";
 import { assertSectionOptionBranchFeatures, usesSectionOptionForBranch } from "@/lib/branch-capabilities";
 import { anyCycle } from "@/lib/cycle";
@@ -23,7 +26,7 @@ export const createSectionAction = action
   .input(sectionSchema)
   .handler(async ({ input }) => {
     try {
-      const { branchId, organizationId, typebranch, cycles } = await requireBranchContext();
+      const { branchId, organizationId, typebranch, cycles } = await requireBranchAreaActionContext("sections", "create");
       if (!anyCycle(cycles, usesSectionOptionForBranch)) {
         assertSectionOptionBranchFeatures(typebranch);
       }
@@ -40,13 +43,14 @@ export const createSectionAction = action
           ),
       });
 
-      const existSection = await prisma.section.findMany({
+      const existSection = await prisma.section.findFirst({
         where: {
           nameSection: nameSection,
           branchId,
         },
+        select: { id: true },
       });
-      if (existSection.length > 0) {
+      if (existSection) {
         throw new Error("la section existe déjà");
       }
 
@@ -73,7 +77,7 @@ export const createSectionAction = action
 export const archiveSectionAction = action
   .input(sectionSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId, userId } = await requireBranchContext();
+    const { branchId, organizationId, userId } = await requireBranchAreaActionContext("sections", "delete");
     const { id } = input;
     const section = await prisma.section.findFirst({
       where: { id, branchId },
@@ -95,7 +99,7 @@ export const deleteSectionAction = archiveSectionAction;
 export const deleteSectionPermanentlyAction = action
   .input(z.object({ id: z.string().min(1) }))
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("sections", "delete");
     const section = await prisma.section.findFirst({
       where: { id: input.id, branchId },
       select: { id: true },
@@ -157,7 +161,7 @@ export const deleteSectionPermanentlyAction = action
 export const updateSectionAction = action
   .input(sectionSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId, typebranch } = await requireBranchContext();
+    const { branchId, organizationId, typebranch } = await requireBranchAreaActionContext("sections", "update");
     assertSectionOptionBranchFeatures(typebranch);
     const { nameSection, id } = input;
     const existSection = await prisma.section.findFirst({
@@ -232,7 +236,7 @@ export const statuSectionAction = action
     }),
   )
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("sections", "update");
     const { id, statusSection } = input;
     const section = await prisma.section.findFirst({
       where: { id, branchId },

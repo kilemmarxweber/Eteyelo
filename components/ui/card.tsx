@@ -13,7 +13,7 @@ type CardPadding = "none" | "sm" | "md" | "default" | "lg" | "xl";
 
 const cardVariantClass: Record<CardVariant, string> = {
   default: "",
-  elevated: "shadow-md",
+  elevated: "shadow-card-hover",
   /** Cartes KPI compactes — gérées dans le composant (évite conflit py-6) */
   stat: "",
   outline: "bg-transparent shadow-none",
@@ -43,7 +43,8 @@ function Card({
     <div
       data-slot="card"
       className={cn(
-        "flex flex-col rounded-xl border bg-card text-card-foreground shadow-sm",
+        // Style coccinelle : carte blanche, bordure fine, ombre très légère.
+        "group/card flex flex-col rounded-lg border border-border bg-card text-sm text-card-foreground shadow-card",
         // Compact par défaut (aligné pages enseignant / élèves / tous types branche)
         isStat ? "h-full gap-0 p-2.5 sm:p-3" : "gap-6 py-6",
         !isStat && cardVariantClass[variant],
@@ -60,7 +61,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
         className,
       )}
       {...props}
@@ -72,7 +73,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("leading-none font-semibold", className)}
+      className={cn("font-heading text-base leading-snug font-semibold tracking-tight", className)}
       {...props}
     />
   );

@@ -57,24 +57,24 @@ export function AttendanceDetailTable({ rows }: { rows: AttendanceReportRow[] })
 
       <div className="overflow-x-auto">
         <table className="min-w-full text-sm">
-          <thead className="bg-muted/30 text-left text-xs uppercase tracking-wide text-muted-foreground">
+          <thead className="text-left bg-muted/50">
             <tr>
-              <th className="px-5 py-3 font-medium">
+              <th className="h-10 px-3 align-middle font-medium text-foreground">
                 {t("detailTable.columns.date")}
               </th>
-              <th className="px-5 py-3 font-medium">
+              <th className="h-10 px-3 align-middle font-medium text-foreground">
                 {t("detailTable.columns.agent")}
               </th>
-              <th className="px-5 py-3 font-medium">
+              <th className="h-10 px-3 align-middle font-medium text-foreground">
                 {t("detailTable.columns.role")}
               </th>
-              <th className="px-5 py-3 font-medium">
+              <th className="h-10 px-3 align-middle font-medium text-foreground">
                 {t("detailTable.columns.status")}
               </th>
-              <th className="px-5 py-3 font-medium">
+              <th className="h-10 px-3 align-middle font-medium text-foreground">
                 {t("detailTable.columns.arrival")}
               </th>
-              <th className="px-5 py-3 font-medium">
+              <th className="h-10 px-3 align-middle font-medium text-foreground">
                 {t("detailTable.columns.departure")}
               </th>
             </tr>
@@ -84,23 +84,23 @@ export function AttendanceDetailTable({ rows }: { rows: AttendanceReportRow[] })
               <tr>
                 <td
                   colSpan={6}
-                  className="px-5 py-10 text-center text-muted-foreground"
+                  className="px-3 py-8 text-center text-muted-foreground"
                 >
                   {t("detailTable.empty")}
                 </td>
               </tr>
             ) : (
               pageRows.map((row) => (
-                <tr key={row.id} className="border-t">
-                  <td className="px-5 py-4 align-top">
+                <tr key={row.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                  <td className="px-3 py-2.5 align-top">
                     <p className="font-semibold">
                       {new Date(row.date).toLocaleDateString(locale)}
                     </p>
                     <p className="text-xs text-muted-foreground">{row.dayLabel}</p>
                   </td>
-                  <td className="px-5 py-4 align-top">
+                  <td className="px-3 py-2.5 align-top">
                     <div className="flex items-center gap-3">
-                      <div className="flex size-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
+                      <div className="flex size-10 items-center justify-center rounded-full bg-primary/14 text-sm font-bold text-primary">
                         {row.agentInitials}
                       </div>
                       <div>
@@ -111,16 +111,16 @@ export function AttendanceDetailTable({ rows }: { rows: AttendanceReportRow[] })
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-4 align-top capitalize">{row.poste}</td>
-                  <td className="px-5 py-4 align-top">
+                  <td className="px-3 py-2.5 align-top capitalize">{row.poste}</td>
+                  <td className="px-3 py-2.5 align-top">
                     <Badge variant={statusVariant(row.status)}>
                       {row.statusLabel}
                     </Badge>
                   </td>
-                  <td className="px-5 py-4 align-top font-mono">
+                  <td className="px-3 py-2.5 align-top font-mono">
                     {row.arrival ?? "--:--:--"}
                   </td>
-                  <td className="px-5 py-4 align-top font-mono">
+                  <td className="px-3 py-2.5 align-top font-mono">
                     {row.departure ?? "--:--:--"}
                   </td>
                 </tr>

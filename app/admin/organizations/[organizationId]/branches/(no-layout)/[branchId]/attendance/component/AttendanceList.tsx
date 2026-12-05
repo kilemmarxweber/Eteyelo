@@ -63,7 +63,7 @@ export default function AttendanceList() {
       </Card>
       {open && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-3 sm:p-4">
-          <div className="w-[95%] sm:w-[90%] md:w-[70%] lg:w-[520px] max-h-[90vh] overflow-y-auto rounded-xl bg-white shadow-xl p-4 sm:p-6">
+          <div className="w-[95%] sm:w-[90%] md:w-[70%] lg:w-[520px] max-h-[90vh] overflow-y-auto rounded-xl bg-card shadow-xl p-4 sm:p-6">
             <div className="mb-5">
               <h2 className="text-base sm:text-lg font-semibold">
                 {type ? t("history.recordTitle") : t("history.chooseType")}

@@ -17,15 +17,15 @@ export function EmptyState({
   return (
     <div className="flex w-full flex-col items-center justify-center py-12 text-center">
       {Icon && (
-        <div className="mb-4 rounded-full bg-muted p-4">
-          <Icon className="size-8 text-muted-foreground" />
+        <div className="mb-4 rounded-full bg-primary/10 p-4">
+          <Icon className="size-8 text-primary" />
         </div>
       )}
 
-      <h3 className="mb-2 text-lg font-semibold">{title}</h3>
+      <h3 className="mb-1 text-lg font-semibold">{title}</h3>
 
       {description && (
-        <p className="mb-6 max-w-[700px] text-sm text-muted-foreground">
+        <p className="mb-5 max-w-md text-sm text-muted-foreground">
           {description}
         </p>
       )}

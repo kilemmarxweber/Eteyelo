@@ -20,20 +20,20 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { CameraCaptureDialog } from "@/components/camera-capture-dialog";
+import { CameraCaptureDialog } from "@/components/site-ui/camera-capture-dialog";
 import { HomeNavbar } from "@/components/home-navbar";
-import { RegistrationExtraInfoFields } from "@/components/registration-extra-info-fields";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
+import { RegistrationExtraInfoFields } from "@/components/site-ui/registration-extra-info-fields";
+import { Button } from "@/components/site-ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/site-ui/card";
+import { Checkbox } from "@/components/site-ui/checkbox";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/site-ui/input";
 import { Label } from "@/components/ui/label";
-import { PhoneInput } from "@/components/ui/phone-input";
+import { PhoneInput } from "@/components/site-ui/phone-input";
 import { Progress } from "@/components/ui/progress";
 import {
   Select,
@@ -41,7 +41,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components/site-ui/select";
 import { uploadFile } from "@/lib/upload-file";
 import { generateSlug } from "@/lib/generated-identifiers";
 import {
@@ -56,7 +56,7 @@ import {
   type PublicBranchRegistrationInfo,
   type RentreeProgramItem,
 } from "@/lib/registration-public-info";
-import { LevelSectionOptionFields } from "@/components/level-section-option-fields";
+import { LevelSectionOptionFields } from "@/components/site-ui/level-section-option-fields";
 import type { ManagedBranchType } from "@/lib/academic-structure";
 import { isPrimaryBranch, isCtebLevel, requiresOptionForClass, requiresSectionForClass } from "@/lib/class-structure";
 import { getCtebLockDefaults } from "@/lib/class-catalog";

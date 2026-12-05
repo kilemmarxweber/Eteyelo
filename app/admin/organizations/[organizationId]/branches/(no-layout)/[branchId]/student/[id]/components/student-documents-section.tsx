@@ -180,21 +180,21 @@ export function StudentDocumentsSection({
               <table className="min-w-full text-sm">
                 <thead>
                   <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-                    <th className="px-3 py-2">Matiere</th>
-                    <th className="px-3 py-2">Periode</th>
-                    <th className="px-3 py-2">Score</th>
-                    <th className="px-3 py-2">Pourcentage</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Matiere</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Periode</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Score</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Pourcentage</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredValidatedScores.map((item) => (
-                    <tr key={item.id} className="border-b last:border-b-0">
-                      <td className="px-3 py-3 font-medium">{item.subjectName}</td>
-                      <td className="px-3 py-3">{item.periodName}</td>
-                      <td className="px-3 py-3 tabular-nums">
+                    <tr key={item.id} className="border-border border-b last:border-b-0 transition-colors hover:bg-muted/40">
+                      <td className="px-3 py-2.5 font-medium">{item.subjectName}</td>
+                      <td className="px-3 py-2.5">{item.periodName}</td>
+                      <td className="px-3 py-2.5 tabular-nums">
                         {item.score}/{item.maxScore}
                       </td>
-                      <td className="px-3 py-3 tabular-nums">{item.percentage}%</td>
+                      <td className="px-3 py-2.5 tabular-nums">{item.percentage}%</td>
                     </tr>
                   ))}
                 </tbody>
@@ -286,7 +286,7 @@ export function StudentDocumentsSection({
 
         <Card className="rounded-xl border bg-card p-4 shadow-sm">
           <div className="mb-4 flex items-center gap-2">
-            <ClipboardList className="size-4 text-amber-600" />
+            <ClipboardList className="size-4 text-warning-ink" />
             <div>
               <h3 className="text-sm font-semibold">
                 Devoirs et evaluations en attente
@@ -303,23 +303,23 @@ export function StudentDocumentsSection({
               <table className="min-w-full text-sm">
                 <thead>
                   <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-                    <th className="px-3 py-2">Date</th>
-                    <th className="px-3 py-2">Type</th>
-                    <th className="px-3 py-2">Matiere</th>
-                    <th className="px-3 py-2">Periode</th>
-                    <th className="px-3 py-2">Score</th>
-                    <th className="px-3 py-2">Enseignant</th>
-                    <th className="px-3 py-2">Statut</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Date</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Type</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Matiere</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Periode</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Score</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Enseignant</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Statut</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredPendingInterventions.map((item) => (
-                    <tr key={item.id} className="border-b last:border-b-0">
-                      <td className="px-3 py-3 whitespace-nowrap">{item.dateLabel}</td>
-                      <td className="px-3 py-3">{item.typeFiche}</td>
-                      <td className="px-3 py-3 font-medium">{item.subjectName}</td>
-                      <td className="px-3 py-3">{item.periodName}</td>
-                      <td className="px-3 py-3 tabular-nums">
+                    <tr key={item.id} className="border-border border-b last:border-b-0 transition-colors hover:bg-muted/40">
+                      <td className="px-3 py-2.5 whitespace-nowrap">{item.dateLabel}</td>
+                      <td className="px-3 py-2.5">{item.typeFiche}</td>
+                      <td className="px-3 py-2.5 font-medium">{item.subjectName}</td>
+                      <td className="px-3 py-2.5">{item.periodName}</td>
+                      <td className="px-3 py-2.5 tabular-nums">
                         {formatScore(item.score, item.maxScore)}
                         {item.percentage != null ? (
                           <span className="ml-1 text-xs text-muted-foreground">
@@ -327,11 +327,11 @@ export function StudentDocumentsSection({
                           </span>
                         ) : null}
                       </td>
-                      <td className="px-3 py-3">{item.teacherName}</td>
-                      <td className="px-3 py-3">
+                      <td className="px-3 py-2.5">{item.teacherName}</td>
+                      <td className="px-3 py-2.5">
                         <Badge
                           variant="secondary"
-                          className="bg-amber-100 text-amber-700"
+                          className="bg-warning/14 text-warning-ink"
                         >
                           En attente
                         </Badge>

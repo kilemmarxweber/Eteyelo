@@ -94,7 +94,7 @@ export function usePersonnelColumns(
                     alt={fullName}
                   />
                 ) : null}
-                <AvatarFallback className="bg-blue-50 text-sm font-black text-primary">
+                <AvatarFallback className="bg-primary/8 text-sm font-black text-primary">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -315,7 +315,7 @@ export function usePersonnelColumns(
                   <Button
                     aria-label={tCommon("openMenu")}
                     variant="ghost"
-                    className="flex size-8 p-0 text-foreground hover:bg-blue-50 data-[state=open]:bg-blue-50"
+                    className="flex size-8 p-0 text-foreground hover:bg-primary/8 data-[state=open]:bg-primary/8"
                   >
                     <IconDots className="size-4" aria-hidden="true" />
                   </Button>
@@ -366,7 +366,7 @@ export function usePersonnelColumns(
 
                       {!isArchived ? (
                         <DropdownMenuItem
-                          className="text-red-600 focus:text-red-600"
+                          className="text-destructive focus:text-destructive"
                           onSelect={() => setShowDeleteTaskDialog(true)}
                         >
                           {tCommon("archive")}
@@ -376,7 +376,7 @@ export function usePersonnelColumns(
 
                       {canPurgePermanently ? (
                         <DropdownMenuItem
-                          className="text-red-600 focus:text-red-600"
+                          className="text-destructive focus:text-destructive"
                           onSelect={() => setShowPurgeTaskDialog(true)}
                         >
                           {tCommon("delete")}

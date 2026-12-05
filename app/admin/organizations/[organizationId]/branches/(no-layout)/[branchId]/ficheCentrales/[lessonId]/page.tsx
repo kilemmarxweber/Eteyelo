@@ -183,38 +183,38 @@ export default async function FicheCentraleDetailPage({
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b bg-muted/30 text-left">
-                    <th className="w-12 px-3 py-2 text-center font-medium">#</th>
-                    <th className="px-3 py-2 font-medium">Nom</th>
-                    <th className="px-3 py-2 font-medium">Prénom</th>
-                    <th className="px-3 py-2 font-medium">Sexe</th>
-                    <th className="px-3 py-2 text-right font-medium">Points</th>
-                    <th className="px-3 py-2 text-right font-medium">Total</th>
-                    <th className="px-3 py-2 text-right font-medium">%</th>
-                    <th className="px-3 py-2 text-right font-medium">Moyenne</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-12 text-center">#</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Nom</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Prénom</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Sexe</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground text-right">Points</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground text-right">Total</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground text-right">%</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground text-right">Moyenne</th>
                   </tr>
                 </thead>
                 <tbody>
                   {summary.students.map((student, index) => (
                     <tr
                       key={student.studentId}
-                      className="border-b last:border-0 hover:bg-muted/40"
+                      className="border-border border-b last:border-0 hover:bg-muted/40"
                     >
-                      <td className="px-3 py-1.5 text-center text-muted-foreground">
+                      <td className="px-3 py-2 text-center text-muted-foreground">
                         {index + 1}
                       </td>
-                      <td className="px-3 py-1.5 font-medium">{student.nom}</td>
-                      <td className="px-3 py-1.5">{student.prenom}</td>
-                      <td className="px-3 py-1.5">{student.sexe}</td>
-                      <td className="px-3 py-1.5 text-right tabular-nums">
+                      <td className="px-3 py-2 font-medium">{student.nom}</td>
+                      <td className="px-3 py-2">{student.prenom}</td>
+                      <td className="px-3 py-2">{student.sexe}</td>
+                      <td className="px-3 py-2 text-right tabular-nums">
                         {student.totalPoints.toFixed(2)}
                       </td>
-                      <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">
+                      <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
                         {student.totalMax.toFixed(2)}
                       </td>
-                      <td className="px-3 py-1.5 text-right tabular-nums">
+                      <td className="px-3 py-2 text-right tabular-nums">
                         {student.pourcentage.toFixed(2)}%
                       </td>
-                      <td className="px-3 py-1.5 text-right font-semibold tabular-nums">
+                      <td className="px-3 py-2 text-right font-semibold tabular-nums">
                         {student.moyenne.toFixed(0)}
                       </td>
                     </tr>

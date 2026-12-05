@@ -48,15 +48,15 @@ export default function ResultTable({
         return ficheHref ? (
           <Link
             href={ficheHref}
-            className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline"
+            className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
           >
             {row.original.name}
-            <FileText size={16} className="text-red-500" />
+            <FileText size={16} className="text-destructive" />
           </Link>
         ) : (
-          <span className="flex items-center gap-1 text-blue-500">
+          <span className="flex items-center gap-1 text-primary">
             {row.original.name}
-            <FileText size={16} className="text-red-500" />
+            <FileText size={16} className="text-destructive" />
           </span>
         );
       },
@@ -67,7 +67,7 @@ export default function ResultTable({
       header: "Statut",
       cell: ({ row }) =>
         row.original.status ? (
-          <span className="rounded-full bg-blue-100 px-2 py-1 text-xs">
+          <span className="rounded-full bg-primary/14 px-2 py-1 text-xs">
             {row.original.status}
           </span>
         ) : null,
@@ -81,8 +81,8 @@ export default function ResultTable({
           <span
             className={
               note >= row.original.total / 2
-                ? "font-medium text-green-600"
-                : "font-medium text-red-500"
+                ? "font-medium text-success-ink"
+                : "font-medium text-destructive"
             }
           >
             {note}
@@ -102,7 +102,7 @@ export default function ResultTable({
 
         if (row.original.Comment) {
           return (
-            <span className="flex items-center gap-1 text-blue-500">
+            <span className="flex items-center gap-1 text-primary">
               {row.original.Comment}
             </span>
           );
@@ -115,11 +115,11 @@ export default function ResultTable({
             <Link
               href={ficheHref}
               title="Voir le détail de l'intervention"
-              className="text-blue-500 hover:text-blue-600"
+              className="text-primary hover:text-primary"
             >
               <Eye size={16} />
             </Link>
-            <MessageSquare size={16} className="cursor-pointer text-green-500" />
+            <MessageSquare size={16} className="cursor-pointer text-success" />
           </div>
         );
       },
@@ -166,7 +166,7 @@ export default function ResultTable({
         {table.getHeaderGroups().map((headerGroup) => (
           <tr key={headerGroup.id} className="border-b">
             {headerGroup.headers.map((header) => (
-              <th key={header.id} className="py-2">
+              <th key={header.id} className="h-10 px-3 align-middle font-medium text-foreground">
                 {flexRender(
                   header.column.columnDef.header,
                   header.getContext(),
@@ -179,16 +179,16 @@ export default function ResultTable({
 
       <tbody>
         {table.getRowModel().rows.map((row) => (
-          <tr key={row.id} className="border-b">
+          <tr key={row.id} className="border-border border-b transition-colors hover:bg-muted/40">
             {row.getVisibleCells().map((cell) => (
-              <td key={cell.id} className="py-2">
+              <td key={cell.id} className="px-3 py-2.5">
                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
               </td>
             ))}
           </tr>
         ))}
       </tbody>
-      <tfoot className="text-sm">
+      <tfoot className="border-t border-border bg-muted/50 text-sm">
         {getResultSummaryTypeLabels(typebranch).map((label, i) => {
           const group = groupedByType[label];
 
@@ -199,14 +199,14 @@ export default function ResultTable({
             groupMax > 0 ? ((totalNote / groupMax) * 100).toFixed(2) : "0.00";
 
           return (
-            <tr key={i} className="border-b last:border-none">
-              <td className="py-2 font-medium text-gray-700">{label}</td>
+            <tr key={i} className="border-border border-b last:border-none transition-colors hover:bg-muted/40">
+              <td className="px-3 py-2.5 font-medium text-foreground">{label}</td>
               <td />
               <td />
-              <td className="text-right font-medium text-gray-800">
+              <td className="px-3 py-2.5 text-right font-medium text-foreground">
                 {groupMax > 0 ? `${percentage}%` : "NA"}
               </td>
-              <td className="text-right text-gray-500">
+              <td className="px-3 py-2.5 text-right text-muted-foreground">
                 {groupMax > 0
                   ? `${totalNote.toFixed(2)} / ${groupMax.toFixed(2)}`
                   : "0,00 / 0,00"}
@@ -215,25 +215,25 @@ export default function ResultTable({
           );
         })}
 
-        <tr className="border-t-2 text-base font-semibold">
-          <td className="py-3">Total</td>
+        <tr className="border-t border-border bg-muted/30 text-base font-semibold">
+          <td className="px-3 py-2.5">Total</td>
           <td />
           <td />
           <td
             className={`text-right ${
-              Number(totalPercentage) < 50 ? "text-red-500" : "text-gray-800"
+              Number(totalPercentage) < 50 ? "text-destructive" : "text-foreground"
             }`}
           >
             {totalPercentage}%
           </td>
-          <td className="text-right">
+          <td className="px-3 py-2.5 text-right">
             {data[0]?.TypeFiche ? (
               <>
                 <span
                   className={
                     (totalScore / totalMax) * maxscore < maxscore / 2
-                      ? "font-semibold text-red-500"
-                      : "font-semibold text-green-600"
+                      ? "font-semibold text-destructive"
+                      : "font-semibold text-success-ink"
                   }
                 >
                   {((totalScore / totalMax) * maxscore).toFixed(2)}
@@ -245,8 +245,8 @@ export default function ResultTable({
                 <span
                   className={
                     totalScore < totalMax / 2
-                      ? "font-semibold text-red-500"
-                      : "font-semibold text-green-600"
+                      ? "font-semibold text-destructive"
+                      : "font-semibold text-success-ink"
                   }
                 >
                   {totalScore.toFixed(1)}

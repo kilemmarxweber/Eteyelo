@@ -382,7 +382,7 @@ export function EnrollmentUpForm({
                 : t("updateTeacher", teacherLabel)}
             </Button>
             {errorMessage && (
-              <p className="mt-2 text-center text-red-500">{errorMessage}</p>
+              <p className="mt-2 text-center text-destructive">{errorMessage}</p>
             )}
           </div>
         </form>

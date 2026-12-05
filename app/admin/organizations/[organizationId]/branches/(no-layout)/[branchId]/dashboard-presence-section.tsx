@@ -165,13 +165,13 @@ export function MyPresenceSection({
               <div className="grid grid-cols-3 gap-3">
                 <div className="rounded-lg border bg-muted/40 p-3">
                   <p className="text-xs text-muted-foreground">{t("present")}</p>
-                  <p className="mt-1 text-xl font-semibold text-emerald-600">
+                  <p className="mt-1 text-xl font-semibold text-success-ink">
                     {month.present}
                   </p>
                 </div>
                 <div className="rounded-lg border bg-muted/40 p-3">
                   <p className="text-xs text-muted-foreground">{t("late")}</p>
-                  <p className="mt-1 text-xl font-semibold text-amber-600">
+                  <p className="mt-1 text-xl font-semibold text-warning-ink">
                     {month.late}
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export function MyPresenceSection({
                       {busy ? t("saving") : t("checkOutNow")}
                     </Button>
                   ) : (
-                    <p className="text-sm font-medium text-emerald-700">
+                    <p className="text-sm font-medium text-success-ink">
                       {t("staffComplete")}
                     </p>
                   )}

@@ -208,38 +208,38 @@ export default async function FichePage({
                 <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr className="border-b bg-muted/30 text-left">
-                      <th className="w-12 px-3 py-2 text-center font-medium">
+                      <th className="h-10 px-3 align-middle font-medium text-foreground w-12 text-center">
                         #
                       </th>
-                      <th className="px-3 py-2 font-medium">Nom</th>
-                      <th className="px-3 py-2 font-medium">Prénom</th>
-                      <th className="px-3 py-2 font-medium">Username</th>
-                      <th className="px-3 py-2 font-medium">Sexe</th>
-                      <th className="px-3 py-2 text-center font-medium">
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">Nom</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">Prénom</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">Username</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">Sexe</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground text-center">
                         Score
                       </th>
-                      <th className="px-3 py-2 text-center font-medium">Max</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground text-center">Max</th>
                     </tr>
                   </thead>
                   <tbody>
                     {notes.map((n, index) => (
                       <tr
                         key={n.studentId}
-                        className="border-b last:border-0 hover:bg-muted/40"
+                        className="border-border border-b last:border-0 hover:bg-muted/40"
                       >
-                        <td className="px-3 py-1.5 text-center text-muted-foreground">
+                        <td className="px-3 py-2 text-center text-muted-foreground">
                           {index + 1}
                         </td>
-                        <td className="px-3 py-1.5 font-medium">{n.nom}</td>
-                        <td className="px-3 py-1.5">{n.studentSurname}</td>
-                        <td className="px-3 py-1.5 text-muted-foreground">
+                        <td className="px-3 py-2 font-medium">{n.nom}</td>
+                        <td className="px-3 py-2">{n.studentSurname}</td>
+                        <td className="px-3 py-2 text-muted-foreground">
                           {n.studentusername}
                         </td>
-                        <td className="px-3 py-1.5">{n.studentSexe}</td>
-                        <td className="px-3 py-1.5 text-center font-semibold tabular-nums">
+                        <td className="px-3 py-2">{n.studentSexe}</td>
+                        <td className="px-3 py-2 text-center font-semibold tabular-nums">
                           {n.score}
                         </td>
-                        <td className="px-3 py-1.5 text-center tabular-nums text-muted-foreground">
+                        <td className="px-3 py-2 text-center tabular-nums text-muted-foreground">
                           {n.maxScore}
                         </td>
                       </tr>

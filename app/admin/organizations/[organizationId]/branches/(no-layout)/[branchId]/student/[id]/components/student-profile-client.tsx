@@ -68,28 +68,28 @@ const SECTION_VARIANTS: Record<
   }
 > = {
   personal: {
-    border: "border-sky-200/80 dark:border-sky-900/40",
-    gradient: "bg-gradient-to-b from-sky-500/[0.07] via-card to-card",
-    headerBg: "bg-sky-500/[0.06]",
-    headerBorder: "border-sky-500/10",
-    iconBox: "bg-sky-500/15",
-    iconColor: "text-sky-600 dark:text-sky-400",
-    labelColor: "text-sky-700/85 dark:text-sky-400",
-    accentText: "text-sky-700 dark:text-sky-300",
-    highlightBox: "rounded-xl border border-sky-500/15 bg-sky-500/[0.06] px-3 py-2.5",
-    divider: "border-sky-500/10",
+    border: "border-info/18",
+    gradient: "bg-gradient-to-b from-info/7 via-card to-card",
+    headerBg: "bg-info/6",
+    headerBorder: "border-info/10",
+    iconBox: "bg-info/15",
+    iconColor: "text-info-ink",
+    labelColor: "text-info-ink/85",
+    accentText: "text-info-ink",
+    highlightBox: "rounded-xl border border-info/15 bg-info/6 px-3 py-2.5",
+    divider: "border-info/10",
   },
   school: {
-    border: "border-amber-200/80 dark:border-amber-900/40",
-    gradient: "bg-gradient-to-b from-amber-500/[0.08] via-card to-card",
-    headerBg: "bg-amber-500/[0.07]",
-    headerBorder: "border-amber-500/10",
-    iconBox: "bg-amber-500/15",
-    iconColor: "text-amber-600 dark:text-amber-400",
-    labelColor: "text-amber-800/85 dark:text-amber-400",
-    accentText: "text-amber-800 dark:text-amber-300",
-    highlightBox: "rounded-xl border border-amber-500/20 bg-amber-500/[0.08] px-3 py-3 shadow-sm",
-    divider: "border-amber-500/10",
+    border: "border-warning/18",
+    gradient: "bg-gradient-to-b from-warning/8 via-card to-card",
+    headerBg: "bg-warning/7",
+    headerBorder: "border-warning/10",
+    iconBox: "bg-warning/15",
+    iconColor: "text-warning-ink",
+    labelColor: "text-warning-ink/85",
+    accentText: "text-warning-ink",
+    highlightBox: "rounded-xl border border-warning/20 bg-warning/8 px-3 py-3 shadow-sm",
+    divider: "border-warning/10",
   },
   guardian: {
     border: "border-violet-200/80 dark:border-violet-900/40",
@@ -348,7 +348,7 @@ export function StudentProfileClient({ profile }: { profile: StudentProfileData 
                     className={cn(
                       "rounded-full px-2 py-0 text-[11px]",
                       profile.statusActive &&
-                        "border-emerald-500/20 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+                        "border-success/20 bg-success/15 text-success-ink",
                     )}
                   >
                     {profile.statusLabel}
@@ -601,7 +601,7 @@ export function StudentProfileClient({ profile }: { profile: StudentProfileData 
                             <Badge
                               variant={profile.statusActive ? "default" : "secondary"}
                               className={cn(
-                                profile.statusActive && "bg-emerald-100 text-emerald-700",
+                                profile.statusActive && "bg-success/14 text-success-ink",
                               )}
                             >
                               {profile.statusLabel}
@@ -748,7 +748,7 @@ export function StudentProfileClient({ profile }: { profile: StudentProfileData 
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                     {t("totalPaid")}
                   </p>
-                  <p className="mt-2 text-2xl font-bold text-emerald-600">
+                  <p className="mt-2 text-2xl font-bold text-success-ink">
                     {formatMoney(
                       profile.financeSummary.totalPaid,
                       profile.baseCurrency,
@@ -763,8 +763,8 @@ export function StudentProfileClient({ profile }: { profile: StudentProfileData 
                     className={cn(
                       "mt-2 text-2xl font-bold",
                       profile.financeSummary.totalRemaining > 0
-                        ? "text-amber-600"
-                        : "text-emerald-600",
+                        ? "text-warning-ink"
+                        : "text-success-ink",
                     )}
                   >
                     {formatMoney(
@@ -795,18 +795,18 @@ export function StudentProfileClient({ profile }: { profile: StudentProfileData 
                           </div>
                           <div className="flex items-center gap-2">
                             {fee.isPaid ? (
-                              <Badge className="bg-emerald-100 text-emerald-700">
+                              <Badge className="bg-success/14 text-success-ink">
                                 {t("settled")}
                               </Badge>
                             ) : (
-                              <Badge variant="secondary" className="bg-amber-100 text-amber-700">
+                              <Badge variant="secondary" className="bg-warning/14 text-warning-ink">
                                 {t("inProgress")}
                               </Badge>
                             )}
                             {fee.isPaid ? (
-                              <CheckCircle className="size-4 text-emerald-500" />
+                              <CheckCircle className="size-4 text-success" />
                             ) : (
-                              <Clock className="size-4 text-amber-500" />
+                              <Clock className="size-4 text-warning-ink" />
                             )}
                           </div>
                         </div>
@@ -826,8 +826,8 @@ export function StudentProfileClient({ profile }: { profile: StudentProfileData 
                               <span
                                 className={cn(
                                   fee.remaining > 0
-                                    ? "text-amber-600"
-                                    : "text-emerald-600",
+                                    ? "text-warning-ink"
+                                    : "text-success-ink",
                                 )}
                               >
                                 {formatMoney(fee.remaining, profile.baseCurrency)}

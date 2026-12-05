@@ -74,7 +74,7 @@ export function DataTable<TData, TValue>({
   return (
     <div className="space-y-4">
       <ToolbarComponent table={table} />
-      <div className="rounded-md border">
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

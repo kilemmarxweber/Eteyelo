@@ -5,7 +5,10 @@ import { revalidatePath } from "next/cache";
 import { action } from "@/lib/zsa";
 import { ICreneau, creneauSchema } from "@/src/interfaces/creneau";
 import { z } from "zod";
-import { requireBranchContext } from "@/lib/auth/require-branch-context";
+import {
+  requireBranchAreaActionContext,
+  requireBranchContext,
+} from "@/lib/auth/require-branch-context";
 import { buildIsArchivedUpdate } from "@/lib/archive";
 import { normalizeCreneauWorkingDays } from "@/lib/creneau-working-days";
 import type { Day } from "@/prisma/generated/prisma/client";
@@ -27,7 +30,7 @@ export const createCreneauAction = action
   .handler(async ({ input }) => {
     try {
       const { branchId, organizationId, typebranch } =
-        await requireBranchContext();
+        await requireBranchAreaActionContext("vacation", "create");
       const payload = isAtelierBranch(typebranch)
         ? stripRecreationForAtelier(input)
         : input;
@@ -84,7 +87,7 @@ export const updateCreneauAction = action
   .input(creneauSchema)
   .handler(async ({ input }) => {
     const { branchId, organizationId, typebranch } =
-      await requireBranchContext();
+      await requireBranchAreaActionContext("vacation", "update");
     const payload = isAtelierBranch(typebranch)
       ? stripRecreationForAtelier(input)
       : input;
@@ -149,7 +152,7 @@ export const archiveCreneauAction = action
     }),
   )
   .handler(async ({ input }) => {
-    const { branchId, organizationId, userId } = await requireBranchContext();
+    const { branchId, organizationId, userId } = await requireBranchAreaActionContext("vacation", "delete");
     const { id, nameCreneau } = input;
 
     const existCreneau = await prisma.creneau.findFirst({
@@ -178,7 +181,7 @@ export const unarchiveCreneauAction = action
     }),
   )
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("vacation", "update");
     const { id, nameCreneau } = input;
 
     const existCreneau = await prisma.creneau.findFirst({
@@ -204,7 +207,7 @@ export const unarchiveCreneauAction = action
 export const deleteCreneauPermanentlyAction = action
   .input(z.object({ id: z.string().min(1) }))
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("vacation", "delete");
     const existCreneau = await prisma.creneau.findFirst({
       where: { id: input.id, branchId },
       select: { id: true },

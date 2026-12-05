@@ -8,7 +8,10 @@ import {
   IclassEnrollment,
 } from "@/src/interfaces/classEnrollment";
 import z from "zod";
-import { requireBranchContext } from "@/lib/auth/require-branch-context";
+import {
+  requireBranchAreaActionContext,
+  requireBranchContext,
+} from "@/lib/auth/require-branch-context";
 import { findAvailableClassForLevel } from "@/lib/class-enrollment/find-available-class";
 import { Prisma } from "@/prisma/generated/prisma/client";
 import { appendStudentToOpenClassFiches } from "@/lib/sync-fiche-students";
@@ -24,7 +27,7 @@ function revalidateClassEnrollmentPages(organizationId: string, branchId: string
 export const createClassEnrollmentAction = action
   .input(classEnrollmentSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId, typebranch } = await requireBranchContext();
+    const { branchId, organizationId, typebranch } = await requireBranchAreaActionContext("registration", "create");
     const { schoolYearId, classeId, studentId } = input;
     const [schoolYear, requestedClass, student] = await Promise.all([
       prisma.schoolYear.findFirst({
@@ -144,7 +147,7 @@ export const createClassEnrollmentAction = action
 export const archiveClassEnrollAction = action
   .input(classEnrollmentSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("registration", "delete");
     const { id } = input;
     const existing = await prisma.classEnrollment.findFirst({
       where: { id, branchId },
@@ -326,7 +329,7 @@ export const getClassEnrolements = action.handler(
 export const updateClassEnrollmentAction = action
   .input(classEnrollmentSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("registration", "update");
     const { statusEnrollment, id } = input;
     const existing = await prisma.classEnrollment.findFirst({
       where: { id, branchId },
@@ -349,7 +352,7 @@ export const updateClassEnrollmentAction = action
 export const statusClassEnrollAction = action
   .input(classEnrollmentSchema)
   .handler(async ({ input }) => {
-    const { branchId, organizationId } = await requireBranchContext();
+    const { branchId, organizationId } = await requireBranchAreaActionContext("registration", "update");
     const { statusEnrollment, id } = input;
     const existing = await prisma.classEnrollment.findFirst({
       where: { id, branchId },

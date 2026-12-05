@@ -70,7 +70,7 @@ export default function FicheExportActions({
         onClick={exportPDF}
         disabled={exportingPdf}
       >
-        <FaFilePdf className="size-3.5 text-red-600" />
+        <FaFilePdf className="size-3.5 text-destructive" />
         {exportingPdf ? "PDF…" : "PDF"}
       </Button>
       <Button
@@ -79,7 +79,7 @@ export default function FicheExportActions({
         className="gap-2"
         onClick={exportExcel}
       >
-        <FaFileExcel className="size-3.5 text-emerald-600" />
+        <FaFileExcel className="size-3.5 text-success-ink" />
         Excel
       </Button>
     </div>

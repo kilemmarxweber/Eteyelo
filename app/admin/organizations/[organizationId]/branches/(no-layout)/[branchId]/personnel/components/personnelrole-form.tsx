@@ -245,7 +245,7 @@ export function PersonnelRoleUpForm({
               filteredPermissions.map((perm) => (
                 <div
                   key={perm}
-                  className="flex items-center gap-2 rounded-lg border border-blue-50 px-3 py-2"
+                  className="flex items-center gap-2 rounded-lg border border-primary/8 px-3 py-2"
                 >
                   <Checkbox checked disabled />
                   <span className="text-sm text-foreground/80">{perm}</span>

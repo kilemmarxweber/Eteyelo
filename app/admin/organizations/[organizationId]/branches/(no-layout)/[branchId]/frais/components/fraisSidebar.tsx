@@ -153,7 +153,7 @@ export function OptionSidebar() {
                   className={`mb-1.5 w-full rounded-xl border p-3 text-left transition ${
                     active
                       ? "border-primary bg-primary/5 shadow-sm"
-                      : "border-border/80 hover:border-blue-200 hover:bg-muted/60"
+                      : "border-border/80 hover:border-primary/22 hover:bg-muted/60"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">

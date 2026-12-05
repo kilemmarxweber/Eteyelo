@@ -38,21 +38,21 @@ export function GlobalTopLoader({
             : "-translate-y-2 scale-95 opacity-0",
         )}
       >
-        <div className="flex items-center gap-3 rounded-full border border-blue-100/90 bg-white/95 px-5 py-2.5 shadow-xl shadow-blue-950/10 backdrop-blur-md">
+        <div className="flex items-center gap-3 rounded-full border border-primary/13 bg-card/95 px-5 py-2.5 shadow-xl shadow-primary/10 backdrop-blur-md">
           <div className="relative flex h-9 w-9 items-center justify-center">
-            <span className="absolute inset-0 rounded-full border-2 border-blue-100" />
+            <span className="absolute inset-0 rounded-full border-2 border-primary/14" />
             <span
               className={cn(
-                "absolute inset-0 rounded-full border-2 border-transparent border-t-blue-600 border-r-cyan-400",
+                "absolute inset-0 rounded-full border-2 border-transparent border-t-primary border-r-cyan-400",
                 visible ? "animate-spin" : "animation-paused",
               )}
             />
-            <School className="relative h-4 w-4 text-blue-700" />
+            <School className="relative h-4 w-4 text-primary" />
           </div>
 
           <div className="pr-1">
-            <p className="text-sm font-black text-blue-950">{label}</p>
-            <p className="text-[11px] font-medium text-slate-500">
+            <p className="text-sm font-black text-primary">{label}</p>
+            <p className="text-[11px] font-medium text-muted-foreground">
               Klambocore
             </p>
           </div>

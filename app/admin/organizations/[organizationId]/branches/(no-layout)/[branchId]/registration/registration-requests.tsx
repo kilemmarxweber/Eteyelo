@@ -58,23 +58,23 @@ function statusTone(status: string) {
     case "PENDING":
       return {
         badge:
-          "border-amber-400/60 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300",
+          "border-warning/36 bg-warning/8 text-warning-ink",
         icon: Clock3,
-        card: "border-l-amber-400",
+        card: "border-l-warning/60",
       };
     case "CONFIRMED":
       return {
         badge:
-          "border-sky-400/60 bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300",
+          "border-info/36 bg-info/8 text-info-ink",
         icon: Eye,
-        card: "border-l-sky-400",
+        card: "border-l-info/60",
       };
     default:
       return {
         badge:
-          "border-slate-300 bg-slate-50 text-slate-700 dark:bg-slate-900/40 dark:text-slate-300",
+          "border-border bg-muted/60 text-foreground",
         icon: UserPlus,
-        card: "border-l-slate-300",
+        card: "border-l-border",
       };
   }
 }

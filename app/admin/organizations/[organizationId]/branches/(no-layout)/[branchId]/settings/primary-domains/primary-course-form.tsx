@@ -215,7 +215,7 @@ export function PrimaryCourseForm({
         </Button>
 
         {errorMessage ? (
-          <p className="text-center text-xs text-red-500">{errorMessage}</p>
+          <p className="text-center text-xs text-destructive">{errorMessage}</p>
         ) : null}
       </form>
     </Form>

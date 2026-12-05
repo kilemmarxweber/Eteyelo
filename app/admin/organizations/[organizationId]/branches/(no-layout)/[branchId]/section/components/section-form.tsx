@@ -160,7 +160,7 @@ export function SectionUpForm({
             {errorMessage ? (
               <p
                 className={cn(
-                  "mt-2 text-center text-red-500",
+                  "mt-2 text-center text-destructive",
                   isDialog && "text-xs",
                 )}
               >

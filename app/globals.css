@@ -80,6 +80,49 @@
   animation: page-loader-veil-out 0.22s ease-in both;
 }
 
+/* Barre de navigation (RouteChangeLoader) : avance vite puis ralentit, sans bloquer la page. */
+@keyframes route-progress-grow {
+  0% {
+    transform: scaleX(0);
+  }
+  20% {
+    transform: scaleX(0.35);
+  }
+  60% {
+    transform: scaleX(0.7);
+  }
+  100% {
+    transform: scaleX(0.92);
+  }
+}
+
+@keyframes route-progress-done {
+  0% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.route-progress-bar {
+  transform-origin: left center;
+  animation: route-progress-grow 6s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+
+.route-progress-bar-done {
+  animation: route-progress-done 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-progress-bar {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+}
+
 .animation-paused {
   animation-play-state: paused;
 }
@@ -89,7 +132,7 @@
 .react-calendar {
   width: 100% !important;
   border: none !important;
-  font-family: "Inter", sans-serif !important;
+  font-family: var(--font-sans) !important;
   background-color: var(--card) !important;
   color: var(--foreground) !important;
 }
@@ -332,6 +375,15 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    /* Police par défaut de Tailwind (le site public n'utilise pas Geist) */
+    --app-font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --destructive-foreground: oklch(100% 0 0);
+    --success-foreground: oklch(100% 0 0);
+    --warning-foreground: oklch(20.8% 0.04 265);
+    --info-foreground: oklch(100% 0 0);
+    --success-ink: oklch(45% 0.12 152);
+    --warning-ink: oklch(48% 0.12 62);
+    --info-ink: oklch(46% 0.12 240);
     --kalasa-sky: #c3ebfa;
     --kalasa-sky-light: #edf9fd;
     --kalasa-sky-gray: #f9f9f9;
@@ -387,6 +439,146 @@
     --sidebar-accent-foreground: oklch(0.96 0.006 264);
     --sidebar-border: oklch(38% 0.02 264);
     --sidebar-ring: oklch(0.72 0.17 264);
+    --kalasa-sky: #2a4a5c;
+    --kalasa-sky-light: #1a3540;
+    --kalasa-sky-gray: #1e293b;
+
+    --kalasa-purple: #3a3458;
+    --kalasa-purple-light: #282248;
+
+    --kalasa-yellow: #5a4a18;
+    --kalasa-yellow-light: #463910;
+  }
+
+/*
+ * Design system — style « coccinelle » (fond très clair, cartes blanches à
+ * ombre fine, coins 0.5rem, contrôles compacts, sidebar foncée) avec
+ * l’identité bleue d’Eteyelo (teinte 264).
+ *
+ * Appliqué uniquement sous .eteyelo-ui (espace organisation, pages de
+ * connexion) : le site public garde le thème d'origine défini ci-dessus.
+ */
+.eteyelo-ui {
+    color-scheme: light;
+    --app-font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    /* === SURFACES === */
+    --background: oklch(97.2% 0.006 264);
+    --foreground: oklch(20.8% 0.04 265);
+    --card: oklch(100% 0 0);
+    --card-foreground: oklch(20.8% 0.04 265);
+    --popover: oklch(100% 0 0);
+    --popover-foreground: oklch(20.8% 0.04 265);
+
+    /* === MARQUE (bleu Eteyelo) === */
+    --primary: oklch(55% 0.18 264);
+    --primary-foreground: oklch(99% 0.003 264);
+    --secondary: oklch(95.5% 0.01 264);
+    --secondary-foreground: oklch(25% 0.03 264);
+    --muted: oklch(96.4% 0.007 264);
+    --muted-foreground: oklch(51% 0.035 260);
+    /* Teinte claire de la marque : survols, éléments actifs */
+    --accent: oklch(95.3% 0.028 264);
+    --accent-foreground: oklch(32% 0.12 264);
+
+    /* === RETOURS === */
+    --destructive: oklch(57.7% 0.215 27);
+    --destructive-foreground: oklch(100% 0 0);
+    --success: oklch(62.7% 0.17 149);
+    --success-foreground: oklch(100% 0 0);
+    --warning: oklch(76.9% 0.165 70);
+    --warning-foreground: oklch(20.8% 0.04 265);
+    --info: oklch(62% 0.15 237);
+    --info-foreground: oklch(100% 0 0);
+    /* Texte coloré lisible sur fond clair (badges, montants, alertes) */
+    --success-ink: oklch(45% 0.12 152);
+    --warning-ink: oklch(48% 0.12 62);
+    --info-ink: oklch(46% 0.12 240);
+
+    /* === CONTRÔLES === */
+    --border: oklch(92.4% 0.008 264);
+    --input: oklch(90.5% 0.01 264);
+    --ring: oklch(55% 0.18 264);
+    --radius: 0.5rem;
+
+    /* === GRAPHIQUES (marque d’abord) === */
+    --chart-1: oklch(55% 0.18 264);
+    --chart-2: oklch(76.9% 0.165 70);
+    --chart-3: oklch(68.5% 0.15 237);
+    --chart-4: oklch(38% 0.13 264);
+    --chart-5: oklch(55.4% 0.046 257);
+
+    /* === SIDEBAR (bleu profond) === */
+    --sidebar: oklch(29% 0.11 264);
+    --sidebar-foreground: oklch(90% 0.03 264);
+    --sidebar-primary: oklch(62% 0.17 264);
+    --sidebar-primary-foreground: oklch(100% 0 0);
+    --sidebar-accent: oklch(55% 0.18 264);
+    --sidebar-accent-foreground: oklch(100% 0 0);
+    --sidebar-border: oklch(100% 0 0 / 0.12);
+    --sidebar-ring: oklch(62% 0.17 264);
+
+    --kalasa-sky: #c3ebfa;
+    --kalasa-sky-light: #edf9fd;
+    --kalasa-sky-gray: #f9f9f9;
+
+    --kalasa-purple: #cfceff;
+    --kalasa-purple-light: #f1f0ff;
+
+    --kalasa-yellow: #fae27c;
+    --kalasa-yellow-light: #fefebb;
+  }
+
+  .dark .eteyelo-ui,
+  .dark.eteyelo-ui {
+    color-scheme: dark;
+    /* Ardoise (comme coccinelle) : fond < carte < bordure, bien séparés */
+    --background: oklch(20.8% 0.04 265);
+    --foreground: oklch(98.4% 0.003 248);
+    --card: oklch(27.9% 0.041 260);
+    --card-foreground: oklch(98.4% 0.003 248);
+    --popover: oklch(27.9% 0.041 260);
+    --popover-foreground: oklch(98.4% 0.003 248);
+
+    --primary: oklch(72% 0.17 264);
+    --primary-foreground: oklch(18% 0.04 265);
+    --secondary: oklch(30% 0.04 260);
+    --secondary-foreground: oklch(96% 0.006 264);
+    --muted: oklch(30% 0.04 260);
+    --muted-foreground: oklch(72% 0.04 257);
+    --accent: oklch(33% 0.08 264);
+    --accent-foreground: oklch(97% 0.01 264);
+
+    --destructive: oklch(64% 0.21 25);
+    --destructive-foreground: oklch(100% 0 0);
+    --success: oklch(67% 0.17 149);
+    --success-foreground: oklch(100% 0 0);
+    --warning: oklch(79% 0.15 75);
+    --warning-foreground: oklch(20.8% 0.04 265);
+    --info: oklch(70% 0.14 237);
+    --info-foreground: oklch(20.8% 0.04 265);
+    --success-ink: oklch(80% 0.14 152);
+    --warning-ink: oklch(84% 0.13 80);
+    --info-ink: oklch(80% 0.11 237);
+
+    --border: oklch(37.2% 0.044 257);
+    --input: oklch(40% 0.044 257);
+    --ring: oklch(72% 0.17 264);
+
+    --chart-1: oklch(72% 0.17 264);
+    --chart-2: oklch(79% 0.15 75);
+    --chart-3: oklch(74% 0.13 237);
+    --chart-4: oklch(84% 0.08 264);
+    --chart-5: oklch(70.4% 0.04 257);
+
+    --sidebar: oklch(23% 0.07 264);
+    --sidebar-foreground: oklch(90% 0.03 264);
+    --sidebar-primary: oklch(72% 0.17 264);
+    --sidebar-primary-foreground: oklch(18% 0.04 265);
+    --sidebar-accent: oklch(55% 0.18 264);
+    --sidebar-accent-foreground: oklch(100% 0 0);
+    --sidebar-border: oklch(100% 0 0 / 0.1);
+    --sidebar-ring: oklch(72% 0.17 264);
+
     --kalasa-sky: #2a4a5c;
     --kalasa-sky-light: #1a3540;
     --kalasa-sky-gray: #1e293b;
@@ -562,6 +754,15 @@
 }
 
 @theme inline {
+  /* === POLICE (Geist, chargée dans app/layout.tsx) === */
+  --font-sans: var(--app-font-sans);
+  --font-heading: var(--app-font-sans);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* === OMBRES (fines, comme coccinelle) === */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.04);
+  --shadow-card-hover: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.05);
+
   /* === RADIUS SYSTEM === */
   --radius-xs: calc(var(--radius) - 6px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -592,9 +793,16 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success-ink: var(--success-ink);
+  --color-warning-ink: var(--warning-ink);
+  --color-info-ink: var(--info-ink);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

@@ -14,29 +14,29 @@ datasource db {
 }
 
 model User {
-  id                           String                      @id @default(cuid())
-  username                     String?                     @unique
-  email                        String?                     @unique
+  id                           String                       @id @default(cuid())
+  username                     String?                      @unique
+  email                        String?                      @unique
   archivedEmail                String?
   telephone                    String?
   postnom                      String?
   prenom                       String?
   dateOfBirth                  DateTime?
   sexe                         String?
-  emailVerified                Boolean                     @default(false)
+  emailVerified                Boolean                      @default(false)
   image                        String?
   address                      String?
   statusUser                   Boolean?
   /// Compte créé avec mot de passe temporaire : forcer le changement à la 1ère connexion
-  mustChangePassword           Boolean                     @default(false)
+  mustChangePassword           Boolean                      @default(false)
   /// Préférence d'apparence propre à l'utilisateur (light | dark | system)
-  theme                        String?                     @default("light")
-  locale                       String?                     @default("fr")
-  createdAt                    DateTime                    @default(now())
-  updatedAt                    DateTime                    @updatedAt
+  theme                        String?                      @default("light")
+  locale                       String?                      @default("fr")
+  createdAt                    DateTime                     @default(now())
+  updatedAt                    DateTime                     @updatedAt
   name                         String
   role                         String?
-  banned                       Boolean?                    @default(false)
+  banned                       Boolean?                     @default(false)
   banReason                    String?
   banExpires                   DateTime?
   sessions                     Session[]
@@ -44,32 +44,35 @@ model User {
   members                      Member[]
   invitations                  Invitation[]
   platformSupportAgent         PlatformSupportAgent?
-  platformEscalationsRequested PlatformSupportEscalation[] @relation("EscalationRequester")
-  absenceCases                 AbsenceCase[]               @relation("AbsenceCaseSubject")
-  reviewedAbsenceCases         AbsenceCase[]               @relation("AbsenceCaseReviewer")
-  gradeModificationRequests    GradeModificationRequest[]  @relation("GradeModificationRequester")
-  reviewedGradeModifications   GradeModificationRequest[]  @relation("GradeModificationReviewer")
+  platformEscalationsRequested PlatformSupportEscalation[]  @relation("EscalationRequester")
+  absenceCases                 AbsenceCase[]                @relation("AbsenceCaseSubject")
+  reviewedAbsenceCases         AbsenceCase[]                @relation("AbsenceCaseReviewer")
+  gradeModificationRequests    GradeModificationRequest[]   @relation("GradeModificationRequester")
+  reviewedGradeModifications   GradeModificationRequest[]   @relation("GradeModificationReviewer")
   appNotifications             AppNotification[]
   parentSatisfactionDispatches ParentSatisfactionDispatch[]
-  familyPaymentsCreated        FamilyPayment[]             @relation("FamilyPaymentCreatedBy")
-  cashierExpensesCreated       CashierExpense[]            @relation("CashierExpenseCreatedBy")
-  sessionPaymentsValidated     PayrollSessionPayment[]     @relation("SessionPaymentValidatedBy")
-  sessionPaymentsVoided        PayrollSessionPayment[]     @relation("SessionPaymentVoidedBy")
-  conversationsCreated         Conversation[]              @relation("ConversationCreator")
+  familyPaymentsCreated        FamilyPayment[]              @relation("FamilyPaymentCreatedBy")
+  cashierExpensesCreated       CashierExpense[]             @relation("CashierExpenseCreatedBy")
+  sessionPaymentsValidated     PayrollSessionPayment[]      @relation("SessionPaymentValidatedBy")
+  sessionPaymentsVoided        PayrollSessionPayment[]      @relation("SessionPaymentVoidedBy")
+  conversationsCreated         Conversation[]               @relation("ConversationCreator")
   conversationParticipants     ConversationParticipant[]
-  sentMessages                 Message[]                   @relation("SentMessages")
+  sentMessages                 Message[]                    @relation("SentMessages")
   messageDeliveryReceipts      MessageDeliveryReceipt[]
   messageArchives              UserMessageArchive[]
   messagingAuditLogs           MessagingAuditLog[]
   userPresences                UserPresence[]
-  callsStarted                 CallSession[]               @relation("CallCaller")
-  callsReceived                CallSession[]               @relation("CallCallee")
-  temporaryGrants              TemporaryGrant[]            @relation("TemporaryGrantSubject")
-  grantsGiven                  TemporaryGrant[]            @relation("TemporaryGrantGiven")
-  grantsRevoked                TemporaryGrant[]            @relation("TemporaryGrantRevoked")
-  salaryAdvancesRequested      SalaryAdvance[]             @relation("SalaryAdvanceRequestedBy")
-  salaryAdvancesReviewed       SalaryAdvance[]             @relation("SalaryAdvanceReviewedBy")
+  callsStarted                 CallSession[]                @relation("CallCaller")
+  callsReceived                CallSession[]                @relation("CallCallee")
+  temporaryGrants              TemporaryGrant[]             @relation("TemporaryGrantSubject")
+  grantsGiven                  TemporaryGrant[]             @relation("TemporaryGrantGiven")
+  grantsRevoked                TemporaryGrant[]             @relation("TemporaryGrantRevoked")
+  salaryAdvancesRequested      SalaryAdvance[]              @relation("SalaryAdvanceRequestedBy")
+  salaryAdvancesReviewed       SalaryAdvance[]              @relation("SalaryAdvanceReviewedBy")
   noticeAcks                   NoticeAck[]
+  syncDevices                  SyncDevice[]
+  hostedOnlineLives            OnlineLive[]                 @relation("OnlineLiveHost")
+  onlineLiveMessages           OnlineLiveMessage[]
 
   @@index([telephone])
   @@index([role])
@@ -106,10 +109,10 @@ model Parent {
 }
 
 model Student {
-  id                         String              @id @default(cuid())
+  id                         String                 @id @default(cuid())
   branchMemberId             String
   parentId                   String
-  statusStudent              Boolean?            @default(false)
+  statusStudent              Boolean?               @default(false)
   observation                String?
   provenanceEcole            String?
   placeOfBirth               String?
@@ -123,17 +126,18 @@ model Student {
   suppositionClasseName      String?
   suppositionSection         String?
   suppositionOption          String?
-  parent                     Parent              @relation(fields: [parentId], references: [id])
-  category                   StudentCategory     @default(NORMAL) // 🔥 AJOUT
+  parent                     Parent                 @relation(fields: [parentId], references: [id])
+  category                   StudentCategory        @default(NORMAL) // 🔥 AJOUT
   classEnrollment            ClassEnrollment[]
-  branchMember               BranchMember        @relation(fields: [branchMemberId], references: [id], onDelete: Cascade)
-  createdAt                  DateTime            @default(now())
-  updatedAt                  DateTime            @updatedAt
+  branchMember               BranchMember           @relation(fields: [branchMemberId], references: [id], onDelete: Cascade)
+  createdAt                  DateTime               @default(now())
+  updatedAt                  DateTime               @updatedAt
   studentAttendance          StudentAttendance[]
   grades                     StudentGrade[]
   branchLinks                StudentBranchLink[]
   issuedDocuments            IssuedDocument[]
   onlineSubmissions          OnlineSubmission[]
+  onlineLiveAttendances      OnlineLiveAttendance[]
 
   @@unique([branchMemberId])
   @@index([parentId])
@@ -153,6 +157,8 @@ model AttendanceSession {
   schoolYearId         String
   schoolYear           SchoolYear          @relation(fields: [schoolYearId], references: [id])
   createdAt            DateTime            @default(now())
+  /// Synchro hors ligne : horodatage de dernière modification
+  updatedAt            DateTime            @default(now()) @updatedAt
   attendances          StudentAttendance[]
   teacherAttendance    TeacherAttendance[]
   branchId             String?
@@ -184,6 +190,8 @@ model StudentAttendance {
   exitReason     String?
   exitReasonCode AttendanceExitReason?
   createdAt      DateTime              @default(now())
+  /// Synchro hors ligne : horodatage de dernière modification
+  updatedAt      DateTime              @default(now()) @updatedAt
   recordedAt     DateTime              @default(now())
   branchId       String
   branch         Branch                @relation(fields: [branchId], references: [id], onDelete: Cascade)
@@ -213,6 +221,8 @@ model TeacherAttendance {
   exitReason     String?
   exitReasonCode AttendanceExitReason?
   createdAt      DateTime              @default(now())
+  /// Synchro hors ligne : horodatage de dernière modification
+  updatedAt      DateTime              @default(now()) @updatedAt
   session        AttendanceSession     @relation(fields: [sessionId], references: [id])
   branchId       String
   branch         Branch                @relation(fields: [branchId], references: [id], onDelete: Cascade)
@@ -237,6 +247,8 @@ model PersonnelAttendance {
   exitReason     String?
   exitReasonCode AttendanceExitReason?
   createdAt      DateTime              @default(now())
+  /// Synchro hors ligne : horodatage de dernière modification
+  updatedAt      DateTime              @default(now()) @updatedAt
   branchId       String
   branch         Branch                @relation(fields: [branchId], references: [id], onDelete: Cascade)
   absenceCase    AbsenceCase?
@@ -248,18 +260,18 @@ model PersonnelAttendance {
 }
 
 model ParentFeedback {
-  id           String      @id @default(cuid())
+  id           String               @id @default(cuid())
   parentId     String
   rating       Int
   comment      String?
   source       ParentFeedbackSource @default(WEB)
   month        Int // 1-12
   schoolYearId String
-  createdAt    DateTime    @default(now())
-  schoolYear   SchoolYear? @relation(fields: [schoolYearId], references: [id]) // ✅ RELATION
-  parent       Parent      @relation(fields: [parentId], references: [id])
+  createdAt    DateTime             @default(now())
+  schoolYear   SchoolYear?          @relation(fields: [schoolYearId], references: [id]) // ✅ RELATION
+  parent       Parent               @relation(fields: [parentId], references: [id])
   branchId     String
-  branch       Branch      @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  branch       Branch               @relation(fields: [branchId], references: [id], onDelete: Cascade)
 
   @@unique([parentId, month, schoolYearId])
   @@index([branchId])
@@ -267,17 +279,17 @@ model ParentFeedback {
 }
 
 model ParentSatisfactionDispatch {
-  id             String   @id @default(cuid())
+  id             String       @id @default(cuid())
   userId         String
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   organizationId String
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   month          Int
   calendarYear   Int
   conversationId String?
   messageId      String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
 
   @@unique([userId, organizationId, month, calendarYear])
   @@index([organizationId, month, calendarYear])
@@ -313,23 +325,23 @@ model StudentGrade {
 }
 
 model Personnel {
-  id                  String                @id @default(cuid())
-  branchMemberId      String
-  branchMember        BranchMember?         @relation(fields: [branchMemberId], references: [id], onDelete: Cascade)
+  id                      String                  @id @default(cuid())
+  branchMemberId          String
+  branchMember            BranchMember?           @relation(fields: [branchMemberId], references: [id], onDelete: Cascade)
   /// Profil personnel actif dans la branche (indépendant du profil enseignant).
-  isActive            Boolean               @default(true)
-  deactivatedAt       DateTime?
+  isActive                Boolean                 @default(true)
+  deactivatedAt           DateTime?
   /// Forfait mensuel connu (devise de base org), ex. 50000. Null = pas encore saisi.
-  monthlyForfait      Float?
-  payrollStartedOn    DateTime?
+  monthlyForfait          Float?
+  payrollStartedOn        DateTime?
   /// Autorisé à déposer une demande d’avance sur salaire.
-  canRequestSalaryAdvance Boolean           @default(false)
-  createdAt           DateTime              @default(now())
-  updatedAt           DateTime              @updatedAt
-  personnelAttendance PersonnelAttendance[]
-  payslips            TeacherPayslip[]
-  salaryAdvances      SalaryAdvance[]
-  sessionPayments     PayrollSessionPayment[]
+  canRequestSalaryAdvance Boolean                 @default(false)
+  createdAt               DateTime                @default(now())
+  updatedAt               DateTime                @updatedAt
+  personnelAttendance     PersonnelAttendance[]
+  payslips                TeacherPayslip[]
+  salaryAdvances          SalaryAdvance[]
+  sessionPayments         PayrollSessionPayment[]
 
   @@unique([branchMemberId])
   @@index([isActive])
@@ -425,6 +437,7 @@ model Classe {
   CalendarEvent     CalendarEvent[]
   fiche             fiche[]
   onlineAssignments OnlineAssignment[]
+  onlineLiveClasses OnlineLiveClass[]
   rotationSlots     RotationSlot[]
 
   @@unique([branchId, codeClasse])
@@ -583,6 +596,7 @@ model Teacher {
   teacherAttendance       TeacherAttendance[]
   attendanceSession       AttendanceSession[]
   onlineAssignments       OnlineAssignment[]
+  onlineLives             OnlineLive[]
   profileDocuments        TeacherProfileDocument[]
   employmentKind          TeacherEmploymentKind    @default(NON_MATRICULE)
   matriculeEtat           String?
@@ -655,39 +669,40 @@ model Teaching {
 }
 
 model Cours {
-  id                String                   @id @default(cuid())
-  codeCours         String
-  nameCours         String
-  description       String?
-  teaching          Teaching[]
-  statusCours       Boolean?
+  id                    String                   @id @default(cuid())
+  codeCours             String
+  nameCours             String
+  description           String?
+  teaching              Teaching[]
+  statusCours           Boolean?
   /// SUBJECT = matière bulletin ; SCHEDULE_COMPONENT = poste d'horaire uniquement.
-  kind              CoursKind                @default(SUBJECT)
+  kind                  CoursKind                @default(SUBJECT)
   /// Parent bulletin si kind = SCHEDULE_COMPONENT.
-  parentCoursId     String?
-  parentCours       Cours?                   @relation("CoursComponents", fields: [parentCoursId], references: [id], onDelete: Cascade)
-  components        Cours[]                  @relation("CoursComponents")
+  parentCoursId         String?
+  parentCours           Cours?                   @relation("CoursComponents", fields: [parentCoursId], references: [id], onDelete: Cascade)
+  components            Cours[]                  @relation("CoursComponents")
   /// Ordre d'affichage des postes sous le parent.
-  sortOrder         Int                      @default(0)
+  sortOrder             Int                      @default(0)
   /// Code domaine bulletin primaire (BranchPrimaryDomain.code) — null si non classé
-  primaryDomain     String?
+  primaryDomain         String?
   /// Section affichée sous le domaine (ex. LANGUES CONGOLAISES) — null = pas de sous-en-tête
-  primarySection    String?
+  primarySection        String?
   /// Ordre d'affichage dans le bulletin primaire
-  domainOrder       Int?
+  domainOrder           Int?
   /// Atelier : cours avec travaux pratiques en labo / atelier.
-  hasPracticalLab   Boolean                  @default(false)
-  createdAt         DateTime                 @default(now())
-  updatedAt         DateTime                 @updatedAt
-  period            period[]                 @relation("PeriodSubjects")
-  branchId          String
-  branch            Branch                   @relation(fields: [branchId], references: [id], onDelete: Cascade)
-  coursPonderations CoursOptionPonderation[]
-  onlineAssignments OnlineAssignment[]
+  hasPracticalLab       Boolean                  @default(false)
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+  period                period[]                 @relation("PeriodSubjects")
+  branchId              String
+  branch                Branch                   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  coursPonderations     CoursOptionPonderation[]
+  onlineAssignments     OnlineAssignment[]
+  onlineLives           OnlineLive[]
   /// Liens sortants (cours atelier → un ou plusieurs cours secondaires).
-  atelierCourseLinks    AtelierCourseLink[] @relation("AtelierCourseLinks")
+  atelierCourseLinks    AtelierCourseLink[]      @relation("AtelierCourseLinks")
   /// Liens entrants (cours secondaires alimentés par des ateliers).
-  secondaryAtelierLinks AtelierCourseLink[] @relation("SecondaryCourseAtelierLinks")
+  secondaryAtelierLinks AtelierCourseLink[]      @relation("SecondaryCourseAtelierLinks")
   practicalDomainLinks  PracticalDomainCours[]
   rotationSlotItems     RotationSlotItem[]
 
@@ -793,40 +808,40 @@ enum Day {
 }
 
 model CalendarEvent {
-  id               String    @id @default(cuid())
-  title            String?
-  dateStart        DateTime
-  dateEnd          DateTime?
-  image            String?
-  allDay           Boolean   @default(false)
+  id                 String    @id @default(cuid())
+  title              String?
+  dateStart          DateTime
+  dateEnd            DateTime?
+  image              String?
+  allDay             Boolean   @default(false)
   /// Si true : fermeture / jour férié (pas d'alertes / pointage pour les audiences cochées).
-  closesAttendance Boolean   @default(false)
+  closesAttendance   Boolean   @default(false)
   /// Fermeture applicable aux élèves (absences / pointage élève).
-  closesForStudents Boolean  @default(true)
+  closesForStudents  Boolean   @default(true)
   /// Fermeture applicable aux enseignants.
-  closesForTeachers Boolean  @default(true)
+  closesForTeachers  Boolean   @default(true)
   /// Fermeture applicable au personnel.
-  closesForPersonnel Boolean @default(true)
-  location         String?
-  description      String?
+  closesForPersonnel Boolean   @default(true)
+  location           String?
+  description        String?
   /// Traductions titre: { fr?, en?, pt?, ln? }
-  titleI18n        Json?
+  titleI18n          Json?
   /// Traductions description: { fr?, en?, pt?, ln? }
-  descriptionI18n  Json?
-  createdBy        String
-  isArchived       Boolean   @default(false)
-  archivedAt       DateTime?
-  archivedById     String?
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
-  schoolYearId     String
-  teachingId       String?
-  typeId           String?
-  classeId         String?
+  descriptionI18n    Json?
+  createdBy          String
+  isArchived         Boolean   @default(false)
+  archivedAt         DateTime?
+  archivedById       String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  schoolYearId       String
+  teachingId         String?
+  typeId             String?
+  classeId           String?
   /// Classes ciblées (vide = événement global). `classeId` reste le premier id pour compat.
-  classeIds        String[]  @default([])
-  branchId         String
-  branch           Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  classeIds          String[]  @default([])
+  branchId           String
+  branch             Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade)
 
   teaching   Teaching?   @relation(fields: [teachingId], references: [id])
   schoolYear SchoolYear? @relation(fields: [schoolYearId], references: [id])
@@ -1042,7 +1057,7 @@ model FamilyPayment {
   archivedAt        DateTime?
   archivedById      String?
   createdAt         DateTime                @default(now())
-  updatedAt         DateTime                @default(now())
+  updatedAt         DateTime                @default(now()) @updatedAt
   parent            Parent                  @relation(fields: [parentId], references: [id])
   batch             PaymentBatch?           @relation(fields: [batchId], references: [id])
   allocations       PaymentAllocation[]
@@ -1220,6 +1235,29 @@ model DiscountRule {
   @@index([typeFraisId])
 }
 
+/// Idempotence des opérations sensibles (paiements, dépenses…).
+/// Une ligne n'existe que si l'opération a été validée en base : elle est
+/// créée dans la MÊME transaction SQL que l'opération elle-même.
+model IdempotencyRecord {
+  id            String    @id @default(uuid())
+  /// Clé générée par le client pour UNE intention d'opération (réutilisée pour les réessais).
+  key           String
+  branchId      String
+  branch        Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  actorId       String
+  /// ex. "paiement.create", "caisse.depense.create"
+  operationType String
+  /// SHA-256 du contenu normalisé : une clé ne peut pas servir pour un autre contenu.
+  requestHash   String
+  /// Résultat renvoyé lors d'un réessai.
+  response      Json?
+  createdAt     DateTime  @default(now())
+  processedAt   DateTime?
+
+  @@unique([branchId, operationType, key])
+  @@index([createdAt])
+}
+
 model Transaction {
   id        String   @id @default(uuid())
   reference String   @unique
@@ -1357,40 +1395,40 @@ model GradeModificationRequest {
 
 /// Absence auto (aucun scan / pointage) + justification / retour.
 model AbsenceCase {
-  id                    String                @id @default(cuid())
-  branchId              String
-  branch                Branch                @relation(fields: [branchId], references: [id], onDelete: Cascade)
-  organizationId        String
-  userId                String
-  user                  User                  @relation("AbsenceCaseSubject", fields: [userId], references: [id], onDelete: Cascade)
-  subjectType           AttendanceSubjectType
-  sourceKey             String
-  studentId             String?
-  teacherId             String?
-  personnelId           String?
-  sessionId             String?
-  studentAttendanceId   String?               @unique
-  studentAttendance     StudentAttendance?    @relation(fields: [studentAttendanceId], references: [id], onDelete: Cascade)
-  teacherAttendanceId   String?               @unique
-  teacherAttendance     TeacherAttendance?    @relation(fields: [teacherAttendanceId], references: [id], onDelete: Cascade)
-  personnelAttendanceId String?               @unique
-  personnelAttendance   PersonnelAttendance?  @relation(fields: [personnelAttendanceId], references: [id], onDelete: Cascade)
-  occurredOn            DateTime
-  contextLabel          String
-  status                AbsenceCaseStatus     @default(OPEN)
-  justification         String?
+  id                     String                @id @default(cuid())
+  branchId               String
+  branch                 Branch                @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  organizationId         String
+  userId                 String
+  user                   User                  @relation("AbsenceCaseSubject", fields: [userId], references: [id], onDelete: Cascade)
+  subjectType            AttendanceSubjectType
+  sourceKey              String
+  studentId              String?
+  teacherId              String?
+  personnelId            String?
+  sessionId              String?
+  studentAttendanceId    String?               @unique
+  studentAttendance      StudentAttendance?    @relation(fields: [studentAttendanceId], references: [id], onDelete: Cascade)
+  teacherAttendanceId    String?               @unique
+  teacherAttendance      TeacherAttendance?    @relation(fields: [teacherAttendanceId], references: [id], onDelete: Cascade)
+  personnelAttendanceId  String?               @unique
+  personnelAttendance    PersonnelAttendance?  @relation(fields: [personnelAttendanceId], references: [id], onDelete: Cascade)
+  occurredOn             DateTime
+  contextLabel           String
+  status                 AbsenceCaseStatus     @default(OPEN)
+  justification          String?
   /// Preuves visuelles (1 à 5 images) jointes à la justification.
-  justificationImageUrls String[]             @default([])
-  justifiedAt           DateTime?
-  reviewComment         String?
-  reviewedById          String?
-  reviewedBy            User?                 @relation("AbsenceCaseReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
-  reviewedAt            DateTime?
-  absenceNotifiedAt     DateTime?
-  returnNotifiedAt      DateTime?
-  createdAt             DateTime              @default(now())
-  updatedAt             DateTime              @updatedAt
-  notifications         AppNotification[]
+  justificationImageUrls String[]              @default([])
+  justifiedAt            DateTime?
+  reviewComment          String?
+  reviewedById           String?
+  reviewedBy             User?                 @relation("AbsenceCaseReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt             DateTime?
+  absenceNotifiedAt      DateTime?
+  returnNotifiedAt       DateTime?
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
+  notifications          AppNotification[]
 
   @@unique([branchId, sourceKey])
   @@index([branchId, status])
@@ -1577,43 +1615,43 @@ model TeacherPayslipLine {
 
 /// Paiement manuel séance / horaire avec retenue retard proportionnelle (immutable).
 model PayrollSessionPayment {
-  id                 String                       @id @default(cuid())
-  branchId           String
-  branch             Branch                       @relation(fields: [branchId], references: [id], onDelete: Cascade)
-  branchMemberId     String
-  branchMember       BranchMember                 @relation(fields: [branchMemberId], references: [id], onDelete: Cascade)
-  teacherId          String?
-  teacher            Teacher?                     @relation(fields: [teacherId], references: [id], onDelete: SetNull)
-  personnelId        String?
-  personnel          Personnel?                   @relation(fields: [personnelId], references: [id], onDelete: SetNull)
-  payType            PayrollSessionPayType
-  sessionDate        DateTime                     @db.Date
-  scheduledStart     DateTime
-  actualArrival      DateTime
-  durationMinutes    Int
-  graceMinutes       Int                          @default(5)
-  initialAmount      Float
-  rawLateMinutes     Float                        @default(0)
-  deductibleMinutes  Float                        @default(0)
-  ratePerMinute      Float                        @default(0)
-  deductionAmount    Float                        @default(0)
-  netAmount          Float                        @default(0)
-  currency           CurrencyCode
-  status             PayrollSessionPaymentStatus  @default(CONFIRMED)
-  expenseRef         String?
-  validatedById      String
-  validatedBy        User                         @relation("SessionPaymentValidatedBy", fields: [validatedById], references: [id], onDelete: Restrict)
-  validatedAt        DateTime                     @default(now())
-  voidedAt           DateTime?
-  voidedById         String?
-  voidedBy           User?                        @relation("SessionPaymentVoidedBy", fields: [voidedById], references: [id], onDelete: SetNull)
-  voidReason         String?
+  id                String                      @id @default(cuid())
+  branchId          String
+  branch            Branch                      @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  branchMemberId    String
+  branchMember      BranchMember                @relation(fields: [branchMemberId], references: [id], onDelete: Cascade)
+  teacherId         String?
+  teacher           Teacher?                    @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  personnelId       String?
+  personnel         Personnel?                  @relation(fields: [personnelId], references: [id], onDelete: SetNull)
+  payType           PayrollSessionPayType
+  sessionDate       DateTime                    @db.Date
+  scheduledStart    DateTime
+  actualArrival     DateTime
+  durationMinutes   Int
+  graceMinutes      Int                         @default(5)
+  initialAmount     Float
+  rawLateMinutes    Float                       @default(0)
+  deductibleMinutes Float                       @default(0)
+  ratePerMinute     Float                       @default(0)
+  deductionAmount   Float                       @default(0)
+  netAmount         Float                       @default(0)
+  currency          CurrencyCode
+  status            PayrollSessionPaymentStatus @default(CONFIRMED)
+  expenseRef        String?
+  validatedById     String
+  validatedBy       User                        @relation("SessionPaymentValidatedBy", fields: [validatedById], references: [id], onDelete: Restrict)
+  validatedAt       DateTime                    @default(now())
+  voidedAt          DateTime?
+  voidedById        String?
+  voidedBy          User?                       @relation("SessionPaymentVoidedBy", fields: [voidedById], references: [id], onDelete: SetNull)
+  voidReason        String?
   /// Correction : nouvelle ligne qui remplace celle voidée.
-  replacesId         String?
-  replaces           PayrollSessionPayment?       @relation("SessionPaymentReplaces", fields: [replacesId], references: [id], onDelete: SetNull)
-  replacedBy         PayrollSessionPayment[]      @relation("SessionPaymentReplaces")
-  createdAt          DateTime                     @default(now())
-  updatedAt          DateTime                     @updatedAt
+  replacesId        String?
+  replaces          PayrollSessionPayment?      @relation("SessionPaymentReplaces", fields: [replacesId], references: [id], onDelete: SetNull)
+  replacedBy        PayrollSessionPayment[]     @relation("SessionPaymentReplaces")
+  createdAt         DateTime                    @default(now())
+  updatedAt         DateTime                    @updatedAt
 
   @@index([branchId, sessionDate])
   @@index([branchId, status, sessionDate])
@@ -1624,29 +1662,29 @@ model PayrollSessionPayment {
 
 /// Avance / crédit sur salaire : dépense à l’acceptation, remboursement par mensualités.
 model SalaryAdvance {
-  id               String              @id @default(cuid())
+  id               String                     @id @default(cuid())
   branchId         String
-  branch           Branch              @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  branch           Branch                     @relation(fields: [branchId], references: [id], onDelete: Cascade)
   teacherId        String?
-  teacher          Teacher?            @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  teacher          Teacher?                   @relation(fields: [teacherId], references: [id], onDelete: Cascade)
   personnelId      String?
-  personnel        Personnel?          @relation(fields: [personnelId], references: [id], onDelete: Cascade)
+  personnel        Personnel?                 @relation(fields: [personnelId], references: [id], onDelete: Cascade)
   amount           Float
   installmentCount Int
   currency         CurrencyCode
   reason           String?
-  status           SalaryAdvanceStatus @default(PENDING)
+  status           SalaryAdvanceStatus        @default(PENDING)
   firstYear        Int
   firstMonth       Int
   expenseRef       String?
   requestedById    String
-  requestedBy      User                @relation("SalaryAdvanceRequestedBy", fields: [requestedById], references: [id], onDelete: Restrict)
+  requestedBy      User                       @relation("SalaryAdvanceRequestedBy", fields: [requestedById], references: [id], onDelete: Restrict)
   reviewedById     String?
-  reviewedBy       User?               @relation("SalaryAdvanceReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedBy       User?                      @relation("SalaryAdvanceReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
   reviewedAt       DateTime?
   reviewNote       String?
-  createdAt        DateTime            @default(now())
-  updatedAt        DateTime            @updatedAt
+  createdAt        DateTime                   @default(now())
+  updatedAt        DateTime                   @updatedAt
   installments     SalaryAdvanceInstallment[]
 
   @@index([branchId, status, createdAt])
@@ -1657,18 +1695,18 @@ model SalaryAdvance {
 }
 
 model SalaryAdvanceInstallment {
-  id          String                           @id @default(cuid())
-  advanceId   String
-  advance     SalaryAdvance                    @relation(fields: [advanceId], references: [id], onDelete: Cascade)
-  sequence    Int
-  year        Int
-  month       Int
-  amount      Float
-  status      SalaryAdvanceInstallmentStatus   @default(PLANNED)
-  payslipId   String?
-  payslip     TeacherPayslip?                  @relation(fields: [payslipId], references: [id], onDelete: SetNull)
-  deductedAt  DateTime?
-  createdAt   DateTime                         @default(now())
+  id         String                         @id @default(cuid())
+  advanceId  String
+  advance    SalaryAdvance                  @relation(fields: [advanceId], references: [id], onDelete: Cascade)
+  sequence   Int
+  year       Int
+  month      Int
+  amount     Float
+  status     SalaryAdvanceInstallmentStatus @default(PLANNED)
+  payslipId  String?
+  payslip    TeacherPayslip?                @relation(fields: [payslipId], references: [id], onDelete: SetNull)
+  deductedAt DateTime?
+  createdAt  DateTime                       @default(now())
 
   @@unique([advanceId, sequence])
   @@index([advanceId, year, month])
@@ -1744,56 +1782,56 @@ model Verification {
 }
 
 model Organization {
-  id                         String                      @id
-  name                       String
-  slug                       String
-  logo                       String?
-  createdAt                  DateTime
-  metadata                   String?
-  isArchived                 Boolean                     @default(false)
-  archivedAt                 DateTime?
-  archivedById               String?
-  organizationroles          OrganizationRole[]
-  members                    Member[]
-  branches                   Branch[]
-  invitations                Invitation[]
-  organizationSupportAgents  OrganizationSupportAgent[]
-  platformSupportEscalations PlatformSupportEscalation[]
-  conversations              Conversation[]
-  messagingAuditLogs         MessagingAuditLog[]
-  userPresences              UserPresence[]
-  callSessions               CallSession[]
+  id                           String                       @id
+  name                         String
+  slug                         String
+  logo                         String?
+  createdAt                    DateTime
+  metadata                     String?
+  isArchived                   Boolean                      @default(false)
+  archivedAt                   DateTime?
+  archivedById                 String?
+  organizationroles            OrganizationRole[]
+  members                      Member[]
+  branches                     Branch[]
+  invitations                  Invitation[]
+  organizationSupportAgents    OrganizationSupportAgent[]
+  platformSupportEscalations   PlatformSupportEscalation[]
+  conversations                Conversation[]
+  messagingAuditLogs           MessagingAuditLog[]
+  userPresences                UserPresence[]
+  callSessions                 CallSession[]
   parentSatisfactionDispatches ParentSatisfactionDispatch[]
-  noticeAcks                 NoticeAck[]
-  exchangeRates              ExchangeRate[]
-  temporaryGrants            TemporaryGrant[]
+  noticeAcks                   NoticeAck[]
+  exchangeRates                ExchangeRate[]
+  temporaryGrants              TemporaryGrant[]
   /// Afficher la 2e devise (conversion) sur les reçus. Désactiver pour AOA sans conversion.
-  showReceiptConversion      Boolean                     @default(true)
+  showReceiptConversion        Boolean                      @default(true)
   /// Modèle de reçu : A4 (tableau) ou ticket thermique POS 80 mm.
-  receiptPrintFormat         ReceiptPrintFormat          @default(A4)
+  receiptPrintFormat           ReceiptPrintFormat           @default(A4)
   /// Notifier le parent (e-mail + WhatsApp + compte) à l'encaissement / modification / suppression.
   /// Conservé en synchro avec notificationChannels.payment (email || whatsapp).
-  notifyParentOnPayment      Boolean                     @default(true)
+  notifyParentOnPayment        Boolean                      @default(true)
   /// Taille de police des rapports PDF (reçus, listes, horaire, paie, caisse, etc.).
-  pdfFontSize                Int                        @default(12)
+  pdfFontSize                  Int                          @default(12)
   /// Maître e-mail organisation. Désactiver coupe tous les e-mails de l'école.
-  emailNotificationsEnabled  Boolean                     @default(true)
+  emailNotificationsEnabled    Boolean                      @default(true)
   /// Matrice Mail / WhatsApp par flux (JSON). Vide = tout activé.
-  notificationChannels       Json?
+  notificationChannels         Json?
   /// Envoi WhatsApp (Zindua ou KlamboWhatsapp). Désactiver si le fournisseur n'est pas actif.
-  whatsappEnabled            Boolean                     @default(true)
+  whatsappEnabled              Boolean                      @default(true)
   /// Fournisseur actif : zindua | klambo. Vide = env WHATSAPP_PROVIDER (défaut zindua).
-  whatsappProvider           String?
+  whatsappProvider             String?
   /// Clé API du provider actif. Vide = ZINDUA_API_KEY ou MESSAGING_API_KEY selon provider.
-  whatsappApiKey             String?
+  whatsappApiKey               String?
   /// Slug du template (variables: appName, name, code). Vide = env template du provider.
-  whatsappTemplate           String?
+  whatsappTemplate             String?
   /// URL liée à la clé Zindua (si bound à un site). Ignoré pour Klambo.
-  whatsappSiteUrl            String?
+  whatsappSiteUrl              String?
   /// Base URL KlamboWhatsapp API (ex. http://localhost:3001). Vide = MESSAGING_API_BASE_URL.
-  whatsappBaseUrl            String?
+  whatsappBaseUrl              String?
   /// Messagerie interne organisation. Désactiver masque le menu et bloque les actions.
-  messagingEnabled           Boolean                     @default(true)
+  messagingEnabled             Boolean                      @default(true)
 
   @@unique([name])
   @@unique([slug])
@@ -1930,6 +1968,7 @@ model Branch {
   studentGrade                    StudentGrade[]
   parentFeedback                  ParentFeedback[]
   transaction                     Transaction[]
+  idempotencyRecords              IdempotencyRecord[]
   discountRule                    DiscountRule[]
   paymentEvent                    PaymentEvent[]
   partnaires                      Partnaire[]
@@ -1950,6 +1989,7 @@ model Branch {
   sessionPayments                 PayrollSessionPayment[]
   supportTickets                  PlatformSupportEscalation[]
   onlineAssignments               OnlineAssignment[]
+  onlineLives                     OnlineLive[]
   primaryDomains                  BranchPrimaryDomain[]
   practicalDomains                PracticalDomain[]
   rooms                           Room[]
@@ -1962,6 +2002,8 @@ model Branch {
   examExportMeta                  Json?
   attendanceFaceDescriptors       AttendanceFaceDescriptor[]
 
+  syncDevices SyncDevice[]
+
   @@unique([organizationId, code])
   @@index([organizationId])
   @@index([organizationId, isActive])
@@ -1971,19 +2013,19 @@ model Branch {
 
 /// Domaine pratique atelier (Sciences, Technique, Comptabilité) — distinct du bulletin primaire.
 model PracticalDomain {
-  id        String   @id @default(cuid())
-  branchId  String
-  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  id            String                 @id @default(cuid())
+  branchId      String
+  branch        Branch                 @relation(fields: [branchId], references: [id], onDelete: Cascade)
   /// Code stable (SCIENCES, TECHNIQUE, COMPTABILITE…)
-  code      String
-  name      String
-  sortOrder Int      @default(0)
-  isSystem  Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  rooms     Room[]
-  cours     PracticalDomainCours[]
-  classes   Classe[]
+  code          String
+  name          String
+  sortOrder     Int                    @default(0)
+  isSystem      Boolean                @default(false)
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+  rooms         Room[]
+  cours         PracticalDomainCours[]
+  classes       Classe[]
   rotationSlots RotationSlot[]
 
   @@unique([branchId, code])
@@ -2026,24 +2068,24 @@ model PracticalDomainCours {
 
 /// Créneau horaire à rotation cyclique (N cours) pour un groupe atelier.
 model RotationSlot {
-  id                String          @id @default(cuid())
+  id                String             @id @default(cuid())
   branchId          String
-  branch            Branch          @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  branch            Branch             @relation(fields: [branchId], references: [id], onDelete: Cascade)
   classeId          String
-  classe            Classe          @relation(fields: [classeId], references: [id], onDelete: Cascade)
+  classe            Classe             @relation(fields: [classeId], references: [id], onDelete: Cascade)
   day               Day
-  hour              DateTime        @db.Time
+  hour              DateTime           @db.Time
   practicalDomainId String
-  practicalDomain   PracticalDomain  @relation(fields: [practicalDomainId], references: [id], onDelete: Cascade)
+  practicalDomain   PracticalDomain    @relation(fields: [practicalDomainId], references: [id], onDelete: Cascade)
   roomId            String?
-  room              Room?           @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  room              Room?              @relation(fields: [roomId], references: [id], onDelete: SetNull)
   /// Enseignant par défaut du créneau (surchargeable par item).
   teacherId         String?
-  teacher           Teacher?        @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  teacher           Teacher?           @relation(fields: [teacherId], references: [id], onDelete: SetNull)
   /// Lundi (UTC date) de la semaine 0 du cycle.
-  anchorDate        DateTime        @db.Date
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
+  anchorDate        DateTime           @db.Date
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
   items             RotationSlotItem[]
 
   @@unique([classeId, day, hour])
@@ -2074,14 +2116,14 @@ model RotationSlotItem {
 
 /// Empreinte faciale (128 valeurs) pour le pointage sans carte.
 model AttendanceFaceDescriptor {
-  id          String   @id @default(cuid())
-  branchId    String
-  personType  String
-  personId    String
-  descriptor  Json
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  branch      Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  id         String   @id @default(cuid())
+  branchId   String
+  personType String
+  personId   String
+  descriptor Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  branch     Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
 
   @@unique([branchId, personType, personId])
   @@index([branchId])
@@ -2316,7 +2358,7 @@ model BranchMember {
   /**
    * Actif dans cette branche uniquement (multi-branches indépendant).
    */
-  isActive        Boolean             @default(true)
+  isActive        Boolean                 @default(true)
   deactivatedAt   DateTime?
   teacher         Teacher[]
   parent          Parent[]
@@ -2326,8 +2368,8 @@ model BranchMember {
   memberCycles    BranchMemberCycle[]
   teacherPayslips TeacherPayslip[]
   sessionPayments PayrollSessionPayment[]
-  branch          Branch              @relation(fields: [branchId], references: [id], onDelete: Cascade)
-  member          Member              @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  branch          Branch                  @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  member          Member                  @relation(fields: [memberId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
@@ -2883,13 +2925,13 @@ model Conversation {
 }
 
 model ConversationParticipant {
-  id             String                       @id @default(cuid())
+  id             String                      @id @default(cuid())
   conversationId String
-  conversation   Conversation                 @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversation   Conversation                @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   userId         String
-  user           User                         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role           ConversationParticipantRole  @default(MEMBER)
-  joinedAt       DateTime                     @default(now())
+  user           User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role           ConversationParticipantRole @default(MEMBER)
+  joinedAt       DateTime                    @default(now())
   lastReadAt     DateTime?
   archivedAt     DateTime?
   mutedAt        DateTime?
@@ -2902,23 +2944,23 @@ model ConversationParticipant {
 }
 
 model Message {
-  id              String               @id @default(cuid())
-  conversationId  String
-  conversation    Conversation         @relation(fields: [conversationId], references: [id], onDelete: Cascade)
-  senderId        String
-  sender          User                 @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
-  body            String               @db.Text
-  replyToId       String?
-  replyTo         Message?             @relation("MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
-  replies         Message[]            @relation("MessageReplies")
-  clientMessageId String?
-  createdAt       DateTime             @default(now())
-  editedAt        DateTime?
-  deletedAt       DateTime?
-  archives        UserMessageArchive[]
-  notifications   AppNotification[]
-  attachments     MessageAttachment[]
-  noticeAcks      NoticeAck[]
+  id               String                   @id @default(cuid())
+  conversationId   String
+  conversation     Conversation             @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId         String
+  sender           User                     @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  body             String                   @db.Text
+  replyToId        String?
+  replyTo          Message?                 @relation("MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies          Message[]                @relation("MessageReplies")
+  clientMessageId  String?
+  createdAt        DateTime                 @default(now())
+  editedAt         DateTime?
+  deletedAt        DateTime?
+  archives         UserMessageArchive[]
+  notifications    AppNotification[]
+  attachments      MessageAttachment[]
+  noticeAcks       NoticeAck[]
   deliveryReceipts MessageDeliveryReceipt[]
 
   @@index([conversationId, createdAt])
@@ -3037,23 +3079,23 @@ enum CallStatus {
 }
 
 model CallSession {
-  id             String     @id @default(cuid())
+  id             String        @id @default(cuid())
   organizationId String
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   conversationId String?
   conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
   callerId       String
-  caller         User       @relation("CallCaller", fields: [callerId], references: [id], onDelete: Cascade)
+  caller         User          @relation("CallCaller", fields: [callerId], references: [id], onDelete: Cascade)
   calleeId       String
-  callee         User       @relation("CallCallee", fields: [calleeId], references: [id], onDelete: Cascade)
-  kind           CallKind   @default(AUDIO)
-  status         CallStatus @default(RINGING)
-  startedAt      DateTime   @default(now())
+  callee         User          @relation("CallCallee", fields: [calleeId], references: [id], onDelete: Cascade)
+  kind           CallKind      @default(AUDIO)
+  status         CallStatus    @default(RINGING)
+  startedAt      DateTime      @default(now())
   answeredAt     DateTime?
   endedAt        DateTime?
   endReason      String?
-  createdAt      DateTime   @default(now())
-  updatedAt      DateTime   @updatedAt
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 
   @@index([organizationId, startedAt])
   @@index([callerId, startedAt])
@@ -3100,4 +3142,311 @@ model TemporaryGrant {
   @@index([userId, status, expiresAt])
   @@index([organizationId, status])
   @@map("temporary_grant")
+}
+
+// ─── Synchronisation hors ligne (option A : PWA / kiosque / mobile) ─────────
+
+enum SyncDeviceKind {
+  /// Navigateur ou appli d'un utilisateur connecté (session requise à chaque appel)
+  USER
+  /// Kiosque de pointage sans utilisateur (clé d'appareil seule, limité à une branche)
+  KIOSK
+}
+
+enum SyncMutationStatus {
+  PROCESSING
+  APPLIED
+  REJECTED
+  CONFLICT
+}
+
+enum SyncChangeOp {
+  UPSERT
+  DELETE
+}
+
+/// Appareil autorisé à synchroniser une branche. La clé n'est stockée que hachée (SHA-256).
+model SyncDevice {
+  id             String         @id @default(cuid())
+  kind           SyncDeviceKind
+  label          String?
+  platform       String?
+  keyHash        String
+  branchId       String
+  branch         Branch         @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  organizationId String
+  /// Propriétaire (USER) ou administrateur qui a enregistré le kiosque (KIOSK)
+  userId         String?
+  user           User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdById    String
+  appVersion     String?
+  schemaVersion  Int            @default(1)
+  /// Dernier curseur « txid.id » servi à cet appareil (diagnostic)
+  lastPullCursor String?
+  lastPullAt     DateTime?
+  lastSeenAt     DateTime?
+  revokedAt      DateTime?
+  revokedById    String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  mutations      SyncMutation[]
+
+  @@index([branchId])
+  @@index([userId])
+  @@index([organizationId])
+}
+
+/// Serveur local (nœud Docker) appairé à une organisation entière. Clé hachée (SHA-256).
+/// Créé côté VPS par le propriétaire de l'organisation (POST /api/node/v1/pair).
+model SyncNode {
+  id             String    @id @default(cuid())
+  organizationId String
+  label          String?
+  keyHash        String
+  createdById    String
+  /// Liste des migrations du nœud au dernier contact (contrôle de version du schéma)
+  schemaHash     String?
+  appVersion     String?
+  /// Plage d'identifiants auto-incrémentés du nœud : [idBlock × 10^8, (idBlock+1) × 10^8)
+  idBlock        Int?      @unique
+  /// Dernier changement du nœud appliqué sur le VPS (curseur « txid.id » du journal du nœud)
+  pushedCursor   String?
+  /// Dernier changement du VPS servi au nœud (curseur « txid.id » de NodeChange)
+  pullCursor     String?
+  lastPushAt     DateTime?
+  lastPullAt     DateTime?
+  lastSeenAt     DateTime?
+  revokedAt      DateTime?
+  revokedById    String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([organizationId])
+}
+
+/// Journal des changements de lignes (toutes les tables copiées), des deux côtés :
+/// rempli par le trigger eteyelo_node_capture. Curseur = (txid, id).
+model NodeChange {
+  id     BigInt   @id @default(autoincrement())
+  txid   BigInt
+  tbl    String
+  rowKey String
+  /// U = création ou modification, D = suppression
+  op     String   @db.Char(1)
+  /// null = écrit sur ce serveur ; sinon d'où vient le changement (id du nœud, ou "upstream" sur un nœud)
+  origin String?
+  at     DateTime @default(dbgenerated("clock_timestamp()")) @db.Timestamptz(3)
+
+  @@index([txid, id])
+  @@index([tbl, rowKey])
+  @@index([at])
+}
+
+/// Changement non appliqué (plus ancien que l'autre version, contrainte, hors périmètre) : à revoir.
+model NodeConflict {
+  id         BigInt    @id @default(autoincrement())
+  /// Côté VPS : nœud d'où venait le changement ; côté nœud : "upstream"
+  source     String
+  tbl        String
+  rowKey     String
+  op         String    @db.Char(1)
+  /// stale | constraint | out_of_scope | error
+  reason     String
+  detail     String?
+  incoming   Json?
+  current    Json?
+  at         DateTime  @default(now())
+  resolvedAt DateTime?
+
+  @@index([source, at])
+  @@index([resolvedAt])
+}
+
+/// Copie initiale d'une organisation vers un nœud : périmètre calculé une fois,
+/// puis servi page par page. Supprimée après import (ou au bout de 24 h).
+model SyncNodeSnapshot {
+  id             String    @id @default(cuid())
+  nodeId         String
+  organizationId String
+  /// computing | ready | failed
+  state          String    @default("computing")
+  error          String?
+  /// Curseur du journal SyncChange au début de la copie (reprise de la synchro continue)
+  headCursor     String?
+  /// [{ table, count }] dans l'ordre d'import
+  tables         Json?
+  createdAt      DateTime  @default(now())
+  readyAt        DateTime?
+
+  @@index([nodeId])
+  @@index([createdAt])
+}
+
+/// Lignes du périmètre d'une copie : (table, clé de ligne). Interne au VPS.
+model SyncNodeScope {
+  snapshotId String
+  tbl        String
+  rowKey     String
+
+  @@id([snapshotId, tbl, rowKey])
+}
+
+/// Journal d'idempotence : une commande client (mutationId) n'est appliquée qu'une fois.
+model SyncMutation {
+  id          String             @id @default(cuid())
+  mutationId  String             @unique
+  deviceId    String
+  device      SyncDevice         @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  userId      String?
+  branchId    String
+  type        String
+  status      SyncMutationStatus @default(PROCESSING)
+  /// Heure de l'action côté client, corrigée du décalage d'horloge
+  occurredAt  DateTime
+  clockSkewMs Int                @default(0)
+  flagged     Boolean            @default(false)
+  result      Json?
+  error       String?
+  attempts    Int                @default(1)
+  receivedAt  DateTime           @default(now())
+  processedAt DateTime?
+
+  @@index([deviceId, receivedAt])
+  @@index([branchId, status])
+  @@index([receivedAt])
+}
+
+/// Journal des changements alimenté par triggers Postgres (voir migration offline_sync_foundation).
+/// Curseur = (txid, id). Seules les lignes de transactions plus anciennes que xmin
+/// (donc définitivement validées) sont servies : aucune ne peut apparaître derrière le curseur.
+model SyncChange {
+  id        BigInt       @id @default(autoincrement())
+  txid      BigInt
+  branchId  String?
+  entity    String
+  entityId  String
+  op        SyncChangeOp
+  changedAt DateTime     @default(now())
+
+  @@index([branchId, txid, id])
+  @@index([txid, id])
+  @@index([changedAt])
+}
+
+/// Méta-données de synchro (ex. `purgedUpTo` : curseur sous lequel le journal a été purgé).
+model SyncMeta {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+enum OnlineLiveKind {
+  COURSE
+  MEETING
+}
+
+enum OnlineLiveStatus {
+  SCHEDULED
+  LIVE
+  ENDED
+  CANCELLED
+}
+
+enum OnlineLiveAttendanceStatus {
+  PRESENT
+  LATE
+  ABSENT
+  EXCUSED
+}
+
+/// Cours en ligne / réunion en direct (LiveKit) pour une ou plusieurs classes.
+model OnlineLive {
+  id                   String                 @id @default(cuid())
+  organizationId       String
+  branchId             String
+  branch               Branch                 @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  schoolYearId         String?
+  kind                 OnlineLiveKind         @default(COURSE)
+  status               OnlineLiveStatus       @default(SCHEDULED)
+  title                String
+  description          String?                @db.Text
+  courseId             String?
+  cours                Cours?                 @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  teacherId            String?
+  teacher              Teacher?               @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  hostUserId           String
+  host                 User                   @relation("OnlineLiveHost", fields: [hostUserId], references: [id], onDelete: Cascade)
+  scheduledAt          DateTime
+  startedAt            DateTime?
+  endedAt              DateTime?
+  chatEnabled          Boolean                @default(true)
+  /// Dernière alerte envoyée aux élèves / parents (messagerie école).
+  notifiedAt           DateTime?
+  /// Dernière validation de la présence dans le registre (AttendanceSession).
+  registerSyncedAt     DateTime?
+  registerSyncedById   String?
+  /// Filtre vidéo de la caméra hôte (synchronisé vers les élèves).
+  videoFilter          String?
+  /// Les élèves peuvent demander à monter sur scène (autorisé par l'hôte).
+  stageRequestsEnabled Boolean                @default(false)
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  classes              OnlineLiveClass[]
+  attendances          OnlineLiveAttendance[]
+  messages             OnlineLiveMessage[]
+
+  @@index([branchId, status, scheduledAt])
+  @@index([teacherId])
+  @@index([hostUserId])
+}
+
+model OnlineLiveClass {
+  id       String     @id @default(cuid())
+  liveId   String
+  live     OnlineLive @relation(fields: [liveId], references: [id], onDelete: Cascade)
+  classeId String
+  classe   Classe     @relation(fields: [classeId], references: [id], onDelete: Cascade)
+
+  @@unique([liveId, classeId])
+  @@index([classeId])
+}
+
+/// Présence élève pendant un live : auto-signalement + validation enseignant.
+model OnlineLiveAttendance {
+  id             String                     @id @default(cuid())
+  liveId         String
+  live           OnlineLive                 @relation(fields: [liveId], references: [id], onDelete: Cascade)
+  studentId      String
+  student        Student                    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  /// Compte de l'élève (identité LiveKit).
+  userId         String?
+  classeId       String?
+  status         OnlineLiveAttendanceStatus @default(ABSENT)
+  selfReportedAt DateTime?
+  markedById     String?
+  markedAt       DateTime?
+  firstJoinedAt  DateTime?
+  lastSeenAt     DateTime?
+  watchedSeconds Int                        @default(0)
+  handRaisedAt   DateTime?
+  /// Parole accordée par l'enseignant (micro / caméra publiables).
+  canSpeak       Boolean                    @default(false)
+  createdAt      DateTime                   @default(now())
+  updatedAt      DateTime                   @updatedAt
+
+  @@unique([liveId, studentId])
+  @@index([liveId, userId])
+  @@index([studentId])
+}
+
+model OnlineLiveMessage {
+  id        String     @id @default(cuid())
+  liveId    String
+  live      OnlineLive @relation(fields: [liveId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime   @default(now())
+
+  @@index([liveId, createdAt])
 }

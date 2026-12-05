@@ -254,6 +254,13 @@ export type PaymentEvent = Prisma.PaymentEventModel
  */
 export type DiscountRule = Prisma.DiscountRuleModel
 /**
+ * Model IdempotencyRecord
+ * Idempotence des opérations sensibles (paiements, dépenses…).
+ * Une ligne n'existe que si l'opération a été validée en base : elle est
+ * créée dans la MÊME transaction SQL que l'opération elle-même.
+ */
+export type IdempotencyRecord = Prisma.IdempotencyRecordModel
+/**
  * Model Transaction
  * 
  */
@@ -543,3 +550,73 @@ export type CallSession = Prisma.CallSessionModel
  * 
  */
 export type TemporaryGrant = Prisma.TemporaryGrantModel
+/**
+ * Model SyncDevice
+ * Appareil autorisé à synchroniser une branche. La clé n'est stockée que hachée (SHA-256).
+ */
+export type SyncDevice = Prisma.SyncDeviceModel
+/**
+ * Model SyncNode
+ * Serveur local (nœud Docker) appairé à une organisation entière. Clé hachée (SHA-256).
+ * Créé côté VPS par le propriétaire de l'organisation (POST /api/node/v1/pair).
+ */
+export type SyncNode = Prisma.SyncNodeModel
+/**
+ * Model NodeChange
+ * Journal des changements de lignes (toutes les tables copiées), des deux côtés :
+ * rempli par le trigger eteyelo_node_capture. Curseur = (txid, id).
+ */
+export type NodeChange = Prisma.NodeChangeModel
+/**
+ * Model NodeConflict
+ * Changement non appliqué (plus ancien que l'autre version, contrainte, hors périmètre) : à revoir.
+ */
+export type NodeConflict = Prisma.NodeConflictModel
+/**
+ * Model SyncNodeSnapshot
+ * Copie initiale d'une organisation vers un nœud : périmètre calculé une fois,
+ * puis servi page par page. Supprimée après import (ou au bout de 24 h).
+ */
+export type SyncNodeSnapshot = Prisma.SyncNodeSnapshotModel
+/**
+ * Model SyncNodeScope
+ * Lignes du périmètre d'une copie : (table, clé de ligne). Interne au VPS.
+ */
+export type SyncNodeScope = Prisma.SyncNodeScopeModel
+/**
+ * Model SyncMutation
+ * Journal d'idempotence : une commande client (mutationId) n'est appliquée qu'une fois.
+ */
+export type SyncMutation = Prisma.SyncMutationModel
+/**
+ * Model SyncChange
+ * Journal des changements alimenté par triggers Postgres (voir migration offline_sync_foundation).
+ * Curseur = (txid, id). Seules les lignes de transactions plus anciennes que xmin
+ * (donc définitivement validées) sont servies : aucune ne peut apparaître derrière le curseur.
+ */
+export type SyncChange = Prisma.SyncChangeModel
+/**
+ * Model SyncMeta
+ * Méta-données de synchro (ex. `purgedUpTo` : curseur sous lequel le journal a été purgé).
+ */
+export type SyncMeta = Prisma.SyncMetaModel
+/**
+ * Model OnlineLive
+ * Cours en ligne / réunion en direct (LiveKit) pour une ou plusieurs classes.
+ */
+export type OnlineLive = Prisma.OnlineLiveModel
+/**
+ * Model OnlineLiveClass
+ * 
+ */
+export type OnlineLiveClass = Prisma.OnlineLiveClassModel
+/**
+ * Model OnlineLiveAttendance
+ * Présence élève pendant un live : auto-signalement + validation enseignant.
+ */
+export type OnlineLiveAttendance = Prisma.OnlineLiveAttendanceModel
+/**
+ * Model OnlineLiveMessage
+ * 
+ */
+export type OnlineLiveMessage = Prisma.OnlineLiveMessageModel

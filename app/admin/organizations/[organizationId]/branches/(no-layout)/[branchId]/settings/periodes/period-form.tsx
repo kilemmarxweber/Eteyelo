@@ -255,7 +255,7 @@ export function PeriodUpForm({
             </Button>
 
             {errorMessage ? (
-              <p className="mt-2 text-center text-xs text-red-500">
+              <p className="mt-2 text-center text-xs text-destructive">
                 {errorMessage}
               </p>
             ) : null}

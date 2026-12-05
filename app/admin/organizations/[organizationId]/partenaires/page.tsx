@@ -82,10 +82,10 @@ export default async function OrganizationPartenairesPage({
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8">
       <BackLink href={branchesHref} label="Retour aux établissements" />
 
-      <section className="rounded-2xl bg-blue-950 p-5 text-white shadow-lg shadow-blue-950/10 sm:p-6">
+      <section className="rounded-2xl bg-primary p-5 text-white shadow-lg shadow-primary/10 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-card/15 px-3 py-1 text-xs font-semibold text-blue-50">
+            <div className="inline-flex items-center gap-2 rounded-full bg-card/15 px-3 py-1 text-xs font-semibold text-primary-foreground">
               <Building2 className="size-3.5" />
               Partenaires
             </div>
@@ -94,7 +94,7 @@ export default async function OrganizationPartenairesPage({
               Gérez les partenaires
             </h1>
 
-            <p className="mt-2 text-sm leading-6 text-blue-50">
+            <p className="mt-2 text-sm leading-6 text-primary-foreground">
               Créez et affichez les partenaires officiels liés à votre
               organisation ou à vos établissements.
             </p>
@@ -102,7 +102,7 @@ export default async function OrganizationPartenairesPage({
 
           <Link
             href={`/admin/organizations/${organizationId}/partenaires/new`}
-            className="inline-flex h-8 items-center justify-center rounded-full bg-card px-3 text-sm font-medium text-foreground transition hover:bg-blue-50"
+            className="inline-flex h-8 items-center justify-center rounded-full bg-card px-3 text-sm font-medium text-foreground transition hover:bg-primary/8"
           >
             <Plus className="mr-1.5 size-3.5" />
             Ajouter un partenaire
@@ -124,7 +124,7 @@ export default async function OrganizationPartenairesPage({
           </div>
 
           <form className="w-full sm:w-[300px]">
-            <div className="flex h-10 items-center rounded-xl border bg-card px-3 shadow-sm transition focus-within:border-blue-950 focus-within:ring-2 focus-within:ring-blue-950/10">
+            <div className="flex h-10 items-center rounded-xl border bg-card px-3 shadow-sm transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
               <Search className="mr-2 size-4 shrink-0 text-muted-foreground" />
               <Input
                 name="q"
@@ -157,7 +157,7 @@ export default async function OrganizationPartenairesPage({
               >
                 <div className="flex items-start gap-3">
                   <div
-                    className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-cover bg-center bg-blue-50 text-foreground"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-cover bg-center bg-primary/8 text-foreground"
                     style={{
                       backgroundImage: logo ? `url('${logo}')` : undefined,
                     }}
@@ -176,17 +176,17 @@ export default async function OrganizationPartenairesPage({
 
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {partenaire.isActive ? (
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                        <span className="rounded-full bg-success/14 px-2 py-0.5 text-xs font-semibold text-success-ink">
                           Actif
                         </span>
                       ) : (
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500">
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
                           Inactif
                         </span>
                       )}
 
                       {partenaire.isFeatured ? (
-                        <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-primary">
+                        <span className="rounded-full bg-primary/14 px-2 py-0.5 text-xs font-semibold text-primary">
                           Mis en avant
                         </span>
                       ) : null}
@@ -207,7 +207,7 @@ export default async function OrganizationPartenairesPage({
                     {partenaire.email || "Email non renseigné"}
                   </p>
 
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     Branche : {partenaire.branch?.name || "Organisation"}
                   </p>
                 </div>

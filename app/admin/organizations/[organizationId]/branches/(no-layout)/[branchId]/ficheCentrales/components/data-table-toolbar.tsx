@@ -51,7 +51,7 @@ export function DataTableToolbar<TData>({
           placeholder="Rechercher par classe, période, cours, année…"
           value={searchValue}
           onChange={(event) => handleSearch(event.target.value)}
-          className="h-8 w-full sm:w-[220px] lg:w-[320px]"
+          className="h-9 w-full sm:w-[220px] lg:w-[320px]"
         />
 
         {table.getColumn("className") && (
@@ -108,7 +108,7 @@ export function DataTableToolbar<TData>({
           <Button
             variant="ghost"
             onClick={resetFilters}
-            className="h-8 px-2 lg:px-3"
+            className="h-9 px-2 lg:px-3"
           >
             Réinitialiser
             <IconX className="ml-2 h-4 w-4" />

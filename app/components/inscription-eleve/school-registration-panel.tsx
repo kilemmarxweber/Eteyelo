@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { CalendarDays, FileText, Wallet } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/site-ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
   formatRegistrationFee,

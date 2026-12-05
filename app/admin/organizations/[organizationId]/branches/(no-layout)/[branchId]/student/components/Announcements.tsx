@@ -118,10 +118,10 @@ const Announcements = async () => {
           events.map((event, index) => {
             const bgColor =
               index === 0
-                ? "bg-sky-50"
+                ? "bg-info/8"
                 : index === 1
                   ? "bg-violet-50"
-                  : "bg-amber-50";
+                  : "bg-warning/8";
 
             return (
               <div key={event.id} className={`${bgColor} rounded-md p-4`}>
@@ -135,7 +135,7 @@ const Announcements = async () => {
                     </p>
                   </div>
 
-                  <span className="shrink-0 rounded-md bg-white px-2 py-1 text-xs text-muted-foreground">
+                  <span className="shrink-0 rounded-md bg-card px-2 py-1 text-xs text-muted-foreground">
                     {new Intl.DateTimeFormat("fr-FR").format(event.dateStart)}
                   </span>
                 </div>

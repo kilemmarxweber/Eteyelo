@@ -8,38 +8,39 @@ import { cn } from "@/lib/utils";
 import { IconLoader2 } from "@tabler/icons-react";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  // Même langage visuel que components/ui/button (style coccinelle) :
+  // aplats sans grosses ombres colorées, bordures fines, focus doux.
+  "inline-flex items-center justify-center whitespace-nowrap rounded-md border border-transparent bg-clip-padding text-sm font-medium transition-all duration-150 outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 active:translate-y-px [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
-          "bg-destructive text-white shadow-lg shadow-destructive/25 hover:bg-destructive/90 hover:shadow-xl hover:shadow-destructive/30",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20",
         success:
-          "bg-success text-white shadow-lg shadow-success/25 hover:bg-success/90 hover:shadow-xl hover:shadow-success/30",
+          "bg-success text-success-foreground hover:bg-success/90 focus-visible:ring-success/25",
         warning:
-          "bg-warning text-white shadow-lg shadow-warning/25 hover:bg-warning/90 hover:shadow-xl hover:shadow-warning/30",
+          "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:ring-warning/25",
         outline:
-          "border-2 border-primary bg-background text-primary hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/20",
+          "border-border bg-card text-foreground shadow-xs hover:bg-muted dark:border-input dark:bg-input/30 dark:hover:bg-input/60",
         "outline-destructive":
-          "border-2 border-destructive bg-background text-destructive hover:bg-destructive hover:text-white hover:shadow-lg hover:shadow-destructive/20",
+          "border-destructive/40 bg-card text-destructive shadow-xs hover:bg-destructive/10 dark:bg-input/30",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-md hover:bg-secondary/80 hover:shadow-lg",
-        ghost: "hover:bg-accent hover:text-accent-foreground hover:shadow-md",
-        link: "text-primary underline-offset-4 hover:underline hover:text-primary/80",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost: "hover:bg-muted hover:text-foreground dark:hover:bg-muted/60",
+        link: "text-primary underline-offset-4 hover:underline",
         gradient:
-          "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.02]",
+          "bg-linear-to-r from-primary to-primary/75 text-primary-foreground hover:brightness-105",
       },
       size: {
-        xs: "h-7 px-2 text-xs rounded-md",
-        sm: "h-8 px-3 text-xs rounded-md",
-        default: "h-10 px-4 py-2",
-        lg: "h-11 px-6 text-base",
-        xl: "h-12 px-8 text-lg",
-        icon: "h-10 w-10",
-        "icon-sm": "h-8 w-8",
-        "icon-lg": "h-12 w-12",
+        xs: "h-6 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs",
+        sm: "h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-3 text-xs",
+        default: "h-9 gap-1.5 px-3.5",
+        lg: "h-10 gap-1.5 px-5",
+        xl: "h-11 gap-2 px-6 text-base",
+        icon: "size-9",
+        "icon-sm": "size-8 rounded-[min(var(--radius-md),10px)]",
+        "icon-lg": "size-10",
       },
     },
     defaultVariants: {

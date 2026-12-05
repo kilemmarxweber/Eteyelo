@@ -177,7 +177,7 @@ export default function SettingsNotificationsPage() {
             {loaded && !zinduaConnected ? (
               <div className="rounded-lg border px-4 py-3 text-sm">
                 <p>
-                  <span className="font-medium text-amber-700 dark:text-amber-400">
+                  <span className="font-medium text-warning-ink">
                     WhatsApp Zindua non connecté
                   </span>
                   {zinduaStatus ? ` — statut ${zinduaStatus}.` : "."} Scannez
@@ -201,7 +201,7 @@ export default function SettingsNotificationsPage() {
                   </Link>
                 )}
                 {!envEnabled ? (
-                  <p className="mt-2 text-amber-700 dark:text-amber-400">
+                  <p className="mt-2 text-warning-ink">
                     L&apos;envoi est aussi coupé dans le .env. Activez WhatsApp
                     et enregistrez.
                   </p>
@@ -223,9 +223,9 @@ export default function SettingsNotificationsPage() {
             <table className="w-full min-w-[32rem] text-sm">
               <thead>
                 <tr className="border-b text-left">
-                  <th className="py-2 pr-4 font-medium">Événement</th>
-                  <th className="w-24 py-2 text-center font-medium">Mail</th>
-                  <th className="w-28 py-2 text-center font-medium">
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Événement</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground w-24 text-center">Mail</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground w-28 text-center">
                     WhatsApp
                   </th>
                 </tr>
@@ -241,8 +241,8 @@ export default function SettingsNotificationsPage() {
                   const whatsappDisabled =
                     !loaded || pending || !whatsappMaster;
                   return (
-                    <tr key={event.key} className="border-b last:border-0">
-                      <td className="py-3 pr-4 align-top">
+                    <tr key={event.key} className="border-border border-b last:border-0 transition-colors hover:bg-muted/40">
+                      <td className="px-3 py-2.5 align-top">
                         <p className="font-medium">
                           {event.label}
                           {event.comingSoon ? (
@@ -255,7 +255,7 @@ export default function SettingsNotificationsPage() {
                           {event.hint}
                         </p>
                       </td>
-                      <td className="py-3 text-center align-middle">
+                      <td className="px-3 py-2.5 text-center align-middle">
                         <Switch
                           checked={
                             event.emailForced ? true : Boolean(row?.email)
@@ -267,7 +267,7 @@ export default function SettingsNotificationsPage() {
                           aria-label={`Mail — ${event.label}`}
                         />
                       </td>
-                      <td className="py-3 text-center align-middle">
+                      <td className="px-3 py-2.5 text-center align-middle">
                         <Switch
                           checked={Boolean(row?.whatsapp)}
                           disabled={whatsappDisabled}

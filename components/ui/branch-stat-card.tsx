@@ -31,7 +31,7 @@ export function BranchStatCard({
       variant="stat"
       padding="sm"
       className={cn(
-        "h-full transition-shadow hover:shadow-md",
+        "h-full transition-[box-shadow,border-color] duration-200 hover:border-primary/30 hover:shadow-card-hover",
         className,
       )}
     >
@@ -40,7 +40,7 @@ export function BranchStatCard({
           <p className="truncate text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
             {label}
           </p>
-          <p className="mt-1.5 text-xl font-bold tabular-nums tracking-tight text-foreground">
+          <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight text-foreground">
             {value}
           </p>
           {description ? (
@@ -50,7 +50,7 @@ export function BranchStatCard({
           ) : null}
           {footer}
         </div>
-        <div className="shrink-0 rounded-lg bg-muted/80 p-1.5 text-primary">
+        <div className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary">
           <Icon size={16} />
         </div>
       </div>

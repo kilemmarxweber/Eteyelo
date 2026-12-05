@@ -357,6 +357,9 @@ export type UserWhereInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceListRelationFilter
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceListRelationFilter
   noticeAcks?: Prisma.NoticeAckListRelationFilter
+  syncDevices?: Prisma.SyncDeviceListRelationFilter
+  hostedOnlineLives?: Prisma.OnlineLiveListRelationFilter
+  onlineLiveMessages?: Prisma.OnlineLiveMessageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -414,6 +417,9 @@ export type UserOrderByWithRelationInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceOrderByRelationAggregateInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceOrderByRelationAggregateInput
   noticeAcks?: Prisma.NoticeAckOrderByRelationAggregateInput
+  syncDevices?: Prisma.SyncDeviceOrderByRelationAggregateInput
+  hostedOnlineLives?: Prisma.OnlineLiveOrderByRelationAggregateInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -474,6 +480,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   salaryAdvancesRequested?: Prisma.SalaryAdvanceListRelationFilter
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceListRelationFilter
   noticeAcks?: Prisma.NoticeAckListRelationFilter
+  syncDevices?: Prisma.SyncDeviceListRelationFilter
+  hostedOnlineLives?: Prisma.OnlineLiveListRelationFilter
+  onlineLiveMessages?: Prisma.OnlineLiveMessageListRelationFilter
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -589,6 +598,9 @@ export type UserCreateInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -646,6 +658,9 @@ export type UserUncheckedCreateInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -703,6 +718,9 @@ export type UserUpdateInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -760,6 +778,9 @@ export type UserUncheckedUpdateInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1400,6 +1421,50 @@ export type UserUpdateOneWithoutGrantsRevokedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGrantsRevokedInput, Prisma.UserUpdateWithoutGrantsRevokedInput>, Prisma.UserUncheckedUpdateWithoutGrantsRevokedInput>
 }
 
+export type UserCreateNestedOneWithoutSyncDevicesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSyncDevicesInput, Prisma.UserUncheckedCreateWithoutSyncDevicesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSyncDevicesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSyncDevicesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSyncDevicesInput, Prisma.UserUncheckedCreateWithoutSyncDevicesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSyncDevicesInput
+  upsert?: Prisma.UserUpsertWithoutSyncDevicesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSyncDevicesInput, Prisma.UserUpdateWithoutSyncDevicesInput>, Prisma.UserUncheckedUpdateWithoutSyncDevicesInput>
+}
+
+export type UserCreateNestedOneWithoutHostedOnlineLivesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHostedOnlineLivesInput, Prisma.UserUncheckedCreateWithoutHostedOnlineLivesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHostedOnlineLivesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHostedOnlineLivesInput, Prisma.UserUncheckedCreateWithoutHostedOnlineLivesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHostedOnlineLivesInput
+  upsert?: Prisma.UserUpsertWithoutHostedOnlineLivesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutHostedOnlineLivesInput, Prisma.UserUpdateWithoutHostedOnlineLivesInput>, Prisma.UserUncheckedUpdateWithoutHostedOnlineLivesInput>
+}
+
+export type UserCreateNestedOneWithoutOnlineLiveMessagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveMessagesInput, Prisma.UserUncheckedCreateWithoutOnlineLiveMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOnlineLiveMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOnlineLiveMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveMessagesInput, Prisma.UserUncheckedCreateWithoutOnlineLiveMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOnlineLiveMessagesInput
+  upsert?: Prisma.UserUpsertWithoutOnlineLiveMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOnlineLiveMessagesInput, Prisma.UserUpdateWithoutOnlineLiveMessagesInput>, Prisma.UserUncheckedUpdateWithoutOnlineLiveMessagesInput>
+}
+
 export type UserCreateWithoutParentSatisfactionDispatchesInput = {
   id?: string
   username?: string | null
@@ -1454,6 +1519,9 @@ export type UserCreateWithoutParentSatisfactionDispatchesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutParentSatisfactionDispatchesInput = {
@@ -1510,6 +1578,9 @@ export type UserUncheckedCreateWithoutParentSatisfactionDispatchesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutParentSatisfactionDispatchesInput = {
@@ -1582,6 +1653,9 @@ export type UserUpdateWithoutParentSatisfactionDispatchesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutParentSatisfactionDispatchesInput = {
@@ -1638,6 +1712,9 @@ export type UserUncheckedUpdateWithoutParentSatisfactionDispatchesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFamilyPaymentsCreatedInput = {
@@ -1694,6 +1771,9 @@ export type UserCreateWithoutFamilyPaymentsCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFamilyPaymentsCreatedInput = {
@@ -1750,6 +1830,9 @@ export type UserUncheckedCreateWithoutFamilyPaymentsCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFamilyPaymentsCreatedInput = {
@@ -1822,6 +1905,9 @@ export type UserUpdateWithoutFamilyPaymentsCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFamilyPaymentsCreatedInput = {
@@ -1878,6 +1964,9 @@ export type UserUncheckedUpdateWithoutFamilyPaymentsCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCashierExpensesCreatedInput = {
@@ -1934,6 +2023,9 @@ export type UserCreateWithoutCashierExpensesCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCashierExpensesCreatedInput = {
@@ -1990,6 +2082,9 @@ export type UserUncheckedCreateWithoutCashierExpensesCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCashierExpensesCreatedInput = {
@@ -2062,6 +2157,9 @@ export type UserUpdateWithoutCashierExpensesCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCashierExpensesCreatedInput = {
@@ -2118,6 +2216,9 @@ export type UserUncheckedUpdateWithoutCashierExpensesCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGradeModificationRequestsInput = {
@@ -2174,6 +2275,9 @@ export type UserCreateWithoutGradeModificationRequestsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGradeModificationRequestsInput = {
@@ -2230,6 +2334,9 @@ export type UserUncheckedCreateWithoutGradeModificationRequestsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGradeModificationRequestsInput = {
@@ -2291,6 +2398,9 @@ export type UserCreateWithoutReviewedGradeModificationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedGradeModificationsInput = {
@@ -2347,6 +2457,9 @@ export type UserUncheckedCreateWithoutReviewedGradeModificationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedGradeModificationsInput = {
@@ -2419,6 +2532,9 @@ export type UserUpdateWithoutGradeModificationRequestsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGradeModificationRequestsInput = {
@@ -2475,6 +2591,9 @@ export type UserUncheckedUpdateWithoutGradeModificationRequestsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedGradeModificationsInput = {
@@ -2542,6 +2661,9 @@ export type UserUpdateWithoutReviewedGradeModificationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedGradeModificationsInput = {
@@ -2598,6 +2720,9 @@ export type UserUncheckedUpdateWithoutReviewedGradeModificationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAbsenceCasesInput = {
@@ -2654,6 +2779,9 @@ export type UserCreateWithoutAbsenceCasesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAbsenceCasesInput = {
@@ -2710,6 +2838,9 @@ export type UserUncheckedCreateWithoutAbsenceCasesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAbsenceCasesInput = {
@@ -2771,6 +2902,9 @@ export type UserCreateWithoutReviewedAbsenceCasesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedAbsenceCasesInput = {
@@ -2827,6 +2961,9 @@ export type UserUncheckedCreateWithoutReviewedAbsenceCasesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedAbsenceCasesInput = {
@@ -2899,6 +3036,9 @@ export type UserUpdateWithoutAbsenceCasesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAbsenceCasesInput = {
@@ -2955,6 +3095,9 @@ export type UserUncheckedUpdateWithoutAbsenceCasesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedAbsenceCasesInput = {
@@ -3022,6 +3165,9 @@ export type UserUpdateWithoutReviewedAbsenceCasesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedAbsenceCasesInput = {
@@ -3078,6 +3224,9 @@ export type UserUncheckedUpdateWithoutReviewedAbsenceCasesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAppNotificationsInput = {
@@ -3134,6 +3283,9 @@ export type UserCreateWithoutAppNotificationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAppNotificationsInput = {
@@ -3190,6 +3342,9 @@ export type UserUncheckedCreateWithoutAppNotificationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAppNotificationsInput = {
@@ -3262,6 +3417,9 @@ export type UserUpdateWithoutAppNotificationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAppNotificationsInput = {
@@ -3318,6 +3476,9 @@ export type UserUncheckedUpdateWithoutAppNotificationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionPaymentsValidatedInput = {
@@ -3374,6 +3535,9 @@ export type UserCreateWithoutSessionPaymentsValidatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionPaymentsValidatedInput = {
@@ -3430,6 +3594,9 @@ export type UserUncheckedCreateWithoutSessionPaymentsValidatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionPaymentsValidatedInput = {
@@ -3491,6 +3658,9 @@ export type UserCreateWithoutSessionPaymentsVoidedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionPaymentsVoidedInput = {
@@ -3547,6 +3717,9 @@ export type UserUncheckedCreateWithoutSessionPaymentsVoidedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionPaymentsVoidedInput = {
@@ -3619,6 +3792,9 @@ export type UserUpdateWithoutSessionPaymentsValidatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionPaymentsValidatedInput = {
@@ -3675,6 +3851,9 @@ export type UserUncheckedUpdateWithoutSessionPaymentsValidatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutSessionPaymentsVoidedInput = {
@@ -3742,6 +3921,9 @@ export type UserUpdateWithoutSessionPaymentsVoidedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionPaymentsVoidedInput = {
@@ -3798,6 +3980,9 @@ export type UserUncheckedUpdateWithoutSessionPaymentsVoidedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSalaryAdvancesRequestedInput = {
@@ -3854,6 +4039,9 @@ export type UserCreateWithoutSalaryAdvancesRequestedInput = {
   grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSalaryAdvancesRequestedInput = {
@@ -3910,6 +4098,9 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRequestedInput = {
   grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSalaryAdvancesRequestedInput = {
@@ -3971,6 +4162,9 @@ export type UserCreateWithoutSalaryAdvancesReviewedInput = {
   grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSalaryAdvancesReviewedInput = {
@@ -4027,6 +4221,9 @@ export type UserUncheckedCreateWithoutSalaryAdvancesReviewedInput = {
   grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSalaryAdvancesReviewedInput = {
@@ -4099,6 +4296,9 @@ export type UserUpdateWithoutSalaryAdvancesRequestedInput = {
   grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSalaryAdvancesRequestedInput = {
@@ -4155,6 +4355,9 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRequestedInput = {
   grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutSalaryAdvancesReviewedInput = {
@@ -4222,6 +4425,9 @@ export type UserUpdateWithoutSalaryAdvancesReviewedInput = {
   grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSalaryAdvancesReviewedInput = {
@@ -4278,6 +4484,9 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesReviewedInput = {
   grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -4334,6 +4543,9 @@ export type UserCreateWithoutSessionsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -4390,6 +4602,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -4462,6 +4677,9 @@ export type UserUpdateWithoutSessionsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -4518,6 +4736,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -4574,6 +4795,9 @@ export type UserCreateWithoutAccountsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -4630,6 +4854,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -4702,6 +4929,9 @@ export type UserUpdateWithoutAccountsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -4758,6 +4988,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMembersInput = {
@@ -4814,6 +5047,9 @@ export type UserCreateWithoutMembersInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMembersInput = {
@@ -4870,6 +5106,9 @@ export type UserUncheckedCreateWithoutMembersInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMembersInput = {
@@ -4942,6 +5181,9 @@ export type UserUpdateWithoutMembersInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembersInput = {
@@ -4998,6 +5240,9 @@ export type UserUncheckedUpdateWithoutMembersInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInvitationsInput = {
@@ -5054,6 +5299,9 @@ export type UserCreateWithoutInvitationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInvitationsInput = {
@@ -5110,6 +5358,9 @@ export type UserUncheckedCreateWithoutInvitationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInvitationsInput = {
@@ -5182,6 +5433,9 @@ export type UserUpdateWithoutInvitationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvitationsInput = {
@@ -5238,6 +5492,9 @@ export type UserUncheckedUpdateWithoutInvitationsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPlatformSupportAgentInput = {
@@ -5294,6 +5551,9 @@ export type UserCreateWithoutPlatformSupportAgentInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPlatformSupportAgentInput = {
@@ -5350,6 +5610,9 @@ export type UserUncheckedCreateWithoutPlatformSupportAgentInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPlatformSupportAgentInput = {
@@ -5422,6 +5685,9 @@ export type UserUpdateWithoutPlatformSupportAgentInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlatformSupportAgentInput = {
@@ -5478,6 +5744,9 @@ export type UserUncheckedUpdateWithoutPlatformSupportAgentInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPlatformEscalationsRequestedInput = {
@@ -5534,6 +5803,9 @@ export type UserCreateWithoutPlatformEscalationsRequestedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPlatformEscalationsRequestedInput = {
@@ -5590,6 +5862,9 @@ export type UserUncheckedCreateWithoutPlatformEscalationsRequestedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPlatformEscalationsRequestedInput = {
@@ -5662,6 +5937,9 @@ export type UserUpdateWithoutPlatformEscalationsRequestedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlatformEscalationsRequestedInput = {
@@ -5718,6 +5996,9 @@ export type UserUncheckedUpdateWithoutPlatformEscalationsRequestedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationsCreatedInput = {
@@ -5774,6 +6055,9 @@ export type UserCreateWithoutConversationsCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationsCreatedInput = {
@@ -5830,6 +6114,9 @@ export type UserUncheckedCreateWithoutConversationsCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationsCreatedInput = {
@@ -5902,6 +6189,9 @@ export type UserUpdateWithoutConversationsCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsCreatedInput = {
@@ -5958,6 +6248,9 @@ export type UserUncheckedUpdateWithoutConversationsCreatedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationParticipantsInput = {
@@ -6014,6 +6307,9 @@ export type UserCreateWithoutConversationParticipantsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationParticipantsInput = {
@@ -6070,6 +6366,9 @@ export type UserUncheckedCreateWithoutConversationParticipantsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationParticipantsInput = {
@@ -6142,6 +6441,9 @@ export type UserUpdateWithoutConversationParticipantsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationParticipantsInput = {
@@ -6198,6 +6500,9 @@ export type UserUncheckedUpdateWithoutConversationParticipantsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentMessagesInput = {
@@ -6254,6 +6559,9 @@ export type UserCreateWithoutSentMessagesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentMessagesInput = {
@@ -6310,6 +6618,9 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentMessagesInput = {
@@ -6382,6 +6693,9 @@ export type UserUpdateWithoutSentMessagesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentMessagesInput = {
@@ -6438,6 +6752,9 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNoticeAcksInput = {
@@ -6494,6 +6811,9 @@ export type UserCreateWithoutNoticeAcksInput = {
   grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNoticeAcksInput = {
@@ -6550,6 +6870,9 @@ export type UserUncheckedCreateWithoutNoticeAcksInput = {
   grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNoticeAcksInput = {
@@ -6622,6 +6945,9 @@ export type UserUpdateWithoutNoticeAcksInput = {
   grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNoticeAcksInput = {
@@ -6678,6 +7004,9 @@ export type UserUncheckedUpdateWithoutNoticeAcksInput = {
   grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMessageDeliveryReceiptsInput = {
@@ -6734,6 +7063,9 @@ export type UserCreateWithoutMessageDeliveryReceiptsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMessageDeliveryReceiptsInput = {
@@ -6790,6 +7122,9 @@ export type UserUncheckedCreateWithoutMessageDeliveryReceiptsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMessageDeliveryReceiptsInput = {
@@ -6862,6 +7197,9 @@ export type UserUpdateWithoutMessageDeliveryReceiptsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessageDeliveryReceiptsInput = {
@@ -6918,6 +7256,9 @@ export type UserUncheckedUpdateWithoutMessageDeliveryReceiptsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMessageArchivesInput = {
@@ -6974,6 +7315,9 @@ export type UserCreateWithoutMessageArchivesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMessageArchivesInput = {
@@ -7030,6 +7374,9 @@ export type UserUncheckedCreateWithoutMessageArchivesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMessageArchivesInput = {
@@ -7102,6 +7449,9 @@ export type UserUpdateWithoutMessageArchivesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessageArchivesInput = {
@@ -7158,6 +7508,9 @@ export type UserUncheckedUpdateWithoutMessageArchivesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMessagingAuditLogsInput = {
@@ -7214,6 +7567,9 @@ export type UserCreateWithoutMessagingAuditLogsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMessagingAuditLogsInput = {
@@ -7270,6 +7626,9 @@ export type UserUncheckedCreateWithoutMessagingAuditLogsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMessagingAuditLogsInput = {
@@ -7342,6 +7701,9 @@ export type UserUpdateWithoutMessagingAuditLogsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessagingAuditLogsInput = {
@@ -7398,6 +7760,9 @@ export type UserUncheckedUpdateWithoutMessagingAuditLogsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutUserPresencesInput = {
@@ -7454,6 +7819,9 @@ export type UserCreateWithoutUserPresencesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserPresencesInput = {
@@ -7510,6 +7878,9 @@ export type UserUncheckedCreateWithoutUserPresencesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserPresencesInput = {
@@ -7582,6 +7953,9 @@ export type UserUpdateWithoutUserPresencesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserPresencesInput = {
@@ -7638,6 +8012,9 @@ export type UserUncheckedUpdateWithoutUserPresencesInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCallsStartedInput = {
@@ -7694,6 +8071,9 @@ export type UserCreateWithoutCallsStartedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCallsStartedInput = {
@@ -7750,6 +8130,9 @@ export type UserUncheckedCreateWithoutCallsStartedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCallsStartedInput = {
@@ -7811,6 +8194,9 @@ export type UserCreateWithoutCallsReceivedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCallsReceivedInput = {
@@ -7867,6 +8253,9 @@ export type UserUncheckedCreateWithoutCallsReceivedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCallsReceivedInput = {
@@ -7939,6 +8328,9 @@ export type UserUpdateWithoutCallsStartedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCallsStartedInput = {
@@ -7995,6 +8387,9 @@ export type UserUncheckedUpdateWithoutCallsStartedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutCallsReceivedInput = {
@@ -8062,6 +8457,9 @@ export type UserUpdateWithoutCallsReceivedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCallsReceivedInput = {
@@ -8118,6 +8516,9 @@ export type UserUncheckedUpdateWithoutCallsReceivedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTemporaryGrantsInput = {
@@ -8174,6 +8575,9 @@ export type UserCreateWithoutTemporaryGrantsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTemporaryGrantsInput = {
@@ -8230,6 +8634,9 @@ export type UserUncheckedCreateWithoutTemporaryGrantsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTemporaryGrantsInput = {
@@ -8291,6 +8698,9 @@ export type UserCreateWithoutGrantsGivenInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGrantsGivenInput = {
@@ -8347,6 +8757,9 @@ export type UserUncheckedCreateWithoutGrantsGivenInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGrantsGivenInput = {
@@ -8408,6 +8821,9 @@ export type UserCreateWithoutGrantsRevokedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGrantsRevokedInput = {
@@ -8464,6 +8880,9 @@ export type UserUncheckedCreateWithoutGrantsRevokedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGrantsRevokedInput = {
@@ -8536,6 +8955,9 @@ export type UserUpdateWithoutTemporaryGrantsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTemporaryGrantsInput = {
@@ -8592,6 +9014,9 @@ export type UserUncheckedUpdateWithoutTemporaryGrantsInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutGrantsGivenInput = {
@@ -8659,6 +9084,9 @@ export type UserUpdateWithoutGrantsGivenInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGrantsGivenInput = {
@@ -8715,6 +9143,9 @@ export type UserUncheckedUpdateWithoutGrantsGivenInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutGrantsRevokedInput = {
@@ -8782,6 +9213,9 @@ export type UserUpdateWithoutGrantsRevokedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGrantsRevokedInput = {
@@ -8838,6 +9272,765 @@ export type UserUncheckedUpdateWithoutGrantsRevokedInput = {
   salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSyncDevicesInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSyncDevicesInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceUncheckedCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSyncDevicesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSyncDevicesInput, Prisma.UserUncheckedCreateWithoutSyncDevicesInput>
+}
+
+export type UserUpsertWithoutSyncDevicesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSyncDevicesInput, Prisma.UserUncheckedUpdateWithoutSyncDevicesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSyncDevicesInput, Prisma.UserUncheckedCreateWithoutSyncDevicesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSyncDevicesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSyncDevicesInput, Prisma.UserUncheckedUpdateWithoutSyncDevicesInput>
+}
+
+export type UserUpdateWithoutSyncDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSyncDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUncheckedUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutHostedOnlineLivesInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutHostedOnlineLivesInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceUncheckedCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutHostedOnlineLivesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutHostedOnlineLivesInput, Prisma.UserUncheckedCreateWithoutHostedOnlineLivesInput>
+}
+
+export type UserUpsertWithoutHostedOnlineLivesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutHostedOnlineLivesInput, Prisma.UserUncheckedUpdateWithoutHostedOnlineLivesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutHostedOnlineLivesInput, Prisma.UserUncheckedCreateWithoutHostedOnlineLivesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutHostedOnlineLivesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutHostedOnlineLivesInput, Prisma.UserUncheckedUpdateWithoutHostedOnlineLivesInput>
+}
+
+export type UserUpdateWithoutHostedOnlineLivesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutHostedOnlineLivesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUncheckedUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutOnlineLiveMessagesInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+}
+
+export type UserUncheckedCreateWithoutOnlineLiveMessagesInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceUncheckedCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+}
+
+export type UserCreateOrConnectWithoutOnlineLiveMessagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveMessagesInput, Prisma.UserUncheckedCreateWithoutOnlineLiveMessagesInput>
+}
+
+export type UserUpsertWithoutOnlineLiveMessagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOnlineLiveMessagesInput, Prisma.UserUncheckedUpdateWithoutOnlineLiveMessagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveMessagesInput, Prisma.UserUncheckedCreateWithoutOnlineLiveMessagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOnlineLiveMessagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOnlineLiveMessagesInput, Prisma.UserUncheckedUpdateWithoutOnlineLiveMessagesInput>
+}
+
+export type UserUpdateWithoutOnlineLiveMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOnlineLiveMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUncheckedUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
 }
 
 
@@ -8876,6 +10069,9 @@ export type UserCountOutputType = {
   salaryAdvancesRequested: number
   salaryAdvancesReviewed: number
   noticeAcks: number
+  syncDevices: number
+  hostedOnlineLives: number
+  onlineLiveMessages: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8909,6 +10105,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   salaryAdvancesRequested?: boolean | UserCountOutputTypeCountSalaryAdvancesRequestedArgs
   salaryAdvancesReviewed?: boolean | UserCountOutputTypeCountSalaryAdvancesReviewedArgs
   noticeAcks?: boolean | UserCountOutputTypeCountNoticeAcksArgs
+  syncDevices?: boolean | UserCountOutputTypeCountSyncDevicesArgs
+  hostedOnlineLives?: boolean | UserCountOutputTypeCountHostedOnlineLivesArgs
+  onlineLiveMessages?: boolean | UserCountOutputTypeCountOnlineLiveMessagesArgs
 }
 
 /**
@@ -9131,6 +10330,27 @@ export type UserCountOutputTypeCountNoticeAcksArgs<ExtArgs extends runtime.Types
   where?: Prisma.NoticeAckWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSyncDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SyncDeviceWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountHostedOnlineLivesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOnlineLiveMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveMessageWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -9187,6 +10407,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   salaryAdvancesRequested?: boolean | Prisma.User$salaryAdvancesRequestedArgs<ExtArgs>
   salaryAdvancesReviewed?: boolean | Prisma.User$salaryAdvancesReviewedArgs<ExtArgs>
   noticeAcks?: boolean | Prisma.User$noticeAcksArgs<ExtArgs>
+  syncDevices?: boolean | Prisma.User$syncDevicesArgs<ExtArgs>
+  hostedOnlineLives?: boolean | Prisma.User$hostedOnlineLivesArgs<ExtArgs>
+  onlineLiveMessages?: boolean | Prisma.User$onlineLiveMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -9301,6 +10524,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   salaryAdvancesRequested?: boolean | Prisma.User$salaryAdvancesRequestedArgs<ExtArgs>
   salaryAdvancesReviewed?: boolean | Prisma.User$salaryAdvancesReviewedArgs<ExtArgs>
   noticeAcks?: boolean | Prisma.User$noticeAcksArgs<ExtArgs>
+  syncDevices?: boolean | Prisma.User$syncDevicesArgs<ExtArgs>
+  hostedOnlineLives?: boolean | Prisma.User$hostedOnlineLivesArgs<ExtArgs>
+  onlineLiveMessages?: boolean | Prisma.User$onlineLiveMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -9340,6 +10566,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     salaryAdvancesRequested: Prisma.$SalaryAdvancePayload<ExtArgs>[]
     salaryAdvancesReviewed: Prisma.$SalaryAdvancePayload<ExtArgs>[]
     noticeAcks: Prisma.$NoticeAckPayload<ExtArgs>[]
+    syncDevices: Prisma.$SyncDevicePayload<ExtArgs>[]
+    hostedOnlineLives: Prisma.$OnlineLivePayload<ExtArgs>[]
+    onlineLiveMessages: Prisma.$OnlineLiveMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -9796,6 +11025,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   salaryAdvancesRequested<T extends Prisma.User$salaryAdvancesRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$salaryAdvancesRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalaryAdvancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salaryAdvancesReviewed<T extends Prisma.User$salaryAdvancesReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$salaryAdvancesReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalaryAdvancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   noticeAcks<T extends Prisma.User$noticeAcksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$noticeAcksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NoticeAckPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  syncDevices<T extends Prisma.User$syncDevicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$syncDevicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hostedOnlineLives<T extends Prisma.User$hostedOnlineLivesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$hostedOnlineLivesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  onlineLiveMessages<T extends Prisma.User$onlineLiveMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$onlineLiveMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10977,6 +12209,78 @@ export type User$noticeAcksArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.NoticeAckScalarFieldEnum | Prisma.NoticeAckScalarFieldEnum[]
+}
+
+/**
+ * User.syncDevices
+ */
+export type User$syncDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SyncDevice
+   */
+  select?: Prisma.SyncDeviceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SyncDevice
+   */
+  omit?: Prisma.SyncDeviceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SyncDeviceInclude<ExtArgs> | null
+  where?: Prisma.SyncDeviceWhereInput
+  orderBy?: Prisma.SyncDeviceOrderByWithRelationInput | Prisma.SyncDeviceOrderByWithRelationInput[]
+  cursor?: Prisma.SyncDeviceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SyncDeviceScalarFieldEnum | Prisma.SyncDeviceScalarFieldEnum[]
+}
+
+/**
+ * User.hostedOnlineLives
+ */
+export type User$hostedOnlineLivesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLive
+   */
+  select?: Prisma.OnlineLiveSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLive
+   */
+  omit?: Prisma.OnlineLiveOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveWhereInput
+  orderBy?: Prisma.OnlineLiveOrderByWithRelationInput | Prisma.OnlineLiveOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveScalarFieldEnum | Prisma.OnlineLiveScalarFieldEnum[]
+}
+
+/**
+ * User.onlineLiveMessages
+ */
+export type User$onlineLiveMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLiveMessage
+   */
+  select?: Prisma.OnlineLiveMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLiveMessage
+   */
+  omit?: Prisma.OnlineLiveMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveMessageInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveMessageWhereInput
+  orderBy?: Prisma.OnlineLiveMessageOrderByWithRelationInput | Prisma.OnlineLiveMessageOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveMessageScalarFieldEnum | Prisma.OnlineLiveMessageScalarFieldEnum[]
 }
 
 /**

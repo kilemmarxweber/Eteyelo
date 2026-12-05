@@ -11,10 +11,13 @@ import {
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
 import { 
+  ChevronLeft,
+  ChevronRight,
   MoreHorizontal, 
 } from "lucide-react";
 import { TableSkeleton } from "./table-skeleton";
 import { EmptyTableState } from "./empty-table-state";
+import { tableStyles } from "./table";
 import { cn } from "@/lib/utils";
 
 interface ResponsiveDataTableFooterCell {
@@ -54,7 +57,15 @@ interface ResponsiveDataTableProps<TData> {
   getRowId?: (item: TData) => string;
   selectedIds?: string[];
   onSelectionChange?: (ids: string[]) => void;
+  /**
+   * Lignes rendues par page (défaut 25). `0` = tout afficher.
+   * Seule la page courante est montée dans le DOM : une liste de milliers
+   * de paiements ne bloque plus le navigateur.
+   */
+  pageSize?: number;
 }
+
+const DEFAULT_PAGE_SIZE = 25;
 
 function TableFooterRow({
   cells,
@@ -63,12 +74,12 @@ function TableFooterRow({
 }) {
   return (
     <tfoot className="sticky bottom-0 bg-muted/90 text-sm backdrop-blur-sm">
-      <tr className="border-t-2 border-border">
+      <tr className="border-t border-border">
         {cells.map((cell, index) => (
           <td
             key={index}
             colSpan={cell.colSpan}
-            className={`p-4 align-middle font-medium ${cell.className ?? ""}`}
+            className={cn(tableStyles.td, "font-medium", cell.className)}
           >
             {cell.content}
           </td>
@@ -89,18 +100,37 @@ export function ResponsiveDataTable<TData>({
   getRowId,
   selectedIds,
   onSelectionChange,
+  pageSize = DEFAULT_PAGE_SIZE,
 }: ResponsiveDataTableProps<TData>) {
   const [isMobile, setIsMobile] = React.useState(false);
+  const [pageIndex, setPageIndex] = React.useState(0);
   const selectable = Boolean(onSelectionChange);
 
+  const paginated = pageSize > 0 && data.length > pageSize;
+  const pageCount = paginated ? Math.ceil(data.length / pageSize) : 1;
+  const currentPage = Math.min(pageIndex, pageCount - 1);
+  const pageStart = paginated ? currentPage * pageSize : 0;
+
+  // Nouveau filtre / recherche (nombre de lignes modifié) : retour page 1.
+  React.useEffect(() => {
+    setPageIndex(0);
+  }, [data.length]);
+
+  const pageData = React.useMemo(
+    () => (paginated ? data.slice(pageStart, pageStart + pageSize) : data),
+    [data, paginated, pageStart, pageSize],
+  );
+
+  // Index absolu (pas relatif à la page) : ids stables d'une page à l'autre.
   const resolveId = React.useCallback(
-    (item: TData, index: number) => getRowId?.(item) ?? String(index),
-    [getRowId],
+    (item: TData, index: number) =>
+      getRowId?.(item) ?? String(pageStart + index),
+    [getRowId, pageStart],
   );
 
   const pageIds = React.useMemo(
-    () => data.map((item, index) => resolveId(item, index)),
-    [data, resolveId],
+    () => pageData.map((item, index) => resolveId(item, index)),
+    [pageData, resolveId],
   );
   const selectedSet = React.useMemo(
     () => new Set(selectedIds ?? []),
@@ -128,6 +158,40 @@ export function ResponsiveDataTable<TData>({
     }
     onSelectionChange((selectedIds ?? []).filter((current) => current !== id));
   };
+
+  const paginationBar = paginated ? (
+    <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
+      <div className="text-sm text-muted-foreground tabular-nums">
+        {pageStart + 1}–{Math.min(pageStart + pageSize, data.length)} sur{" "}
+        {data.length}
+      </div>
+      <div className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setPageIndex(Math.max(0, currentPage - 1))}
+          disabled={currentPage === 0}
+        >
+          <ChevronLeft />
+          Précédent
+        </Button>
+        <span className="px-1 text-sm text-muted-foreground tabular-nums">
+          Page{" "}
+          <span className="font-medium text-foreground">{currentPage + 1}</span>{" "}
+          sur {pageCount}
+        </span>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setPageIndex(Math.min(pageCount - 1, currentPage + 1))}
+          disabled={currentPage >= pageCount - 1}
+        >
+          Suivant
+          <ChevronRight />
+        </Button>
+      </div>
+    </div>
+  ) : null;
 
   const footerCells =
     selectable && footer?.cells.length
@@ -164,19 +228,19 @@ export function ResponsiveDataTable<TData>({
   // Vue mobile - Cards
   if (isMobile) {
     return (
-      <div className="space-y-4">
-        {data.map((item, index) => {
+      <div className="space-y-3">
+        {pageData.map((item, index) => {
           const rowId = resolveId(item, index);
           const checked = selectedSet.has(rowId);
           return (
           <Card
             key={rowId}
             className={cn(
-              "transition-all hover:shadow-md",
-              checked && "ring-1 ring-primary/40",
+              "gap-0 overflow-hidden py-0 transition-[box-shadow,border-color] hover:shadow-card-hover",
+              checked && "border-primary/40 ring-1 ring-primary/30",
             )}
           >
-            <CardHeader className="pb-3">
+            <CardHeader className="gap-0 border-b px-4 py-3">
               <div className="flex items-start justify-between gap-2">
                 {selectable ? (
                   <Checkbox
@@ -187,16 +251,16 @@ export function ResponsiveDataTable<TData>({
                   />
                 ) : null}
                 <div className="flex-1 min-w-0">
-                  <CardTitle className="text-lg font-semibold truncate">
+                  <CardTitle className="truncate text-base font-semibold">
                     {cardConfig.title(item)}
                   </CardTitle>
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="mt-0.5 text-sm text-muted-foreground">
                     {cardConfig.subtitle(item)}
                   </p>
                 </div>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                    <Button variant="ghost" size="icon-sm" aria-label="Actions">
                       <MoreHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -216,21 +280,21 @@ export function ResponsiveDataTable<TData>({
               </div>
             </CardHeader>
             
-            <CardContent className="pt-0">
-              <div className="space-y-3">
+            <CardContent className="px-4 py-3">
+              <div className="space-y-1">
                 {cardConfig.details(item).map((detail, detailIndex) => (
-                  <div key={detailIndex} className="flex justify-between items-center py-1">
-                    <span className="text-sm font-medium text-muted-foreground">
+                  <div key={detailIndex} className="flex items-start justify-between gap-3 py-1">
+                    <span className="shrink-0 pt-0.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                       {detail.label}:
                     </span>
-                    <span className="text-sm text-right flex-1 ml-2">
+                    <span className="min-w-0 flex-1 text-right text-sm">
                       {detail.value}
                     </span>
                   </div>
                 ))}
               </div>
               
-              <div className="flex gap-2 mt-4 pt-3 border-t">
+              <div className="mt-3 flex flex-wrap gap-2 border-t pt-3">
                 {cardConfig.actions(item).map((action, actionIndex) => (
                   <Button
                     key={actionIndex}
@@ -250,7 +314,7 @@ export function ResponsiveDataTable<TData>({
         })}
         {footer?.summary ??
           (footer?.cells.length ? (
-            <div className="flex items-center justify-between rounded-md border bg-muted/40 px-4 py-3">
+            <div className="flex items-center justify-between rounded-xl border bg-muted/50 px-4 py-3 text-sm font-medium">
               {footer.cells.map((cell, index) =>
                 cell.content ? (
                   <span key={index} className={cell.className}>
@@ -260,41 +324,42 @@ export function ResponsiveDataTable<TData>({
               )}
             </div>
           ) : null)}
+        {paginationBar}
       </div>
     );
   }
 
   // Vue desktop - Tableau
   return (
-    <div className="rounded-md border">
-      <div className="relative w-full overflow-auto">
-        <table className="w-full caption-bottom text-sm">
-          <thead className="[&_tr]:border-b">
-            <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+    <div className={tableStyles.shell}>
+      <div className={tableStyles.scroll}>
+        <table className={tableStyles.table}>
+          <thead className={tableStyles.thead}>
+            <tr className={tableStyles.headRow}>
               {selectable ? (
-                <th className="h-12 w-10 px-4 text-left align-middle [&:has([role=checkbox])]:pr-0">
+                <th className={cn(tableStyles.th, "w-10 pr-0")}>
                   {selectHeader}
                 </th>
               ) : null}
               {columns.map((column, index) => (
-                <th key={index} className="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0">
+                <th key={index} className={tableStyles.th}>
                   {column.header}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="[&_tr:last-child]:border-0">
-            {data.map((item, index) => {
+          <tbody>
+            {pageData.map((item, index) => {
               const rowId = resolveId(item, index);
               const checked = selectedSet.has(rowId);
               return (
               <tr
                 key={rowId}
                 data-state={checked ? "selected" : undefined}
-                className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
+                className={tableStyles.row}
               >
                 {selectable ? (
-                  <td className="w-10 p-4 align-middle [&:has([role=checkbox])]:pr-0">
+                  <td className={cn(tableStyles.td, "w-10 pr-0")}>
                     <Checkbox
                       checked={checked}
                       onCheckedChange={(value) =>
@@ -305,7 +370,7 @@ export function ResponsiveDataTable<TData>({
                   </td>
                 ) : null}
                 {columns.map((column, columnIndex) => (
-                  <td key={columnIndex} className="p-4 align-middle [&:has([role=checkbox])]:pr-0">
+                  <td key={columnIndex} className={tableStyles.td}>
                     {column.cell(item)}
                   </td>
                 ))}
@@ -316,6 +381,7 @@ export function ResponsiveDataTable<TData>({
           {footerCells?.length ? <TableFooterRow cells={footerCells} /> : null}
         </table>
       </div>
+      {paginationBar ? <div className="px-4 pb-3">{paginationBar}</div> : null}
     </div>
   );
 } 

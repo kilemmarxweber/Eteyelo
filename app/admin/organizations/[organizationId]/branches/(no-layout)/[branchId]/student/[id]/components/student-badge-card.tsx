@@ -79,7 +79,7 @@ function StudentBarcode({ value }: { value: string }) {
   }, [barcodeValue]);
 
   return (
-    <div className="w-full overflow-hidden rounded-lg border border-slate-200 bg-white px-1 py-1">
+    <div className="w-full overflow-hidden rounded-lg border border-border bg-card px-1 py-1">
       <svg ref={svgRef} className="block h-[56px] w-full" />
     </div>
   );
@@ -116,21 +116,21 @@ export const StudentBadgeCard = React.forwardRef<
   const isUploading = Boolean(upload?.isUploading);
 
   const photoPlaceholder = (
-    <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-100 to-blue-50 text-3xl font-bold text-[#0b5cab]">
+    <div className="flex h-full items-center justify-center bg-gradient-to-br from-muted to-primary/8 text-3xl font-bold text-[#0b5cab]">
       {badge.firstName?.[0]}
       {badge.lastName?.[0]}
     </div>
   );
 
   const photoFrameClassName =
-    "relative z-10 h-[124px] w-[102px] overflow-hidden rounded-2xl border-[3px] border-white bg-slate-100 shadow-[0_8px_24px_rgba(15,23,42,0.18)] ring-1 ring-slate-200";
+    "relative z-10 h-[124px] w-[102px] overflow-hidden rounded-2xl border-[3px] border-white bg-muted shadow-[0_8px_24px_rgba(15,23,42,0.18)] ring-1 ring-border";
 
   return (
     <div
       ref={ref}
       data-student-badge-card
       className={cn(
-        "relative mx-auto overflow-hidden rounded-[28px] border border-slate-200/90 bg-white text-slate-900 shadow-[0_18px_40px_rgba(15,23,42,0.12)] ring-1 ring-slate-100",
+        "relative mx-auto overflow-hidden rounded-[28px] border border-border/90 bg-card text-foreground shadow-[0_18px_40px_rgba(15,23,42,0.12)] ring-1 ring-border",
         preview ? "w-full max-w-[260px]" : "w-[260px]",
         className,
       )}
@@ -154,7 +154,7 @@ export const StudentBadgeCard = React.forwardRef<
         </div>
 
         {badge.schoolName ? (
-          <p className="mb-2 max-w-full truncate text-center text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
+          <p className="mb-2 max-w-full truncate text-center text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
             {badge.schoolName}
           </p>
         ) : null}
@@ -222,17 +222,17 @@ export const StudentBadgeCard = React.forwardRef<
         </div>
 
         <div className="w-full space-y-1.5 text-center">
-          <p className="text-[16px] font-extrabold uppercase leading-tight tracking-[0.04em] text-slate-900">
+          <p className="text-[16px] font-extrabold uppercase leading-tight tracking-[0.04em] text-foreground">
             {lastLine || badge.fullName}
           </p>
-          <p className="text-[16px] font-medium capitalize text-slate-700">
+          <p className="text-[16px] font-medium capitalize text-foreground">
             {badge.firstName || "-"}
           </p>
-          <div className="mx-auto mt-2 h-px w-16 bg-slate-200" />
-          <p className="pt-1 text-[15px] font-bold text-slate-900">
+          <div className="mx-auto mt-2 h-px w-16 bg-muted" />
+          <p className="pt-1 text-[15px] font-bold text-foreground">
             ID : <span className="font-mono tracking-wide">{badge.matricule}</span>
           </p>
-          <p className="text-[15px] font-bold text-slate-900">Classe : {classLabel}</p>
+          <p className="text-[15px] font-bold text-foreground">Classe : {classLabel}</p>
         </div>
 
         <div className="mt-5 w-full">

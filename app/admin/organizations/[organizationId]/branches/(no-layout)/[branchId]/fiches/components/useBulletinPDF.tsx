@@ -1635,7 +1635,7 @@ export default function BulletinPDF({
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button variant={variant} size={size} onClick={generatePDF}>
-              {label ? label : <FaEye className="text-red-600" />}
+              {label ? label : <FaEye className="text-destructive" />}
             </Button>
           </PopoverTrigger>
 

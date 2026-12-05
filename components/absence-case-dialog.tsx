@@ -255,8 +255,8 @@ export function AbsenceCaseDialog({
               </div>
             ) : null}
             {accepted ? (
-              <div className="rounded-md border border-emerald-500/25 bg-emerald-500/10 p-3">
-                <p className="text-xs font-medium uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+              <div className="rounded-md border border-success/25 bg-success/10 p-3">
+                <p className="text-xs font-medium uppercase tracking-wide text-success-ink">
                   {t("superiorResponse")}
                 </p>
                 {caseRow.reviewerName ? (

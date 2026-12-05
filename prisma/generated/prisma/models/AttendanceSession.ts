@@ -35,6 +35,7 @@ export type AttendanceSessionMinAggregateOutputType = {
   closedAt: Date | null
   schoolYearId: string | null
   createdAt: Date | null
+  updatedAt: Date | null
   branchId: string | null
 }
 
@@ -49,6 +50,7 @@ export type AttendanceSessionMaxAggregateOutputType = {
   closedAt: Date | null
   schoolYearId: string | null
   createdAt: Date | null
+  updatedAt: Date | null
   branchId: string | null
 }
 
@@ -63,6 +65,7 @@ export type AttendanceSessionCountAggregateOutputType = {
   closedAt: number
   schoolYearId: number
   createdAt: number
+  updatedAt: number
   branchId: number
   _all: number
 }
@@ -79,6 +82,7 @@ export type AttendanceSessionMinAggregateInputType = {
   closedAt?: true
   schoolYearId?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
 }
 
@@ -93,6 +97,7 @@ export type AttendanceSessionMaxAggregateInputType = {
   closedAt?: true
   schoolYearId?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
 }
 
@@ -107,6 +112,7 @@ export type AttendanceSessionCountAggregateInputType = {
   closedAt?: true
   schoolYearId?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
   _all?: true
 }
@@ -194,6 +200,7 @@ export type AttendanceSessionGroupByOutputType = {
   closedAt: Date | null
   schoolYearId: string
   createdAt: Date
+  updatedAt: Date
   branchId: string | null
   _count: AttendanceSessionCountAggregateOutputType | null
   _min: AttendanceSessionMinAggregateOutputType | null
@@ -229,6 +236,7 @@ export type AttendanceSessionWhereInput = {
   closedAt?: Prisma.DateTimeNullableFilter<"AttendanceSession"> | Date | string | null
   schoolYearId?: Prisma.StringFilter<"AttendanceSession"> | string
   createdAt?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
   branchId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
   teaching?: Prisma.XOR<Prisma.TeachingScalarRelationFilter, Prisma.TeachingWhereInput>
   validatedByTeacher?: Prisma.XOR<Prisma.TeacherNullableScalarRelationFilter, Prisma.TeacherWhereInput> | null
@@ -249,6 +257,7 @@ export type AttendanceSessionOrderByWithRelationInput = {
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   schoolYearId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrderInput | Prisma.SortOrder
   teaching?: Prisma.TeachingOrderByWithRelationInput
   validatedByTeacher?: Prisma.TeacherOrderByWithRelationInput
@@ -273,6 +282,7 @@ export type AttendanceSessionWhereUniqueInput = Prisma.AtLeast<{
   closedAt?: Prisma.DateTimeNullableFilter<"AttendanceSession"> | Date | string | null
   schoolYearId?: Prisma.StringFilter<"AttendanceSession"> | string
   createdAt?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
   branchId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
   teaching?: Prisma.XOR<Prisma.TeachingScalarRelationFilter, Prisma.TeachingWhereInput>
   validatedByTeacher?: Prisma.XOR<Prisma.TeacherNullableScalarRelationFilter, Prisma.TeacherWhereInput> | null
@@ -293,6 +303,7 @@ export type AttendanceSessionOrderByWithAggregationInput = {
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   schoolYearId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AttendanceSessionCountOrderByAggregateInput
   _max?: Prisma.AttendanceSessionMaxOrderByAggregateInput
@@ -313,6 +324,7 @@ export type AttendanceSessionScalarWhereWithAggregatesInput = {
   closedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AttendanceSession"> | Date | string | null
   schoolYearId?: Prisma.StringWithAggregatesFilter<"AttendanceSession"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AttendanceSession"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AttendanceSession"> | Date | string
   branchId?: Prisma.StringNullableWithAggregatesFilter<"AttendanceSession"> | string | null
 }
 
@@ -324,6 +336,7 @@ export type AttendanceSessionCreateInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teaching: Prisma.TeachingCreateNestedOneWithoutAttendanceSessionInput
   validatedByTeacher?: Prisma.TeacherCreateNestedOneWithoutAttendanceSessionInput
   schoolYear: Prisma.SchoolYearCreateNestedOneWithoutAttendanceSessionInput
@@ -343,6 +356,7 @@ export type AttendanceSessionUncheckedCreateInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
   attendances?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutSessionInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutSessionInput
@@ -356,6 +370,7 @@ export type AttendanceSessionUpdateInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teaching?: Prisma.TeachingUpdateOneRequiredWithoutAttendanceSessionNestedInput
   validatedByTeacher?: Prisma.TeacherUpdateOneWithoutAttendanceSessionNestedInput
   schoolYear?: Prisma.SchoolYearUpdateOneRequiredWithoutAttendanceSessionNestedInput
@@ -375,6 +390,7 @@ export type AttendanceSessionUncheckedUpdateInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendances?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutSessionNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutSessionNestedInput
@@ -391,6 +407,7 @@ export type AttendanceSessionCreateManyInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
 }
 
@@ -402,6 +419,7 @@ export type AttendanceSessionUpdateManyMutationInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AttendanceSessionUncheckedUpdateManyInput = {
@@ -415,6 +433,7 @@ export type AttendanceSessionUncheckedUpdateManyInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -435,6 +454,7 @@ export type AttendanceSessionCountOrderByAggregateInput = {
   closedAt?: Prisma.SortOrder
   schoolYearId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -449,6 +469,7 @@ export type AttendanceSessionMaxOrderByAggregateInput = {
   closedAt?: Prisma.SortOrder
   schoolYearId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -463,6 +484,7 @@ export type AttendanceSessionMinOrderByAggregateInput = {
   closedAt?: Prisma.SortOrder
   schoolYearId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -685,6 +707,7 @@ export type AttendanceSessionCreateWithoutAttendancesInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teaching: Prisma.TeachingCreateNestedOneWithoutAttendanceSessionInput
   validatedByTeacher?: Prisma.TeacherCreateNestedOneWithoutAttendanceSessionInput
   schoolYear: Prisma.SchoolYearCreateNestedOneWithoutAttendanceSessionInput
@@ -703,6 +726,7 @@ export type AttendanceSessionUncheckedCreateWithoutAttendancesInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutSessionInput
 }
@@ -731,6 +755,7 @@ export type AttendanceSessionUpdateWithoutAttendancesInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teaching?: Prisma.TeachingUpdateOneRequiredWithoutAttendanceSessionNestedInput
   validatedByTeacher?: Prisma.TeacherUpdateOneWithoutAttendanceSessionNestedInput
   schoolYear?: Prisma.SchoolYearUpdateOneRequiredWithoutAttendanceSessionNestedInput
@@ -749,6 +774,7 @@ export type AttendanceSessionUncheckedUpdateWithoutAttendancesInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutSessionNestedInput
 }
@@ -761,6 +787,7 @@ export type AttendanceSessionCreateWithoutTeacherAttendanceInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teaching: Prisma.TeachingCreateNestedOneWithoutAttendanceSessionInput
   validatedByTeacher?: Prisma.TeacherCreateNestedOneWithoutAttendanceSessionInput
   schoolYear: Prisma.SchoolYearCreateNestedOneWithoutAttendanceSessionInput
@@ -779,6 +806,7 @@ export type AttendanceSessionUncheckedCreateWithoutTeacherAttendanceInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
   attendances?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutSessionInput
 }
@@ -807,6 +835,7 @@ export type AttendanceSessionUpdateWithoutTeacherAttendanceInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teaching?: Prisma.TeachingUpdateOneRequiredWithoutAttendanceSessionNestedInput
   validatedByTeacher?: Prisma.TeacherUpdateOneWithoutAttendanceSessionNestedInput
   schoolYear?: Prisma.SchoolYearUpdateOneRequiredWithoutAttendanceSessionNestedInput
@@ -825,6 +854,7 @@ export type AttendanceSessionUncheckedUpdateWithoutTeacherAttendanceInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendances?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutSessionNestedInput
 }
@@ -837,6 +867,7 @@ export type AttendanceSessionCreateWithoutSchoolYearInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teaching: Prisma.TeachingCreateNestedOneWithoutAttendanceSessionInput
   validatedByTeacher?: Prisma.TeacherCreateNestedOneWithoutAttendanceSessionInput
   attendances?: Prisma.StudentAttendanceCreateNestedManyWithoutSessionInput
@@ -854,6 +885,7 @@ export type AttendanceSessionUncheckedCreateWithoutSchoolYearInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
   attendances?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutSessionInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutSessionInput
@@ -899,6 +931,7 @@ export type AttendanceSessionScalarWhereInput = {
   closedAt?: Prisma.DateTimeNullableFilter<"AttendanceSession"> | Date | string | null
   schoolYearId?: Prisma.StringFilter<"AttendanceSession"> | string
   createdAt?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"AttendanceSession"> | Date | string
   branchId?: Prisma.StringNullableFilter<"AttendanceSession"> | string | null
 }
 
@@ -910,6 +943,7 @@ export type AttendanceSessionCreateWithoutValidatedByTeacherInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teaching: Prisma.TeachingCreateNestedOneWithoutAttendanceSessionInput
   schoolYear: Prisma.SchoolYearCreateNestedOneWithoutAttendanceSessionInput
   attendances?: Prisma.StudentAttendanceCreateNestedManyWithoutSessionInput
@@ -927,6 +961,7 @@ export type AttendanceSessionUncheckedCreateWithoutValidatedByTeacherInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
   attendances?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutSessionInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutSessionInput
@@ -966,6 +1001,7 @@ export type AttendanceSessionCreateWithoutTeachingInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   validatedByTeacher?: Prisma.TeacherCreateNestedOneWithoutAttendanceSessionInput
   schoolYear: Prisma.SchoolYearCreateNestedOneWithoutAttendanceSessionInput
   attendances?: Prisma.StudentAttendanceCreateNestedManyWithoutSessionInput
@@ -983,6 +1019,7 @@ export type AttendanceSessionUncheckedCreateWithoutTeachingInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
   attendances?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutSessionInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutSessionInput
@@ -1022,6 +1059,7 @@ export type AttendanceSessionCreateWithoutBranchInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teaching: Prisma.TeachingCreateNestedOneWithoutAttendanceSessionInput
   validatedByTeacher?: Prisma.TeacherCreateNestedOneWithoutAttendanceSessionInput
   schoolYear: Prisma.SchoolYearCreateNestedOneWithoutAttendanceSessionInput
@@ -1040,6 +1078,7 @@ export type AttendanceSessionUncheckedCreateWithoutBranchInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   attendances?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutSessionInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutSessionInput
 }
@@ -1080,6 +1119,7 @@ export type AttendanceSessionCreateManySchoolYearInput = {
   isClosed?: boolean
   closedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
 }
 
@@ -1091,6 +1131,7 @@ export type AttendanceSessionUpdateWithoutSchoolYearInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teaching?: Prisma.TeachingUpdateOneRequiredWithoutAttendanceSessionNestedInput
   validatedByTeacher?: Prisma.TeacherUpdateOneWithoutAttendanceSessionNestedInput
   attendances?: Prisma.StudentAttendanceUpdateManyWithoutSessionNestedInput
@@ -1108,6 +1149,7 @@ export type AttendanceSessionUncheckedUpdateWithoutSchoolYearInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendances?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutSessionNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutSessionNestedInput
@@ -1123,6 +1165,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutSchoolYearInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -1136,6 +1179,7 @@ export type AttendanceSessionCreateManyValidatedByTeacherInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
 }
 
@@ -1147,6 +1191,7 @@ export type AttendanceSessionUpdateWithoutValidatedByTeacherInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teaching?: Prisma.TeachingUpdateOneRequiredWithoutAttendanceSessionNestedInput
   schoolYear?: Prisma.SchoolYearUpdateOneRequiredWithoutAttendanceSessionNestedInput
   attendances?: Prisma.StudentAttendanceUpdateManyWithoutSessionNestedInput
@@ -1164,6 +1209,7 @@ export type AttendanceSessionUncheckedUpdateWithoutValidatedByTeacherInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendances?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutSessionNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutSessionNestedInput
@@ -1179,6 +1225,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherInput =
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -1192,6 +1239,7 @@ export type AttendanceSessionCreateManyTeachingInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId?: string | null
 }
 
@@ -1203,6 +1251,7 @@ export type AttendanceSessionUpdateWithoutTeachingInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   validatedByTeacher?: Prisma.TeacherUpdateOneWithoutAttendanceSessionNestedInput
   schoolYear?: Prisma.SchoolYearUpdateOneRequiredWithoutAttendanceSessionNestedInput
   attendances?: Prisma.StudentAttendanceUpdateManyWithoutSessionNestedInput
@@ -1220,6 +1269,7 @@ export type AttendanceSessionUncheckedUpdateWithoutTeachingInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendances?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutSessionNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutSessionNestedInput
@@ -1235,6 +1285,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutTeachingInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -1249,6 +1300,7 @@ export type AttendanceSessionCreateManyBranchInput = {
   closedAt?: Date | string | null
   schoolYearId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AttendanceSessionUpdateWithoutBranchInput = {
@@ -1259,6 +1311,7 @@ export type AttendanceSessionUpdateWithoutBranchInput = {
   isClosed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teaching?: Prisma.TeachingUpdateOneRequiredWithoutAttendanceSessionNestedInput
   validatedByTeacher?: Prisma.TeacherUpdateOneWithoutAttendanceSessionNestedInput
   schoolYear?: Prisma.SchoolYearUpdateOneRequiredWithoutAttendanceSessionNestedInput
@@ -1277,6 +1330,7 @@ export type AttendanceSessionUncheckedUpdateWithoutBranchInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutSessionNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutSessionNestedInput
 }
@@ -1292,6 +1346,7 @@ export type AttendanceSessionUncheckedUpdateManyWithoutBranchInput = {
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   schoolYearId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -1345,6 +1400,7 @@ export type AttendanceSessionSelect<ExtArgs extends runtime.Types.Extensions.Int
   closedAt?: boolean
   schoolYearId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   teaching?: boolean | Prisma.TeachingDefaultArgs<ExtArgs>
   validatedByTeacher?: boolean | Prisma.AttendanceSession$validatedByTeacherArgs<ExtArgs>
@@ -1366,6 +1422,7 @@ export type AttendanceSessionSelectCreateManyAndReturn<ExtArgs extends runtime.T
   closedAt?: boolean
   schoolYearId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   teaching?: boolean | Prisma.TeachingDefaultArgs<ExtArgs>
   validatedByTeacher?: boolean | Prisma.AttendanceSession$validatedByTeacherArgs<ExtArgs>
@@ -1384,6 +1441,7 @@ export type AttendanceSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   closedAt?: boolean
   schoolYearId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   teaching?: boolean | Prisma.TeachingDefaultArgs<ExtArgs>
   validatedByTeacher?: boolean | Prisma.AttendanceSession$validatedByTeacherArgs<ExtArgs>
@@ -1402,10 +1460,11 @@ export type AttendanceSessionSelectScalar = {
   closedAt?: boolean
   schoolYearId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
 }
 
-export type AttendanceSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "teachingId" | "validatedByTeacherId" | "date" | "startTime" | "endTime" | "isClosed" | "closedAt" | "schoolYearId" | "createdAt" | "branchId", ExtArgs["result"]["attendanceSession"]>
+export type AttendanceSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "teachingId" | "validatedByTeacherId" | "date" | "startTime" | "endTime" | "isClosed" | "closedAt" | "schoolYearId" | "createdAt" | "updatedAt" | "branchId", ExtArgs["result"]["attendanceSession"]>
 export type AttendanceSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   teaching?: boolean | Prisma.TeachingDefaultArgs<ExtArgs>
   validatedByTeacher?: boolean | Prisma.AttendanceSession$validatedByTeacherArgs<ExtArgs>
@@ -1449,6 +1508,10 @@ export type $AttendanceSessionPayload<ExtArgs extends runtime.Types.Extensions.I
     closedAt: Date | null
     schoolYearId: string
     createdAt: Date
+    /**
+     * Synchro hors ligne : horodatage de dernière modification
+     */
+    updatedAt: Date
     branchId: string | null
   }, ExtArgs["result"]["attendanceSession"]>
   composites: {}
@@ -1889,6 +1952,7 @@ export interface AttendanceSessionFieldRefs {
   readonly closedAt: Prisma.FieldRef<"AttendanceSession", 'DateTime'>
   readonly schoolYearId: Prisma.FieldRef<"AttendanceSession", 'String'>
   readonly createdAt: Prisma.FieldRef<"AttendanceSession", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"AttendanceSession", 'DateTime'>
   readonly branchId: Prisma.FieldRef<"AttendanceSession", 'String'>
 }
     

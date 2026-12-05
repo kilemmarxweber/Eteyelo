@@ -7,6 +7,8 @@ import { useParams, usePathname } from "next/navigation";
 import { useAppRouter as useRouter } from "@/hooks/use-app-router";
 import {
   Bell,
+  BellOff,
+  BellRing,
   UserPlus,
   Briefcase,
   RefreshCw,
@@ -55,6 +57,17 @@ import {
   dispatchRegistrationPrefill,
 } from "@/lib/prefill-events";
 import { NOTIFICATIONS_REFRESH_EVENT, openMessagingDrawer, refreshMessagingBell } from "@/lib/notification-events";
+import {
+  DESK_NOTIFY_PREF_EVENT,
+  currentPermission,
+  isDeskNotifyEnabled,
+  registerNotifyServiceWorker,
+  requestDeskPermission,
+  setDeskNotifyEnabled,
+  showDeskNotification,
+  watchNotifyPermission,
+  type DeskPermission,
+} from "@/lib/desktop-notify";
 import {
   confirmNotificationRequestAction,
   deleteMyPayrollNotificationsAction,
@@ -145,18 +158,98 @@ function CountBadge({ count }: { count: number }) {
   if (count === 0) return null;
   return (
     <span className="absolute -right-1 -top-1 flex h-4 min-w-4">
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />
       <span
         aria-label={`${count} notification${count > 1 ? "s" : ""}`}
         className={cn(
           "relative inline-flex h-4 min-w-4 items-center justify-center",
-          "rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white",
+          "rounded-full bg-destructive px-1 text-[10px] font-bold leading-none text-white",
           "ring-2 ring-background",
         )}
       >
         {count > 99 ? "99+" : count}
       </span>
     </span>
+  );
+}
+
+/** Bouton « Alertes Windows » : activé par défaut, coupable par l'utilisateur. */
+function DesktopAlertsToggle() {
+  const [enabled, setEnabled] = useState(true);
+  const [permission, setPermission] = useState<DeskPermission>("default");
+
+  useEffect(() => {
+    setEnabled(isDeskNotifyEnabled());
+    setPermission(currentPermission());
+    const onPref = () => setEnabled(isDeskNotifyEnabled());
+    window.addEventListener(DESK_NOTIFY_PREF_EVENT, onPref);
+    const stopWatch = watchNotifyPermission(setPermission);
+    return () => {
+      window.removeEventListener(DESK_NOTIFY_PREF_EVENT, onPref);
+      stopWatch();
+    };
+  }, []);
+
+  if (permission === "unsupported") return null;
+
+  const active = enabled && permission === "granted";
+  const label =
+    permission === "denied"
+      ? "Alertes bloquées par le navigateur : cadenas à gauche de l’URL → Notifications → Autoriser."
+      : !enabled
+        ? "Alertes Windows désactivées — cliquer pour les activer"
+        : permission === "granted"
+          ? "Alertes Windows activées — cliquer pour les couper"
+          : "Cliquer pour autoriser les alertes Windows";
+
+  async function onClick() {
+    if (permission === "denied") return;
+    if (enabled && permission === "granted") {
+      setDeskNotifyEnabled(false);
+      return;
+    }
+    setDeskNotifyEnabled(true);
+    const next = await requestDeskPermission();
+    setPermission(next);
+    if (next === "granted") {
+      void registerNotifyServiceWorker();
+      void showDeskNotification({
+        id: `desk-enabled-${Date.now()}`,
+        title: "Eteyelo",
+        body: "Alertes Windows activées pour vos messages et notifications.",
+      });
+    }
+  }
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className={cn(
+            "h-7 w-7 rounded-full p-0",
+            active
+              ? "text-primary hover:text-primary"
+              : "text-muted-foreground hover:text-foreground",
+            permission === "denied" && "text-destructive hover:text-destructive",
+          )}
+          onClick={() => void onClick()}
+          aria-pressed={active}
+          aria-label={label}
+        >
+          {active ? (
+            <BellRing className="size-3.5" />
+          ) : (
+            <BellOff className="size-3.5" />
+          )}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" className="max-w-[240px] text-xs">
+        {label}
+      </TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -283,7 +376,7 @@ function NotificationRow({
       <div className="flex shrink-0 flex-col items-end gap-1.5">
         <Badge
           variant="outline"
-          className="h-5 border-amber-400/60 bg-amber-50 px-1.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-950/30 dark:text-amber-400"
+          className="h-5 border-warning/36 bg-warning/8 px-1.5 text-[10px] font-semibold text-warning-ink"
         >
           {statusLabel}
         </Badge>
@@ -360,7 +453,7 @@ function AbsenceNotificationRow({
       <div
         className={
           isPayment || isPayroll
-            ? "flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600"
+            ? "flex size-9 shrink-0 items-center justify-center rounded-full bg-success/10 text-success-ink"
             : item.type.startsWith("GRADE_MODIFICATION")
               ? "flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo-500/10 text-indigo-600"
               : "flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-500/10 text-rose-600"
@@ -854,7 +947,7 @@ export function NotificationBell() {
             <Bell
               className={cn(
                 "size-4",
-                pendingCount > 0 && "eteyelo-bell-active text-red-500",
+                pendingCount > 0 && "eteyelo-bell-active text-destructive",
               )}
             />
             <CountBadge count={pendingCount} />
@@ -879,6 +972,8 @@ export function NotificationBell() {
                 </Badge>
               ) : null}
             </div>
+            <div className="flex items-center gap-0.5">
+            <DesktopAlertsToggle />
             <Button
               type="button"
               variant="ghost"
@@ -895,6 +990,7 @@ export function NotificationBell() {
                 )}
               />
             </Button>
+            </div>
           </div>
 
           {payrollItems.length > 0 ? (

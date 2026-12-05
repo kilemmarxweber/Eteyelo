@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { newIdempotencyKey } from "@/lib/idempotency-key";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -145,6 +146,8 @@ export default function PaymentsForm({
   /** Montant affiché dans la devise sélectionnée (saisie style frais). */
   const [displayAmount, setDisplayAmount] = useState<number | undefined>();
   const amountManuallyEditedRef = useRef(false);
+  /** Même clé pour les réessais d'un paiement ; renouvelée après réponse du serveur. */
+  const idempotencyKeyRef = useRef<string>("");
   const lastAutoFillKeyRef = useRef("");
   /** Frais désélectionnés manuellement dans la session courante. */
   const userDeselectedFraisIdsRef = useRef<Set<string>>(new Set());
@@ -740,8 +743,10 @@ export default function PaymentsForm({
         );
       }
 
+      if (!idempotencyKeyRef.current) idempotencyKeyRef.current = newIdempotencyKey();
       const [res, err] = await createPaiementAction({
         ...data,
+        idempotencyKey: idempotencyKeyRef.current,
         parentId: selection.parentId,
         classEnrollIds: selection.classEnrollIds,
         transactionRef,
@@ -755,6 +760,8 @@ export default function PaymentsForm({
         toast.error(`❌ ${err.message}`);
         return;
       }
+      // Le serveur a répondu : ce paiement est traité, le suivant aura sa propre clé.
+      idempotencyKeyRef.current = "";
 
       // 🏦 Backend says: Already paid (BANK SYSTEM)
       if (res?.isSolded || res?.message?.includes("déjà soldé")) {
@@ -1095,7 +1102,7 @@ export default function PaymentsForm({
                         ` × ${frais.dueEnrollmentCount} ${peopleLabels.studentPluralLower}`}
                     </p>
                     {frais.hasDiscount ? (
-                      <p className="text-[11px] font-medium text-amber-700">
+                      <p className="text-[11px] font-medium text-warning-ink">
                         {t("discountApplicable", { percent: summary.discount })}
                         {summary.discountTypeFraisName
                           ? ` (${summary.discountTypeFraisName})`
@@ -1103,7 +1110,7 @@ export default function PaymentsForm({
                       </p>
                     ) : null}
                     {frais.alreadyPaid > 0 && (
-                      <p className="text-xs text-green-700">
+                      <p className="text-xs text-success-ink">
                         {t("alreadyPaidColon", {
                           amount: fmt(frais.alreadyPaid),
                         })}
@@ -1169,7 +1176,7 @@ export default function PaymentsForm({
                   {summary.alreadyPaid > 0 && (
                     <>
                       <span className="text-muted-foreground">{t("alreadyPaid")}</span>
-                      <span className="text-right font-medium text-green-700">
+                      <span className="text-right font-medium text-success-ink">
                         -{fmt(summary.alreadyPaid)}
                       </span>
                     </>
@@ -1190,7 +1197,7 @@ export default function PaymentsForm({
                       </span>
                       {summary.discountTypeFraisName &&
                       !summary.hasEligibleFraisSelected ? (
-                        <p className="col-span-2 text-[11px] text-amber-700">
+                        <p className="col-span-2 text-[11px] text-warning-ink">
                           {t("selectFeeForDiscount", {
                             name: summary.discountTypeFraisName,
                           })}
@@ -1207,7 +1214,7 @@ export default function PaymentsForm({
                   <span
                     className={cn(
                       "text-lg font-bold tabular-nums",
-                      isSolded ? "text-green-600" : "text-primary",
+                      isSolded ? "text-success-ink" : "text-primary",
                     )}
                   >
                     {fmt(summary.remaining)}
@@ -1257,13 +1264,13 @@ export default function PaymentsForm({
               amount > summary.remaining &&
               amount > 0 &&
               balances.length > 0 && (
-              <div className="space-y-1 rounded-lg border border-amber-200/80 bg-amber-50 p-2.5 animate-fade-in">
-                <p className="text-xs font-bold text-yellow-800">
+              <div className="space-y-1 rounded-lg border border-warning/18 bg-warning/8 p-2.5 animate-fade-in">
+                <p className="text-xs font-bold text-warning-ink">
                   {t("excessTitle")}
                 </p>
                 <div className="flex justify-between text-xs">
-                  <span className="text-yellow-700">{t("refund")}</span>
-                  <span className="font-bold text-yellow-700">
+                  <span className="text-warning-ink">{t("refund")}</span>
+                  <span className="font-bold text-warning-ink">
                     {fmt(amount - summary.remaining)}
                   </span>
                 </div>
@@ -1277,7 +1284,7 @@ export default function PaymentsForm({
             )}
 
             {!hasNoSelection && isSolded && balances.length > 0 && (
-              <p className="rounded-lg bg-green-50 p-2 text-xs font-medium text-green-600 animate-fade-in">
+              <p className="rounded-lg bg-success/8 p-2 text-xs font-medium text-success-ink animate-fade-in">
                 {t("folderSettled")}
               </p>
             )}
@@ -1298,7 +1305,7 @@ export default function PaymentsForm({
           : undefined
       }
       banner={
-        <div className="flex items-center gap-2 font-medium text-green-700">
+        <div className="flex items-center gap-2 font-medium text-success-ink">
           <CheckCircle2 className="size-4" />
           {t("paymentCreated")}
         </div>

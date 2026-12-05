@@ -34,7 +34,7 @@ export function scheduleHourToMinutes(hour: Date) {
   return hour.getUTCHours() * 60 + hour.getUTCMinutes();
 }
 
-export function getAppWeekday(date: Date = new Date()) {
+export function getAppWeekday(date: Date = nowLocal()) {
   const weekday = new Intl.DateTimeFormat("en-US", {
     timeZone: TIMEZONE,
     weekday: "short",
@@ -53,7 +53,7 @@ export function getAppWeekday(date: Date = new Date()) {
   return map[weekday] ?? 0;
 }
 
-export function startOfTodayInTimezone(date: Date = new Date()) {
+export function startOfTodayInTimezone(date: Date = nowLocal()) {
   const dateStr = new Intl.DateTimeFormat("en-CA", {
     timeZone: TIMEZONE,
     year: "numeric",
@@ -66,7 +66,7 @@ export function startOfTodayInTimezone(date: Date = new Date()) {
 
 /** Clé calendaire `YYYY-MM-DD` dans le fuseau applicatif. */
 export function calendarDateKeyInTimezone(
-  date: Date = new Date(),
+  date: Date = nowLocal(),
   timeZone: string = TIMEZONE,
 ) {
   return new Intl.DateTimeFormat("en-CA", {
@@ -81,7 +81,7 @@ export function calendarDateKeyInTimezone(
  * Bornes UTC `[start, end)` du jour calendaire local (APP_TIMEZONE).
  * Utile pour les agrégats `createdAt` (caisse, inscriptions).
  */
-export function dayRangeInAppTimezone(date: Date = new Date()): {
+export function dayRangeInAppTimezone(date: Date = nowLocal()): {
   start: Date;
   end: Date;
   dateKey: string;
@@ -147,8 +147,21 @@ export const getParisWeekday = getAppWeekday;
 /** @deprecated Utiliser startOfTodayInTimezone */
 export const startOfTodayParis = startOfTodayInTimezone;
 
+type ClockProvider = () => Date | null | undefined;
+let clockProvider: ClockProvider | null = null;
+
+/**
+ * Permet au serveur de rejouer une action à l'heure où elle a eu lieu
+ * (synchro hors ligne, voir lib/sync/clock.ts). Sans fournisseur, ou s'il
+ * renvoie null, c'est l'heure réelle.
+ */
+export function setClockProvider(provider: ClockProvider | null) {
+  clockProvider = provider;
+}
+
 export function nowLocal() {
-  return new Date();
+  const forced = clockProvider?.();
+  return forced ? new Date(forced.getTime()) : new Date();
 }
 
 /**

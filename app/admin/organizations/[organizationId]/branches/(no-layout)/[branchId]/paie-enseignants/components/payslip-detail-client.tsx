@@ -97,17 +97,17 @@ const PAYSLIP_STATUS: Record<
   DRAFT: {
     label: "Brouillon",
     className:
-      "border-amber-300/70 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300",
+      "border-warning/25 bg-warning/8 text-warning-ink",
   },
   VALIDATED: {
     label: "Validé",
     className:
-      "border-sky-300/70 bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300",
+      "border-info/25 bg-info/8 text-info-ink",
   },
   PAID: {
     label: "Payé",
     className:
-      "border-emerald-300/70 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300",
+      "border-success/25 bg-success/8 text-success-ink",
   },
   CANCELLED: {
     label: "Annulé",
@@ -273,7 +273,7 @@ export default function PayslipDetailClient({
         </Button>
       </div>
       <Card className="overflow-hidden border-primary/15">
-        <div className="border-b bg-gradient-to-r from-primary/10 via-sky-500/5 to-emerald-500/10 px-6 py-5">
+        <div className="border-b bg-gradient-to-r from-primary/10 via-info/5 to-success/10 px-6 py-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 space-y-2">
               <CardTitle className="text-xl tracking-tight">
@@ -297,7 +297,7 @@ export default function PayslipDetailClient({
                 {payslip.teacher?.matriculeEtat ? (
                   <Badge
                     variant="outline"
-                    className="border-slate-300/70 bg-slate-50 font-mono text-[11px] text-slate-700 dark:bg-slate-900/50 dark:text-slate-300"
+                    className="border-border/70 bg-muted/60 font-mono text-[11px] text-foreground"
                   >
                     {payslip.teacher.matriculeEtat}
                   </Badge>
@@ -355,11 +355,11 @@ export default function PayslipDetailClient({
             </div>
           ) : null}
           {advanceLines.length > 0 ? (
-            <ul className="mt-3 space-y-1.5 rounded-lg border border-amber-200/80 bg-amber-50/70 px-3 py-2.5 text-sm dark:border-amber-900 dark:bg-amber-950/30">
+            <ul className="mt-3 space-y-1.5 rounded-lg border border-warning/18 bg-warning/6 px-3 py-2.5 text-sm">
               {advanceLines.map((line) => (
                 <li key={line.id} className="flex flex-wrap justify-between gap-2">
                   <span>{line.label}</span>
-                  <span className="font-semibold text-amber-900 dark:text-amber-200">
+                  <span className="font-semibold text-warning-ink">
                     − {formatAmount(line.amount, payslip.currency)}
                   </span>
                 </li>
@@ -384,26 +384,26 @@ export default function PayslipDetailClient({
             <table className="w-full min-w-[1180px] text-sm">
               <thead>
                 <tr className="border-b text-left text-muted-foreground">
-                  <th className="p-2">Date</th>
-                  <th className="p-2">Début</th>
-                  <th className="p-2">Fin</th>
-                  <th className="p-2">Durée prévue</th>
-                  <th className="p-2">Pointage</th>
-                  <th className="p-2">Retard</th>
-                  <th className="p-2">Sortie ant.</th>
-                  <th className="p-2">Perdues</th>
-                  <th className="p-2">Statut</th>
-                  <th className="p-2">Séance</th>
-                  <th className="p-2">Motif</th>
-                  <th className="p-2">Valeur séance</th>
-                  <th className="p-2">Perte</th>
-                  {editable ? <th className="p-2">Action</th> : null}
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Date</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Début</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Fin</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Durée prévue</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Pointage</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Retard</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Sortie ant.</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Perdues</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Statut</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Séance</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Motif</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Valeur séance</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">Perte</th>
+                  {editable ? <th className="h-10 px-3 align-middle font-medium text-foreground">Action</th> : null}
                 </tr>
               </thead>
               <tbody>
                 {sessionLines.length === 0 ? (
                   <tr>
-                    <td className="p-3 text-muted-foreground" colSpan={editable ? 14 : 13}>
+                    <td className="px-3 py-2.5 text-muted-foreground" colSpan={editable ? 14 : 13}>
                       Aucune séance sur cette période.
                     </td>
                   </tr>
@@ -420,22 +420,22 @@ export default function PayslipDetailClient({
                         ? line.amount
                         : 0;
                     return (
-                      <tr key={line.id} className="border-b last:border-0 align-top">
-                        <td className="p-2 whitespace-nowrap">
+                      <tr key={line.id} className="border-border border-b last:border-0 align-top transition-colors hover:bg-muted/40">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {line.occurredOn
                             ? new Date(line.occurredOn).toLocaleDateString("fr-FR")
                             : "—"}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {formatClock(detail?.startTime)}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {formatClock(detail?.endTime)}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {formatMinutes(detail?.plannedMinutes)}
                         </td>
-                        <td className="p-2 whitespace-nowrap text-xs">
+                        <td className="px-3 py-2.5 whitespace-nowrap text-xs">
                           {detail ? (
                             <>
                               <div>Arrivée : {formatClock(detail.checkIn)}</div>
@@ -450,45 +450,45 @@ export default function PayslipDetailClient({
                             "—"
                           )}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {formatMinutes(detail?.lateMinutes ?? (line.kind === "LATE" ? line.minutes : 0))}
                           {detail?.lateWithinGrace ||
                           (line.kind === "LATE" &&
                             (detail?.lostMinutes ?? line.minutes) <= 0 &&
                             (detail?.lateMinutes ?? 0) > 0) ? (
-                            <div className="text-[10px] font-medium uppercase tracking-wide text-amber-700 dark:text-amber-400">
+                            <div className="text-[10px] font-medium uppercase tracking-wide text-warning-ink">
                               Autorisé · signalé
                             </div>
                           ) : null}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {formatMinutes(detail?.earlyExitMinutes)}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {formatMinutes(detail?.lostMinutes ?? line.minutes)}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {STATUS_LABELS[detail?.status ?? ""] ?? detail?.status ?? "—"}
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           <div>{line.label}</div>
                           {line.cycle ? (
                             <div className="text-xs text-muted-foreground">{line.cycle}</div>
                           ) : null}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {KIND_LABELS[line.kind] ?? line.kind}
                           {waived ? (
-                            <div className="text-[10px] font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                            <div className="text-[10px] font-medium uppercase tracking-wide text-success-ink">
                               Retenue retirée
                             </div>
                           ) : detail?.lateWithinGrace ? (
-                            <div className="text-[10px] font-medium uppercase tracking-wide text-amber-700 dark:text-amber-400">
+                            <div className="text-[10px] font-medium uppercase tracking-wide text-warning-ink">
                               Franchise {detail.graceMinutes} min
                             </div>
                           ) : null}
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           {formatAmount(
                             detail?.sessionGross ??
                               (line.kind === "GROSS" ? line.amount : 0),
@@ -510,7 +510,7 @@ export default function PayslipDetailClient({
                             : "—"}
                         </td>
                         {editable ? (
-                          <td className="p-2 whitespace-nowrap">
+                          <td className="px-3 py-2.5 whitespace-nowrap">
                             {isLoss && (displayedLoss > 0 || waived) ? (
                               <Button
                                 variant="outline"
@@ -609,19 +609,19 @@ function Metric({
       className={cn(
         "rounded-xl border p-3.5 shadow-sm",
         tone === "sky" &&
-          "border-sky-200/80 bg-sky-50/80 dark:border-sky-900 dark:bg-sky-950/30",
+          "border-info/18 bg-info/6",
         tone === "rose" &&
           "border-rose-200/80 bg-rose-50/80 dark:border-rose-900 dark:bg-rose-950/30",
         tone === "emerald" &&
-          "border-emerald-200/80 bg-emerald-50/80 dark:border-emerald-900 dark:bg-emerald-950/30",
+          "border-success/18 bg-success/6",
       )}
     >
       <p
         className={cn(
           "text-xs font-medium uppercase tracking-wide",
-          tone === "sky" && "text-sky-700 dark:text-sky-300",
+          tone === "sky" && "text-info-ink",
           tone === "rose" && "text-rose-700 dark:text-rose-300",
-          tone === "emerald" && "text-emerald-700 dark:text-emerald-300",
+          tone === "emerald" && "text-success-ink",
         )}
       >
         {label}
@@ -629,9 +629,9 @@ function Metric({
       <p
         className={cn(
           "mt-1 text-lg font-semibold tabular-nums",
-          tone === "sky" && "text-sky-950 dark:text-sky-50",
+          tone === "sky" && "text-info-ink",
           tone === "rose" && "text-rose-950 dark:text-rose-50",
-          tone === "emerald" && "text-emerald-950 dark:text-emerald-50",
+          tone === "emerald" && "text-success-ink",
         )}
       >
         {value}

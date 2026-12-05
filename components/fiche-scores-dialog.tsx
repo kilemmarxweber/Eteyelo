@@ -227,18 +227,18 @@ export function FicheScoresDialog({
     ? {
         label: "En attente de validation",
         className:
-          "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+          "border-warning/30 bg-warning/10 text-warning-ink",
       }
     : isOpen
       ? {
           label: "Encore ouvert",
           className:
-            "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+            "border-success/30 bg-success/10 text-success-ink",
         }
       : {
           label: "Validé · lecture seule",
           className:
-            "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+            "border-info/30 bg-info/10 text-info-ink",
         };
 
   return (
@@ -291,13 +291,13 @@ export function FicheScoresDialog({
             ) : (
               <div className="space-y-3 sm:space-y-4">
                 {!canEdit && !pendingRequestId ? (
-                  <p className="flex items-start gap-2 rounded-xl border border-sky-500/20 bg-sky-500/[0.06] px-3 py-2.5 text-xs text-sky-800 dark:text-sky-200">
+                  <p className="flex items-start gap-2 rounded-xl border border-info/20 bg-info/6 px-3 py-2.5 text-xs text-info-ink">
                     <Lock className="mt-0.5 size-3.5 shrink-0" />
                     Fiche validée — consultation uniquement.
                   </p>
                 ) : null}
                 {pendingRequestId ? (
-                  <p className="rounded-xl border border-amber-500/25 bg-amber-500/[0.08] px-3 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+                  <p className="rounded-xl border border-warning/25 bg-warning/8 px-3 py-2.5 text-xs text-warning-ink">
                     Une demande de modification est déjà en attente de validation
                     direction.
                   </p>
@@ -382,7 +382,7 @@ export function FicheScoresDialog({
                 </div>
 
                 {askJustification ? (
-                  <div className="space-y-3 rounded-xl border border-amber-500/25 bg-amber-500/[0.05] p-3 sm:rounded-2xl sm:p-4">
+                  <div className="space-y-3 rounded-xl border border-warning/25 bg-warning/5 p-3 sm:rounded-2xl sm:p-4">
                     <div>
                       <p className="text-sm font-semibold">
                         Justification obligatoire
@@ -599,7 +599,7 @@ export function GradeModificationDecisionDialog({
             <span
               className={cn(
                 "flex size-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:size-11",
-                accepted && "bg-emerald-600",
+                accepted && "bg-success",
                 rejected && "bg-rose-600",
                 !accepted && !rejected && "bg-primary",
               )}
@@ -643,7 +643,7 @@ export function GradeModificationDecisionDialog({
                 className={cn(
                   "rounded-2xl border px-4 py-4 text-sm font-medium leading-relaxed sm:text-base",
                   accepted &&
-                    "border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-800 dark:text-emerald-200",
+                    "border-success/25 bg-success/8 text-success-ink",
                   rejected &&
                     "border-rose-500/25 bg-rose-500/[0.08] text-rose-800 dark:text-rose-200",
                   !accepted &&
@@ -820,13 +820,13 @@ export function GradeModificationReviewDialog({
                   />
                 </div>
               ) : null}
-              <div className="overflow-x-auto overflow-y-hidden rounded-xl border sm:rounded-2xl">
+              <div className="overflow-x-auto overflow-y-hidden border rounded-xl border-border bg-card shadow-card">
                 <table className="w-full min-w-[18rem] text-xs">
-                  <thead className="bg-muted/50 text-left text-muted-foreground">
+                  <thead className="text-left bg-muted/50">
                     <tr>
-                      <th className="px-3 py-2.5 font-medium">Élève</th>
-                      <th className="px-3 py-2.5 font-medium">Avant</th>
-                      <th className="px-3 py-2.5 font-medium">Après</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">Élève</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">Avant</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">Après</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -839,7 +839,7 @@ export function GradeModificationReviewDialog({
                       const changed =
                         (prev?.score ?? null) !== (note.score ?? null);
                       return (
-                        <tr key={note.studentId ?? index} className="border-t">
+                        <tr key={note.studentId ?? index} className="border-border border-t transition-colors hover:bg-muted/40">
                           <td className="px-3 py-2.5">{personLabel(note)}</td>
                           <td className="px-3 py-2.5 tabular-nums text-muted-foreground">
                             {prev?.score ?? "—"}

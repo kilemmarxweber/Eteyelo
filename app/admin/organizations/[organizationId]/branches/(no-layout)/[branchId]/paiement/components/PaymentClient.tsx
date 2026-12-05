@@ -146,7 +146,7 @@ export default function PaymentClient({
         >
           <SheetHeader className="shrink-0 space-y-1.5 border-b px-5 py-4 pr-12 text-left sm:px-6">
             <SheetTitle className="flex items-center gap-2">
-              <HandCoins className="size-5 text-red-900" />
+              <HandCoins className="size-5 text-destructive" />
               {t("expense.title")}
             </SheetTitle>
             <SheetDescription>

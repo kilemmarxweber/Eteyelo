@@ -228,6 +228,7 @@ export type TeacherWhereInput = {
   teacherAttendance?: Prisma.TeacherAttendanceListRelationFilter
   attendanceSession?: Prisma.AttendanceSessionListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
+  onlineLives?: Prisma.OnlineLiveListRelationFilter
   profileDocuments?: Prisma.TeacherProfileDocumentListRelationFilter
   payslips?: Prisma.TeacherPayslipListRelationFilter
   salaryAdvances?: Prisma.SalaryAdvanceListRelationFilter
@@ -253,6 +254,7 @@ export type TeacherOrderByWithRelationInput = {
   teacherAttendance?: Prisma.TeacherAttendanceOrderByRelationAggregateInput
   attendanceSession?: Prisma.AttendanceSessionOrderByRelationAggregateInput
   onlineAssignments?: Prisma.OnlineAssignmentOrderByRelationAggregateInput
+  onlineLives?: Prisma.OnlineLiveOrderByRelationAggregateInput
   profileDocuments?: Prisma.TeacherProfileDocumentOrderByRelationAggregateInput
   payslips?: Prisma.TeacherPayslipOrderByRelationAggregateInput
   salaryAdvances?: Prisma.SalaryAdvanceOrderByRelationAggregateInput
@@ -281,6 +283,7 @@ export type TeacherWhereUniqueInput = Prisma.AtLeast<{
   teacherAttendance?: Prisma.TeacherAttendanceListRelationFilter
   attendanceSession?: Prisma.AttendanceSessionListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
+  onlineLives?: Prisma.OnlineLiveListRelationFilter
   profileDocuments?: Prisma.TeacherProfileDocumentListRelationFilter
   payslips?: Prisma.TeacherPayslipListRelationFilter
   salaryAdvances?: Prisma.SalaryAdvanceListRelationFilter
@@ -337,6 +340,7 @@ export type TeacherCreateInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -361,6 +365,7 @@ export type TeacherUncheckedCreateInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -385,6 +390,7 @@ export type TeacherUpdateInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -409,6 +415,7 @@ export type TeacherUncheckedUpdateInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -728,6 +735,22 @@ export type TeacherUpdateOneRequiredWithoutOnlineAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherUpdateToOneWithWhereWithoutOnlineAssignmentsInput, Prisma.TeacherUpdateWithoutOnlineAssignmentsInput>, Prisma.TeacherUncheckedUpdateWithoutOnlineAssignmentsInput>
 }
 
+export type TeacherCreateNestedOneWithoutOnlineLivesInput = {
+  create?: Prisma.XOR<Prisma.TeacherCreateWithoutOnlineLivesInput, Prisma.TeacherUncheckedCreateWithoutOnlineLivesInput>
+  connectOrCreate?: Prisma.TeacherCreateOrConnectWithoutOnlineLivesInput
+  connect?: Prisma.TeacherWhereUniqueInput
+}
+
+export type TeacherUpdateOneWithoutOnlineLivesNestedInput = {
+  create?: Prisma.XOR<Prisma.TeacherCreateWithoutOnlineLivesInput, Prisma.TeacherUncheckedCreateWithoutOnlineLivesInput>
+  connectOrCreate?: Prisma.TeacherCreateOrConnectWithoutOnlineLivesInput
+  upsert?: Prisma.TeacherUpsertWithoutOnlineLivesInput
+  disconnect?: Prisma.TeacherWhereInput | boolean
+  delete?: Prisma.TeacherWhereInput | boolean
+  connect?: Prisma.TeacherWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherUpdateToOneWithWhereWithoutOnlineLivesInput, Prisma.TeacherUpdateWithoutOnlineLivesInput>, Prisma.TeacherUncheckedUpdateWithoutOnlineLivesInput>
+}
+
 export type TeacherCreateWithoutAttendanceSessionInput = {
   id?: string
   isActive?: boolean
@@ -743,6 +766,7 @@ export type TeacherCreateWithoutAttendanceSessionInput = {
   fiche?: Prisma.ficheCreateNestedManyWithoutTeacherInput
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -766,6 +790,7 @@ export type TeacherUncheckedCreateWithoutAttendanceSessionInput = {
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutTeacherInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -805,6 +830,7 @@ export type TeacherUpdateWithoutAttendanceSessionInput = {
   fiche?: Prisma.ficheUpdateManyWithoutTeacherNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -828,6 +854,7 @@ export type TeacherUncheckedUpdateWithoutAttendanceSessionInput = {
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutTeacherNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -851,6 +878,7 @@ export type TeacherCreateWithoutTeacherAttendanceInput = {
   fiche?: Prisma.ficheCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -874,6 +902,7 @@ export type TeacherUncheckedCreateWithoutTeacherAttendanceInput = {
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -913,6 +942,7 @@ export type TeacherUpdateWithoutTeacherAttendanceInput = {
   fiche?: Prisma.ficheUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -936,6 +966,7 @@ export type TeacherUncheckedUpdateWithoutTeacherAttendanceInput = {
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -960,6 +991,7 @@ export type TeacherCreateWithoutProfileDocumentsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutTeacherInput
@@ -983,6 +1015,7 @@ export type TeacherUncheckedCreateWithoutProfileDocumentsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutTeacherInput
@@ -1022,6 +1055,7 @@ export type TeacherUpdateWithoutProfileDocumentsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutTeacherNestedInput
@@ -1045,6 +1079,7 @@ export type TeacherUncheckedUpdateWithoutProfileDocumentsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutTeacherNestedInput
@@ -1067,6 +1102,7 @@ export type TeacherCreateWithoutTeachingInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -1090,6 +1126,7 @@ export type TeacherUncheckedCreateWithoutTeachingInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -1129,6 +1166,7 @@ export type TeacherUpdateWithoutTeachingInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -1152,6 +1190,7 @@ export type TeacherUncheckedUpdateWithoutTeachingInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -1175,6 +1214,7 @@ export type TeacherCreateWithoutFicheInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -1198,6 +1238,7 @@ export type TeacherUncheckedCreateWithoutFicheInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -1237,6 +1278,7 @@ export type TeacherUpdateWithoutFicheInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -1260,6 +1302,7 @@ export type TeacherUncheckedUpdateWithoutFicheInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -1284,6 +1327,7 @@ export type TeacherCreateWithoutPayslipsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutTeacherInput
@@ -1307,6 +1351,7 @@ export type TeacherUncheckedCreateWithoutPayslipsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutTeacherInput
@@ -1346,6 +1391,7 @@ export type TeacherUpdateWithoutPayslipsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutTeacherNestedInput
@@ -1369,6 +1415,7 @@ export type TeacherUncheckedUpdateWithoutPayslipsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutTeacherNestedInput
@@ -1392,6 +1439,7 @@ export type TeacherCreateWithoutSessionPaymentsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -1415,6 +1463,7 @@ export type TeacherUncheckedCreateWithoutSessionPaymentsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -1454,6 +1503,7 @@ export type TeacherUpdateWithoutSessionPaymentsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -1477,6 +1527,7 @@ export type TeacherUncheckedUpdateWithoutSessionPaymentsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -1500,6 +1551,7 @@ export type TeacherCreateWithoutSalaryAdvancesInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutTeacherInput
@@ -1523,6 +1575,7 @@ export type TeacherUncheckedCreateWithoutSalaryAdvancesInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutTeacherInput
@@ -1562,6 +1615,7 @@ export type TeacherUpdateWithoutSalaryAdvancesInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutTeacherNestedInput
@@ -1585,6 +1639,7 @@ export type TeacherUncheckedUpdateWithoutSalaryAdvancesInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutTeacherNestedInput
@@ -1608,6 +1663,7 @@ export type TeacherCreateWithoutRotationSlotsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -1631,6 +1687,7 @@ export type TeacherUncheckedCreateWithoutRotationSlotsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -1670,6 +1727,7 @@ export type TeacherUpdateWithoutRotationSlotsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -1693,6 +1751,7 @@ export type TeacherUncheckedUpdateWithoutRotationSlotsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -1716,6 +1775,7 @@ export type TeacherCreateWithoutRotationSlotItemsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -1739,6 +1799,7 @@ export type TeacherUncheckedCreateWithoutRotationSlotItemsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -1778,6 +1839,7 @@ export type TeacherUpdateWithoutRotationSlotItemsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -1801,6 +1863,7 @@ export type TeacherUncheckedUpdateWithoutRotationSlotItemsInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -1823,6 +1886,7 @@ export type TeacherCreateWithoutBranchMemberInput = {
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -1846,6 +1910,7 @@ export type TeacherUncheckedCreateWithoutBranchMemberInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -1911,6 +1976,7 @@ export type TeacherCreateWithoutOnlineAssignmentsInput = {
   fiche?: Prisma.ficheCreateNestedManyWithoutTeacherInput
   teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
@@ -1934,6 +2000,7 @@ export type TeacherUncheckedCreateWithoutOnlineAssignmentsInput = {
   fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutTeacherInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutTeacherInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
   payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
@@ -1973,6 +2040,7 @@ export type TeacherUpdateWithoutOnlineAssignmentsInput = {
   fiche?: Prisma.ficheUpdateManyWithoutTeacherNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -1996,6 +2064,119 @@ export type TeacherUncheckedUpdateWithoutOnlineAssignmentsInput = {
   fiche?: Prisma.ficheUncheckedUpdateManyWithoutTeacherNestedInput
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
+  profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
+  payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutTeacherNestedInput
+  rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutTeacherNestedInput
+  rotationSlotItems?: Prisma.RotationSlotItemUncheckedUpdateManyWithoutTeacherNestedInput
+}
+
+export type TeacherCreateWithoutOnlineLivesInput = {
+  id?: string
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employmentKind?: $Enums.TeacherEmploymentKind
+  matriculeEtat?: string | null
+  payrollStartedOn?: Date | string | null
+  canRequestSalaryAdvance?: boolean
+  teaching?: Prisma.TeachingCreateNestedManyWithoutTeacherInput
+  branchMember?: Prisma.BranchMemberCreateNestedOneWithoutTeacherInput
+  fiche?: Prisma.ficheCreateNestedManyWithoutTeacherInput
+  teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutTeacherInput
+  attendanceSession?: Prisma.AttendanceSessionCreateNestedManyWithoutValidatedByTeacherInput
+  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutTeacherInput
+  profileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutTeacherInput
+  payslips?: Prisma.TeacherPayslipCreateNestedManyWithoutTeacherInput
+  salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutTeacherInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutTeacherInput
+  rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutTeacherInput
+  rotationSlotItems?: Prisma.RotationSlotItemCreateNestedManyWithoutTeacherInput
+}
+
+export type TeacherUncheckedCreateWithoutOnlineLivesInput = {
+  id?: string
+  branchMemberId?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employmentKind?: $Enums.TeacherEmploymentKind
+  matriculeEtat?: string | null
+  payrollStartedOn?: Date | string | null
+  canRequestSalaryAdvance?: boolean
+  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutTeacherInput
+  fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutTeacherInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutTeacherInput
+  attendanceSession?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutValidatedByTeacherInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  profileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutTeacherInput
+  payslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutTeacherInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutTeacherInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutTeacherInput
+  rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutTeacherInput
+  rotationSlotItems?: Prisma.RotationSlotItemUncheckedCreateNestedManyWithoutTeacherInput
+}
+
+export type TeacherCreateOrConnectWithoutOnlineLivesInput = {
+  where: Prisma.TeacherWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeacherCreateWithoutOnlineLivesInput, Prisma.TeacherUncheckedCreateWithoutOnlineLivesInput>
+}
+
+export type TeacherUpsertWithoutOnlineLivesInput = {
+  update: Prisma.XOR<Prisma.TeacherUpdateWithoutOnlineLivesInput, Prisma.TeacherUncheckedUpdateWithoutOnlineLivesInput>
+  create: Prisma.XOR<Prisma.TeacherCreateWithoutOnlineLivesInput, Prisma.TeacherUncheckedCreateWithoutOnlineLivesInput>
+  where?: Prisma.TeacherWhereInput
+}
+
+export type TeacherUpdateToOneWithWhereWithoutOnlineLivesInput = {
+  where?: Prisma.TeacherWhereInput
+  data: Prisma.XOR<Prisma.TeacherUpdateWithoutOnlineLivesInput, Prisma.TeacherUncheckedUpdateWithoutOnlineLivesInput>
+}
+
+export type TeacherUpdateWithoutOnlineLivesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employmentKind?: Prisma.EnumTeacherEmploymentKindFieldUpdateOperationsInput | $Enums.TeacherEmploymentKind
+  matriculeEtat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payrollStartedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canRequestSalaryAdvance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  teaching?: Prisma.TeachingUpdateManyWithoutTeacherNestedInput
+  branchMember?: Prisma.BranchMemberUpdateOneWithoutTeacherNestedInput
+  fiche?: Prisma.ficheUpdateManyWithoutTeacherNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
+  attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
+  payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutTeacherNestedInput
+  rotationSlots?: Prisma.RotationSlotUpdateManyWithoutTeacherNestedInput
+  rotationSlotItems?: Prisma.RotationSlotItemUpdateManyWithoutTeacherNestedInput
+}
+
+export type TeacherUncheckedUpdateWithoutOnlineLivesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employmentKind?: Prisma.EnumTeacherEmploymentKindFieldUpdateOperationsInput | $Enums.TeacherEmploymentKind
+  matriculeEtat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payrollStartedOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canRequestSalaryAdvance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutTeacherNestedInput
+  fiche?: Prisma.ficheUncheckedUpdateManyWithoutTeacherNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
+  attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -2031,6 +2212,7 @@ export type TeacherUpdateWithoutBranchMemberInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutTeacherNestedInput
@@ -2054,6 +2236,7 @@ export type TeacherUncheckedUpdateWithoutBranchMemberInput = {
   teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   attendanceSession?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutValidatedByTeacherNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutTeacherNestedInput
   profileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutTeacherNestedInput
   payslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutTeacherNestedInput
@@ -2085,6 +2268,7 @@ export type TeacherCountOutputType = {
   teacherAttendance: number
   attendanceSession: number
   onlineAssignments: number
+  onlineLives: number
   profileDocuments: number
   payslips: number
   salaryAdvances: number
@@ -2099,6 +2283,7 @@ export type TeacherCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   teacherAttendance?: boolean | TeacherCountOutputTypeCountTeacherAttendanceArgs
   attendanceSession?: boolean | TeacherCountOutputTypeCountAttendanceSessionArgs
   onlineAssignments?: boolean | TeacherCountOutputTypeCountOnlineAssignmentsArgs
+  onlineLives?: boolean | TeacherCountOutputTypeCountOnlineLivesArgs
   profileDocuments?: boolean | TeacherCountOutputTypeCountProfileDocumentsArgs
   payslips?: boolean | TeacherCountOutputTypeCountPayslipsArgs
   salaryAdvances?: boolean | TeacherCountOutputTypeCountSalaryAdvancesArgs
@@ -2150,6 +2335,13 @@ export type TeacherCountOutputTypeCountAttendanceSessionArgs<ExtArgs extends run
  */
 export type TeacherCountOutputTypeCountOnlineAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OnlineAssignmentWhereInput
+}
+
+/**
+ * TeacherCountOutputType without action
+ */
+export type TeacherCountOutputTypeCountOnlineLivesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveWhereInput
 }
 
 /**
@@ -2212,6 +2404,7 @@ export type TeacherSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   teacherAttendance?: boolean | Prisma.Teacher$teacherAttendanceArgs<ExtArgs>
   attendanceSession?: boolean | Prisma.Teacher$attendanceSessionArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Teacher$onlineAssignmentsArgs<ExtArgs>
+  onlineLives?: boolean | Prisma.Teacher$onlineLivesArgs<ExtArgs>
   profileDocuments?: boolean | Prisma.Teacher$profileDocumentsArgs<ExtArgs>
   payslips?: boolean | Prisma.Teacher$payslipsArgs<ExtArgs>
   salaryAdvances?: boolean | Prisma.Teacher$salaryAdvancesArgs<ExtArgs>
@@ -2270,6 +2463,7 @@ export type TeacherInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   teacherAttendance?: boolean | Prisma.Teacher$teacherAttendanceArgs<ExtArgs>
   attendanceSession?: boolean | Prisma.Teacher$attendanceSessionArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Teacher$onlineAssignmentsArgs<ExtArgs>
+  onlineLives?: boolean | Prisma.Teacher$onlineLivesArgs<ExtArgs>
   profileDocuments?: boolean | Prisma.Teacher$profileDocumentsArgs<ExtArgs>
   payslips?: boolean | Prisma.Teacher$payslipsArgs<ExtArgs>
   salaryAdvances?: boolean | Prisma.Teacher$salaryAdvancesArgs<ExtArgs>
@@ -2294,6 +2488,7 @@ export type $TeacherPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     teacherAttendance: Prisma.$TeacherAttendancePayload<ExtArgs>[]
     attendanceSession: Prisma.$AttendanceSessionPayload<ExtArgs>[]
     onlineAssignments: Prisma.$OnlineAssignmentPayload<ExtArgs>[]
+    onlineLives: Prisma.$OnlineLivePayload<ExtArgs>[]
     profileDocuments: Prisma.$TeacherProfileDocumentPayload<ExtArgs>[]
     payslips: Prisma.$TeacherPayslipPayload<ExtArgs>[]
     salaryAdvances: Prisma.$SalaryAdvancePayload<ExtArgs>[]
@@ -2718,6 +2913,7 @@ export interface Prisma__TeacherClient<T, Null = never, ExtArgs extends runtime.
   teacherAttendance<T extends Prisma.Teacher$teacherAttendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$teacherAttendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceSession<T extends Prisma.Teacher$attendanceSessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$attendanceSessionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   onlineAssignments<T extends Prisma.Teacher$onlineAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$onlineAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  onlineLives<T extends Prisma.Teacher$onlineLivesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$onlineLivesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   profileDocuments<T extends Prisma.Teacher$profileDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$profileDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherProfileDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payslips<T extends Prisma.Teacher$payslipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$payslipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherPayslipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salaryAdvances<T extends Prisma.Teacher$salaryAdvancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Teacher$salaryAdvancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalaryAdvancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3300,6 +3496,30 @@ export type Teacher$onlineAssignmentsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.OnlineAssignmentScalarFieldEnum | Prisma.OnlineAssignmentScalarFieldEnum[]
+}
+
+/**
+ * Teacher.onlineLives
+ */
+export type Teacher$onlineLivesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLive
+   */
+  select?: Prisma.OnlineLiveSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLive
+   */
+  omit?: Prisma.OnlineLiveOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveWhereInput
+  orderBy?: Prisma.OnlineLiveOrderByWithRelationInput | Prisma.OnlineLiveOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveScalarFieldEnum | Prisma.OnlineLiveScalarFieldEnum[]
 }
 
 /**

@@ -126,6 +126,8 @@ const authOptions = {
     "http://localhost:3001",
     "http://127.0.0.1:3000",
     "http://127.0.0.1:3001",
+    // Serveur local : adresses du poste sur le réseau (ex. http://192.168.1.10:3000).
+    ...(process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "").split(",").map((o) => o.trim()),
   ].filter((origin, index, all): origin is string => {
     return Boolean(origin) && all.indexOf(origin) === index;
   }),
@@ -148,7 +150,9 @@ const authOptions = {
     },
   },
   advanced: {
-    useSecureCookies: process.env.NODE_ENV === "production",
+    // Serveur local en HTTP sur le réseau de l'école : AUTH_INSECURE_COOKIES=1.
+    useSecureCookies:
+      process.env.NODE_ENV === "production" && process.env.AUTH_INSECURE_COOKIES !== "1",
   },
   databaseHooks: {
     user: {
@@ -325,41 +329,73 @@ export const auth = betterAuth({
       let branch = null;
       let branchMemberRole: string | null = null;
 
-      if (session.activeBranchId && organization) {
-        branch = await prisma.branch.findFirst({
+      const loadTeacher = (branchId: string, organizationId: string) =>
+        prisma.teacher.findFirst({
           where: {
-            id: session.activeBranchId,
-            organizationId: organization.id,
+            isActive: true,
+            branchMember: {
+              branchId,
+              isActive: true,
+              member: {
+                userId: user.id,
+                organizationId,
+              },
+            },
           },
           select: {
             id: true,
-            name: true,
-            typebranch: true,
-            educationSystem: true,
-            locale: true,
-            isActive: true,
-            organizationId: true,
-            image: true,
-            cycles: {
-              where: { isActive: true },
-              orderBy: { sortOrder: "asc" },
-              select: { cycle: true, isActive: true, sortOrder: true },
+            teaching: {
+              where: activeTitulaireTeachingWhere(branchId),
+              select: {
+                id: true,
+              },
+              take: 1,
             },
           },
         });
 
-        const branchMember = await prisma.branchMember.findFirst({
-          where: {
-            branchId: session.activeBranchId,
-            member: {
-              userId: user.id,
+      let teacher: Awaited<ReturnType<typeof loadTeacher>> = null;
+
+      if (session.activeBranchId && organization) {
+        // Branche, rôle et contexte enseignant en parallèle (appelé à chaque getSession).
+        const [activeBranch, branchMember, activeTeacher] = await Promise.all([
+          prisma.branch.findFirst({
+            where: {
+              id: session.activeBranchId,
               organizationId: organization.id,
             },
-            isActive: true,
-          },
-          select: { role: true },
-        });
+            select: {
+              id: true,
+              name: true,
+              typebranch: true,
+              educationSystem: true,
+              locale: true,
+              isActive: true,
+              organizationId: true,
+              image: true,
+              cycles: {
+                where: { isActive: true },
+                orderBy: { sortOrder: "asc" },
+                select: { cycle: true, isActive: true, sortOrder: true },
+              },
+            },
+          }),
+          prisma.branchMember.findFirst({
+            where: {
+              branchId: session.activeBranchId,
+              member: {
+                userId: user.id,
+                organizationId: organization.id,
+              },
+              isActive: true,
+            },
+            select: { role: true },
+          }),
+          loadTeacher(session.activeBranchId, organization.id),
+        ]);
+        branch = activeBranch;
         branchMemberRole = branchMember?.role ?? null;
+        teacher = activeBranch ? activeTeacher : null;
       }
 
       // Fallback 1ʳᵉ branche uniquement s'il n'y a pas de branche active :
@@ -389,47 +425,24 @@ export const auth = betterAuth({
         });
 
         if (branch) {
-          const branchMember = await prisma.branchMember.findFirst({
-            where: {
-              branchId: branch.id,
-              member: {
-                userId: user.id,
-                organizationId: organization.id,
+          const [branchMember, fallbackTeacher] = await Promise.all([
+            prisma.branchMember.findFirst({
+              where: {
+                branchId: branch.id,
+                member: {
+                  userId: user.id,
+                  organizationId: organization.id,
+                },
+                isActive: true,
               },
-              isActive: true,
-            },
-            select: { role: true },
-          });
+              select: { role: true },
+            }),
+            loadTeacher(branch.id, organization.id),
+          ]);
           branchMemberRole = branchMember?.role ?? null;
+          teacher = fallbackTeacher;
         }
       }
-
-      const teacher =
-        branch && organization
-          ? await prisma.teacher.findFirst({
-              where: {
-                isActive: true,
-                branchMember: {
-                  branchId: branch.id,
-                  isActive: true,
-                  member: {
-                    userId: user.id,
-                    organizationId: organization.id,
-                  },
-                },
-              },
-              select: {
-                id: true,
-                teaching: {
-                  where: activeTitulaireTeachingWhere(branch.id),
-                  select: {
-                    id: true,
-                  },
-                  take: 1,
-                },
-              },
-            })
-          : null;
 
       return {
         user: {

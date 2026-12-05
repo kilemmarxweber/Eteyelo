@@ -5,14 +5,14 @@ import { Apple, Download, FileDown, Smartphone, ZoomIn } from "lucide-react";
 import jsPDF from "jspdf";
 import QRCode from "qrcode";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/site-ui/dialog";
 
 export type KlamboAppDownload = {
   id: "android" | "ios";

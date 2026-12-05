@@ -865,7 +865,7 @@ export function CalendarEventForm({
         </div>
       </div>
 
-      <label className="flex flex-col gap-1 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <label className="flex flex-col gap-1 rounded-lg border border-warning/30 bg-warning/5 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
         <span className="text-sm">
           <span className="font-medium text-foreground">
             Jour férié / établissement fermé

@@ -2,11 +2,11 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const tones = {
-  blue: "bg-blue-50 text-primary",
+  blue: "bg-primary/8 text-primary",
   orange: "bg-orange-50 text-orange-600",
-  green: "bg-emerald-50 text-emerald-600",
+  green: "bg-success/8 text-success-ink",
   cyan: "bg-cyan-50 text-cyan-600",
-  slate: "bg-slate-100 text-slate-700",
+  slate: "bg-muted text-foreground",
   rose: "bg-rose-50 text-rose-600",
 } as const;
 

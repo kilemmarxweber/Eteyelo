@@ -282,41 +282,41 @@ export function FinalistesClient() {
 
       <Card className="min-h-0 flex-1 overflow-auto">
         <table className="w-full min-w-[1100px] text-sm">
-          <thead className="sticky top-0 bg-background text-left shadow-sm">
+          <thead className="sticky top-0 text-left bg-muted">
             <tr>
-              <th className="p-2">N°</th>
-              <th className="p-2">Matricule</th>
-              <th className="p-2">Nom complet</th>
-              <th className="p-2">Classe</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">N°</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Matricule</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Nom complet</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Classe</th>
               {showExamCodes ? (
                 <>
-                  <th className="p-2">E13</th>
-                  <th className="p-2">E80</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">E13</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">E80</th>
                 </>
               ) : null}
-              <th className="p-2">Sexe</th>
-              <th className="p-2">Nationalité</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Sexe</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Nationalité</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={`${row.matricule}-${row.numero}`} className="border-t">
-                <td className="p-2 font-mono text-xs">
+              <tr key={`${row.matricule}-${row.numero}`} className="border-border border-t transition-colors hover:bg-muted/40">
+                <td className="px-3 py-2.5 font-mono text-xs">
                   {String(row.numero).padStart(3, "0")}
                 </td>
-                <td className="p-2 font-mono text-xs">{row.matricule || "—"}</td>
-                <td className="p-2 font-medium">{row.fullName || "—"}</td>
-                <td className="p-2 text-muted-foreground">
+                <td className="px-3 py-2.5 font-mono text-xs">{row.matricule || "—"}</td>
+                <td className="px-3 py-2.5 font-medium">{row.fullName || "—"}</td>
+                <td className="px-3 py-2.5 text-muted-foreground">
                   {row.className || classLabel}
                 </td>
                 {showExamCodes ? (
                   <>
-                    <td className="p-2 font-mono text-xs">{row.e13 || "—"}</td>
-                    <td className="p-2 font-mono text-xs">{row.e80 || "—"}</td>
+                    <td className="px-3 py-2.5 font-mono text-xs">{row.e13 || "—"}</td>
+                    <td className="px-3 py-2.5 font-mono text-xs">{row.e80 || "—"}</td>
                   </>
                 ) : null}
-                <td className="p-2">{row.sexe || "—"}</td>
-                <td className="p-2">{row.nationalite || "—"}</td>
+                <td className="px-3 py-2.5">{row.sexe || "—"}</td>
+                <td className="px-3 py-2.5">{row.nationalite || "—"}</td>
               </tr>
             ))}
           </tbody>

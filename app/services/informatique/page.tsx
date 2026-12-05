@@ -3,7 +3,7 @@ import { ArrowRight, Code2, Database, ShieldCheck, Wrench } from "lucide-react";
 import Link from "next/link";
 
 import { HomeNavbar } from "@/components/home-navbar";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 import { publicPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata: Metadata = publicPageMetadata({

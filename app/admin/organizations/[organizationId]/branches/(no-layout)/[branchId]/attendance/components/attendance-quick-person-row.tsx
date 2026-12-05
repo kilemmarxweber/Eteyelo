@@ -90,11 +90,11 @@ export function AttendanceQuickPersonRow({
       className={cn(
         "flex flex-col gap-3 rounded-xl border px-3 py-3 transition-colors sm:flex-row sm:items-center",
         done
-          ? "border-emerald-500/25 bg-emerald-500/5"
+          ? "border-success/25 bg-success/5"
           : markedAbsent
             ? "border-rose-500/20 bg-rose-500/5 opacity-80"
             : canLeave
-              ? "border-amber-500/25 bg-amber-500/5"
+              ? "border-warning/25 bg-warning/5"
               : !canPointer
                 ? "bg-muted/30 opacity-80"
                 : "bg-card hover:bg-muted/50",
@@ -121,7 +121,7 @@ export function AttendanceQuickPersonRow({
             {absentLabel}
           </p>
         ) : done ? (
-          <p className="mt-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+          <p className="mt-0.5 text-xs font-medium text-success-ink">
             {doneLabel}
           </p>
         ) : sessionLabel ? (

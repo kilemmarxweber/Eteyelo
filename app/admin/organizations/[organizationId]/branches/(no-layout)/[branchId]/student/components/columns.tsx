@@ -316,7 +316,7 @@ export function useStudentColumns(
           className={
             classLabel
               ? "font-medium text-primary"
-              : "font-medium text-amber-700 dark:text-amber-400"
+              : "font-medium text-warning-ink"
           }
         >
           {classLabel ||
@@ -535,7 +535,7 @@ export function useStudentColumns(
               <Button
                 aria-label={tCommon("openMenu")}
                 variant="ghost"
-                className="flex size-8 p-0 text-foreground hover:bg-blue-50 data-[state=open]:bg-blue-50"
+                className="flex size-8 p-0 text-foreground hover:bg-primary/8 data-[state=open]:bg-primary/8"
               >
                 <IconDots className="size-4" aria-hidden="true" />
               </Button>
@@ -611,7 +611,7 @@ export function useStudentColumns(
 
                   {!isArchived ? (
                     <DropdownMenuItem
-                      className="text-red-600 focus:text-red-600"
+                      className="text-destructive focus:text-destructive"
                       onSelect={() => setShowDeleteTaskDialog(true)}
                     >
                       {tCommon("archive")}
@@ -621,7 +621,7 @@ export function useStudentColumns(
 
                   {canPurgePermanently ? (
                     <DropdownMenuItem
-                      className="text-red-600 focus:text-red-600"
+                      className="text-destructive focus:text-destructive"
                       onSelect={() => setShowPurgeTaskDialog(true)}
                     >
                       {tCommon("delete")}

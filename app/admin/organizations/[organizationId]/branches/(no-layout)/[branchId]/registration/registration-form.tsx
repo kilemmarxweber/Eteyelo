@@ -159,40 +159,40 @@ const stepTone: Record<
 > = {
   student: {
     currentCard:
-      "scale-[1.02] border-sky-400 bg-sky-100/90 shadow-sm ring-1 ring-sky-300/60 dark:border-sky-500 dark:bg-sky-950/50 dark:ring-sky-700/50",
+      "scale-[1.02] border-info/60 bg-info/13 shadow-sm ring-1 ring-info/21",
     idleCard:
-      "border-sky-200/70 bg-sky-50/40 opacity-90 dark:border-sky-900/50 dark:bg-sky-950/20",
-    currentIcon: "bg-sky-600 text-white",
+      "border-info/15 bg-info/3 opacity-90",
+    currentIcon: "bg-info text-white",
     formHeader:
-      "border-sky-100/80 bg-gradient-to-r from-sky-50/60 via-transparent to-transparent dark:border-sky-900/30 dark:from-sky-950/20",
+      "border-info/11 bg-gradient-to-r from-info/5 via-transparent to-transparent",
     badge:
-      "border-sky-200 bg-sky-100 text-sky-900 dark:border-sky-800 dark:bg-sky-950 dark:text-sky-100",
+      "border-info/22 bg-info/14 text-info-ink",
     fields:
       "[&_input:not([type=file]):not([type=hidden])]:border-sky-300 [&_input:not([type=file]):not([type=hidden])]:hover:border-sky-400 [&_input:not([type=file]):not([type=hidden])]:focus-visible:border-sky-500 [&_input:not([type=file]):not([type=hidden])]:focus-visible:ring-sky-300/40 dark:[&_input:not([type=file]):not([type=hidden])]:border-sky-700 dark:[&_input:not([type=file]):not([type=hidden])]:hover:border-sky-500 dark:[&_input:not([type=file]):not([type=hidden])]:focus-visible:border-sky-400 [&_textarea]:border-sky-300 [&_textarea]:hover:border-sky-400 [&_textarea]:focus-visible:border-sky-500 [&_textarea]:focus-visible:ring-sky-300/40 dark:[&_textarea]:border-sky-700 dark:[&_textarea]:hover:border-sky-500 dark:[&_textarea]:focus-visible:border-sky-400 [&_[role=combobox]]:border-sky-300 [&_[role=combobox]]:hover:border-sky-400 [&_[role=combobox]]:focus:border-sky-500 [&_[role=combobox]]:focus:ring-sky-300/40 dark:[&_[role=combobox]]:border-sky-700 dark:[&_[role=combobox]]:hover:border-sky-500 dark:[&_[role=combobox]]:focus:border-sky-400",
   },
   parent: {
     currentCard:
-      "scale-[1.02] border-amber-400 bg-amber-100/90 shadow-sm ring-1 ring-amber-300/60 dark:border-amber-500 dark:bg-amber-950/50 dark:ring-amber-700/50",
+      "scale-[1.02] border-warning/60 bg-warning/13 shadow-sm ring-1 ring-warning/21",
     idleCard:
-      "border-amber-200/70 bg-amber-50/40 opacity-90 dark:border-amber-900/50 dark:bg-amber-950/20",
-    currentIcon: "bg-amber-600 text-white",
+      "border-warning/15 bg-warning/3 opacity-90",
+    currentIcon: "bg-warning text-warning-foreground",
     formHeader:
-      "border-amber-100/80 bg-gradient-to-r from-amber-50/60 via-transparent to-transparent dark:border-amber-900/30 dark:from-amber-950/20",
+      "border-warning/11 bg-gradient-to-r from-warning/5 via-transparent to-transparent",
     badge:
-      "border-amber-200 bg-amber-100 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100",
+      "border-warning/22 bg-warning/14 text-warning-ink",
     fields:
       "[&_input:not([type=file]):not([type=hidden])]:border-amber-300 [&_input:not([type=file]):not([type=hidden])]:hover:border-amber-400 [&_input:not([type=file]):not([type=hidden])]:focus-visible:border-amber-500 [&_input:not([type=file]):not([type=hidden])]:focus-visible:ring-amber-300/40 dark:[&_input:not([type=file]):not([type=hidden])]:border-amber-700 dark:[&_input:not([type=file]):not([type=hidden])]:hover:border-amber-500 dark:[&_input:not([type=file]):not([type=hidden])]:focus-visible:border-amber-400 [&_textarea]:border-amber-300 [&_textarea]:hover:border-amber-400 [&_textarea]:focus-visible:border-amber-500 [&_textarea]:focus-visible:ring-amber-300/40 dark:[&_textarea]:border-amber-700 dark:[&_textarea]:hover:border-amber-500 dark:[&_textarea]:focus-visible:border-amber-400 [&_[role=combobox]]:border-amber-300 [&_[role=combobox]]:hover:border-amber-400 [&_[role=combobox]]:focus:border-amber-500 [&_[role=combobox]]:focus:ring-amber-300/40 dark:[&_[role=combobox]]:border-amber-700 dark:[&_[role=combobox]]:hover:border-amber-500 dark:[&_[role=combobox]]:focus:border-amber-400",
   },
   class: {
     currentCard:
-      "scale-[1.02] border-emerald-400 bg-emerald-100/90 shadow-sm ring-1 ring-emerald-300/60 dark:border-emerald-500 dark:bg-emerald-950/50 dark:ring-emerald-700/50",
+      "scale-[1.02] border-success/60 bg-success/13 shadow-sm ring-1 ring-success/21",
     idleCard:
-      "border-emerald-200/70 bg-emerald-50/40 opacity-90 dark:border-emerald-900/50 dark:bg-emerald-950/20",
-    currentIcon: "bg-emerald-600 text-white",
+      "border-success/15 bg-success/3 opacity-90",
+    currentIcon: "bg-success text-white",
     formHeader:
-      "border-emerald-100/80 bg-gradient-to-r from-emerald-50/60 via-transparent to-transparent dark:border-emerald-900/30 dark:from-emerald-950/20",
+      "border-success/11 bg-gradient-to-r from-success/5 via-transparent to-transparent",
     badge:
-      "border-emerald-200 bg-emerald-100 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100",
+      "border-success/22 bg-success/14 text-success-ink",
     fields:
       "[&_input:not([type=file]):not([type=hidden])]:border-emerald-300 [&_input:not([type=file]):not([type=hidden])]:hover:border-emerald-400 [&_input:not([type=file]):not([type=hidden])]:focus-visible:border-emerald-500 [&_input:not([type=file]):not([type=hidden])]:focus-visible:ring-emerald-300/40 dark:[&_input:not([type=file]):not([type=hidden])]:border-emerald-700 dark:[&_input:not([type=file]):not([type=hidden])]:hover:border-emerald-500 dark:[&_input:not([type=file]):not([type=hidden])]:focus-visible:border-emerald-400 [&_textarea]:border-emerald-300 [&_textarea]:hover:border-emerald-400 [&_textarea]:focus-visible:border-emerald-500 [&_textarea]:focus-visible:ring-emerald-300/40 dark:[&_textarea]:border-emerald-700 dark:[&_textarea]:hover:border-emerald-500 dark:[&_textarea]:focus-visible:border-emerald-400 [&_[role=combobox]]:border-emerald-300 [&_[role=combobox]]:hover:border-emerald-400 [&_[role=combobox]]:focus:border-emerald-500 [&_[role=combobox]]:focus:ring-emerald-300/40 dark:[&_[role=combobox]]:border-emerald-700 dark:[&_[role=combobox]]:hover:border-emerald-500 dark:[&_[role=combobox]]:focus:border-emerald-400",
   },
@@ -1942,7 +1942,7 @@ export function RegistrationForm({
     buttonLabel: string,
   ) {
     return (
-      <div className="mt-4 space-y-4 rounded-lg border border-amber-200 bg-amber-50 p-5 text-amber-950">
+      <div className="mt-4 space-y-4 rounded-lg border border-warning/22 bg-warning/8 p-5 text-warning-ink">
         <div>
           <p className="font-semibold">{title}</p>
           <p className="mt-1 text-sm">{description}</p>
@@ -2471,15 +2471,15 @@ export function RegistrationForm({
       <div className="flex h-fit flex-col gap-3 xl:sticky xl:top-3">
         <Card
           padding="none"
-          className="h-fit overflow-hidden border-sky-200/70 bg-gradient-to-b from-sky-50/80 to-card shadow-sm dark:border-sky-900/40 dark:from-sky-950/30"
+          className="h-fit overflow-hidden border-info/15 bg-gradient-to-b from-info/6 to-card shadow-sm"
         >
-        <CardHeader className="gap-0.5 space-y-0 border-b border-sky-100/80 !p-4 !pb-3 dark:border-sky-900/40">
-          <CardTitle className="flex flex-wrap items-center gap-2 text-base font-semibold text-sky-950 dark:text-sky-100">
+        <CardHeader className="gap-0.5 space-y-0 border-b border-info/11 !p-4 !pb-3">
+          <CardTitle className="flex flex-wrap items-center gap-2 text-base font-semibold text-info-ink">
             {tReg("progress")}
             {draftSavedAt ? (
               <button
                 type="button"
-                className="rounded-full border border-sky-200 bg-sky-100/70 px-2.5 py-0.5 text-[11px] font-medium text-sky-800 hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-900/50 dark:text-sky-200"
+                className="rounded-full border border-info/22 bg-info/10 px-2.5 py-0.5 text-[11px] font-medium text-info-ink hover:bg-info/14"
                 title={tReg("draftTitle")}
                 onClick={discardAdminDraft}
               >
@@ -2487,7 +2487,7 @@ export function RegistrationForm({
               </button>
             ) : null}
           </CardTitle>
-          <CardDescription className="text-sm text-sky-800/80 dark:text-sky-300/80">
+          <CardDescription className="text-sm text-info-ink/80">
             {tReg("fourSteps")}
           </CardDescription>
         </CardHeader>
@@ -2506,7 +2506,7 @@ export function RegistrationForm({
                   isCurrent
                     ? tone.currentCard
                     : isDone
-                      ? "border-emerald-300/80 bg-emerald-50/80 dark:border-emerald-800 dark:bg-emerald-950/30"
+                      ? "border-success/28 bg-success/6"
                       : tone.idleCard,
                 )}
               >
@@ -2516,7 +2516,7 @@ export function RegistrationForm({
                     isCurrent
                       ? tone.currentIcon
                       : isDone
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-success text-white"
                         : "bg-muted text-muted-foreground",
                   )}
                 >
@@ -2882,7 +2882,7 @@ export function RegistrationForm({
                 <>
                   {isMultiCycle ? (
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-medium text-emerald-900/80 dark:text-emerald-100/80">
+                      <Label className="text-xs font-medium text-success-ink/80">
                         {tReg("fields.cycleRequired")}
                       </Label>
                       <div
@@ -3762,10 +3762,10 @@ function ParallelCapacityCard({
         "rounded-md border p-2.5",
         selected && "ring-2 ring-primary ring-offset-2",
         classe.available
-          ? "border-emerald-300/80 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/25"
+          ? "border-success/28 bg-success/6"
           : classe.hasCapacity
             ? "border-rose-300/80 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/25"
-            : "border-amber-300/80 bg-amber-50/70 dark:border-amber-900 dark:bg-amber-950/25",
+            : "border-warning/28 bg-warning/6",
       )}
     >
       {selectable ? (
@@ -3808,7 +3808,7 @@ function ParallelCapacityCard({
                   }
                   className={
                     classe.available
-                      ? "border-emerald-300 bg-emerald-100 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100"
+                      ? "border-success/35 bg-success/14 text-success-ink"
                       : undefined
                   }
                 >
@@ -3960,25 +3960,25 @@ function CycleChoiceCard({
         return {
           Icon: IconBackpack,
           shell: selected
-            ? "border-sky-400 bg-gradient-to-br from-sky-100 via-sky-50 to-card shadow-md shadow-sky-200/50 ring-2 ring-sky-300/70 dark:border-sky-500 dark:from-sky-950/60 dark:via-sky-950/30 dark:shadow-sky-950/40 dark:ring-sky-700/50"
-            : "border-sky-200/80 bg-gradient-to-br from-sky-50/90 to-card hover:border-sky-300 hover:shadow-sm dark:border-sky-900/50 dark:from-sky-950/30",
+            ? "border-info/60 bg-gradient-to-br from-info/14 via-info/8 to-card shadow-md shadow-info/11 ring-2 ring-info/25"
+            : "border-info/18 bg-gradient-to-br from-info/7 to-card hover:border-info/35 hover:shadow-sm",
           iconWrap: selected
-            ? "bg-sky-600 text-white shadow-sm shadow-sky-300/60 dark:bg-sky-500"
-            : "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-200",
-          title: "text-sky-950 dark:text-sky-50",
-          check: "text-sky-600 dark:text-sky-300",
+            ? "bg-info text-white shadow-sm shadow-info/21"
+            : "bg-info/14 text-info-ink",
+          title: "text-info-ink",
+          check: "text-info-ink",
         };
       case "SECONDAIRE":
         return {
           Icon: IconSchool,
           shell: selected
-            ? "border-emerald-400 bg-gradient-to-br from-emerald-100 via-emerald-50 to-card shadow-md shadow-emerald-200/50 ring-2 ring-emerald-300/70 dark:border-emerald-500 dark:from-emerald-950/60 dark:via-emerald-950/30 dark:shadow-emerald-950/40 dark:ring-emerald-700/50"
-            : "border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 to-card hover:border-emerald-300 hover:shadow-sm dark:border-emerald-900/50 dark:from-emerald-950/30",
+            ? "border-success/60 bg-gradient-to-br from-success/14 via-success/8 to-card shadow-md shadow-success/11 ring-2 ring-success/25"
+            : "border-success/18 bg-gradient-to-br from-success/7 to-card hover:border-success/35 hover:shadow-sm",
           iconWrap: selected
-            ? "bg-emerald-600 text-white shadow-sm shadow-emerald-300/60 dark:bg-emerald-500"
-            : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200",
-          title: "text-emerald-950 dark:text-emerald-50",
-          check: "text-emerald-600 dark:text-emerald-300",
+            ? "bg-success text-white shadow-sm shadow-success/21"
+            : "bg-success/14 text-success-ink",
+          title: "text-success-ink",
+          check: "text-success-ink",
         };
       default:
         return {
@@ -4016,8 +4016,8 @@ function CycleChoiceCard({
           "pointer-events-none absolute -right-5 -top-5 size-14 rounded-full opacity-25 transition-transform duration-500",
           selected ? "scale-125" : "scale-100 group-hover:scale-110",
           cycle === "MATERNELLE" && "bg-rose-300/40 dark:bg-rose-700/30",
-          cycle === "PRIMAIRE" && "bg-sky-300/40 dark:bg-sky-700/30",
-          cycle === "SECONDAIRE" && "bg-emerald-300/40 dark:bg-emerald-700/30",
+          cycle === "PRIMAIRE" && "bg-info/14",
+          cycle === "SECONDAIRE" && "bg-success/14",
           cycle !== "MATERNELLE" &&
             cycle !== "PRIMAIRE" &&
             cycle !== "SECONDAIRE" &&
@@ -4073,8 +4073,8 @@ function ModeChoice({
 }) {
   const tones =
     accent === "create"
-      ? "border-emerald-200/80 bg-emerald-50/40 hover:border-emerald-300 hover:bg-emerald-50 has-[[data-state=checked]]:border-emerald-500 has-[[data-state=checked]]:bg-emerald-100/90 has-[[data-state=checked]]:shadow-sm has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-emerald-300/70 dark:border-emerald-900/50 dark:bg-emerald-950/20 dark:has-[[data-state=checked]]:border-emerald-500 dark:has-[[data-state=checked]]:bg-emerald-950/50"
-      : "border-sky-200/80 bg-sky-50/40 hover:border-sky-300 hover:bg-sky-50 has-[[data-state=checked]]:border-sky-500 has-[[data-state=checked]]:bg-sky-100/90 has-[[data-state=checked]]:shadow-sm has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-sky-300/70 dark:border-sky-900/50 dark:bg-sky-950/20 dark:has-[[data-state=checked]]:border-sky-500 dark:has-[[data-state=checked]]:bg-sky-950/50";
+      ? "border-success/18 bg-success/3 hover:border-success/35 hover:bg-success/8 has-[[data-state=checked]]:border-emerald-500 has-[[data-state=checked]]:bg-emerald-100/90 has-[[data-state=checked]]:shadow-sm has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-emerald-300/70 dark:has-[[data-state=checked]]:border-emerald-500 dark:has-[[data-state=checked]]:bg-emerald-950/50"
+      : "border-info/18 bg-info/3 hover:border-info/35 hover:bg-info/8 has-[[data-state=checked]]:border-sky-500 has-[[data-state=checked]]:bg-sky-100/90 has-[[data-state=checked]]:shadow-sm has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-sky-300/70 dark:has-[[data-state=checked]]:border-sky-500 dark:has-[[data-state=checked]]:bg-sky-950/50";
 
   return (
     <Label
@@ -4173,8 +4173,8 @@ function ResultButton({
       onClick={onClick}
       className={`rounded-md border px-2.5 py-2 text-left transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-sm ${
         selected
-          ? "border-sky-500 bg-sky-100/90 shadow-sm ring-1 ring-sky-300/70 dark:border-sky-500 dark:bg-sky-950/50 dark:ring-sky-700/50"
-          : "hover:border-sky-200 hover:bg-sky-50/50 dark:hover:border-sky-900 dark:hover:bg-sky-950/20"
+          ? "border-info bg-info/13 shadow-sm ring-1 ring-info/25"
+          : "hover:border-info/22 hover:bg-info/4"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
@@ -4185,7 +4185,7 @@ function ResultButton({
           </p>
         </div>
         {selected && (
-          <IconCheck className="size-4 shrink-0 animate-fade-in text-sky-600 dark:text-sky-400" />
+          <IconCheck className="size-4 shrink-0 animate-fade-in text-info-ink" />
         )}
       </div>
     </button>
@@ -4194,19 +4194,19 @@ function ResultButton({
 
 const summaryTones = {
   student:
-    "border-sky-200/80 bg-gradient-to-br from-sky-50/90 to-card dark:border-sky-900/50 dark:from-sky-950/40",
+    "border-info/18 bg-gradient-to-br from-info/7 to-card",
   parent:
-    "border-amber-200/80 bg-gradient-to-br from-amber-50/90 to-card dark:border-amber-900/50 dark:from-amber-950/30",
+    "border-warning/18 bg-gradient-to-br from-warning/7 to-card",
   school:
-    "border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 to-card dark:border-emerald-900/50 dark:from-emerald-950/30",
+    "border-success/18 bg-gradient-to-br from-success/7 to-card",
   assign:
     "border-teal-200/80 bg-gradient-to-br from-teal-50/90 to-card dark:border-teal-900/50 dark:from-teal-950/30",
 } as const;
 
 const summaryTitleTones = {
-  student: "text-sky-900 dark:text-sky-100",
-  parent: "text-amber-950 dark:text-amber-100",
-  school: "text-emerald-950 dark:text-emerald-100",
+  student: "text-info-ink",
+  parent: "text-warning-ink",
+  school: "text-success-ink",
   assign: "text-teal-950 dark:text-teal-100",
 } as const;
 

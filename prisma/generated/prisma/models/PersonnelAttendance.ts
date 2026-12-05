@@ -36,6 +36,7 @@ export type PersonnelAttendanceMinAggregateOutputType = {
   exitReason: string | null
   exitReasonCode: $Enums.AttendanceExitReason | null
   createdAt: Date | null
+  updatedAt: Date | null
   branchId: string | null
 }
 
@@ -51,6 +52,7 @@ export type PersonnelAttendanceMaxAggregateOutputType = {
   exitReason: string | null
   exitReasonCode: $Enums.AttendanceExitReason | null
   createdAt: Date | null
+  updatedAt: Date | null
   branchId: string | null
 }
 
@@ -66,6 +68,7 @@ export type PersonnelAttendanceCountAggregateOutputType = {
   exitReason: number
   exitReasonCode: number
   createdAt: number
+  updatedAt: number
   branchId: number
   _all: number
 }
@@ -83,6 +86,7 @@ export type PersonnelAttendanceMinAggregateInputType = {
   exitReason?: true
   exitReasonCode?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
 }
 
@@ -98,6 +102,7 @@ export type PersonnelAttendanceMaxAggregateInputType = {
   exitReason?: true
   exitReasonCode?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
 }
 
@@ -113,6 +118,7 @@ export type PersonnelAttendanceCountAggregateInputType = {
   exitReason?: true
   exitReasonCode?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
   _all?: true
 }
@@ -201,6 +207,7 @@ export type PersonnelAttendanceGroupByOutputType = {
   exitReason: string | null
   exitReasonCode: $Enums.AttendanceExitReason | null
   createdAt: Date
+  updatedAt: Date
   branchId: string
   _count: PersonnelAttendanceCountAggregateOutputType | null
   _min: PersonnelAttendanceMinAggregateOutputType | null
@@ -237,6 +244,7 @@ export type PersonnelAttendanceWhereInput = {
   exitReason?: Prisma.StringNullableFilter<"PersonnelAttendance"> | string | null
   exitReasonCode?: Prisma.EnumAttendanceExitReasonNullableFilter<"PersonnelAttendance"> | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFilter<"PersonnelAttendance"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"PersonnelAttendance"> | Date | string
   branchId?: Prisma.StringFilter<"PersonnelAttendance"> | string
   personnel?: Prisma.XOR<Prisma.PersonnelScalarRelationFilter, Prisma.PersonnelWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
@@ -255,6 +263,7 @@ export type PersonnelAttendanceOrderByWithRelationInput = {
   exitReason?: Prisma.SortOrderInput | Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   personnel?: Prisma.PersonnelOrderByWithRelationInput
   branch?: Prisma.BranchOrderByWithRelationInput
@@ -277,6 +286,7 @@ export type PersonnelAttendanceWhereUniqueInput = Prisma.AtLeast<{
   exitReason?: Prisma.StringNullableFilter<"PersonnelAttendance"> | string | null
   exitReasonCode?: Prisma.EnumAttendanceExitReasonNullableFilter<"PersonnelAttendance"> | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFilter<"PersonnelAttendance"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"PersonnelAttendance"> | Date | string
   branchId?: Prisma.StringFilter<"PersonnelAttendance"> | string
   personnel?: Prisma.XOR<Prisma.PersonnelScalarRelationFilter, Prisma.PersonnelWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
@@ -295,6 +305,7 @@ export type PersonnelAttendanceOrderByWithAggregationInput = {
   exitReason?: Prisma.SortOrderInput | Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   _count?: Prisma.PersonnelAttendanceCountOrderByAggregateInput
   _max?: Prisma.PersonnelAttendanceMaxOrderByAggregateInput
@@ -316,6 +327,7 @@ export type PersonnelAttendanceScalarWhereWithAggregatesInput = {
   exitReason?: Prisma.StringNullableWithAggregatesFilter<"PersonnelAttendance"> | string | null
   exitReasonCode?: Prisma.EnumAttendanceExitReasonNullableWithAggregatesFilter<"PersonnelAttendance"> | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PersonnelAttendance"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PersonnelAttendance"> | Date | string
   branchId?: Prisma.StringWithAggregatesFilter<"PersonnelAttendance"> | string
 }
 
@@ -330,6 +342,7 @@ export type PersonnelAttendanceCreateInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   personnel: Prisma.PersonnelCreateNestedOneWithoutPersonnelAttendanceInput
   branch: Prisma.BranchCreateNestedOneWithoutPersonnelAttendanceInput
   absenceCase?: Prisma.AbsenceCaseCreateNestedOneWithoutPersonnelAttendanceInput
@@ -347,6 +360,7 @@ export type PersonnelAttendanceUncheckedCreateInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
   absenceCase?: Prisma.AbsenceCaseUncheckedCreateNestedOneWithoutPersonnelAttendanceInput
 }
@@ -362,6 +376,7 @@ export type PersonnelAttendanceUpdateInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personnel?: Prisma.PersonnelUpdateOneRequiredWithoutPersonnelAttendanceNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutPersonnelAttendanceNestedInput
   absenceCase?: Prisma.AbsenceCaseUpdateOneWithoutPersonnelAttendanceNestedInput
@@ -379,6 +394,7 @@ export type PersonnelAttendanceUncheckedUpdateInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   absenceCase?: Prisma.AbsenceCaseUncheckedUpdateOneWithoutPersonnelAttendanceNestedInput
 }
@@ -395,6 +411,7 @@ export type PersonnelAttendanceCreateManyInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
 }
 
@@ -409,6 +426,7 @@ export type PersonnelAttendanceUpdateManyMutationInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PersonnelAttendanceUncheckedUpdateManyInput = {
@@ -423,6 +441,7 @@ export type PersonnelAttendanceUncheckedUpdateManyInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -444,6 +463,7 @@ export type PersonnelAttendanceCountOrderByAggregateInput = {
   exitReason?: Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -459,6 +479,7 @@ export type PersonnelAttendanceMaxOrderByAggregateInput = {
   exitReason?: Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -474,6 +495,7 @@ export type PersonnelAttendanceMinOrderByAggregateInput = {
   exitReason?: Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -603,6 +625,7 @@ export type PersonnelAttendanceCreateWithoutPersonnelInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutPersonnelAttendanceInput
   absenceCase?: Prisma.AbsenceCaseCreateNestedOneWithoutPersonnelAttendanceInput
 }
@@ -618,6 +641,7 @@ export type PersonnelAttendanceUncheckedCreateWithoutPersonnelInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
   absenceCase?: Prisma.AbsenceCaseUncheckedCreateNestedOneWithoutPersonnelAttendanceInput
 }
@@ -663,6 +687,7 @@ export type PersonnelAttendanceScalarWhereInput = {
   exitReason?: Prisma.StringNullableFilter<"PersonnelAttendance"> | string | null
   exitReasonCode?: Prisma.EnumAttendanceExitReasonNullableFilter<"PersonnelAttendance"> | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFilter<"PersonnelAttendance"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"PersonnelAttendance"> | Date | string
   branchId?: Prisma.StringFilter<"PersonnelAttendance"> | string
 }
 
@@ -677,6 +702,7 @@ export type PersonnelAttendanceCreateWithoutAbsenceCaseInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   personnel: Prisma.PersonnelCreateNestedOneWithoutPersonnelAttendanceInput
   branch: Prisma.BranchCreateNestedOneWithoutPersonnelAttendanceInput
 }
@@ -693,6 +719,7 @@ export type PersonnelAttendanceUncheckedCreateWithoutAbsenceCaseInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
 }
 
@@ -723,6 +750,7 @@ export type PersonnelAttendanceUpdateWithoutAbsenceCaseInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personnel?: Prisma.PersonnelUpdateOneRequiredWithoutPersonnelAttendanceNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutPersonnelAttendanceNestedInput
 }
@@ -739,6 +767,7 @@ export type PersonnelAttendanceUncheckedUpdateWithoutAbsenceCaseInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -753,6 +782,7 @@ export type PersonnelAttendanceCreateWithoutBranchInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   personnel: Prisma.PersonnelCreateNestedOneWithoutPersonnelAttendanceInput
   absenceCase?: Prisma.AbsenceCaseCreateNestedOneWithoutPersonnelAttendanceInput
 }
@@ -769,6 +799,7 @@ export type PersonnelAttendanceUncheckedCreateWithoutBranchInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   absenceCase?: Prisma.AbsenceCaseUncheckedCreateNestedOneWithoutPersonnelAttendanceInput
 }
 
@@ -809,6 +840,7 @@ export type PersonnelAttendanceCreateManyPersonnelInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
 }
 
@@ -823,6 +855,7 @@ export type PersonnelAttendanceUpdateWithoutPersonnelInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutPersonnelAttendanceNestedInput
   absenceCase?: Prisma.AbsenceCaseUpdateOneWithoutPersonnelAttendanceNestedInput
 }
@@ -838,6 +871,7 @@ export type PersonnelAttendanceUncheckedUpdateWithoutPersonnelInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   absenceCase?: Prisma.AbsenceCaseUncheckedUpdateOneWithoutPersonnelAttendanceNestedInput
 }
@@ -853,6 +887,7 @@ export type PersonnelAttendanceUncheckedUpdateManyWithoutPersonnelInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -868,6 +903,7 @@ export type PersonnelAttendanceCreateManyBranchInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type PersonnelAttendanceUpdateWithoutBranchInput = {
@@ -881,6 +917,7 @@ export type PersonnelAttendanceUpdateWithoutBranchInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   personnel?: Prisma.PersonnelUpdateOneRequiredWithoutPersonnelAttendanceNestedInput
   absenceCase?: Prisma.AbsenceCaseUpdateOneWithoutPersonnelAttendanceNestedInput
 }
@@ -897,6 +934,7 @@ export type PersonnelAttendanceUncheckedUpdateWithoutBranchInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   absenceCase?: Prisma.AbsenceCaseUncheckedUpdateOneWithoutPersonnelAttendanceNestedInput
 }
 
@@ -912,6 +950,7 @@ export type PersonnelAttendanceUncheckedUpdateManyWithoutBranchInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -928,6 +967,7 @@ export type PersonnelAttendanceSelect<ExtArgs extends runtime.Types.Extensions.I
   exitReason?: boolean
   exitReasonCode?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   personnel?: boolean | Prisma.PersonnelDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -946,6 +986,7 @@ export type PersonnelAttendanceSelectCreateManyAndReturn<ExtArgs extends runtime
   exitReason?: boolean
   exitReasonCode?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   personnel?: boolean | Prisma.PersonnelDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -963,6 +1004,7 @@ export type PersonnelAttendanceSelectUpdateManyAndReturn<ExtArgs extends runtime
   exitReason?: boolean
   exitReasonCode?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   personnel?: boolean | Prisma.PersonnelDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -980,10 +1022,11 @@ export type PersonnelAttendanceSelectScalar = {
   exitReason?: boolean
   exitReasonCode?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
 }
 
-export type PersonnelAttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "personnelId" | "date" | "checkIn" | "checkOut" | "status" | "remark" | "earlyExit" | "exitReason" | "exitReasonCode" | "createdAt" | "branchId", ExtArgs["result"]["personnelAttendance"]>
+export type PersonnelAttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "personnelId" | "date" | "checkIn" | "checkOut" | "status" | "remark" | "earlyExit" | "exitReason" | "exitReasonCode" | "createdAt" | "updatedAt" | "branchId", ExtArgs["result"]["personnelAttendance"]>
 export type PersonnelAttendanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   personnel?: boolean | Prisma.PersonnelDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -1017,6 +1060,10 @@ export type $PersonnelAttendancePayload<ExtArgs extends runtime.Types.Extensions
     exitReason: string | null
     exitReasonCode: $Enums.AttendanceExitReason | null
     createdAt: Date
+    /**
+     * Synchro hors ligne : horodatage de dernière modification
+     */
+    updatedAt: Date
     branchId: string
   }, ExtArgs["result"]["personnelAttendance"]>
   composites: {}
@@ -1455,6 +1502,7 @@ export interface PersonnelAttendanceFieldRefs {
   readonly exitReason: Prisma.FieldRef<"PersonnelAttendance", 'String'>
   readonly exitReasonCode: Prisma.FieldRef<"PersonnelAttendance", 'AttendanceExitReason'>
   readonly createdAt: Prisma.FieldRef<"PersonnelAttendance", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"PersonnelAttendance", 'DateTime'>
   readonly branchId: Prisma.FieldRef<"PersonnelAttendance", 'String'>
 }
     

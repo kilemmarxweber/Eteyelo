@@ -13,8 +13,8 @@ import {
   Search,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/site-ui/badge";
+import { Button } from "@/components/site-ui/button";
 import {
   Command,
   CommandEmpty,
@@ -27,7 +27,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/components/site-ui/popover";
 import { getAcademicPeriodOrder } from "@/lib/academic-structure";
 import { cn } from "@/lib/utils";
 

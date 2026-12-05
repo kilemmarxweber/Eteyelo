@@ -10,6 +10,7 @@
  * et restreindre aux orgs / messages marqués smsCritical.
  */
 
+import { createHash, timingSafeEqual } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { jsonError, jsonOk } from "@/lib/mobile/http";
 import { findUserByTelephone } from "@/lib/mobile/session";
@@ -25,13 +26,21 @@ import { acknowledgeNotice } from "@/lib/notify/notice-ack";
 
 export const runtime = "nodejs";
 
+/**
+ * En production, SMS_INBOUND_SECRET est obligatoire : sans lui, n'importe qui
+ * pourrait acquitter les avis critiques d'un parent en connaissant son numéro.
+ * En développement, l'absence de secret laisse la route ouverte (tests).
+ */
 function authorizeInbound(request: Request): boolean {
   const expected = process.env.SMS_INBOUND_SECRET?.trim();
-  if (!expected) return true;
+  if (!expected) return process.env.NODE_ENV !== "production";
   const got =
     request.headers.get("x-sms-inbound-secret")?.trim() ||
-    request.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim();
-  return got === expected;
+    request.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim() ||
+    "";
+  const a = createHash("sha256").update(got).digest();
+  const b = createHash("sha256").update(expected).digest();
+  return timingSafeEqual(a, b);
 }
 
 async function findLatestUnackedCriticalNotice(userId: string): Promise<{

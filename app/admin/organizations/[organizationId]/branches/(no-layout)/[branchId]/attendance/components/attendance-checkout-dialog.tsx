@@ -192,7 +192,7 @@ export function AttendanceCheckoutDialog({
           </div>
 
           {requireEarlyExit ? (
-            <p className="text-sm font-normal leading-relaxed text-amber-700 dark:text-amber-400">
+            <p className="text-sm font-normal leading-relaxed text-warning-ink">
               {t("checkout.incidentOnlyHint")}
             </p>
           ) : null}

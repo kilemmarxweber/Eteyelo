@@ -10,7 +10,7 @@ import {
 import Link from "next/link";
 
 import { KlambocoreLogoMark } from "@/components/brand/klambocore-logo-mark";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 
 const socialLinks = [
   { icon: Facebook, label: "Facebook", className: "bg-blue-600" },

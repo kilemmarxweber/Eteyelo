@@ -14,10 +14,10 @@ type StudentAnnouncementsSectionProps = {
 };
 
 const CARD_ACCENTS = [
-  "border-sky-200 bg-sky-50/70",
+  "border-info/22 bg-info/6",
   "border-violet-200 bg-violet-50/70",
-  "border-amber-200 bg-amber-50/70",
-  "border-emerald-200 bg-emerald-50/70",
+  "border-warning/22 bg-warning/6",
+  "border-success/22 bg-success/6",
 ];
 
 export function StudentAnnouncementsSection({
@@ -61,7 +61,7 @@ export function StudentAnnouncementsSection({
                       className={cn(
                         "rounded-full text-[11px]",
                         item.audienceScope === "all"
-                          ? "border-blue-300 bg-blue-100 text-blue-700"
+                          ? "border-primary/35 bg-primary/14 text-primary"
                           : "border-violet-300 bg-violet-100 text-violet-700",
                       )}
                     >
@@ -94,7 +94,7 @@ export function StudentAnnouncementsSection({
                 </div>
 
                 {item.image ? (
-                  <div className="relative h-24 w-full shrink-0 overflow-hidden rounded-lg border bg-white sm:h-20 sm:w-32">
+                  <div className="relative h-24 w-full shrink-0 overflow-hidden rounded-lg border bg-card sm:h-20 sm:w-32">
                     <Image
                       src={item.image}
                       alt={item.title}

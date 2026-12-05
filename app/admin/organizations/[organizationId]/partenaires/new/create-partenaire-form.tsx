@@ -329,7 +329,7 @@ export function CreatePartenaireForm({ organizationId, branches, partenaireId, i
                       onChange={(event) =>
                         setFileName("image", event.target.files)
                       }
-                      className="h-12 cursor-pointer rounded-2xl pl-10 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-foreground"
+                      className="h-12 cursor-pointer rounded-2xl pl-10 file:mr-3 file:rounded-full file:border-0 file:bg-primary/8 file:px-3 file:py-1.5 file:text-foreground"
                     />
                   </FormControl>
                 </div>
@@ -363,7 +363,7 @@ export function CreatePartenaireForm({ organizationId, branches, partenaireId, i
                       onChange={(event) =>
                         setFileName("logo", event.target.files)
                       }
-                      className="h-12 cursor-pointer rounded-2xl pl-10 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-foreground"
+                      className="h-12 cursor-pointer rounded-2xl pl-10 file:mr-3 file:rounded-full file:border-0 file:bg-primary/8 file:px-3 file:py-1.5 file:text-foreground"
                     />
                   </FormControl>
                 </div>
@@ -560,7 +560,7 @@ export function CreatePartenaireForm({ organizationId, branches, partenaireId, i
                       onChange={(event) =>
                         setFileName("documentUrl", event.target.files)
                       }
-                      className="h-12 cursor-pointer rounded-2xl pl-10 file:mr-3 file:rounded-full file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-foreground"
+                      className="h-12 cursor-pointer rounded-2xl pl-10 file:mr-3 file:rounded-full file:border-0 file:bg-primary/8 file:px-3 file:py-1.5 file:text-foreground"
                     />
                   </FormControl>
                 </div>
@@ -692,7 +692,7 @@ export function CreatePartenaireForm({ organizationId, branches, partenaireId, i
           <Button
             type="submit"
             disabled={pending}
-            className="h-11 w-full rounded-full bg-blue-950 px-5 text-white shadow-lg shadow-blue-950/20 hover:bg-blue-950/90 sm:w-auto"
+            className="h-11 w-full rounded-full bg-primary px-5 text-white shadow-lg shadow-primary/20 hover:bg-primary/81 sm:w-auto"
           >
             {pending ? (
               <>

@@ -142,7 +142,7 @@ export default function TeacherScheduleTable({
         <TableBody>
           {hours.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={DAYS.length + 1} className="text-center text-gray-500">
+              <TableCell colSpan={DAYS.length + 1} className="text-center text-muted-foreground">
                 {t("noSchedule")}
               </TableCell>
             </TableRow>
@@ -150,9 +150,9 @@ export default function TeacherScheduleTable({
             hours.map((hour) => (
               <TableRow key={hour}>
                 {/* TIME RANGE */}
-                <TableCell className="font-semibold text-gray-700">
+                <TableCell className="font-semibold text-foreground">
                   {hour}{" "}
-                  <span className="text-gray-400">
+                  <span className="text-muted-foreground">
                     → {getEndHour(hour, COURSE_DURATION)}
                   </span>
                 </TableCell>
@@ -165,10 +165,10 @@ export default function TeacherScheduleTable({
                     <TableCell key={`${day}-${hour}`} className="h-14">
                       {cell && (
                         <div className="text-sm">
-                          <p className="font-medium text-gray-900">
+                          <p className="font-medium text-foreground">
                             {cell.cours}
                           </p>
-                          <p className="text-xs text-gray-500">{cell.classe}</p>
+                          <p className="text-xs text-muted-foreground">{cell.classe}</p>
                         </div>
                       )}
                     </TableCell>

@@ -164,7 +164,7 @@ export function AppearanceForm({
                         )}
                       >
                         <div className="space-y-2 rounded-sm bg-[#ecedef] p-2">
-                          <div className="space-y-2 rounded-md bg-white p-2 shadow-sm">
+                          <div className="space-y-2 rounded-md bg-card p-2 shadow-sm">
                             <div className="h-2 w-[80px] rounded bg-[#ecedef]" />
                             <div className="h-2 w-[100px] rounded bg-[#ecedef]" />
                           </div>
@@ -187,10 +187,10 @@ export function AppearanceForm({
                             : "border-muted",
                         )}
                       >
-                        <div className="space-y-2 rounded-sm bg-slate-950 p-2">
-                          <div className="space-y-2 rounded-md bg-slate-800 p-2 shadow-sm">
-                            <div className="h-2 w-[80px] rounded bg-slate-400" />
-                            <div className="h-2 w-[100px] rounded bg-slate-400" />
+                        <div className="space-y-2 rounded-sm bg-foreground p-2">
+                          <div className="space-y-2 rounded-md bg-foreground p-2 shadow-sm">
+                            <div className="h-2 w-[80px] rounded bg-muted-foreground/50" />
+                            <div className="h-2 w-[100px] rounded bg-muted-foreground/50" />
                           </div>
                         </div>
                         <span className="mt-2 block text-center text-sm sm:text-base">

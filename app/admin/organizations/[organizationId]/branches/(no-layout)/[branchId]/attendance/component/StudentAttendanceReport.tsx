@@ -202,7 +202,7 @@ export default function StudentAttendanceReport() {
             <div className="grid gap-4 md:grid-cols-4">
               <div className="rounded-xl border bg-muted p-4">
                 <div className="text-sm text-muted-foreground">{t("stats.present")}</div>
-                <div className="mt-2 text-2xl font-semibold text-emerald-600">
+                <div className="mt-2 text-2xl font-semibold text-success-ink">
                   {summary.present}
                 </div>
               </div>

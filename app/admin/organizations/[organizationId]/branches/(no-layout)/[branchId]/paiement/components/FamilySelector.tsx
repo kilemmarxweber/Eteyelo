@@ -479,7 +479,7 @@ export default function FamilySelector({
                   <button
                     type="button"
                     onClick={() => selectAll(family)}
-                    className="rounded p-1 text-green-600 hover:bg-green-50"
+                    className="rounded p-1 text-success-ink hover:bg-success/8"
                     title={t("searchFamily.selectAll")}
                   >
                     <Check size={14} />
@@ -487,7 +487,7 @@ export default function FamilySelector({
                   <button
                     type="button"
                     onClick={clearAll}
-                    className="rounded p-1 text-red-500 hover:bg-red-50"
+                    className="rounded p-1 text-destructive hover:bg-destructive/8"
                     title={t("searchFamily.clearSelection")}
                   >
                     <X size={14} />

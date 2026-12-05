@@ -20,8 +20,11 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { KlambocoreLogoMark } from "@/components/brand/klambocore-logo-mark";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/components/site-ui/button";
+import { Input } from "@/components/site-ui/input";
+// Design Eteyelo pour les appels de connexion uniquement.
+import { Button as AppButton } from "@/components/ui/button";
+import { Input as AppInput } from "@/components/ui/input";
 import {
   Form,
   FormControl,
@@ -275,13 +278,9 @@ export function HomeNavbar() {
         {session?.user ? (
           <UserNav />
         ) : (
-          <Button
-            variant="outline"
-            onClick={openAuthDrawer}
-            className=" rounded-full border-blue-950 text-blue-950 hover:bg-blue-950 hover:text-white"
-          >
+          <AppButton onClick={openAuthDrawer} className="eteyelo-ui font-sans">
             Se connecter
-          </Button>
+          </AppButton>
         )}
 
         <button
@@ -374,13 +373,12 @@ export function HomeNavbar() {
                   <UserNav />
                 </div>
               ) : (
-                <Button
-                  variant="outline"
+                <AppButton
                   onClick={openAuthDrawer}
-                  className="hidden rounded-full border-blue-950 text-blue-950 hover:bg-blue-950 hover:text-white lg:inline-flex"
+                  className="eteyelo-ui hidden font-sans lg:inline-flex"
                 >
                   Se connecter
-                </Button>
+                </AppButton>
               )}
               <Button
                 asChild
@@ -436,26 +434,27 @@ export function HomeNavbar() {
           {/* OVERLAY */}
           <div
             onClick={() => setAuthOpen(false)}
-            className="fixed inset-0 z-[1000] bg-black/40 backdrop-blur-sm"
+            className="eteyelo-ui fixed inset-0 z-[1000] bg-foreground/40 backdrop-blur-sm"
           />
 
           {/* DRAWER */}
           <div
             className="
+        eteyelo-ui font-sans
         fixed right-0 top-0 z-[1001]
         h-screen w-full max-w-[450px]
-        bg-background/95 backdrop-blur-3xl
-        border-l shadow-2xl
+        bg-card text-card-foreground
+        border-l border-border shadow-2xl
       "
           >
             <div className="relative flex h-full flex-col overflow-hidden">
               {/* Glow */}
-              <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-blue-950/10 blur-3xl" />
+              <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
 
               {/* HEADER */}
-              <div className="flex items-center justify-between border-b p-6">
+              <div className="flex items-center justify-between border-b border-border p-6">
                 <div>
-                  <h2 className="text-2xl font-bold">
+                  <h2 className="text-xl font-semibold tracking-tight">
                     {authMode === "login" ? "Connexion" : "Créer un compte"}
                   </h2>
                   <p className="text-sm text-muted-foreground">
@@ -469,7 +468,7 @@ export function HomeNavbar() {
                 <button
                   type="button"
                   onClick={() => setAuthOpen(false)}
-                  className="relative z-[1002] rounded-xl border p-2 hover:bg-muted"
+                  className="relative z-[1002] rounded-lg border border-border p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <X className="size-5" />
                 </button>
@@ -490,7 +489,7 @@ export function HomeNavbar() {
                       {/* NAME (SIGNUP ONLY) */}
                       {authMode === "signup" && (
                         <div>
-                          <label className="mb-2 block text-sm font-medium">
+                          <label className="mb-1.5 block text-sm font-medium text-foreground">
                             Nom d'utilisateur
                           </label>
 
@@ -500,12 +499,12 @@ export function HomeNavbar() {
                             render={({ field }) => (
                               <FormItem>
                                 <FormControl>
-                                  <Input
+                                  <AppInput
                                     {...field}
                                     type="text"
                                     autoComplete="name"
                                     placeholder="Jean Dupont"
-                                    className="h-11"
+                                    className="h-10"
                                     disabled={isSubmitting}
                                   />
                                 </FormControl>
@@ -518,7 +517,7 @@ export function HomeNavbar() {
 
                       {/* EMAIL */}
                       <div>
-                        <label className="mb-2 block text-sm font-medium">
+                        <label className="mb-1.5 block text-sm font-medium text-foreground">
                           Adresse email
                         </label>
 
@@ -528,11 +527,11 @@ export function HomeNavbar() {
                           render={({ field }) => (
                             <FormItem>
                               <FormControl>
-                                <Input
+                                <AppInput
                                   {...field}
                                   type="email"
                                   placeholder="vous@klambocore.example"
-                                  className="h-13 w-full rounded-2xl border px-4 py-3 focus:ring-2 focus:ring-primary"
+                                  className="h-10"
                                 />
                               </FormControl>
                               <FormMessage />
@@ -543,7 +542,7 @@ export function HomeNavbar() {
 
                       {/* PASSWORD */}
                       <div>
-                        <label className="mb-2 block text-sm font-medium">
+                        <label className="mb-1.5 block text-sm font-medium text-foreground">
                           Mot de passe
                         </label>
 
@@ -553,7 +552,7 @@ export function HomeNavbar() {
                           render={({ field }) => (
                             <FormItem>
                               <FormControl>
-                                <Input
+                                <AppInput
                                   {...field}
                                   type="password"
                                   placeholder={
@@ -561,7 +560,7 @@ export function HomeNavbar() {
                                       ? "********"
                                       : "Min 8 caractères"
                                   }
-                                  className="h-13 w-full rounded-2xl border px-4 py-3 focus:ring-2 focus:ring-primary"
+                                  className="h-10"
                                 />
                               </FormControl>
                               <FormMessage />
@@ -579,35 +578,37 @@ export function HomeNavbar() {
                         )}
 
                       {/* SUBMIT BUTTON */}
-                      <Button
-                        className="h-12 w-full rounded-2xl"
+                      <AppButton
+                        size="lg"
+                        className="w-full"
                         disabled={isSubmitting}
                         type="submit"
                       >
                         {authMode === "login"
                           ? "Se connecter"
                           : "Créer un compte"}
-                      </Button>
+                      </AppButton>
 
                       {/* SOCIAL */}
                       <div className="relative py-2">
                         <div className="absolute inset-0 flex items-center">
-                          <div className="w-full border-t" />
+                          <div className="w-full border-t border-border" />
                         </div>
                       </div>
                       {authMode === "login" ? (
                         <>
                           <div className="relative flex justify-center">
-                            <span className="bg-background px-3 text-xs text-muted-foreground">
+                            <span className="bg-card px-3 text-xs text-muted-foreground">
                               ou continuer avec
                             </span>
                           </div>
-                          <Button
+                          <AppButton
                             variant="outline"
-                            className="h-12 w-full rounded-2xl"
+                            size="lg"
+                            className="w-full"
                           >
                             Google
-                          </Button>
+                          </AppButton>
                         </>
                       ) : (
                         ""
@@ -616,23 +617,23 @@ export function HomeNavbar() {
                   </div>
 
                   {/* FOOTER SWITCH (TON BUTTON EXISTANT RESTE IDENTIQUE) */}
-                  <div className="border-t p-6">
+                  <div className="border-t border-border p-6">
                     <p className="text-center text-sm text-muted-foreground">
                       {authMode === "login"
                         ? "Pas encore de compte ?"
                         : "Déjà inscrit ?"}
                     </p>
 
-                    <Button
+                    <AppButton
                       variant="outline"
-                      className="mt-3 w-full rounded-2xl"
+                      className="mt-3 w-full"
                       type="button"
                       onClick={switchMode}
                     >
                       {authMode === "login"
                         ? "Créer un compte"
                         : "Se connecter"}
-                    </Button>
+                    </AppButton>
                   </div>
                 </form>
               </Form>

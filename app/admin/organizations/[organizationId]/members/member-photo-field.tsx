@@ -67,10 +67,10 @@ export function MemberPhotoField({
         <label
           htmlFor={fileInputId}
           className={cn(
-            "relative block size-full overflow-hidden rounded-xl border-2 border-dashed border-primary/40 bg-blue-50 outline-none transition-colors",
+            "relative block size-full overflow-hidden rounded-xl border-2 border-dashed border-primary/40 bg-primary/8 outline-none transition-colors",
             disabled
               ? "cursor-not-allowed opacity-70"
-              : "cursor-pointer hover:border-primary hover:bg-blue-100 focus-within:ring-2 focus-within:ring-ring",
+              : "cursor-pointer hover:border-primary hover:bg-primary/14 focus-within:ring-2 focus-within:ring-ring",
           )}
           aria-label="Ajouter une photo"
           title="Cliquer pour ajouter une photo"

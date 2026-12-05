@@ -534,7 +534,7 @@ export function EnrollmentUpForm({
               {mode === "create" ? tf("createSubmit") : tf("updateSubmit")}
             </Button>
             {errorMessage && (
-              <p className="mt-2 text-center text-red-500">{errorMessage}</p>
+              <p className="mt-2 text-center text-destructive">{errorMessage}</p>
             )}
           </div>
         </form>

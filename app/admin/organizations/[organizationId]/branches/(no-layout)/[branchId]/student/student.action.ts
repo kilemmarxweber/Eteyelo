@@ -545,13 +545,39 @@ function mapStudentRecord(
   };
 }
 
+/**
+ * Champs utilisateur réellement lus par `mapStudentRecord`.
+ * Évite `user: true` (toutes les colonnes × élèves × parents) : la liste
+ * peut contenir des milliers de lignes, chaque colonne inutile pèse en mémoire
+ * côté serveur et dans le payload envoyé au navigateur.
+ */
+const studentListUserSelect = {
+  id: true,
+  name: true,
+  postnom: true,
+  prenom: true,
+  dateOfBirth: true,
+  sexe: true,
+  email: true,
+  username: true,
+  telephone: true,
+  statusUser: true,
+  address: true,
+  image: true,
+} as const;
+
 const classEnrollmentListInclude = {
   where: {
     statusEnrollment: true,
   },
   include: {
     classe: {
-      include: {
+      select: {
+        id: true,
+        codeClasse: true,
+        nameClasse: true,
+        level: true,
+        cycle: true,
         option: { select: { nameOption: true, codeOption: true } },
       },
     },
@@ -583,10 +609,12 @@ function classEnrollmentForBranch(branchId: string) {
 
 const studentListInclude = {
   branchMember: {
-    include: {
+    select: {
+      memberId: true,
+      isActive: true,
       member: {
-        include: {
-          user: true,
+        select: {
+          user: { select: studentListUserSelect },
         },
       },
       branch: { select: { id: true, name: true } },
@@ -595,10 +623,11 @@ const studentListInclude = {
   parent: {
     include: {
       branchMember: {
-        include: {
+        select: {
+          memberId: true,
           member: {
-            include: {
-              user: true,
+            select: {
+              user: { select: studentListUserSelect },
             },
           },
         },

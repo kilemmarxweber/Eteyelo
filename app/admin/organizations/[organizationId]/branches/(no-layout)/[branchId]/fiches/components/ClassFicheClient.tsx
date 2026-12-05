@@ -1357,7 +1357,7 @@ export default function ClassFicheClient({
                       visibleSubjects.length === 0
                     }
                   >
-                    <FaFileExcel className="size-3.5 text-emerald-600" />
+                    <FaFileExcel className="size-3.5 text-success-ink" />
                     {exportingExcel ? "Excel…" : "Excel"}
                   </Button>
                 </div>

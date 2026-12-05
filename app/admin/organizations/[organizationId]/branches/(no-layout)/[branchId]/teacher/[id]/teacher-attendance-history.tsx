@@ -39,7 +39,7 @@ function statusMeta(
       return {
         label: t("present"),
         className:
-          "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+          "border-success/30 bg-success/10 text-success-ink",
       };
     case "ABSENT":
       return {
@@ -51,13 +51,13 @@ function statusMeta(
       return {
         label: t("late"),
         className:
-          "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+          "border-warning/30 bg-warning/10 text-warning-ink",
       };
     default:
       return {
         label: t("excused"),
         className:
-          "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+          "border-info/30 bg-info/10 text-info-ink",
       };
   }
 }
@@ -77,14 +77,14 @@ function absenceStatusMeta(
     return {
       label: tDash("absence.pending"),
       className:
-        "border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+        "border-warning/25 bg-warning/10 text-warning-ink",
     };
   }
   if (status === "ACCEPTED") {
     return {
       label: tDash("absence.accepted"),
       className:
-        "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+        "border-success/25 bg-success/10 text-success-ink",
     };
   }
   if (status === "REJECTED") {

@@ -57,7 +57,7 @@ export function StudentPhotoAvatar({
           <label
             htmlFor={fileInputId}
             className={cn(
-              "relative block size-full cursor-pointer overflow-hidden rounded-lg border-2 border-dashed border-primary/40 bg-blue-50 outline-none transition-colors hover:border-primary hover:bg-blue-100 focus-within:ring-2 focus-within:ring-ring",
+              "relative block size-full cursor-pointer overflow-hidden rounded-lg border-2 border-dashed border-primary/40 bg-primary/8 outline-none transition-colors hover:border-primary hover:bg-primary/14 focus-within:ring-2 focus-within:ring-ring",
               isUploading && "pointer-events-none opacity-70",
             )}
             aria-label="Ajouter une photo"
@@ -92,7 +92,7 @@ export function StudentPhotoAvatar({
           </button>
         </>
       ) : (
-        <div className="relative size-full overflow-hidden rounded-lg border-2 border-primary/20 bg-blue-50">
+        <div className="relative size-full overflow-hidden rounded-lg border-2 border-primary/20 bg-primary/8">
           {avatarContent}
         </div>
       )}

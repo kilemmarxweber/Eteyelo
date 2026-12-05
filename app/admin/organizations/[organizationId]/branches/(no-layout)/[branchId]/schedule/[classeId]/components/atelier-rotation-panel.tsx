@@ -333,10 +333,10 @@ export function AtelierRotationPanel({
     weekMonday.toISOString().slice(0, 10);
 
   return (
-    <div className="mt-8 rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
+    <div className="mt-8 rounded-xl border border-warning/18 bg-warning/3 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <h3 className="text-base font-semibold text-amber-950 dark:text-amber-100">
+          <h3 className="text-base font-semibold text-warning-ink">
             Horaires en rotation (atelier)
           </h3>
           <p className="max-w-7xl text-sm text-muted-foreground">
@@ -431,8 +431,8 @@ export function AtelierRotationPanel({
                   "rounded-lg border bg-background px-3 py-2.5 text-sm shadow-sm",
                   row.isClosed && "opacity-60",
                   row.phase === "current" &&
-                    "border-amber-400 ring-1 ring-amber-300/60",
-                  row.phase === "upcoming" && "border-amber-200",
+                    "border-warning/60 ring-1 ring-warning/21",
+                  row.phase === "upcoming" && "border-warning/22",
                   row.phase === "past" && "opacity-55",
                 )}
               >
@@ -452,9 +452,9 @@ export function AtelierRotationPanel({
                         className={cn(
                           "rounded-md px-2 py-0.5 text-xs font-medium",
                           row.phase === "current" &&
-                            "bg-amber-200 text-amber-950 dark:bg-amber-800 dark:text-amber-50",
+                            "bg-warning/22 text-warning-ink",
                           row.phase === "upcoming" &&
-                            "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100",
+                            "bg-warning/14 text-warning-ink",
                           row.phase === "past" &&
                             "bg-muted text-muted-foreground",
                         )}
@@ -462,7 +462,7 @@ export function AtelierRotationPanel({
                         {phaseLabel}
                       </span>
                       {row.isRotating ? (
-                        <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">
+                        <span className="rounded-md bg-warning/14 px-2 py-0.5 text-xs font-medium text-warning-ink">
                           Rotation {row.weekInCycle}/{row.cycleLength}
                           {row.advancedAfterEnd ? " · S suivant actif" : ""}
                         </span>
@@ -498,7 +498,7 @@ export function AtelierRotationPanel({
                               "inline-flex items-center gap-1 rounded border px-1.5 py-0.5",
                               !row.isClosed &&
                                 row.weekInCycle === idx + 1 &&
-                                "border-amber-400 bg-amber-50 font-medium text-amber-950 dark:border-amber-600 dark:bg-amber-950/50 dark:text-amber-50",
+                                "border-warning/60 bg-warning/8 font-medium text-warning-ink",
                             )}
                           >
                             S{idx + 1} {item.nameCours}
@@ -724,7 +724,7 @@ export function AtelierRotationPanel({
                         key={c.id}
                         className={cn(
                           "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm",
-                          inCycle && "bg-amber-50 dark:bg-amber-950/30",
+                          inCycle && "bg-warning/8",
                         )}
                       >
                         <input
@@ -739,7 +739,7 @@ export function AtelierRotationPanel({
                           className="min-w-0 flex-1 cursor-pointer"
                         >
                           {inCycle ? (
-                            <span className="mr-1.5 inline-flex size-5 items-center justify-center rounded bg-amber-200 text-[10px] font-bold text-amber-950 dark:bg-amber-800 dark:text-amber-50">
+                            <span className="mr-1.5 inline-flex size-5 items-center justify-center rounded bg-warning/22 text-[10px] font-bold text-warning-ink">
                               S{pos + 1}
                             </span>
                           ) : null}

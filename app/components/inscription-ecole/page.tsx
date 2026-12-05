@@ -1,11 +1,14 @@
 import { CreateBranchForm } from "@/app/admin/organizations/[organizationId]/branches/(no-layout)/new/components/create-branch-form";
 import { HomeFooter } from "@/components/home-footer";
 import { HomeNavbar } from "@/components/home-navbar";
+import { EteyeloUiScope } from "@/components/layout/eteyelo-ui-scope";
 
 import { submitSchoolRegistrationRequestAction } from "./ecole.action";
 
 export default function InscriptionEcolePage() {
+  // Page entière au design Eteyelo (formulaire partagé avec l’admin, fenêtres comprises).
   return (
+    <EteyeloUiScope>
     <div className="min-h-screen bg-background">
       <HomeNavbar />
 
@@ -21,5 +24,6 @@ export default function InscriptionEcolePage() {
 
       <HomeFooter />
     </div>
+    </EteyeloUiScope>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { newIdempotencyKey } from "@/lib/idempotency-key";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { cashierExpenseSchema } from "@/src/interfaces/Paiement";
@@ -88,8 +89,12 @@ export default function CashierExpenseForm({
     toast.success(t("expense.categoryAdded", { name: next }));
   };
 
+  /** Même clé pour les réessais d'une dépense ; renouvelée après succès. */
+  const idempotencyKeyRef = useRef<string>("");
+
   const onSubmit = async (data: FormData) => {
     setServerError(null);
+    if (!idempotencyKeyRef.current) idempotencyKeyRef.current = newIdempotencyKey();
 
     const normalizedCategory = (data.category ?? "").trim();
     if (!normalizedCategory) {
@@ -100,6 +105,7 @@ export default function CashierExpenseForm({
     const [, err] = await createCashierExpenseAction({
       ...data,
       category: normalizedCategory,
+      idempotencyKey: idempotencyKeyRef.current,
     });
 
     if (err) {
@@ -112,6 +118,7 @@ export default function CashierExpenseForm({
       return;
     }
 
+    idempotencyKeyRef.current = "";
     toast.success(t("expense.saved"));
     reset({
       amount: undefined as unknown as number,

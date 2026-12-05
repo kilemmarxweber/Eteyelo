@@ -47,16 +47,16 @@ function statusLabel(a: DevoirListItem) {
 
 function statusTone(label: string) {
   if (label === "Noté") {
-    return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+    return "border-success/30 bg-success/10 text-success-ink";
   }
   if (label === "Rendu") {
-    return "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300";
+    return "border-info/30 bg-info/10 text-info-ink";
   }
   if (label === "En cours") {
-    return "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300";
+    return "border-warning/30 bg-warning/10 text-warning-ink";
   }
   if (label === "À venir") {
-    return "border-slate-500/30 bg-slate-500/10 text-slate-700 dark:text-slate-300";
+    return "border-input/30 bg-muted-foreground/10 text-foreground";
   }
   if (label === "À faire") {
     return "border-primary/30 bg-primary/10 text-primary";

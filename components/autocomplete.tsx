@@ -124,7 +124,7 @@ export const AutoComplete = ({
             isOpen ? "block" : "hidden"
           )}
         >
-          <CommandList className="rounded-lg ring-1 ring-slate-200">
+          <CommandList className="rounded-lg ring-1 ring-border">
             {isLoading ? (
               <CommandPrimitive.Loading>
                 <div className="p-1">

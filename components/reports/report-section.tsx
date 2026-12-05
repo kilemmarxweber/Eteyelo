@@ -12,7 +12,7 @@ export function ReportSection({
   action?: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border bg-card p-4 shadow-sm">
+    <section className="rounded-xl border bg-card p-4 shadow-card">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold text-foreground">{title}</h2>
@@ -21,7 +21,7 @@ export function ReportSection({
           ) : null}
         </div>
         {action ?? (
-          <span className="flex size-9 items-center justify-center rounded-xl bg-blue-50 text-primary">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-primary/8 text-primary">
             <PieChart className="size-4" />
           </span>
         )}
@@ -49,16 +49,16 @@ export function ReportDataTable({
   rows: Array<Array<string | number>>;
 }) {
   return (
-    <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-      <div className="border-b p-4">
+    <section className="overflow-hidden rounded-xl border bg-card shadow-card">
+      <div className="border-b px-4 py-3">
         <h2 className="text-base font-semibold text-foreground">{title}</h2>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[420px] text-left text-sm">
-          <thead className="bg-muted/60 text-xs uppercase text-foreground">
-            <tr>
+          <thead className="bg-muted/50">
+            <tr className="border-b border-border">
               {columns.map((column) => (
-                <th key={column} className="px-4 py-3">
+                <th key={column} className="h-10 px-3 align-middle font-medium whitespace-nowrap text-foreground">
                   {column}
                 </th>
               ))}
@@ -69,10 +69,10 @@ export function ReportDataTable({
               rows.map((row, rowIndex) => (
                 <tr
                   key={rowIndex}
-                  className="border-t transition hover:bg-muted/40"
+                  className="border-b border-border transition-colors last:border-0 hover:bg-muted/40"
                 >
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex} className="px-4 py-3">
+                    <td key={cellIndex} className="px-3 py-2.5 align-middle">
                       {cell}
                     </td>
                   ))}

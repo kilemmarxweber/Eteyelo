@@ -42,11 +42,11 @@ export function AttendanceHourChart({ data }: { data: AttendanceHourStat[] }) {
   return (
     <section className="min-w-0 space-y-3">
       <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-        <IconClock size={16} className="text-emerald-600" />
+        <IconClock size={16} className="text-success-ink" />
         {t("dashboard.hourChartTitle")}
       </div>
 
-      <div className="rounded-xl border border-emerald-500/15 bg-gradient-to-b from-emerald-500/5 to-transparent px-2 py-4 sm:px-3">
+      <div className="rounded-xl border border-success/15 bg-gradient-to-b from-success/5 to-transparent px-2 py-4 sm:px-3">
         {chartData.length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
             {t("pdf.noDataPeriod")}

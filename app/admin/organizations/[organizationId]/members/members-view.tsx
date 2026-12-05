@@ -80,13 +80,13 @@ function initials(name: string): string {
 function roleBadgeClass(role: string): string {
   switch (role) {
     case ORG_ROLE.OWNER:
-      return "border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-100";
+      return "border-warning/30 bg-warning/10 text-warning-ink";
     case ORG_ROLE.GESTIONNAIRE:
-      return "border-emerald-500/30 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100";
+      return "border-success/30 bg-success/10 text-success-ink";
     case ORG_ROLE.PREFET:
     case ORG_ROLE.DIRECTEUR:
     case ORG_ROLE.DIRECTEUR_ETUDES:
-      return "border-sky-500/30 bg-sky-500/10 text-sky-900 dark:text-sky-100";
+      return "border-info/30 bg-info/10 text-info-ink";
     case ORG_ROLE.TEACHER:
       return "border-violet-500/30 bg-violet-500/10 text-violet-900 dark:text-violet-100";
     default:
@@ -497,7 +497,7 @@ export function OrganizationMembersView({
                       {member.isArchived ? (
                         <Badge
                           variant="outline"
-                          className="border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300"
+                          className="border-warning/30 bg-warning/10 text-warning-ink"
                         >
                           Archivé
                         </Badge>

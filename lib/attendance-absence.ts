@@ -858,17 +858,26 @@ async function signalEndedSessionAbsences(
   }
 
   if (!skipTeachers) {
+  // Enseignants déjà pointés aujourd'hui : une requête au lieu d'une par enseignant.
+  const teacherIdsToCheck = Array.from(dayLevelTeacherIds);
+  const punchedTeacherIds = new Set(
+    teacherIdsToCheck.length > 0
+      ? (
+          await prisma.teacherAttendance.findMany({
+            where: {
+              branchId,
+              teacherId: { in: teacherIdsToCheck },
+              date: today,
+              checkIn: { not: null },
+            },
+            select: { teacherId: true },
+            distinct: ["teacherId"],
+          })
+        ).map((row) => row.teacherId)
+      : [],
+  );
   for (const teacherId of dayLevelTeacherIds) {
-    const punched = await prisma.teacherAttendance.findFirst({
-      where: {
-        branchId,
-        teacherId,
-        date: today,
-        checkIn: { not: null },
-      },
-      select: { id: true },
-    });
-    if (punched) continue;
+    if (punchedTeacherIds.has(teacherId)) continue;
 
     const creneauEnd = await getTeacherDayCreneauEnd(teacherId, branchId, now);
     if (creneauEnd) {
@@ -959,17 +968,24 @@ async function signalPersonnelDayAbsences(branchId: string) {
     },
   });
 
+  // Pointages du jour en une requête (évite une lecture par membre du personnel).
+  const existingPersonnelRows =
+    personnelRows.length > 0
+      ? await prisma.personnelAttendance.findMany({
+          where: {
+            branchId,
+            date: today,
+            personnelId: { in: personnelRows.map((row) => row.id) },
+          },
+        })
+      : [];
+  const existingByPersonnelId = new Map(
+    existingPersonnelRows.map((row) => [row.personnelId, row]),
+  );
+
   let created = 0;
   for (const row of personnelRows) {
-    const existing = await prisma.personnelAttendance.findUnique({
-      where: {
-        personnelId_date_branchId: {
-          personnelId: row.id,
-          date: today,
-          branchId,
-        },
-      },
-    });
+    const existing = existingByPersonnelId.get(row.id) ?? null;
     if (existing && isPresentLike(existing.status, existing.checkIn)) continue;
     if (existing?.status === "EXCUSED") continue;
 

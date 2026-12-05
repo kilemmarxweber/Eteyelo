@@ -201,10 +201,10 @@ function isDeletable(status: string) {
 
 const CYCLE_BADGE: Record<string, string> = {
   MATERNELLE: "border-pink-300/70 bg-pink-50 text-pink-800 dark:bg-pink-950/40 dark:text-pink-300",
-  PRIMAIRE: "border-sky-300/70 bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300",
+  PRIMAIRE: "border-info/25 bg-info/8 text-info-ink",
   SECONDAIRE: "border-indigo-300/70 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300",
   MIXTE: "border-violet-300/70 bg-violet-50 text-violet-800 dark:bg-violet-950/40 dark:text-violet-300",
-  PERSONNEL: "border-amber-300/70 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300",
+  PERSONNEL: "border-warning/25 bg-warning/8 text-warning-ink",
   AUTRE: "border-border bg-muted text-foreground",
 };
 
@@ -1029,7 +1029,7 @@ export default function PayrollClient() {
               <thead>
                 <tr className="border-b text-left text-muted-foreground">
                   {isManager ? (
-                    <th className="w-10 p-2">
+                    <th className="h-10 px-3 align-middle font-medium text-foreground w-10">
                       <Checkbox
                         checked={allDeletableSelected}
                         disabled={deletableRows.length === 0 || working}
@@ -1040,19 +1040,19 @@ export default function PayrollClient() {
                       />
                     </th>
                   ) : null}
-                  <th className="p-2">{t("table.agent")}</th>
-                  <th className="p-2">{t("table.cycleRole")}</th>
-                  <th className="p-2">{t("table.branch")}</th>
-                  <th className="p-2">{t("table.classes")}</th>
-                  <th className="p-2">{t("table.contract")}</th>
-                  <th className="p-2">{t("table.hours")}</th>
-                  <th className="p-2">{t("table.gross")}</th>
-                  <th className="p-2">{t("table.losses")}</th>
-                  <th className="p-2">{t("table.lostMinutes")}</th>
-                  <th className="p-2">{t("table.net")}</th>
-                  <th className="p-2">{t("table.difference")}</th>
-                  <th className="p-2">{t("table.payslip")}</th>
-                  <th className="whitespace-nowrap p-2">{t("table.actions")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.agent")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.cycleRole")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.branch")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.classes")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.contract")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.hours")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.gross")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.losses")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.lostMinutes")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.net")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.difference")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.payslip")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground whitespace-nowrap">{t("table.actions")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -1061,7 +1061,7 @@ export default function PayrollClient() {
                     <tr className="border-y bg-muted/60">
                       <td
                         colSpan={isManager ? 14 : 13}
-                        className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-foreground"
+                        className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-foreground"
                       >
                         <span className="inline-flex items-center gap-2">
                           <Badge
@@ -1111,7 +1111,7 @@ export default function PayrollClient() {
                         }
                       >
                         {isManager ? (
-                          <td className="p-2">
+                          <td className="px-3 py-2.5">
                             <Checkbox
                               checked={selectedIds.has(row.id)}
                               disabled={working || row.status === "PAID"}
@@ -1122,8 +1122,8 @@ export default function PayrollClient() {
                             />
                           </td>
                         ) : null}
-                        <td className="p-2 font-medium">{row.teacherName || "Enseignant"}</td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5 font-medium">{row.teacherName || "Enseignant"}</td>
+                        <td className="px-3 py-2.5">
                           <div className="flex flex-wrap gap-1">
                             {(row.cycles.length > 0
                               ? row.cycles
@@ -1142,10 +1142,10 @@ export default function PayrollClient() {
                             ))}
                           </div>
                         </td>
-                        <td className="p-2 text-muted-foreground">
+                        <td className="px-3 py-2.5 text-muted-foreground">
                           {row.branchName || "—"}
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           {row.classes.length === 0 ? (
                             <span className="text-muted-foreground">—</span>
                           ) : (
@@ -1176,31 +1176,31 @@ export default function PayrollClient() {
                             </div>
                           )}
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           {row.contractLabel}
                         </td>
-                        <td className="p-2 tabular-nums">
+                        <td className="px-3 py-2.5 tabular-nums">
                           {formatPayrollHoursValue(row.hours, locale)}
                         </td>
-                        <td className="p-2">{formatAmount(row.gross, row.currency, localeTag)}</td>
-                        <td className="p-2 font-medium text-destructive">
+                        <td className="px-3 py-2.5">{formatAmount(row.gross, row.currency, localeTag)}</td>
+                        <td className="px-3 py-2.5 font-medium text-destructive">
                           {formatAmount(row.deductions, row.currency, localeTag)}
                         </td>
-                        <td className="p-2 text-destructive/80">
+                        <td className="px-3 py-2.5 text-destructive/80">
                           {row.lostMinutes > 0
                             ? `${row.lostMinutes.toFixed(row.lostMinutes % 1 === 0 ? 0 : 1)} min`
                             : "—"}
                         </td>
-                        <td className="p-2 font-semibold">
+                        <td className="px-3 py-2.5 font-semibold">
                           {formatAmount(row.net, row.currency, localeTag)}
                         </td>
-                        <td className="p-2 text-amber-700 dark:text-amber-400">
+                        <td className="px-3 py-2.5 text-warning-ink">
                           {formatAmount(row.difference, row.currency, localeTag)}
                         </td>
-                        <td className="p-2">
+                        <td className="px-3 py-2.5">
                           <Badge variant="outline">{statusLabel(row.status, t)}</Badge>
                         </td>
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           <div className="flex flex-nowrap items-center gap-1">
                           <Button
                             variant="outline"
@@ -1288,33 +1288,33 @@ export default function PayrollClient() {
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t-2 bg-muted/40 font-semibold">
+                <tr className="border-t border-border bg-muted/30 font-semibold">
                   <td
-                    className="p-2"
+                    className="px-3 py-2.5"
                     colSpan={isManager ? 6 : 5}
                   >
                     Totaux ({rows.length})
                   </td>
-                  <td className="p-2 tabular-nums">
+                  <td className="px-3 py-2.5 tabular-nums">
                     {formatPayrollHoursValue(
                       totals.hours > 0 ? totals.hours : null,
                       locale,
                     )}
                   </td>
-                  <td className="p-2">{formatAmount(totals.gross, listCurrency, localeTag)}</td>
-                  <td className="p-2 text-destructive">
+                  <td className="px-3 py-2.5">{formatAmount(totals.gross, listCurrency, localeTag)}</td>
+                  <td className="px-3 py-2.5 text-destructive">
                     {formatAmount(totals.lost, listCurrency, localeTag)}
                   </td>
-                  <td className="p-2 text-destructive/80">
+                  <td className="px-3 py-2.5 text-destructive/80">
                     {totals.lostMinutes > 0
                       ? `${totals.lostMinutes.toFixed(totals.lostMinutes % 1 === 0 ? 0 : 1)} min`
                       : "—"}
                   </td>
-                  <td className="p-2">{formatAmount(totals.net, listCurrency, localeTag)}</td>
-                  <td className="p-2 text-amber-700 dark:text-amber-400">
+                  <td className="px-3 py-2.5">{formatAmount(totals.net, listCurrency, localeTag)}</td>
+                  <td className="px-3 py-2.5 text-warning-ink">
                     {formatAmount(totals.difference, listCurrency, localeTag)}
                   </td>
-                  <td className="p-2" colSpan={2} />
+                  <td className="px-3 py-2.5" colSpan={2} />
                 </tr>
               </tfoot>
             </table>
@@ -1376,20 +1376,20 @@ export default function PayrollClient() {
               Le montant de la fiche personnel remplace le brut du rôle s’il est renseigné.
               Retard et absence non justifiés retranchent au prorata de la journée.
             </p>
-            <div className="overflow-x-auto rounded-md border">
+            <div className="overflow-x-auto border rounded-xl border-border bg-card shadow-card">
               <table className="w-full min-w-[520px] text-sm">
                 <thead>
                   <tr className="border-b bg-muted/40 text-left text-muted-foreground">
-                    <th className="p-2 font-medium">Rôle</th>
-                    <th className="p-2 font-medium">Salaire brut</th>
-                    <th className="p-2 font-medium">Prime</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Rôle</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Salaire brut</th>
+                    <th className="h-10 px-3 align-middle font-medium text-foreground">Prime</th>
                   </tr>
                 </thead>
                 <tbody>
                   {policy.personnelScales.map((row, index) => (
-                    <tr key={row.role} className="border-b last:border-0">
-                      <td className="p-2">{orgRoleLabel(row.role)}</td>
-                      <td className="p-2">
+                    <tr key={row.role} className="border-border border-b last:border-0 transition-colors hover:bg-muted/40">
+                      <td className="px-3 py-2.5">{orgRoleLabel(row.role)}</td>
+                      <td className="px-3 py-2.5">
                         <Input
                           type="number"
                           value={row.gross}
@@ -1406,7 +1406,7 @@ export default function PayrollClient() {
                           }}
                         />
                       </td>
-                      <td className="p-2">
+                      <td className="px-3 py-2.5">
                         <Input
                           type="number"
                           value={row.prime}
@@ -1540,19 +1540,19 @@ function SummaryTile({
       className={cn(
         "rounded-xl border p-3.5 shadow-sm",
         tone === "sky" &&
-          "border-sky-200/80 bg-sky-50/80 dark:border-sky-900 dark:bg-sky-950/30",
+          "border-info/18 bg-info/6",
         tone === "rose" &&
           "border-rose-200/80 bg-rose-50/80 dark:border-rose-900 dark:bg-rose-950/30",
         tone === "emerald" &&
-          "border-emerald-200/80 bg-emerald-50/80 dark:border-emerald-900 dark:bg-emerald-950/30",
+          "border-success/18 bg-success/6",
       )}
     >
       <p
         className={cn(
           "text-xs font-medium uppercase tracking-wide",
-          tone === "sky" && "text-sky-700 dark:text-sky-300",
+          tone === "sky" && "text-info-ink",
           tone === "rose" && "text-rose-700 dark:text-rose-300",
-          tone === "emerald" && "text-emerald-700 dark:text-emerald-300",
+          tone === "emerald" && "text-success-ink",
         )}
       >
         {label}
@@ -1560,9 +1560,9 @@ function SummaryTile({
       <p
         className={cn(
           "mt-1 text-lg font-semibold tabular-nums",
-          tone === "sky" && "text-sky-950 dark:text-sky-50",
+          tone === "sky" && "text-info-ink",
           tone === "rose" && "text-rose-950 dark:text-rose-50",
-          tone === "emerald" && "text-emerald-950 dark:text-emerald-50",
+          tone === "emerald" && "text-success-ink",
         )}
       >
         {value}

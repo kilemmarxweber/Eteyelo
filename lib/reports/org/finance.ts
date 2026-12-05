@@ -4,6 +4,7 @@ import {
   computeScopedDiscountAmount,
   EMPTY_DISCOUNT,
   getBestDiscountInfo,
+  getBestDiscountInfoByParentIds,
 } from "@/lib/payment-discount";
 import { isFraisChargedOnAccount } from "@/lib/optional-frais";
 import {
@@ -318,15 +319,20 @@ async function loadFinanceStudentDetails(params: {
     });
   }
 
+  // Remises groupées par branche : 3 requêtes par branche, pas 5 par parent.
   const discountByKey = new Map<string, Awaited<ReturnType<typeof getBestDiscountInfo>>>();
-  await Promise.all(
-    Array.from(parentBranchPairs.values()).map(async ({ parentId, branchId }) => {
-      discountByKey.set(
-        `${parentId}:${branchId}`,
-        await getBestDiscountInfo(prisma, parentId, branchId),
-      );
-    }),
-  );
+  const parentIdsByBranch = new Map<string, string[]>();
+  for (const { parentId, branchId } of parentBranchPairs.values()) {
+    const list = parentIdsByBranch.get(branchId) ?? [];
+    list.push(parentId);
+    parentIdsByBranch.set(branchId, list);
+  }
+  for (const [branchId, parentIds] of parentIdsByBranch) {
+    const discounts = await getBestDiscountInfoByParentIds(prisma, parentIds, branchId);
+    for (const [parentId, info] of discounts) {
+      discountByKey.set(`${parentId}:${branchId}`, info);
+    }
+  }
 
   const studentDetails: FinanceStudentDetail[] = enrollments.map((enrollment) => {
     const user = enrollment.student?.branchMember?.member?.user;

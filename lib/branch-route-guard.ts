@@ -99,6 +99,11 @@ export const BRANCH_ROUTE_RULES: BranchRouteRule[] = [
     isAllowed: isSchoolBranch,
     redirectTo: "/results",
   },
+  {
+    suffix: "/cours-en-ligne",
+    isAllowed: isSchoolBranch,
+    redirectTo: "/results",
+  },
 ];
 
 const FINANCE_ROUTE_SUFFIXES = ["/frais", "/paiement", "/transactions"];
@@ -215,7 +220,10 @@ function shouldHideSidebarHrefForCycle(
     return true;
   }
 
-  if (normalizedHref === "/devoirs" && !isSchoolBranch(typebranch)) {
+  if (
+    (normalizedHref === "/devoirs" || normalizedHref === "/cours-en-ligne") &&
+    !isSchoolBranch(typebranch)
+  ) {
     return true;
   }
 

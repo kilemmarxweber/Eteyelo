@@ -19,10 +19,10 @@ import {
 import { toast } from "sonner";
 
 import { HomeNavbar } from "@/components/home-navbar";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/components/site-ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/site-ui/card";
+import { Checkbox } from "@/components/site-ui/checkbox";
+import { Input } from "@/components/site-ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -31,14 +31,14 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
+} from "@/components/site-ui/select";
+import { Textarea } from "@/components/site-ui/textarea";
 import { orgRoleLabel } from "@/lib/org-role-labels";
 import { uploadDocument, uploadFile } from "@/lib/upload-file";
 import { PUBLIC_PERSONNEL_ROLE_SLUGS } from "@/src/interfaces/JobApplication";
 import { submitJobApplication } from "./job-application.actions";
-import { LevelSectionOptionFields } from "@/components/level-section-option-fields";
-import { CameraCaptureDialog } from "@/components/camera-capture-dialog";
+import { LevelSectionOptionFields } from "@/components/site-ui/level-section-option-fields";
+import { CameraCaptureDialog } from "@/components/site-ui/camera-capture-dialog";
 import type { ManagedBranchType } from "@/lib/academic-structure";
 import { isPrimaryBranch } from "@/lib/class-structure";
 import {

@@ -320,7 +320,7 @@ export function StudentTakeWorkspace({
                     )}
                   >
                     {done ? (
-                      <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="size-3.5 shrink-0 text-success-ink" />
                     ) : (
                       <Circle className="size-3.5 shrink-0 text-muted-foreground" />
                     )}

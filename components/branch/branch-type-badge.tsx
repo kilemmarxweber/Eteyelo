@@ -15,16 +15,16 @@ import { cn } from "@/lib/utils";
 
 export const CYCLE_BADGE_CLASS: Record<string, string> = {
   MATERNELLE: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200",
-  PRIMAIRE: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200",
+  PRIMAIRE: "bg-info/14 text-info-ink",
   SECONDAIRE: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200",
-  ATELIER: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200",
+  ATELIER: "bg-warning/14 text-warning-ink",
   CENTRE_FORMATION:
-    "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
+    "bg-success/14 text-success-ink",
   UNIVERSITE: "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200",
 };
 
 const EDUCATION_SYSTEM_BADGE_CLASS: Record<string, string> = {
-  CONGOLAIS: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200",
+  CONGOLAIS: "bg-info/14 text-info-ink",
   ANGOLAIS: "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-200",
   ANGLAIS: "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200",
 };

@@ -187,37 +187,37 @@ export default function PeriodesSettingsPage() {
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-md border">
+      <div className="overflow-hidden border rounded-xl border-border bg-card shadow-card">
         <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-left">
+          <thead className="text-left bg-muted/50">
             <tr>
-              <th className="px-3 py-2 font-medium">Libellé</th>
-              <th className="px-3 py-2 font-medium">Cycle</th>
-              <th className="px-3 py-2 font-medium">Groupe</th>
-              <th className="px-3 py-2 font-medium">Début</th>
-              <th className="px-3 py-2 font-medium">Fin</th>
-              <th className="px-3 py-2 font-medium">Notes</th>
-              <th className="px-3 py-2 text-right font-medium">Actions</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Libellé</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Cycle</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Groupe</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Début</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Fin</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">Notes</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
             {periodsBySemester.map((group) =>
               group.periods.map((period, index) => (
-                <tr key={period.id} className="border-t">
-                  <td className="px-3 py-2 font-medium">{period.label}</td>
-                  <td className="px-3 py-2 text-muted-foreground">
+                <tr key={period.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                  <td className="px-3 py-2.5 font-medium">{period.label}</td>
+                  <td className="px-3 py-2.5 text-muted-foreground">
                     {index === 0 && group.cycle ? cycleLabel(group.cycle) : ""}
                   </td>
-                  <td className="px-3 py-2 text-muted-foreground">
+                  <td className="px-3 py-2.5 text-muted-foreground">
                     {index === 0 ? group.semesterLabel : ""}
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5">
                     {formatDisplayDate(period.startDate)}
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5">
                     {formatDisplayDate(period.endDate)}
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5">
                     <Badge
                       variant={period.gradesGenerated ? "default" : "secondary"}
                       className="rounded-full"
@@ -225,7 +225,7 @@ export default function PeriodesSettingsPage() {
                       {period.gradesGenerated ? "Générées" : "Non générées"}
                     </Badge>
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5">
                     <div className="flex justify-end gap-2">
                       <Button
                         type="button"

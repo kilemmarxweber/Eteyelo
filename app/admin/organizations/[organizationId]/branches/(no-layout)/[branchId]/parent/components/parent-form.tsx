@@ -544,7 +544,7 @@ export function ParentUpForm({
                 {mode === "create" ? tCommon("save") : tCommon("update")}
               </Button>
               {errorMessage ? (
-                <p className="mt-2 text-center text-sm text-red-500">
+                <p className="mt-2 text-center text-sm text-destructive">
                   {errorMessage}
                 </p>
               ) : null}

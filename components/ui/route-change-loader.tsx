@@ -10,8 +10,9 @@ import {
 } from "@/lib/route-loader";
 
 const IS_PROD = process.env.NODE_ENV === "production";
-const SHOW_DELAY_MS = IS_PROD ? 180 : 60;
-const FADE_OUT_MS = IS_PROD ? 100 : 70;
+// Barre légère : on peut l'afficher vite sans effet « page bloquée ».
+const SHOW_DELAY_MS = IS_PROD ? 120 : 60;
+const FADE_OUT_MS = 200;
 const MAX_VISIBLE_MS = 8_000;
 
 function RouteChangeLoaderInner() {
@@ -125,19 +126,30 @@ function RouteChangeLoaderInner() {
 
   if (phase === "hidden") return null;
 
+  // Écrans TV / kiosque : on garde le voile plein écran (pas de chrome visible).
+  if (isTvScreen) {
+    return (
+      <div
+        className={`fixed inset-0 z-[300] print:hidden ${phase === "out" ? "page-loader-veil-out" : "page-loader-veil"}`}
+      >
+        <PageLoader tone="tv" className="h-full min-h-svh bg-transparent" />
+      </div>
+    );
+  }
+
+  // App : fine barre de progression en haut, la page reste visible et utilisable.
+  // Le squelette de contenu vient de loading.tsx.
   return (
     <div
-      className={
-        isTvScreen
-          ? `fixed inset-0 z-[300] print:hidden ${phase === "out" ? "page-loader-veil-out" : "page-loader-veil"}`
-          : `fixed inset-0 z-[300] bg-background/45 backdrop-blur-[3px] print:hidden ${
-              phase === "out" ? "page-loader-veil-out" : "page-loader-veil"
-            }`
-      }
+      className="pointer-events-none fixed inset-x-0 top-0 z-[300] h-[3px] overflow-hidden print:hidden"
+      role="progressbar"
+      aria-label="Chargement"
+      aria-busy="true"
     >
-      <PageLoader
-        tone={isTvScreen ? "tv" : "app"}
-        className="h-full min-h-svh bg-transparent"
+      <div
+        className={`route-progress-bar h-full bg-primary shadow-[0_0_8px_var(--primary)] ${
+          phase === "out" ? "route-progress-bar-done" : ""
+        }`}
       />
     </div>
   );

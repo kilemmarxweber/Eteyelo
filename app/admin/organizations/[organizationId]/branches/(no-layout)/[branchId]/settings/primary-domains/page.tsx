@@ -526,7 +526,7 @@ export default function PrimaryDomainsSettingsPage() {
                               </span>
                             ) : course.primaryDomain ? (
                               <IconCheck
-                                className="size-4 shrink-0 text-emerald-600"
+                                className="size-4 shrink-0 text-success-ink"
                                 aria-label="Enregistré"
                               />
                             ) : null}

@@ -41,9 +41,9 @@ function formatSignedPercent(value: number | undefined | null) {
 }
 
 function rateTone(value: number) {
-  if (value >= 75) return "bg-emerald-600";
-  if (value >= 50) return "bg-blue-600";
-  if (value >= 25) return "bg-amber-500";
+  if (value >= 75) return "bg-success";
+  if (value >= 50) return "bg-primary";
+  if (value >= 25) return "bg-warning";
   return "bg-rose-500";
 }
 
@@ -70,10 +70,10 @@ const SHORTCUT_TONES: Record<
   }
 > = {
   "bg-blue-500": {
-    card: "border-blue-500/25 from-blue-500/[0.07] dark:border-blue-400/20 dark:from-blue-400/[0.08]",
-    hoverBorder: "hover:border-blue-500/40",
-    chevron: "group-hover:text-blue-600 dark:group-hover:text-blue-400",
-    accent: "border-blue-500/25 bg-blue-500/10 text-blue-700 dark:text-blue-300",
+    card: "border-primary/25 from-primary/7",
+    hoverBorder: "hover:border-primary/40",
+    chevron: "group-hover:text-primary",
+    accent: "border-primary/25 bg-primary/10 text-primary",
   },
   "bg-indigo-500": {
     card: "border-indigo-500/25 from-indigo-500/[0.07] dark:border-indigo-400/20 dark:from-indigo-400/[0.08]",
@@ -90,11 +90,11 @@ const SHORTCUT_TONES: Record<
       "border-purple-500/25 bg-purple-500/10 text-purple-700 dark:text-purple-300",
   },
   "bg-emerald-500": {
-    card: "border-emerald-500/25 from-emerald-500/[0.07] dark:border-emerald-400/20 dark:from-emerald-400/[0.08]",
-    hoverBorder: "hover:border-emerald-500/40",
-    chevron: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
+    card: "border-success/25 from-success/7",
+    hoverBorder: "hover:border-success/40",
+    chevron: "group-hover:text-success-ink",
     accent:
-      "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+      "border-success/25 bg-success/10 text-success-ink",
   },
   "bg-orange-500": {
     card: "border-orange-500/25 from-orange-500/[0.07] dark:border-orange-400/20 dark:from-orange-400/[0.08]",
@@ -104,11 +104,11 @@ const SHORTCUT_TONES: Record<
       "border-orange-500/25 bg-orange-500/10 text-orange-700 dark:text-orange-300",
   },
   "bg-amber-500": {
-    card: "border-amber-500/25 from-amber-500/[0.07] dark:border-amber-400/20 dark:from-amber-400/[0.08]",
-    hoverBorder: "hover:border-amber-500/40",
-    chevron: "group-hover:text-amber-600 dark:group-hover:text-amber-400",
+    card: "border-warning/25 from-warning/7",
+    hoverBorder: "hover:border-warning/40",
+    chevron: "group-hover:text-warning-ink",
     accent:
-      "border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+      "border-warning/25 bg-warning/10 text-warning-ink",
   },
   "bg-violet-500": {
     card: "border-violet-500/25 from-violet-500/[0.07] dark:border-violet-400/20 dark:from-violet-400/[0.08]",
@@ -124,18 +124,18 @@ const SHORTCUT_TONES: Record<
     accent: "border-teal-500/25 bg-teal-500/10 text-teal-700 dark:text-teal-300",
   },
   "bg-green-500": {
-    card: "border-green-500/25 from-green-500/[0.07] dark:border-green-400/20 dark:from-green-400/[0.08]",
-    hoverBorder: "hover:border-green-500/40",
-    chevron: "group-hover:text-green-600 dark:group-hover:text-green-400",
+    card: "border-success/25 from-success/7",
+    hoverBorder: "hover:border-success/40",
+    chevron: "group-hover:text-success-ink",
     accent:
-      "border-green-500/25 bg-green-500/10 text-green-700 dark:text-green-300",
+      "border-success/25 bg-success/10 text-success-ink",
   },
   "bg-slate-500": {
-    card: "border-slate-500/25 from-slate-500/[0.07] dark:border-slate-400/20 dark:from-slate-400/[0.08]",
-    hoverBorder: "hover:border-slate-500/40",
-    chevron: "group-hover:text-slate-600 dark:group-hover:text-slate-300",
+    card: "border-input/25 from-muted-foreground/7",
+    hoverBorder: "hover:border-input/40",
+    chevron: "group-hover:text-muted-foreground",
     accent:
-      "border-slate-500/25 bg-slate-500/10 text-slate-700 dark:text-slate-300",
+      "border-input/25 bg-muted-foreground/10 text-foreground",
   },
 };
 
@@ -398,8 +398,8 @@ export function ShortcutsSection({
                         className={cn(
                           "rounded-md border px-2 py-1.5",
                           isSettled
-                            ? "border-emerald-500/30 bg-emerald-500/10"
-                            : "border-amber-500/30 bg-amber-500/10",
+                            ? "border-success/30 bg-success/10"
+                            : "border-warning/30 bg-warning/10",
                         )}
                       >
                         <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
@@ -409,8 +409,8 @@ export function ShortcutsSection({
                           className={cn(
                             "mt-0.5 truncate text-sm font-semibold tabular-nums",
                             isSettled
-                              ? "text-emerald-700 dark:text-emerald-300"
-                              : "text-amber-700 dark:text-amber-300",
+                              ? "text-success-ink"
+                              : "text-warning-ink",
                           )}
                         >
                           {formatReportAmountCurrencyFirst(
@@ -425,7 +425,7 @@ export function ShortcutsSection({
                         <div
                           className={cn(
                             "h-full rounded-full transition-all",
-                            isSettled ? "bg-emerald-500" : "bg-amber-500",
+                            isSettled ? "bg-success" : "bg-warning",
                           )}
                           style={{ width: `${Math.round(paidRatio * 100)}%` }}
                         />
@@ -493,20 +493,20 @@ export function ParentSatisfactionSection({
 
   const tones = {
     emerald: {
-      card: "border-emerald-500/25 from-emerald-500/[0.07] dark:border-emerald-400/20 dark:from-emerald-400/[0.08]",
-      icon: "bg-emerald-500",
+      card: "border-success/25 from-success/7",
+      icon: "bg-success",
       badge:
-        "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-      bar: "bg-emerald-500",
-      value: "text-emerald-700 dark:text-emerald-300",
+        "border-success/30 bg-success/10 text-success-ink",
+      bar: "bg-success",
+      value: "text-success-ink",
     },
     amber: {
-      card: "border-amber-500/25 from-amber-500/[0.07] dark:border-amber-400/20 dark:from-amber-400/[0.08]",
-      icon: "bg-amber-500",
+      card: "border-warning/25 from-warning/7",
+      icon: "bg-warning",
       badge:
-        "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
-      bar: "bg-amber-500",
-      value: "text-amber-800 dark:text-amber-300",
+        "border-warning/30 bg-warning/10 text-warning-ink",
+      bar: "bg-warning",
+      value: "text-warning-ink",
     },
     rose: {
       card: "border-rose-500/25 from-rose-500/[0.07] dark:border-rose-400/20 dark:from-rose-400/[0.08]",
@@ -626,11 +626,11 @@ export function EventsSection({
     .slice(0, 5);
 
   return (
-    <Card className="h-full overflow-hidden border-blue-500/25 bg-gradient-to-br from-blue-500/[0.07] via-card to-card dark:border-blue-400/20 dark:from-blue-400/[0.08]">
+    <Card className="h-full overflow-hidden border-primary/25 bg-gradient-to-br from-primary/7 via-card to-card">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="rounded-lg bg-blue-500 p-2 text-white shadow-sm">
+            <div className="rounded-lg bg-primary p-2 text-white shadow-sm">
               <IconCalendar className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -647,7 +647,7 @@ export function EventsSection({
           {upcomingEvents.length > 0 ? (
             <Badge
               variant="outline"
-              className="shrink-0 border-blue-500/30 bg-blue-500/10 text-[10px] text-blue-700 dark:text-blue-300"
+              className="shrink-0 border-primary/30 bg-primary/10 text-[10px] text-primary"
             >
               {upcomingEvents.length}
             </Badge>
@@ -686,8 +686,8 @@ export function EventsSection({
                     className={cn(
                       "shrink-0 text-[10px] font-medium",
                       isToday
-                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                        : "border-blue-500/25 bg-blue-500/10 text-blue-700 dark:text-blue-300",
+                        ? "border-success/30 bg-success/10 text-success-ink"
+                        : "border-primary/25 bg-primary/10 text-primary",
                     )}
                   >
                     {isToday
@@ -698,7 +698,7 @@ export function EventsSection({
               );
             })
           ) : (
-            <div className="rounded-md border border-blue-500/25 bg-blue-500/10 px-2.5 py-2 text-xs font-medium text-blue-700 dark:text-blue-300">
+            <div className="rounded-md border border-primary/25 bg-primary/10 px-2.5 py-2 text-xs font-medium text-primary">
               {t("events.none")}
             </div>
           )}
@@ -955,16 +955,16 @@ export function StudentIdentitySection({
 
 const CHILD_CARD_TONES = [
   {
-    card: "border-sky-500/25 from-sky-500/[0.08] hover:border-sky-500/40 dark:border-sky-400/20 dark:from-sky-400/[0.1]",
-    avatar: "bg-sky-500 text-white shadow-sm",
-    chevron: "group-hover:text-sky-600 dark:group-hover:text-sky-400",
-    pill: "border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    card: "border-info/25 from-info/8 hover:border-info/40",
+    avatar: "bg-info text-white shadow-sm",
+    chevron: "group-hover:text-info-ink",
+    pill: "border-info/25 bg-info/10 text-info-ink",
   },
   {
-    card: "border-emerald-500/25 from-emerald-500/[0.08] hover:border-emerald-500/40 dark:border-emerald-400/20 dark:from-emerald-400/[0.1]",
-    avatar: "bg-emerald-500 text-white shadow-sm",
-    chevron: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
-    pill: "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    card: "border-success/25 from-success/8 hover:border-success/40",
+    avatar: "bg-success text-white shadow-sm",
+    chevron: "group-hover:text-success-ink",
+    pill: "border-success/25 bg-success/10 text-success-ink",
   },
   {
     card: "border-violet-500/25 from-violet-500/[0.08] hover:border-violet-500/40 dark:border-violet-400/20 dark:from-violet-400/[0.1]",
@@ -973,10 +973,10 @@ const CHILD_CARD_TONES = [
     pill: "border-violet-500/25 bg-violet-500/10 text-violet-700 dark:text-violet-300",
   },
   {
-    card: "border-amber-500/25 from-amber-500/[0.08] hover:border-amber-500/40 dark:border-amber-400/20 dark:from-amber-400/[0.1]",
-    avatar: "bg-amber-500 text-white shadow-sm",
-    chevron: "group-hover:text-amber-600 dark:group-hover:text-amber-400",
-    pill: "border-amber-500/25 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+    card: "border-warning/25 from-warning/8 hover:border-warning/40",
+    avatar: "bg-warning text-warning-foreground shadow-sm",
+    chevron: "group-hover:text-warning-ink",
+    pill: "border-warning/25 bg-warning/10 text-warning-ink",
   },
 ] as const;
 
@@ -1106,11 +1106,11 @@ export function ParentAnnouncementsSection({
   const t = useTranslations("dashboard");
   const tCommon = useTranslations("common");
   return (
-    <Card className="overflow-hidden border-sky-500/25 bg-gradient-to-br from-sky-500/[0.07] via-card to-card dark:border-sky-400/20 dark:from-sky-400/[0.08]">
+    <Card className="overflow-hidden border-info/25 bg-gradient-to-br from-info/7 via-card to-card">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="rounded-lg bg-sky-500 p-2 text-white shadow-sm">
+            <div className="rounded-lg bg-info p-2 text-white shadow-sm">
               <IconSpeakerphone className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -1125,7 +1125,7 @@ export function ParentAnnouncementsSection({
           {!loading && announcements.length > 0 ? (
             <Badge
               variant="outline"
-              className="shrink-0 border-sky-500/30 bg-sky-500/10 text-[10px] text-sky-700 dark:text-sky-300"
+              className="shrink-0 border-info/30 bg-info/10 text-[10px] text-info-ink"
             >
               {announcements.length}
             </Badge>
@@ -1134,7 +1134,7 @@ export function ParentAnnouncementsSection({
       </CardHeader>
       <CardContent className="pt-0">
         {loading ? (
-          <div className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-2 text-xs font-medium text-sky-700 dark:text-sky-300">
+          <div className="rounded-md border border-info/25 bg-info/10 px-2.5 py-2 text-xs font-medium text-info-ink">
             {tCommon("loading")}
           </div>
         ) : announcements.length > 0 ? (
@@ -1153,7 +1153,7 @@ export function ParentAnnouncementsSection({
                     className={cn(
                       "shrink-0 text-[10px] font-medium",
                       item.audienceScope === "all"
-                        ? "border-blue-500/25 bg-blue-500/10 text-blue-700 dark:text-blue-300"
+                        ? "border-primary/25 bg-primary/10 text-primary"
                         : "border-violet-500/25 bg-violet-500/10 text-violet-700 dark:text-violet-300",
                     )}
                   >
@@ -1173,7 +1173,7 @@ export function ParentAnnouncementsSection({
             ))}
           </div>
         ) : (
-          <div className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-2 text-xs font-medium text-sky-700 dark:text-sky-300">
+          <div className="rounded-md border border-info/25 bg-info/10 px-2.5 py-2 text-xs font-medium text-info-ink">
             {t("parent.noAnnouncements")}
           </div>
         )}

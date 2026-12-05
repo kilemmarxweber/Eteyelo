@@ -97,7 +97,7 @@ export function DocumentPdfPreviewDialog({
             <iframe
               title={title}
               src={pdfOutput.blobUrl}
-              className="h-[min(70vh,720px)] w-full bg-white"
+              className="h-[min(70vh,720px)] w-full bg-card"
             />
           ) : (
             <div className="flex h-64 items-center justify-center text-sm text-muted-foreground">

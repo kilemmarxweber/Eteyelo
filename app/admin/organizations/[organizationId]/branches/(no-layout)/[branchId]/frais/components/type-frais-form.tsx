@@ -253,7 +253,7 @@ export function TypeFraisUpForm({
             {errorMessage ? (
               <p
                 className={cn(
-                  "mt-2 text-center text-red-500",
+                  "mt-2 text-center text-destructive",
                   isCompact ? "text-xs" : "text-sm",
                 )}
               >

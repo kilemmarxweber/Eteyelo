@@ -880,8 +880,8 @@ export function HoraireGlobalClient() {
                 {activeGridWeeks.map((week) => (
                   <div key={week.key} className="space-y-8">
                     {schedule.atelierWeeks ? (
-                      <div className="border-b border-amber-200/80 pb-2 dark:border-amber-900/50">
-                        <h2 className="text-base font-semibold text-amber-950 dark:text-amber-100">
+                      <div className="border-b border-warning/18 pb-2">
+                        <h2 className="text-base font-semibold text-warning-ink">
                           {week.label}
                           {week.rangeLabel ? (
                             <span className="ml-2 font-normal text-muted-foreground">
@@ -1035,8 +1035,8 @@ export function HoraireGlobalClient() {
                           className={cn(
                             "flex w-full min-w-0 flex-col items-stretch gap-0.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
                             active
-                              ? "border-amber-500 bg-amber-200 text-amber-950 shadow-sm ring-2 ring-amber-400/60 dark:border-amber-400 dark:bg-amber-800 dark:text-amber-50 dark:ring-amber-500/50"
-                              : "border-amber-200/80 bg-amber-50/50 text-amber-950/80 hover:bg-amber-50 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-100/80 dark:hover:bg-amber-950/40",
+                              ? "border-warning bg-warning/22 text-warning-ink shadow-sm ring-2 ring-warning/36"
+                              : "border-warning/18 bg-warning/4 text-warning-ink/80 hover:bg-warning/8",
                           )}
                         >
                           <span className="truncate text-sm font-semibold leading-tight">

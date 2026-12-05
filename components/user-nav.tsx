@@ -47,7 +47,8 @@ export function UserNav() {
         <Button
           variant="ghost"
           className={cn(
-            "relative h-auto gap-2 rounded-full border border-transparent px-1.5 py-1",
+            // eteyelo-ui : même design dans l’app et sur le site public.
+            "eteyelo-ui relative h-auto gap-2 rounded-full font-sans border border-transparent px-1.5 py-1",
             "hover:border-border hover:bg-muted/60",
             "data-[state=open]:border-border data-[state=open]:bg-muted/60",
           )}
@@ -76,7 +77,7 @@ export function UserNav() {
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="w-64 p-0" align="end" forceMount>
+      <DropdownMenuContent className="eteyelo-ui w-64 p-0 font-sans" align="end" forceMount>
         <DropdownMenuLabel className="p-0 font-normal">
           <div className="flex items-center gap-3 border-b border-border bg-muted/40 px-3 py-3">
             <Avatar className="size-10">

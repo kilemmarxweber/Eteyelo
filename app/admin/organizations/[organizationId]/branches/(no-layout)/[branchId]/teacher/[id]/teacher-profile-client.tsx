@@ -142,13 +142,13 @@ function ActionCard({
   delay: string;
 }) {
   const tones = {
-    sky: "from-sky-500/[0.12] border-sky-500/20 hover:border-sky-500/40 hover:shadow-sky-500/10",
+    sky: "from-info/12 border-info/20 hover:border-info/40 hover:shadow-info/10",
     amber:
-      "from-amber-500/[0.12] border-amber-500/20 hover:border-amber-500/40 hover:shadow-amber-500/10",
+      "from-warning/12 border-warning/20 hover:border-warning/40 hover:shadow-warning/10",
     violet:
       "from-violet-500/[0.12] border-violet-500/20 hover:border-violet-500/40 hover:shadow-violet-500/10",
     emerald:
-      "from-emerald-500/[0.12] border-emerald-500/20 hover:border-emerald-500/40 hover:shadow-emerald-500/10",
+      "from-success/12 border-success/20 hover:border-success/40 hover:shadow-success/10",
   };
 
   const className = cn(
@@ -234,9 +234,9 @@ export function TeacherProfileClient({
 
   return (
     <div className="space-y-4">
-      <section className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.14] via-sky-500/[0.07] to-card shadow-sm">
+      <section className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.14] via-info/7 to-card shadow-sm">
         <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-primary/25 blur-3xl animate-pulse" />
-        <div className="pointer-events-none absolute -bottom-16 left-10 size-40 rounded-full bg-amber-400/20 blur-3xl animate-pulse [animation-delay:700ms]" />
+        <div className="pointer-events-none absolute -bottom-16 left-10 size-40 rounded-full bg-warning/12 blur-3xl animate-pulse [animation-delay:700ms]" />
 
         <div className="relative flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between lg:p-5">
           <div className="flex min-w-0 items-start gap-3">
@@ -283,13 +283,13 @@ export function TeacherProfileClient({
                     className={cn(
                       "rounded-full px-2 py-0 text-[11px]",
                       profile.statusActive &&
-                        "border-emerald-500/20 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+                        "border-success/20 bg-success/15 text-success-ink",
                     )}
                   >
                     {profile.statusLabel}
                   </Badge>
                   {profile.isTitulaire ? (
-                    <span className="rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-300">
+                    <span className="rounded-md border border-warning/25 bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning-ink">
                       {t("titulaire")}
                     </span>
                   ) : null}
@@ -426,11 +426,11 @@ export function TeacherProfileClient({
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
-                <Card className="overflow-hidden rounded-xl border-sky-200/80 bg-gradient-to-b from-sky-500/[0.07] via-card to-card p-0 shadow-sm dark:border-sky-900/40">
-                  <div className="border-b border-sky-500/10 bg-sky-500/[0.06] px-4 py-3">
+                <Card className="overflow-hidden rounded-xl border-info/18 bg-gradient-to-b from-info/7 via-card to-card p-0 shadow-sm">
+                  <div className="border-b border-info/10 bg-info/6 px-4 py-3">
                     <div className="flex flex-wrap items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2.5">
-                      <div className="flex size-9 items-center justify-center rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400">
+                      <div className="flex size-9 items-center justify-center rounded-lg bg-info/15 text-info-ink">
                         <UserRound className="size-4" />
                       </div>
                       <div>
@@ -478,10 +478,10 @@ export function TeacherProfileClient({
                   </div>
                 </Card>
 
-                <Card className="overflow-hidden rounded-xl border-amber-200/80 bg-gradient-to-b from-amber-500/[0.08] via-card to-card p-0 shadow-sm dark:border-amber-900/40">
-                  <div className="border-b border-amber-500/10 bg-amber-500/[0.07] px-4 py-3">
+                <Card className="overflow-hidden rounded-xl border-warning/18 bg-gradient-to-b from-warning/8 via-card to-card p-0 shadow-sm">
+                  <div className="border-b border-warning/10 bg-warning/7 px-4 py-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex size-9 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                      <div className="flex size-9 items-center justify-center rounded-lg bg-warning/15 text-warning-ink">
                         <GraduationCap className="size-4" />
                       </div>
                       <div>
@@ -499,7 +499,7 @@ export function TeacherProfileClient({
                       profile.courses.map((course) => (
                         <div
                           key={course.id}
-                          className="rounded-lg border border-amber-500/15 bg-amber-500/[0.06] px-3 py-2.5"
+                          className="rounded-lg border border-warning/15 bg-warning/6 px-3 py-2.5"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <p className="font-medium text-foreground">
@@ -558,10 +558,10 @@ export function TeacherProfileClient({
             <TabsContent value="presences" className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-4">
                 {[
-                  { label: t("presents"), value: profile.stats.present, tone: "text-emerald-700 dark:text-emerald-300" },
+                  { label: t("presents"), value: profile.stats.present, tone: "text-success-ink" },
                   { label: t("absents"), value: profile.stats.absent, tone: "text-rose-700 dark:text-rose-300" },
-                  { label: t("lates"), value: profile.stats.late, tone: "text-amber-800 dark:text-amber-300" },
-                  { label: t("excusedPlural"), value: profile.stats.excused, tone: "text-sky-700 dark:text-sky-300" },
+                  { label: t("lates"), value: profile.stats.late, tone: "text-warning-ink" },
+                  { label: t("excusedPlural"), value: profile.stats.excused, tone: "text-info-ink" },
                 ].map((item) => (
                   <Card key={item.label} padding="sm" className="rounded-xl">
                     <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
@@ -1139,10 +1139,10 @@ function InfoRow({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-lg border border-sky-500/15 bg-sky-500/[0.06] px-3 py-2.5">
-      <div className="mt-0.5 text-sky-600 dark:text-sky-400">{icon}</div>
+    <div className="flex items-start gap-3 rounded-lg border border-info/15 bg-info/6 px-3 py-2.5">
+      <div className="mt-0.5 text-info-ink">{icon}</div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-sky-700/85 dark:text-sky-400">
+        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-info-ink/85">
           {label}
         </p>
         <p className="truncate text-sm font-medium">{value || "—"}</p>
@@ -1153,8 +1153,8 @@ function InfoRow({
 
 function MiniField({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-sky-500/15 bg-sky-500/[0.06] px-3 py-2.5">
-      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-sky-700/85 dark:text-sky-400">
+    <div className="rounded-lg border border-info/15 bg-info/6 px-3 py-2.5">
+      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-info-ink/85">
         {label}
       </p>
       <p className="text-sm font-medium">{value || "—"}</p>

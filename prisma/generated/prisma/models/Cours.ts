@@ -307,6 +307,7 @@ export type CoursWhereInput = {
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   coursPonderations?: Prisma.CoursOptionPonderationListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
+  onlineLives?: Prisma.OnlineLiveListRelationFilter
   atelierCourseLinks?: Prisma.AtelierCourseLinkListRelationFilter
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkListRelationFilter
   practicalDomainLinks?: Prisma.PracticalDomainCoursListRelationFilter
@@ -336,6 +337,7 @@ export type CoursOrderByWithRelationInput = {
   branch?: Prisma.BranchOrderByWithRelationInput
   coursPonderations?: Prisma.CoursOptionPonderationOrderByRelationAggregateInput
   onlineAssignments?: Prisma.OnlineAssignmentOrderByRelationAggregateInput
+  onlineLives?: Prisma.OnlineLiveOrderByRelationAggregateInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkOrderByRelationAggregateInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkOrderByRelationAggregateInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursOrderByRelationAggregateInput
@@ -370,6 +372,7 @@ export type CoursWhereUniqueInput = Prisma.AtLeast<{
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   coursPonderations?: Prisma.CoursOptionPonderationListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
+  onlineLives?: Prisma.OnlineLiveListRelationFilter
   atelierCourseLinks?: Prisma.AtelierCourseLinkListRelationFilter
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkListRelationFilter
   practicalDomainLinks?: Prisma.PracticalDomainCoursListRelationFilter
@@ -441,6 +444,7 @@ export type CoursCreateInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -468,6 +472,7 @@ export type CoursUncheckedCreateInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -495,6 +500,7 @@ export type CoursUpdateInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -522,6 +528,7 @@ export type CoursUncheckedUpdateInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -914,6 +921,22 @@ export type CoursUpdateOneRequiredWithoutOnlineAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CoursUpdateToOneWithWhereWithoutOnlineAssignmentsInput, Prisma.CoursUpdateWithoutOnlineAssignmentsInput>, Prisma.CoursUncheckedUpdateWithoutOnlineAssignmentsInput>
 }
 
+export type CoursCreateNestedOneWithoutOnlineLivesInput = {
+  create?: Prisma.XOR<Prisma.CoursCreateWithoutOnlineLivesInput, Prisma.CoursUncheckedCreateWithoutOnlineLivesInput>
+  connectOrCreate?: Prisma.CoursCreateOrConnectWithoutOnlineLivesInput
+  connect?: Prisma.CoursWhereUniqueInput
+}
+
+export type CoursUpdateOneWithoutOnlineLivesNestedInput = {
+  create?: Prisma.XOR<Prisma.CoursCreateWithoutOnlineLivesInput, Prisma.CoursUncheckedCreateWithoutOnlineLivesInput>
+  connectOrCreate?: Prisma.CoursCreateOrConnectWithoutOnlineLivesInput
+  upsert?: Prisma.CoursUpsertWithoutOnlineLivesInput
+  disconnect?: Prisma.CoursWhereInput | boolean
+  delete?: Prisma.CoursWhereInput | boolean
+  connect?: Prisma.CoursWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CoursUpdateToOneWithWhereWithoutOnlineLivesInput, Prisma.CoursUpdateWithoutOnlineLivesInput>, Prisma.CoursUncheckedUpdateWithoutOnlineLivesInput>
+}
+
 export type CoursCreateWithoutTeachingInput = {
   id?: string
   codeCours: string
@@ -934,6 +957,7 @@ export type CoursCreateWithoutTeachingInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -960,6 +984,7 @@ export type CoursUncheckedCreateWithoutTeachingInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -1002,6 +1027,7 @@ export type CoursUpdateWithoutTeachingInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -1028,6 +1054,7 @@ export type CoursUncheckedUpdateWithoutTeachingInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -1054,6 +1081,7 @@ export type CoursCreateWithoutComponentsInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -1080,6 +1108,7 @@ export type CoursUncheckedCreateWithoutComponentsInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -1111,6 +1140,7 @@ export type CoursCreateWithoutParentCoursInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -1137,6 +1167,7 @@ export type CoursUncheckedCreateWithoutParentCoursInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -1184,6 +1215,7 @@ export type CoursUpdateWithoutComponentsInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -1210,6 +1242,7 @@ export type CoursUncheckedUpdateWithoutComponentsInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -1274,6 +1307,7 @@ export type CoursCreateWithoutAtelierCourseLinksInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
   rotationSlotItems?: Prisma.RotationSlotItemCreateNestedManyWithoutCoursInput
@@ -1300,6 +1334,7 @@ export type CoursUncheckedCreateWithoutAtelierCourseLinksInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
   rotationSlotItems?: Prisma.RotationSlotItemUncheckedCreateNestedManyWithoutCoursInput
@@ -1331,6 +1366,7 @@ export type CoursCreateWithoutSecondaryAtelierLinksInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
   rotationSlotItems?: Prisma.RotationSlotItemCreateNestedManyWithoutCoursInput
@@ -1357,6 +1393,7 @@ export type CoursUncheckedCreateWithoutSecondaryAtelierLinksInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
   rotationSlotItems?: Prisma.RotationSlotItemUncheckedCreateNestedManyWithoutCoursInput
@@ -1399,6 +1436,7 @@ export type CoursUpdateWithoutAtelierCourseLinksInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
   rotationSlotItems?: Prisma.RotationSlotItemUpdateManyWithoutCoursNestedInput
@@ -1425,6 +1463,7 @@ export type CoursUncheckedUpdateWithoutAtelierCourseLinksInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
   rotationSlotItems?: Prisma.RotationSlotItemUncheckedUpdateManyWithoutCoursNestedInput
@@ -1462,6 +1501,7 @@ export type CoursUpdateWithoutSecondaryAtelierLinksInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
   rotationSlotItems?: Prisma.RotationSlotItemUpdateManyWithoutCoursNestedInput
@@ -1488,6 +1528,7 @@ export type CoursUncheckedUpdateWithoutSecondaryAtelierLinksInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
   rotationSlotItems?: Prisma.RotationSlotItemUncheckedUpdateManyWithoutCoursNestedInput
@@ -1513,6 +1554,7 @@ export type CoursCreateWithoutCoursPonderationsInput = {
   period?: Prisma.periodCreateNestedManyWithoutSubjectInput
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -1539,6 +1581,7 @@ export type CoursUncheckedCreateWithoutCoursPonderationsInput = {
   components?: Prisma.CoursUncheckedCreateNestedManyWithoutParentCoursInput
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -1581,6 +1624,7 @@ export type CoursUpdateWithoutCoursPonderationsInput = {
   period?: Prisma.periodUpdateManyWithoutSubjectNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -1607,6 +1651,7 @@ export type CoursUncheckedUpdateWithoutCoursPonderationsInput = {
   components?: Prisma.CoursUncheckedUpdateManyWithoutParentCoursNestedInput
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -1633,6 +1678,7 @@ export type CoursCreateWithoutPeriodInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -1659,6 +1705,7 @@ export type CoursUncheckedCreateWithoutPeriodInput = {
   components?: Prisma.CoursUncheckedCreateNestedManyWithoutParentCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -1706,6 +1753,7 @@ export type CoursCreateWithoutBranchInput = {
   period?: Prisma.periodCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -1732,6 +1780,7 @@ export type CoursUncheckedCreateWithoutBranchInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -1785,6 +1834,7 @@ export type CoursCreateWithoutPracticalDomainLinksInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   rotationSlotItems?: Prisma.RotationSlotItemCreateNestedManyWithoutCoursInput
@@ -1811,6 +1861,7 @@ export type CoursUncheckedCreateWithoutPracticalDomainLinksInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   rotationSlotItems?: Prisma.RotationSlotItemUncheckedCreateNestedManyWithoutCoursInput
@@ -1853,6 +1904,7 @@ export type CoursUpdateWithoutPracticalDomainLinksInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   rotationSlotItems?: Prisma.RotationSlotItemUpdateManyWithoutCoursNestedInput
@@ -1879,6 +1931,7 @@ export type CoursUncheckedUpdateWithoutPracticalDomainLinksInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   rotationSlotItems?: Prisma.RotationSlotItemUncheckedUpdateManyWithoutCoursNestedInput
@@ -1905,6 +1958,7 @@ export type CoursCreateWithoutRotationSlotItemsInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -1931,6 +1985,7 @@ export type CoursUncheckedCreateWithoutRotationSlotItemsInput = {
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -1973,6 +2028,7 @@ export type CoursUpdateWithoutRotationSlotItemsInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -1999,6 +2055,7 @@ export type CoursUncheckedUpdateWithoutRotationSlotItemsInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -2024,6 +2081,7 @@ export type CoursCreateWithoutOnlineAssignmentsInput = {
   period?: Prisma.periodCreateNestedManyWithoutSubjectInput
   branch: Prisma.BranchCreateNestedOneWithoutCoursInput
   coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
@@ -2050,6 +2108,7 @@ export type CoursUncheckedCreateWithoutOnlineAssignmentsInput = {
   components?: Prisma.CoursUncheckedCreateNestedManyWithoutParentCoursInput
   period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutCoursInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
@@ -2092,6 +2151,7 @@ export type CoursUpdateWithoutOnlineAssignmentsInput = {
   period?: Prisma.periodUpdateManyWithoutSubjectNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -2118,6 +2178,131 @@ export type CoursUncheckedUpdateWithoutOnlineAssignmentsInput = {
   components?: Prisma.CoursUncheckedUpdateManyWithoutParentCoursNestedInput
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
+  secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
+  practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
+  rotationSlotItems?: Prisma.RotationSlotItemUncheckedUpdateManyWithoutCoursNestedInput
+}
+
+export type CoursCreateWithoutOnlineLivesInput = {
+  id?: string
+  codeCours: string
+  nameCours: string
+  description?: string | null
+  statusCours?: boolean | null
+  kind?: $Enums.CoursKind
+  sortOrder?: number
+  primaryDomain?: string | null
+  primarySection?: string | null
+  domainOrder?: number | null
+  hasPracticalLab?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  teaching?: Prisma.TeachingCreateNestedManyWithoutCoursInput
+  parentCours?: Prisma.CoursCreateNestedOneWithoutComponentsInput
+  components?: Prisma.CoursCreateNestedManyWithoutParentCoursInput
+  period?: Prisma.periodCreateNestedManyWithoutSubjectInput
+  branch: Prisma.BranchCreateNestedOneWithoutCoursInput
+  coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutCoursInput
+  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutCoursInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutAtelierCoursInput
+  secondaryAtelierLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryCoursInput
+  practicalDomainLinks?: Prisma.PracticalDomainCoursCreateNestedManyWithoutCoursInput
+  rotationSlotItems?: Prisma.RotationSlotItemCreateNestedManyWithoutCoursInput
+}
+
+export type CoursUncheckedCreateWithoutOnlineLivesInput = {
+  id?: string
+  codeCours: string
+  nameCours: string
+  description?: string | null
+  statusCours?: boolean | null
+  kind?: $Enums.CoursKind
+  parentCoursId?: string | null
+  sortOrder?: number
+  primaryDomain?: string | null
+  primarySection?: string | null
+  domainOrder?: number | null
+  hasPracticalLab?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchId: string
+  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutCoursInput
+  components?: Prisma.CoursUncheckedCreateNestedManyWithoutParentCoursInput
+  period?: Prisma.periodUncheckedCreateNestedManyWithoutSubjectInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutCoursInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutCoursInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutAtelierCoursInput
+  secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryCoursInput
+  practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedCreateNestedManyWithoutCoursInput
+  rotationSlotItems?: Prisma.RotationSlotItemUncheckedCreateNestedManyWithoutCoursInput
+}
+
+export type CoursCreateOrConnectWithoutOnlineLivesInput = {
+  where: Prisma.CoursWhereUniqueInput
+  create: Prisma.XOR<Prisma.CoursCreateWithoutOnlineLivesInput, Prisma.CoursUncheckedCreateWithoutOnlineLivesInput>
+}
+
+export type CoursUpsertWithoutOnlineLivesInput = {
+  update: Prisma.XOR<Prisma.CoursUpdateWithoutOnlineLivesInput, Prisma.CoursUncheckedUpdateWithoutOnlineLivesInput>
+  create: Prisma.XOR<Prisma.CoursCreateWithoutOnlineLivesInput, Prisma.CoursUncheckedCreateWithoutOnlineLivesInput>
+  where?: Prisma.CoursWhereInput
+}
+
+export type CoursUpdateToOneWithWhereWithoutOnlineLivesInput = {
+  where?: Prisma.CoursWhereInput
+  data: Prisma.XOR<Prisma.CoursUpdateWithoutOnlineLivesInput, Prisma.CoursUncheckedUpdateWithoutOnlineLivesInput>
+}
+
+export type CoursUpdateWithoutOnlineLivesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codeCours?: Prisma.StringFieldUpdateOperationsInput | string
+  nameCours?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusCours?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  kind?: Prisma.EnumCoursKindFieldUpdateOperationsInput | $Enums.CoursKind
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  primaryDomain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primarySection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domainOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasPracticalLab?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teaching?: Prisma.TeachingUpdateManyWithoutCoursNestedInput
+  parentCours?: Prisma.CoursUpdateOneWithoutComponentsNestedInput
+  components?: Prisma.CoursUpdateManyWithoutParentCoursNestedInput
+  period?: Prisma.periodUpdateManyWithoutSubjectNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
+  secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
+  practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
+  rotationSlotItems?: Prisma.RotationSlotItemUpdateManyWithoutCoursNestedInput
+}
+
+export type CoursUncheckedUpdateWithoutOnlineLivesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codeCours?: Prisma.StringFieldUpdateOperationsInput | string
+  nameCours?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusCours?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  kind?: Prisma.EnumCoursKindFieldUpdateOperationsInput | $Enums.CoursKind
+  parentCoursId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  primaryDomain?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primarySection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  domainOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasPracticalLab?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutCoursNestedInput
+  components?: Prisma.CoursUncheckedUpdateManyWithoutParentCoursNestedInput
+  period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -2161,6 +2346,7 @@ export type CoursUpdateWithoutParentCoursInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -2187,6 +2373,7 @@ export type CoursUncheckedUpdateWithoutParentCoursInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -2230,6 +2417,7 @@ export type CoursUpdateWithoutPeriodInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -2256,6 +2444,7 @@ export type CoursUncheckedUpdateWithoutPeriodInput = {
   components?: Prisma.CoursUncheckedUpdateManyWithoutParentCoursNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -2317,6 +2506,7 @@ export type CoursUpdateWithoutBranchInput = {
   period?: Prisma.periodUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUpdateManyWithoutCoursNestedInput
@@ -2343,6 +2533,7 @@ export type CoursUncheckedUpdateWithoutBranchInput = {
   period?: Prisma.periodUncheckedUpdateManyWithoutSubjectNestedInput
   coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutCoursNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutCoursNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutCoursNestedInput
   atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutAtelierCoursNestedInput
   secondaryAtelierLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryCoursNestedInput
   practicalDomainLinks?: Prisma.PracticalDomainCoursUncheckedUpdateManyWithoutCoursNestedInput
@@ -2377,6 +2568,7 @@ export type CoursCountOutputType = {
   period: number
   coursPonderations: number
   onlineAssignments: number
+  onlineLives: number
   atelierCourseLinks: number
   secondaryAtelierLinks: number
   practicalDomainLinks: number
@@ -2389,6 +2581,7 @@ export type CoursCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   period?: boolean | CoursCountOutputTypeCountPeriodArgs
   coursPonderations?: boolean | CoursCountOutputTypeCountCoursPonderationsArgs
   onlineAssignments?: boolean | CoursCountOutputTypeCountOnlineAssignmentsArgs
+  onlineLives?: boolean | CoursCountOutputTypeCountOnlineLivesArgs
   atelierCourseLinks?: boolean | CoursCountOutputTypeCountAtelierCourseLinksArgs
   secondaryAtelierLinks?: boolean | CoursCountOutputTypeCountSecondaryAtelierLinksArgs
   practicalDomainLinks?: boolean | CoursCountOutputTypeCountPracticalDomainLinksArgs
@@ -2443,6 +2636,13 @@ export type CoursCountOutputTypeCountOnlineAssignmentsArgs<ExtArgs extends runti
 /**
  * CoursCountOutputType without action
  */
+export type CoursCountOutputTypeCountOnlineLivesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveWhereInput
+}
+
+/**
+ * CoursCountOutputType without action
+ */
 export type CoursCountOutputTypeCountAtelierCourseLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AtelierCourseLinkWhereInput
 }
@@ -2492,6 +2692,7 @@ export type CoursSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   coursPonderations?: boolean | Prisma.Cours$coursPonderationsArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Cours$onlineAssignmentsArgs<ExtArgs>
+  onlineLives?: boolean | Prisma.Cours$onlineLivesArgs<ExtArgs>
   atelierCourseLinks?: boolean | Prisma.Cours$atelierCourseLinksArgs<ExtArgs>
   secondaryAtelierLinks?: boolean | Prisma.Cours$secondaryAtelierLinksArgs<ExtArgs>
   practicalDomainLinks?: boolean | Prisma.Cours$practicalDomainLinksArgs<ExtArgs>
@@ -2566,6 +2767,7 @@ export type CoursInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   coursPonderations?: boolean | Prisma.Cours$coursPonderationsArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Cours$onlineAssignmentsArgs<ExtArgs>
+  onlineLives?: boolean | Prisma.Cours$onlineLivesArgs<ExtArgs>
   atelierCourseLinks?: boolean | Prisma.Cours$atelierCourseLinksArgs<ExtArgs>
   secondaryAtelierLinks?: boolean | Prisma.Cours$secondaryAtelierLinksArgs<ExtArgs>
   practicalDomainLinks?: boolean | Prisma.Cours$practicalDomainLinksArgs<ExtArgs>
@@ -2591,6 +2793,7 @@ export type $CoursPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     branch: Prisma.$BranchPayload<ExtArgs>
     coursPonderations: Prisma.$CoursOptionPonderationPayload<ExtArgs>[]
     onlineAssignments: Prisma.$OnlineAssignmentPayload<ExtArgs>[]
+    onlineLives: Prisma.$OnlineLivePayload<ExtArgs>[]
     /**
      * Liens sortants (cours atelier → un ou plusieurs cours secondaires).
      */
@@ -3040,6 +3243,7 @@ export interface Prisma__CoursClient<T, Null = never, ExtArgs extends runtime.Ty
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   coursPonderations<T extends Prisma.Cours$coursPonderationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cours$coursPonderationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CoursOptionPonderationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   onlineAssignments<T extends Prisma.Cours$onlineAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cours$onlineAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  onlineLives<T extends Prisma.Cours$onlineLivesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cours$onlineLivesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   atelierCourseLinks<T extends Prisma.Cours$atelierCourseLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cours$atelierCourseLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AtelierCourseLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   secondaryAtelierLinks<T extends Prisma.Cours$secondaryAtelierLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cours$secondaryAtelierLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AtelierCourseLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   practicalDomainLinks<T extends Prisma.Cours$practicalDomainLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cours$practicalDomainLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PracticalDomainCoursPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3625,6 +3829,30 @@ export type Cours$onlineAssignmentsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.OnlineAssignmentScalarFieldEnum | Prisma.OnlineAssignmentScalarFieldEnum[]
+}
+
+/**
+ * Cours.onlineLives
+ */
+export type Cours$onlineLivesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLive
+   */
+  select?: Prisma.OnlineLiveSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLive
+   */
+  omit?: Prisma.OnlineLiveOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveWhereInput
+  orderBy?: Prisma.OnlineLiveOrderByWithRelationInput | Prisma.OnlineLiveOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveScalarFieldEnum | Prisma.OnlineLiveScalarFieldEnum[]
 }
 
 /**

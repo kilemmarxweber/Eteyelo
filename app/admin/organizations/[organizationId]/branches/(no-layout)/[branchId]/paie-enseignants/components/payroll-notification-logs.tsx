@@ -135,8 +135,8 @@ export default function PayrollNotificationLogs() {
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-amber-200/80 bg-amber-50/80 p-3.5 dark:border-amber-900 dark:bg-amber-950/30">
-          <p className="text-xs font-medium uppercase tracking-wide text-amber-700 dark:text-amber-300">
+        <div className="rounded-xl border border-warning/18 bg-warning/6 p-3.5">
+          <p className="text-xs font-medium uppercase tracking-wide text-warning-ink">
             Total en base
           </p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{total}</p>
@@ -150,8 +150,8 @@ export default function PayrollNotificationLogs() {
           </p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{unread}</p>
         </div>
-        <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/80 p-3.5 dark:border-emerald-900 dark:bg-emerald-950/30">
-          <p className="text-xs font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+        <div className="rounded-xl border border-success/18 bg-success/6 p-3.5">
+          <p className="text-xs font-medium uppercase tracking-wide text-success-ink">
             Lues
           </p>
           <p className="mt-1 text-lg font-semibold tabular-nums">
@@ -215,7 +215,7 @@ export default function PayrollNotificationLogs() {
           <table className="w-full min-w-[960px] text-sm">
             <thead>
               <tr className="border-b text-left text-muted-foreground">
-                <th className="w-10 p-2">
+                <th className="h-10 px-3 align-middle font-medium text-foreground w-10">
                   <Checkbox
                     checked={
                       allVisibleSelected
@@ -231,20 +231,20 @@ export default function PayrollNotificationLogs() {
                     aria-label="Sélectionner toutes les notifications visibles"
                   />
                 </th>
-                <th className="p-2">Date</th>
-                <th className="p-2">Destinataire</th>
-                <th className="p-2">Type</th>
-                <th className="p-2">Titre / détail</th>
-                <th className="p-2">Statut</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Date</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Destinataire</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Type</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Titre / détail</th>
+                <th className="h-10 px-3 align-middle font-medium text-foreground">Statut</th>
               </tr>
             </thead>
             <tbody>
               {visibleRows.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-b border-border/60 hover:bg-accent/40"
+                  className="border-border border-b hover:bg-muted/40"
                 >
-                  <td className="p-2 align-top">
+                  <td className="px-3 py-2.5 align-top">
                     <Checkbox
                       checked={selectedIds.has(row.id)}
                       disabled={working}
@@ -254,12 +254,12 @@ export default function PayrollNotificationLogs() {
                       aria-label={`Sélectionner ${row.title}`}
                     />
                   </td>
-                  <td className="whitespace-nowrap p-2 align-top text-xs text-muted-foreground">
+                  <td className="px-3 py-2.5 whitespace-nowrap align-top text-xs text-muted-foreground">
                     {format(new Date(row.createdAt), "dd MMM yyyy HH:mm", {
                       locale: fr,
                     })}
                   </td>
-                  <td className="p-2 align-top">
+                  <td className="px-3 py-2.5 align-top">
                     <p className="font-medium">{row.recipientName}</p>
                     {row.recipientEmail ? (
                       <p className="text-[11px] text-muted-foreground">
@@ -267,19 +267,19 @@ export default function PayrollNotificationLogs() {
                       </p>
                     ) : null}
                   </td>
-                  <td className="p-2 align-top">
+                  <td className="px-3 py-2.5 align-top">
                     <Badge
                       variant="outline"
                       className={
                         row.type === "PAYROLL_DEDUCTION"
-                          ? "border-amber-300/70 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
-                          : "border-emerald-300/70 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                          ? "border-warning/25 bg-warning/8 text-warning-ink"
+                          : "border-success/25 bg-success/8 text-success-ink"
                       }
                     >
                       {typeLabel(row.type)}
                     </Badge>
                   </td>
-                  <td className="p-2 align-top">
+                  <td className="px-3 py-2.5 align-top">
                     <button
                       type="button"
                       className="w-full cursor-pointer text-left"
@@ -294,7 +294,7 @@ export default function PayrollNotificationLogs() {
                       </p>
                     </button>
                   </td>
-                  <td className="p-2 align-top">
+                  <td className="px-3 py-2.5 align-top">
                     <Badge variant={row.readAt ? "secondary" : "default"}>
                       {row.readAt ? "Lue" : "Non lue"}
                     </Badge>

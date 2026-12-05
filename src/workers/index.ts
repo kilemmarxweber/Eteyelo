@@ -8,11 +8,13 @@ import "./email.worker";
 import { startAttendanceAbsenceCron } from "../server/cron/attendanceCron";
 import { startOwnerDailyFinanceCron } from "../server/cron/ownerDailyFinanceCron";
 import { startParentSatisfactionCron } from "../server/cron/parentSatisfactionCron";
+import { startSyncMaintenanceCron } from "../server/cron/syncMaintenanceCron";
 
 startAttendanceAbsenceCron();
 startOwnerDailyFinanceCron();
 startParentSatisfactionCron();
+startSyncMaintenanceCron();
 
 console.log(
-  "👷 All workers started (grade + email + attendance + owner finance + parent satisfaction)",
+  "👷 All workers started (grade + email + attendance + owner finance + parent satisfaction + sync maintenance)",
 );

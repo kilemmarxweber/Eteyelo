@@ -257,7 +257,7 @@ export function AssignGroupeDialog({
                 <li key={student.id} className="truncate">
                   {student.nom} {student.postnom} {student.prenom}
                   {!student.className ? (
-                    <span className="ml-2 text-amber-700 dark:text-amber-400">
+                    <span className="ml-2 text-warning-ink">
                       · sans groupe
                     </span>
                   ) : (
@@ -321,12 +321,12 @@ export function AssignGroupeDialog({
               </SelectContent>
             </Select>
             {selectingSameGroupe ? (
-              <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+              <p className="mt-2 text-xs text-warning-ink">
                 Ce groupe est deja celui de l&apos;eleve. Choisissez-en un autre.
               </p>
             ) : null}
             {!loadingOptions && emptyReason && groupes.length === 0 ? (
-              <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+              <p className="mt-2 text-xs text-warning-ink">
                 {emptyReason}
               </p>
             ) : null}

@@ -276,14 +276,14 @@ export default function WhatsAppSettingsPage() {
             <div className="rounded-lg border bg-muted/30 px-4 py-3 text-sm">
               {isInbox ? (
                 <p>
-                  <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="font-medium text-success-ink">
                     Klambo Inbox actif.
                   </span>{" "}
                   Zindua, KlamboWhatsapp et Meta sont désactivés.
                 </p>
               ) : sendingWouldRunHint(enabled, apiKey, providerConfigured) ? (
                 <p>
-                  <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="font-medium text-success-ink">
                     Gateway {providerName} actif.
                   </span>{" "}
                   {provider === "meta"
@@ -294,7 +294,7 @@ export default function WhatsAppSettingsPage() {
                 </p>
               ) : (
                 <p>
-                  <span className="font-medium text-amber-700 dark:text-amber-400">
+                  <span className="font-medium text-warning-ink">
                     Clé API manquante.
                   </span>{" "}
                   Saisissez une clé ou laissez vide pour utiliser le .env.
@@ -306,7 +306,7 @@ export default function WhatsAppSettingsPage() {
               <div className="rounded-lg border px-4 py-3 text-sm">
                 {channelConnected ? (
                   <p>
-                    <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                    <span className="font-medium text-success-ink">
                       {provider === "meta"
                         ? `Meta Cloud prêt (${providerName})`
                         : `Session WhatsApp connectée (${providerName})`}
@@ -316,7 +316,7 @@ export default function WhatsAppSettingsPage() {
                 ) : (
                   <div className="space-y-2">
                     <p>
-                      <span className="font-medium text-amber-700 dark:text-amber-400">
+                      <span className="font-medium text-warning-ink">
                         WhatsApp non connecté ({providerName})
                       </span>
                       {channelStatus ? ` — statut ${channelStatus}.` : "."}{" "}
@@ -338,7 +338,7 @@ export default function WhatsAppSettingsPage() {
                       </a>
                     ) : null}
                     {!envEnabled ? (
-                      <p className="text-amber-700 dark:text-amber-400">
+                      <p className="text-warning-ink">
                         L’envoi est aussi coupé dans le .env.
                       </p>
                     ) : null}
@@ -348,8 +348,8 @@ export default function WhatsAppSettingsPage() {
             )}
 
             {isInbox ? (
-              <div className="space-y-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-4 py-3 text-sm">
-                <p className="font-medium text-emerald-800 dark:text-emerald-300">
+              <div className="space-y-3 rounded-lg border border-success/25 bg-success/5 px-4 py-3 text-sm">
+                <p className="font-medium text-success-ink">
                   Configuration Klambo Inbox
                 </p>
                 <ul className="list-inside list-disc space-y-1 text-muted-foreground">

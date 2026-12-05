@@ -302,6 +302,7 @@ export type StudentWhereInput = {
   branchLinks?: Prisma.StudentBranchLinkListRelationFilter
   issuedDocuments?: Prisma.IssuedDocumentListRelationFilter
   onlineSubmissions?: Prisma.OnlineSubmissionListRelationFilter
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceListRelationFilter
 }
 
 export type StudentOrderByWithRelationInput = {
@@ -332,6 +333,7 @@ export type StudentOrderByWithRelationInput = {
   branchLinks?: Prisma.StudentBranchLinkOrderByRelationAggregateInput
   issuedDocuments?: Prisma.IssuedDocumentOrderByRelationAggregateInput
   onlineSubmissions?: Prisma.OnlineSubmissionOrderByRelationAggregateInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceOrderByRelationAggregateInput
 }
 
 export type StudentWhereUniqueInput = Prisma.AtLeast<{
@@ -365,6 +367,7 @@ export type StudentWhereUniqueInput = Prisma.AtLeast<{
   branchLinks?: Prisma.StudentBranchLinkListRelationFilter
   issuedDocuments?: Prisma.IssuedDocumentListRelationFilter
   onlineSubmissions?: Prisma.OnlineSubmissionListRelationFilter
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceListRelationFilter
 }, "id" | "branchMemberId">
 
 export type StudentOrderByWithAggregationInput = {
@@ -443,6 +446,7 @@ export type StudentCreateInput = {
   branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateInput = {
@@ -471,6 +475,7 @@ export type StudentUncheckedCreateInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUpdateInput = {
@@ -499,6 +504,7 @@ export type StudentUpdateInput = {
   branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateInput = {
@@ -527,6 +533,7 @@ export type StudentUncheckedUpdateInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyInput = {
@@ -853,6 +860,20 @@ export type StudentUpdateOneRequiredWithoutOnlineSubmissionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutOnlineSubmissionsInput, Prisma.StudentUpdateWithoutOnlineSubmissionsInput>, Prisma.StudentUncheckedUpdateWithoutOnlineSubmissionsInput>
 }
 
+export type StudentCreateNestedOneWithoutOnlineLiveAttendancesInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutOnlineLiveAttendancesInput, Prisma.StudentUncheckedCreateWithoutOnlineLiveAttendancesInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutOnlineLiveAttendancesInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutOnlineLiveAttendancesNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutOnlineLiveAttendancesInput, Prisma.StudentUncheckedCreateWithoutOnlineLiveAttendancesInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutOnlineLiveAttendancesInput
+  upsert?: Prisma.StudentUpsertWithoutOnlineLiveAttendancesInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutOnlineLiveAttendancesInput, Prisma.StudentUpdateWithoutOnlineLiveAttendancesInput>, Prisma.StudentUncheckedUpdateWithoutOnlineLiveAttendancesInput>
+}
+
 export type StudentCreateWithoutParentInput = {
   id?: string
   statusStudent?: boolean | null
@@ -878,6 +899,7 @@ export type StudentCreateWithoutParentInput = {
   branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutParentInput = {
@@ -905,6 +927,7 @@ export type StudentUncheckedCreateWithoutParentInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutParentInput = {
@@ -983,6 +1006,7 @@ export type StudentCreateWithoutStudentAttendanceInput = {
   branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutStudentAttendanceInput = {
@@ -1010,6 +1034,7 @@ export type StudentUncheckedCreateWithoutStudentAttendanceInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutStudentAttendanceInput = {
@@ -1053,6 +1078,7 @@ export type StudentUpdateWithoutStudentAttendanceInput = {
   branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutStudentAttendanceInput = {
@@ -1080,6 +1106,7 @@ export type StudentUncheckedUpdateWithoutStudentAttendanceInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutGradesInput = {
@@ -1107,6 +1134,7 @@ export type StudentCreateWithoutGradesInput = {
   branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutGradesInput = {
@@ -1134,6 +1162,7 @@ export type StudentUncheckedCreateWithoutGradesInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutGradesInput = {
@@ -1177,6 +1206,7 @@ export type StudentUpdateWithoutGradesInput = {
   branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutGradesInput = {
@@ -1204,6 +1234,7 @@ export type StudentUncheckedUpdateWithoutGradesInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutClassEnrollmentInput = {
@@ -1231,6 +1262,7 @@ export type StudentCreateWithoutClassEnrollmentInput = {
   branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutClassEnrollmentInput = {
@@ -1258,6 +1290,7 @@ export type StudentUncheckedCreateWithoutClassEnrollmentInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutClassEnrollmentInput = {
@@ -1301,6 +1334,7 @@ export type StudentUpdateWithoutClassEnrollmentInput = {
   branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutClassEnrollmentInput = {
@@ -1328,6 +1362,7 @@ export type StudentUncheckedUpdateWithoutClassEnrollmentInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutBranchMemberInput = {
@@ -1355,6 +1390,7 @@ export type StudentCreateWithoutBranchMemberInput = {
   branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutBranchMemberInput = {
@@ -1382,6 +1418,7 @@ export type StudentUncheckedCreateWithoutBranchMemberInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutBranchMemberInput = {
@@ -1435,6 +1472,7 @@ export type StudentCreateWithoutBranchLinksInput = {
   grades?: Prisma.StudentGradeCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutBranchLinksInput = {
@@ -1462,6 +1500,7 @@ export type StudentUncheckedCreateWithoutBranchLinksInput = {
   grades?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutBranchLinksInput = {
@@ -1505,6 +1544,7 @@ export type StudentUpdateWithoutBranchLinksInput = {
   grades?: Prisma.StudentGradeUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutBranchLinksInput = {
@@ -1532,6 +1572,7 @@ export type StudentUncheckedUpdateWithoutBranchLinksInput = {
   grades?: Prisma.StudentGradeUncheckedUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutIssuedDocumentsInput = {
@@ -1559,6 +1600,7 @@ export type StudentCreateWithoutIssuedDocumentsInput = {
   grades?: Prisma.StudentGradeCreateNestedManyWithoutStudentInput
   branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutIssuedDocumentsInput = {
@@ -1586,6 +1628,7 @@ export type StudentUncheckedCreateWithoutIssuedDocumentsInput = {
   grades?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutStudentInput
   branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutIssuedDocumentsInput = {
@@ -1629,6 +1672,7 @@ export type StudentUpdateWithoutIssuedDocumentsInput = {
   grades?: Prisma.StudentGradeUpdateManyWithoutStudentNestedInput
   branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutIssuedDocumentsInput = {
@@ -1656,6 +1700,7 @@ export type StudentUncheckedUpdateWithoutIssuedDocumentsInput = {
   grades?: Prisma.StudentGradeUncheckedUpdateManyWithoutStudentNestedInput
   branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutOnlineSubmissionsInput = {
@@ -1683,6 +1728,7 @@ export type StudentCreateWithoutOnlineSubmissionsInput = {
   grades?: Prisma.StudentGradeCreateNestedManyWithoutStudentInput
   branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutOnlineSubmissionsInput = {
@@ -1710,6 +1756,7 @@ export type StudentUncheckedCreateWithoutOnlineSubmissionsInput = {
   grades?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutStudentInput
   branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutOnlineSubmissionsInput = {
@@ -1753,6 +1800,7 @@ export type StudentUpdateWithoutOnlineSubmissionsInput = {
   grades?: Prisma.StudentGradeUpdateManyWithoutStudentNestedInput
   branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutOnlineSubmissionsInput = {
@@ -1780,6 +1828,135 @@ export type StudentUncheckedUpdateWithoutOnlineSubmissionsInput = {
   grades?: Prisma.StudentGradeUncheckedUpdateManyWithoutStudentNestedInput
   branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentCreateWithoutOnlineLiveAttendancesInput = {
+  id?: string
+  statusStudent?: boolean | null
+  observation?: string | null
+  provenanceEcole?: string | null
+  placeOfBirth?: string | null
+  nationalite?: string | null
+  autreNationalite?: string | null
+  territoireAutreNationalite?: string | null
+  langue?: string | null
+  groupeSanguin?: string | null
+  allergies?: string | null
+  suppositionClasseName?: string | null
+  suppositionSection?: string | null
+  suppositionOption?: string | null
+  category?: $Enums.StudentCategory
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent: Prisma.ParentCreateNestedOneWithoutStudentsInput
+  classEnrollment?: Prisma.ClassEnrollmentCreateNestedManyWithoutStudentInput
+  branchMember: Prisma.BranchMemberCreateNestedOneWithoutStudentInput
+  studentAttendance?: Prisma.StudentAttendanceCreateNestedManyWithoutStudentInput
+  grades?: Prisma.StudentGradeCreateNestedManyWithoutStudentInput
+  branchLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutStudentInput
+  issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutStudentInput
+  onlineSubmissions?: Prisma.OnlineSubmissionCreateNestedManyWithoutStudentInput
+}
+
+export type StudentUncheckedCreateWithoutOnlineLiveAttendancesInput = {
+  id?: string
+  branchMemberId: string
+  parentId: string
+  statusStudent?: boolean | null
+  observation?: string | null
+  provenanceEcole?: string | null
+  placeOfBirth?: string | null
+  nationalite?: string | null
+  autreNationalite?: string | null
+  territoireAutreNationalite?: string | null
+  langue?: string | null
+  groupeSanguin?: string | null
+  allergies?: string | null
+  suppositionClasseName?: string | null
+  suppositionSection?: string | null
+  suppositionOption?: string | null
+  category?: $Enums.StudentCategory
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedCreateNestedManyWithoutStudentInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutStudentInput
+  grades?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutStudentInput
+  branchLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutStudentInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutStudentInput
+  onlineSubmissions?: Prisma.OnlineSubmissionUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type StudentCreateOrConnectWithoutOnlineLiveAttendancesInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutOnlineLiveAttendancesInput, Prisma.StudentUncheckedCreateWithoutOnlineLiveAttendancesInput>
+}
+
+export type StudentUpsertWithoutOnlineLiveAttendancesInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutOnlineLiveAttendancesInput, Prisma.StudentUncheckedUpdateWithoutOnlineLiveAttendancesInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutOnlineLiveAttendancesInput, Prisma.StudentUncheckedCreateWithoutOnlineLiveAttendancesInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutOnlineLiveAttendancesInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutOnlineLiveAttendancesInput, Prisma.StudentUncheckedUpdateWithoutOnlineLiveAttendancesInput>
+}
+
+export type StudentUpdateWithoutOnlineLiveAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  statusStudent?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  observation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provenanceEcole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationalite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autreNationalite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  territoireAutreNationalite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  langue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupeSanguin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allergies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suppositionClasseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suppositionSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suppositionOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumStudentCategoryFieldUpdateOperationsInput | $Enums.StudentCategory
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.ParentUpdateOneRequiredWithoutStudentsNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUpdateManyWithoutStudentNestedInput
+  branchMember?: Prisma.BranchMemberUpdateOneRequiredWithoutStudentNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUpdateManyWithoutStudentNestedInput
+  grades?: Prisma.StudentGradeUpdateManyWithoutStudentNestedInput
+  branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
+  onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutOnlineLiveAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.StringFieldUpdateOperationsInput | string
+  statusStudent?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  observation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provenanceEcole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placeOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationalite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autreNationalite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  territoireAutreNationalite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  langue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupeSanguin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allergies?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suppositionClasseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suppositionSection?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suppositionOption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumStudentCategoryFieldUpdateOperationsInput | $Enums.StudentCategory
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedUpdateManyWithoutStudentNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutStudentNestedInput
+  grades?: Prisma.StudentGradeUncheckedUpdateManyWithoutStudentNestedInput
+  branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
+  onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyParentInput = {
@@ -1828,6 +2005,7 @@ export type StudentUpdateWithoutParentInput = {
   branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutParentInput = {
@@ -1855,6 +2033,7 @@ export type StudentUncheckedUpdateWithoutParentInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateManyWithoutParentInput = {
@@ -1924,6 +2103,7 @@ export type StudentUpdateWithoutBranchMemberInput = {
   branchLinks?: Prisma.StudentBranchLinkUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutBranchMemberInput = {
@@ -1951,6 +2131,7 @@ export type StudentUncheckedUpdateWithoutBranchMemberInput = {
   branchLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutStudentNestedInput
   issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutStudentNestedInput
   onlineSubmissions?: Prisma.OnlineSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  onlineLiveAttendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateManyWithoutBranchMemberInput = {
@@ -1986,6 +2167,7 @@ export type StudentCountOutputType = {
   branchLinks: number
   issuedDocuments: number
   onlineSubmissions: number
+  onlineLiveAttendances: number
 }
 
 export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1995,6 +2177,7 @@ export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   branchLinks?: boolean | StudentCountOutputTypeCountBranchLinksArgs
   issuedDocuments?: boolean | StudentCountOutputTypeCountIssuedDocumentsArgs
   onlineSubmissions?: boolean | StudentCountOutputTypeCountOnlineSubmissionsArgs
+  onlineLiveAttendances?: boolean | StudentCountOutputTypeCountOnlineLiveAttendancesArgs
 }
 
 /**
@@ -2049,6 +2232,13 @@ export type StudentCountOutputTypeCountOnlineSubmissionsArgs<ExtArgs extends run
   where?: Prisma.OnlineSubmissionWhereInput
 }
 
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountOnlineLiveAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveAttendanceWhereInput
+}
+
 
 export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2078,6 +2268,7 @@ export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   branchLinks?: boolean | Prisma.Student$branchLinksArgs<ExtArgs>
   issuedDocuments?: boolean | Prisma.Student$issuedDocumentsArgs<ExtArgs>
   onlineSubmissions?: boolean | Prisma.Student$onlineSubmissionsArgs<ExtArgs>
+  onlineLiveAttendances?: boolean | Prisma.Student$onlineLiveAttendancesArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
@@ -2161,6 +2352,7 @@ export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   branchLinks?: boolean | Prisma.Student$branchLinksArgs<ExtArgs>
   issuedDocuments?: boolean | Prisma.Student$issuedDocumentsArgs<ExtArgs>
   onlineSubmissions?: boolean | Prisma.Student$onlineSubmissionsArgs<ExtArgs>
+  onlineLiveAttendances?: boolean | Prisma.Student$onlineLiveAttendancesArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2183,6 +2375,7 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     branchLinks: Prisma.$StudentBranchLinkPayload<ExtArgs>[]
     issuedDocuments: Prisma.$IssuedDocumentPayload<ExtArgs>[]
     onlineSubmissions: Prisma.$OnlineSubmissionPayload<ExtArgs>[]
+    onlineLiveAttendances: Prisma.$OnlineLiveAttendancePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2609,6 +2802,7 @@ export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.
   branchLinks<T extends Prisma.Student$branchLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$branchLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentBranchLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   issuedDocuments<T extends Prisma.Student$issuedDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$issuedDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IssuedDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   onlineSubmissions<T extends Prisma.Student$onlineSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$onlineSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  onlineLiveAttendances<T extends Prisma.Student$onlineLiveAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$onlineLiveAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3199,6 +3393,30 @@ export type Student$onlineSubmissionsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.OnlineSubmissionScalarFieldEnum | Prisma.OnlineSubmissionScalarFieldEnum[]
+}
+
+/**
+ * Student.onlineLiveAttendances
+ */
+export type Student$onlineLiveAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLiveAttendance
+   */
+  select?: Prisma.OnlineLiveAttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLiveAttendance
+   */
+  omit?: Prisma.OnlineLiveAttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveAttendanceInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveAttendanceWhereInput
+  orderBy?: Prisma.OnlineLiveAttendanceOrderByWithRelationInput | Prisma.OnlineLiveAttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveAttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveAttendanceScalarFieldEnum | Prisma.OnlineLiveAttendanceScalarFieldEnum[]
 }
 
 /**

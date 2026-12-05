@@ -570,3 +570,57 @@ export const TemporaryGrantStatus = {
 } as const
 
 export type TemporaryGrantStatus = (typeof TemporaryGrantStatus)[keyof typeof TemporaryGrantStatus]
+
+
+export const SyncDeviceKind = {
+  USER: 'USER',
+  KIOSK: 'KIOSK'
+} as const
+
+export type SyncDeviceKind = (typeof SyncDeviceKind)[keyof typeof SyncDeviceKind]
+
+
+export const SyncMutationStatus = {
+  PROCESSING: 'PROCESSING',
+  APPLIED: 'APPLIED',
+  REJECTED: 'REJECTED',
+  CONFLICT: 'CONFLICT'
+} as const
+
+export type SyncMutationStatus = (typeof SyncMutationStatus)[keyof typeof SyncMutationStatus]
+
+
+export const SyncChangeOp = {
+  UPSERT: 'UPSERT',
+  DELETE: 'DELETE'
+} as const
+
+export type SyncChangeOp = (typeof SyncChangeOp)[keyof typeof SyncChangeOp]
+
+
+export const OnlineLiveKind = {
+  COURSE: 'COURSE',
+  MEETING: 'MEETING'
+} as const
+
+export type OnlineLiveKind = (typeof OnlineLiveKind)[keyof typeof OnlineLiveKind]
+
+
+export const OnlineLiveStatus = {
+  SCHEDULED: 'SCHEDULED',
+  LIVE: 'LIVE',
+  ENDED: 'ENDED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OnlineLiveStatus = (typeof OnlineLiveStatus)[keyof typeof OnlineLiveStatus]
+
+
+export const OnlineLiveAttendanceStatus = {
+  PRESENT: 'PRESENT',
+  LATE: 'LATE',
+  ABSENT: 'ABSENT',
+  EXCUSED: 'EXCUSED'
+} as const
+
+export type OnlineLiveAttendanceStatus = (typeof OnlineLiveAttendanceStatus)[keyof typeof OnlineLiveAttendanceStatus]

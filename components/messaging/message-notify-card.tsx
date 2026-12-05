@@ -13,15 +13,15 @@ const TONE_HEADER: Record<
   string
 > = {
   navy: "bg-[#172554] text-white",
-  amber: "bg-amber-800 text-white",
-  emerald: "bg-emerald-800 text-white",
+  amber: "bg-warning text-warning-foreground",
+  emerald: "bg-success text-white",
   rose: "bg-rose-800 text-white",
 };
 
 const TONE_CTA: Record<NonNullable<NotifyMessageCard["tone"]>, string> = {
   navy: "bg-[#172554] hover:bg-[#1e3a8a]",
-  amber: "bg-amber-800 hover:bg-amber-900",
-  emerald: "bg-emerald-800 hover:bg-emerald-900",
+  amber: "bg-warning hover:bg-warning/90",
+  emerald: "bg-success hover:bg-success/90",
   rose: "bg-rose-800 hover:bg-rose-900",
 };
 
@@ -37,14 +37,14 @@ function RowIcon({ kind }: { kind?: NotifyCardRow["kind"] }) {
 function RowValue({ row }: { row: NotifyCardRow }) {
   if (row.kind === "secret") {
     return (
-      <code className="mt-1 block w-full max-w-full break-all rounded-lg bg-white px-3 py-2 font-mono text-[14px] font-semibold tracking-wide text-amber-950 ring-1 ring-amber-300 dark:bg-slate-950 dark:text-amber-100 dark:ring-amber-700/70">
+      <code className="mt-1 block w-full max-w-full break-all rounded-lg bg-card px-3 py-2 font-mono text-[14px] font-semibold tracking-wide text-warning-ink ring-1 ring-warning/35">
         {row.value}
       </code>
     );
   }
   if (row.kind === "highlight") {
     return (
-      <span className="mt-1 block w-full break-words rounded-lg bg-white px-3 py-2 text-[15px] font-semibold tabular-nums text-emerald-950 ring-1 ring-emerald-300/80 dark:bg-slate-950 dark:text-emerald-100 dark:ring-emerald-700/60">
+      <span className="mt-1 block w-full break-words rounded-lg bg-card px-3 py-2 text-[15px] font-semibold tabular-nums text-success-ink ring-1 ring-success/28">
         {row.value}
       </span>
     );
@@ -55,7 +55,7 @@ function RowValue({ row }: { row: NotifyCardRow }) {
         href={row.value}
         target="_blank"
         rel="noreferrer"
-        className="mt-0.5 block break-all text-[13px] font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+        className="mt-0.5 block break-all text-[13px] font-medium text-primary underline-offset-2 hover:underline"
       >
         {row.value.replace(/^https?:\/\//, "").replace(/\/$/, "") || row.value}
       </a>
@@ -65,7 +65,7 @@ function RowValue({ row }: { row: NotifyCardRow }) {
     return (
       <a
         href={`mailto:${row.value}`}
-        className="mt-0.5 block break-all text-[13px] font-medium text-slate-800 dark:text-slate-100"
+        className="mt-0.5 block break-all text-[13px] font-medium text-foreground"
       >
         {row.value}
       </a>
@@ -75,14 +75,14 @@ function RowValue({ row }: { row: NotifyCardRow }) {
     return (
       <a
         href={`tel:${row.value}`}
-        className="mt-0.5 block text-[13px] font-medium text-slate-800 dark:text-slate-100"
+        className="mt-0.5 block text-[13px] font-medium text-foreground"
       >
         {row.value}
       </a>
     );
   }
   return (
-    <span className="mt-0.5 block break-words text-[13px] font-medium text-slate-800 dark:text-slate-100">
+    <span className="mt-0.5 block break-words text-[13px] font-medium text-foreground">
       {row.value}
     </span>
   );
@@ -107,7 +107,7 @@ export function MessageNotifyCard({
   return (
     <div
       className={cn(
-        "w-full max-w-[min(100%,22rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50",
+        "w-full max-w-[min(100%,22rem)] overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-sm",
         className,
       )}
     >
@@ -124,25 +124,25 @@ export function MessageNotifyCard({
 
       <div className="space-y-3 px-3.5 py-3.5">
         {card.intro ? (
-          <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-[13px] leading-relaxed text-muted-foreground">
             {card.intro}
           </p>
         ) : null}
 
         {card.rows?.length ? (
-          <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/80 dark:divide-slate-800 dark:border-slate-700 dark:bg-slate-900/60">
+          <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-muted/48">
             {card.rows.map((row, index) => (
               <div
                 key={`${row.label}-${index}`}
                 className={cn(
                   "px-3 py-2.5",
                   row.kind === "secret" &&
-                    "bg-amber-50/90 dark:bg-amber-950/25",
+                    "bg-warning/7",
                   row.kind === "highlight" &&
-                    "bg-emerald-50/90 dark:bg-emerald-950/25",
+                    "bg-success/7",
                 )}
               >
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                   <RowIcon kind={row.kind} />
                   {row.label}
                 </div>
@@ -153,7 +153,7 @@ export function MessageNotifyCard({
         ) : null}
 
         {card.note ? (
-          <p className="text-[12px] leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="text-[12px] leading-relaxed text-muted-foreground">
             {card.note}
           </p>
         ) : null}

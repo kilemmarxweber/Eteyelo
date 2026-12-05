@@ -389,29 +389,29 @@ export function AttendanceReportsClient({
                 {t("frequentation.markSick")} · R —{" "}
                 {t("frequentation.markLeave")}
               </p>
-              <div className="overflow-x-auto rounded-md border">
+              <div className="overflow-x-auto border rounded-xl border-border bg-card shadow-card">
                 <table className="min-w-full text-sm">
-                  <thead className="bg-muted/50 text-left">
+                  <thead className="text-left bg-muted/50">
                     <tr>
-                      <th className="px-3 py-2">{t("frequentation.month")}</th>
-                      <th className="px-3 py-2">{t("frequentation.colA")}</th>
-                      <th className="px-3 py-2">{t("frequentation.colB")}</th>
-                      <th className="px-3 py-2">{t("frequentation.colC")}</th>
-                      <th className="px-3 py-2">{t("frequentation.colD")}</th>
-                      <th className="px-3 py-2">{t("frequentation.colE")}</th>
-                      <th className="px-3 py-2">{t("frequentation.colF")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("frequentation.month")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("frequentation.colA")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("frequentation.colB")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("frequentation.colC")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("frequentation.colD")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("frequentation.colE")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("frequentation.colF")}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {frequentation.averages.map((row) => (
-                      <tr key={`${row.year}-${row.month}`} className="border-t">
-                        <td className="px-3 py-2 font-medium">{row.monthLabel}</td>
-                        <td className="px-3 py-2">{row.enrolled}</td>
-                        <td className="px-3 py-2">{row.classDaysMonth}</td>
-                        <td className="px-3 py-2">{row.classDaysYear}</td>
-                        <td className="px-3 py-2">{row.presenceMonth}</td>
-                        <td className="px-3 py-2">{row.presenceYear}</td>
-                        <td className="px-3 py-2">
+                      <tr key={`${row.year}-${row.month}`} className="border-border border-t transition-colors hover:bg-muted/40">
+                        <td className="px-3 py-2.5 font-medium">{row.monthLabel}</td>
+                        <td className="px-3 py-2.5">{row.enrolled}</td>
+                        <td className="px-3 py-2.5">{row.classDaysMonth}</td>
+                        <td className="px-3 py-2.5">{row.classDaysYear}</td>
+                        <td className="px-3 py-2.5">{row.presenceMonth}</td>
+                        <td className="px-3 py-2.5">{row.presenceYear}</td>
+                        <td className="px-3 py-2.5">
                           {row.average == null ? dash : row.average.toFixed(1)}
                         </td>
                       </tr>
@@ -490,19 +490,19 @@ export function AttendanceReportsClient({
                 />
               </div>
 
-              <div className="overflow-x-auto rounded-md border">
+              <div className="overflow-x-auto border rounded-xl border-border bg-card shadow-card">
                 <table className="min-w-full text-sm">
-                  <thead className="bg-muted/50 text-left">
+                  <thead className="text-left bg-muted/50">
                     <tr>
-                      <th className="px-3 py-2">{t("reports.columns.session")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.teacher")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.subject")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.class")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.start")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.arrival")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.end")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.duration")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.status")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.session")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.teacher")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.subject")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.class")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.start")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.arrival")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.end")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.duration")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.status")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -510,25 +510,25 @@ export function AttendanceReportsClient({
                       <tr>
                         <td
                           colSpan={9}
-                          className="px-3 py-4 text-center text-muted-foreground"
+                          className="px-3 py-8 text-center text-muted-foreground"
                         >
                           {t("reports.noTeacherSessionToday")}
                         </td>
                       </tr>
                     ) : (
                       journalSessionPager.pageRows.map((row) => (
-                        <tr key={row.id} className="border-t">
-                          <td className="px-3 py-2">{row.sessionLabel}</td>
-                          <td className="px-3 py-2">{row.teacherName}</td>
-                          <td className="px-3 py-2">{row.subject}</td>
-                          <td className="px-3 py-2">{row.classeName}</td>
-                          <td className="px-3 py-2">{row.plannedStart}</td>
-                          <td className="px-3 py-2">{row.actualStart || dash}</td>
-                          <td className="px-3 py-2">
+                        <tr key={row.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                          <td className="px-3 py-2.5">{row.sessionLabel}</td>
+                          <td className="px-3 py-2.5">{row.teacherName}</td>
+                          <td className="px-3 py-2.5">{row.subject}</td>
+                          <td className="px-3 py-2.5">{row.classeName}</td>
+                          <td className="px-3 py-2.5">{row.plannedStart}</td>
+                          <td className="px-3 py-2.5">{row.actualStart || dash}</td>
+                          <td className="px-3 py-2.5">
                             {row.actualEnd ?? row.plannedEnd}
                           </td>
-                          <td className="px-3 py-2">{row.minutesLabel}</td>
-                          <td className="px-3 py-2">
+                          <td className="px-3 py-2.5">{row.minutesLabel}</td>
+                          <td className="px-3 py-2.5">
                             {row.earlyExit
                               ? row.exitReason || t("reports.earlyExitLabel")
                               : row.statusLabel}
@@ -555,16 +555,16 @@ export function AttendanceReportsClient({
                 <h3 className="mb-2 text-sm font-semibold">
                   {t("reports.earlyExitsTitle")}
                 </h3>
-                <div className="overflow-x-auto rounded-md border">
+                <div className="overflow-x-auto border rounded-xl border-border bg-card shadow-card">
                   <table className="min-w-full text-sm">
-                    <thead className="bg-amber-50 text-left dark:bg-amber-950/30">
+                    <thead className="bg-warning/8 text-left">
                       <tr>
-                        <th className="px-3 py-2">{t("reports.columns.type")}</th>
-                        <th className="px-3 py-2">{t("reports.columns.name")}</th>
-                        <th className="px-3 py-2">{t("reports.columns.context")}</th>
-                        <th className="px-3 py-2">{t("reports.columns.arrival")}</th>
-                        <th className="px-3 py-2">{t("reports.columns.departure")}</th>
-                        <th className="px-3 py-2">{t("reports.columns.reason")}</th>
+                        <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.type")}</th>
+                        <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.name")}</th>
+                        <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.context")}</th>
+                        <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.arrival")}</th>
+                        <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.departure")}</th>
+                        <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.reason")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -572,24 +572,24 @@ export function AttendanceReportsClient({
                         <tr>
                           <td
                             colSpan={6}
-                            className="px-3 py-4 text-center text-muted-foreground"
+                            className="px-3 py-8 text-center text-muted-foreground"
                           >
                             {t("reports.noEarlyExit")}
                           </td>
                         </tr>
                       ) : (
                         journalExitPager.pageRows.map((row) => (
-                          <tr key={row.id} className="border-t">
-                            <td className="px-3 py-2">
+                          <tr key={row.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                            <td className="px-3 py-2.5">
                               {personTypeLabel[row.personType]}
                             </td>
-                            <td className="px-3 py-2">{row.personName}</td>
-                            <td className="px-3 py-2">
+                            <td className="px-3 py-2.5">{row.personName}</td>
+                            <td className="px-3 py-2.5">
                               {row.contextLabel || dash}
                             </td>
-                            <td className="px-3 py-2">{row.checkIn || dash}</td>
-                            <td className="px-3 py-2">{row.checkOut || dash}</td>
-                            <td className="px-3 py-2">{row.exitReason}</td>
+                            <td className="px-3 py-2.5">{row.checkIn || dash}</td>
+                            <td className="px-3 py-2.5">{row.checkOut || dash}</td>
+                            <td className="px-3 py-2.5">{row.exitReason}</td>
                           </tr>
                         ))
                       )}
@@ -690,20 +690,20 @@ export function AttendanceReportsClient({
                   earlyExits: sessions.summary.earlyExits,
                 })}
               </p>
-              <div className="overflow-x-auto rounded-md border">
+              <div className="overflow-x-auto border rounded-xl border-border bg-card shadow-card">
                 <table className="min-w-full text-sm">
-                  <thead className="bg-muted/50 text-left">
+                  <thead className="text-left bg-muted/50">
                     <tr>
-                      <th className="px-3 py-2">{t("reports.columns.date")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.session")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.teacher")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.subject")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.class")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.start")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.arrival")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.end")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.duration")}</th>
-                      <th className="px-3 py-2">{t("reports.columns.reason")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.date")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.session")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.teacher")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.subject")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.class")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.start")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.arrival")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.end")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.duration")}</th>
+                      <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.reason")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -711,28 +711,28 @@ export function AttendanceReportsClient({
                       <tr>
                         <td
                           colSpan={10}
-                          className="px-3 py-4 text-center text-muted-foreground"
+                          className="px-3 py-8 text-center text-muted-foreground"
                         >
                           {t("reports.noSessionPeriod")}
                         </td>
                       </tr>
                     ) : (
                       sessionPager.pageRows.map((row) => (
-                        <tr key={row.id} className="border-t">
-                          <td className="px-3 py-2">
+                        <tr key={row.id} className="border-border border-t transition-colors hover:bg-muted/40">
+                          <td className="px-3 py-2.5">
                             {new Date(row.date).toLocaleDateString(locale)}
                           </td>
-                          <td className="px-3 py-2">{row.sessionLabel}</td>
-                          <td className="px-3 py-2">{row.teacherName}</td>
-                          <td className="px-3 py-2">{row.subject}</td>
-                          <td className="px-3 py-2">{row.classeName}</td>
-                          <td className="px-3 py-2">{row.plannedStart}</td>
-                          <td className="px-3 py-2">{row.actualStart || dash}</td>
-                          <td className="px-3 py-2">
+                          <td className="px-3 py-2.5">{row.sessionLabel}</td>
+                          <td className="px-3 py-2.5">{row.teacherName}</td>
+                          <td className="px-3 py-2.5">{row.subject}</td>
+                          <td className="px-3 py-2.5">{row.classeName}</td>
+                          <td className="px-3 py-2.5">{row.plannedStart}</td>
+                          <td className="px-3 py-2.5">{row.actualStart || dash}</td>
+                          <td className="px-3 py-2.5">
                             {row.actualEnd ?? row.plannedEnd}
                           </td>
-                          <td className="px-3 py-2">{row.minutesLabel}</td>
-                          <td className="px-3 py-2">
+                          <td className="px-3 py-2.5">{row.minutesLabel}</td>
+                          <td className="px-3 py-2.5">
                             {row.earlyExit ? row.exitReason || dash : dash}
                           </td>
                         </tr>
@@ -900,21 +900,21 @@ function RosterTable({
         <Stat label={t("stats.absent")} value={String(report.summary.absent)} />
       </div>
       {report.summary.earlyExits > 0 ? (
-        <p className="text-sm text-amber-700">
+        <p className="text-sm text-warning-ink">
           {t("reports.earlyExitsCount", { count: report.summary.earlyExits })}
         </p>
       ) : null}
-      <div className="overflow-x-auto rounded-md border">
+      <div className="overflow-x-auto border rounded-xl border-border bg-card shadow-card">
         <table className="min-w-full text-sm">
-          <thead className="bg-muted/50 text-left">
+          <thead className="text-left bg-muted/50">
             <tr>
-              <th className="px-3 py-2">{t("reports.columns.date")}</th>
-              <th className="px-3 py-2">{t("reports.columns.name")}</th>
-              <th className="px-3 py-2">{t("reports.columns.context")}</th>
-              <th className="px-3 py-2">{t("reports.columns.status")}</th>
-              <th className="px-3 py-2">{t("reports.columns.arrival")}</th>
-              <th className="px-3 py-2">{t("reports.columns.departure")}</th>
-              <th className="px-3 py-2">{t("reports.columns.exitReason")}</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.date")}</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.name")}</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.context")}</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.status")}</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.arrival")}</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.departure")}</th>
+              <th className="h-10 px-3 align-middle font-medium text-foreground">{t("reports.columns.exitReason")}</th>
             </tr>
           </thead>
           <tbody>
@@ -922,7 +922,7 @@ function RosterTable({
               <tr>
                 <td
                   colSpan={7}
-                  className="px-3 py-4 text-center text-muted-foreground"
+                  className="px-3 py-8 text-center text-muted-foreground"
                 >
                   {emptyLabel}
                 </td>
@@ -933,23 +933,23 @@ function RosterTable({
                   key={row.id}
                   className={
                     row.status === "ABSENT"
-                      ? "border-t bg-red-50/60 dark:bg-red-950/20"
+                      ? "border-t bg-destructive/5"
                       : row.status === "IN_CLASS" || row.status === "IN_PROGRESS"
-                        ? "border-t bg-emerald-50/60 dark:bg-emerald-950/20"
+                        ? "border-t bg-success/5"
                       : row.earlyExit
-                        ? "border-t bg-amber-50/60 dark:bg-amber-950/20"
+                        ? "border-t bg-warning/5"
                         : "border-t"
                   }
                 >
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5">
                     {new Date(row.date).toLocaleDateString(locale)}
                   </td>
-                  <td className="px-3 py-2 font-medium">{row.personName}</td>
-                  <td className="px-3 py-2">{row.contextLabel}</td>
-                  <td className="px-3 py-2">{row.statusLabel}</td>
-                  <td className="px-3 py-2">{row.checkIn || dash}</td>
-                  <td className="px-3 py-2">{row.checkOut || dash}</td>
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2.5 font-medium">{row.personName}</td>
+                  <td className="px-3 py-2.5">{row.contextLabel}</td>
+                  <td className="px-3 py-2.5">{row.statusLabel}</td>
+                  <td className="px-3 py-2.5">{row.checkIn || dash}</td>
+                  <td className="px-3 py-2.5">{row.checkOut || dash}</td>
+                  <td className="px-3 py-2.5">
                     {row.earlyExit ? row.exitReason || dash : dash}
                   </td>
                 </tr>

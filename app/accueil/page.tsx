@@ -19,9 +19,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/site-ui/button";
+import { Input } from "@/components/site-ui/input";
+import { Badge } from "@/components/site-ui/badge";
 import { HeroRotatingContent } from "@/components/home/hero-rotating-content";
 import { HeroSchoolRotator } from "@/components/home/hero-school-rotator";
 import { HomeBranchesMapSection } from "@/components/home/home-branches-map-section";

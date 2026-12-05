@@ -343,7 +343,7 @@ export function useTeacherColumns(
                   ) : null}
                   {canPurgePermanently ? (
                     <DropdownMenuItem
-                      className="text-red-600 focus:text-red-600"
+                      className="text-destructive focus:text-destructive"
                       onSelect={() => setShowPurgeTaskDialog(true)}
                     >
                       {tCommon("delete")}

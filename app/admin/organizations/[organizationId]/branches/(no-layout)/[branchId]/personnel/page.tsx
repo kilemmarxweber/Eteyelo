@@ -218,7 +218,7 @@ export default function Personnels() {
             footer={
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full bg-emerald-600 transition-all"
+                  className="h-full bg-success transition-all"
                   style={{ width: `${presencePercent}%` }}
                 />
               </div>

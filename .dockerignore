@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-*
+.git
+.data
+tmp
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+*.log
+tsconfig.tsbuildinfo
+.cursor
+.vscode
+.agents

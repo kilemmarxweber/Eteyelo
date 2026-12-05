@@ -28,8 +28,8 @@ export default function AttendanceDashboard() {
           value={98}
           change={t("stats.comparedLastMonth", { value: "18.2" })}
           icon={Users}
-          bgColor="bg-emerald-50"
-          iconColor="bg-emerald-100 text-emerald-500 border-emerald-200"
+          bgColor="bg-success/8"
+          iconColor="bg-success/14 text-success border-success/22"
         />
 
         <StatCard
@@ -37,8 +37,8 @@ export default function AttendanceDashboard() {
           value={18}
           change={t("stats.comparedLastMonth", { value: "6.1" })}
           icon={UserX}
-          bgColor="bg-blue-50"
-          iconColor="bg-blue-100 text-blue-500 border-blue-200"
+          bgColor="bg-primary/8"
+          iconColor="bg-primary/14 text-primary border-primary/22"
         />
 
         <StatCard

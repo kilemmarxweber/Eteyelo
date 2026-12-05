@@ -24,9 +24,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-muted/60 text-foreground">
       <SessionLock />
-      <div className="bg-blue-950 text-white">
+      <div className="bg-primary text-white">
         <div className="mx-auto grid max-w-7xl grid-cols-3 items-center gap-2 px-3 py-2 text-[10px] sm:px-6 sm:text-xs">
           <span className="text-left">🇨🇩 Marketing scolaire</span>
           <span className="text-center">🏫 Écoles, instituts & universités</span>

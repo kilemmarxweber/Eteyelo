@@ -205,15 +205,14 @@ async function requireConfiguredCoursesForClasse(params: {
     );
   }
 
-  const activeCourses = await prisma.cours.findMany({
+  const activeCoursesCount = await prisma.cours.count({
     where: {
       id: { in: params.coursIds },
       branchId: params.branchId,
       ...activeCoursStatusFilter,
     },
-    select: { id: true },
   });
-  if (activeCourses.length !== new Set(params.coursIds).size) {
+  if (activeCoursesCount !== new Set(params.coursIds).size) {
     throw new Error("Ce cours est désactivé et ne peut plus être affecté.");
   }
 

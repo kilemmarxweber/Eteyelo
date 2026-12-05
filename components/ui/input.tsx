@@ -4,15 +4,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex w-full rounded-lg border bg-background px-4 py-2.5 text-sm transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
+  // Style coccinelle : champ compact, ombre xs, anneau de focus doux.
+  "flex w-full min-w-0 rounded-md border bg-card px-3 py-1 text-base shadow-xs transition-[color,box-shadow,border-color] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30",
   {
     variants: {
       variant: {
-        default: "border-input hover:border-ring/50 focus-visible:border-ring",
+        default: "border-input",
         filled:
-          "border-transparent bg-muted hover:bg-muted/80 focus-visible:bg-background focus-visible:border-ring",
+          "border-transparent bg-muted shadow-none focus-visible:bg-card focus-visible:border-ring",
         flushed:
-          "rounded-none border-0 border-b-2 border-input px-0 hover:border-ring/50 focus-visible:border-ring",
+          "rounded-none border-0 border-b border-input bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:border-ring",
         success:
           "border-success hover:border-success/80 focus-visible:border-success focus-visible:ring-success/20",
         warning:
@@ -21,10 +22,10 @@ const inputVariants = cva(
           "border-destructive hover:border-destructive/80 focus-visible:border-destructive focus-visible:ring-destructive/20",
       },
       inputSize: {
-        sm: "h-8 px-3 py-1.5 text-xs",
-        default: "h-10 px-4 py-2.5",
-        lg: "h-12 px-5 py-3 text-base",
-        xl: "h-14 px-6 py-4 text-lg",
+        sm: "h-8 px-2.5 text-xs md:text-xs",
+        default: "h-9",
+        lg: "h-11 px-4 text-base md:text-base",
+        xl: "h-12 px-5 text-lg md:text-lg",
       },
     },
     defaultVariants: {

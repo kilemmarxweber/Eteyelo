@@ -14,7 +14,7 @@ const Performance = ({
   ) {
     return (
       <div className="p-4 rounded-md h-80 flex items-center justify-center">
-        <p className="text-gray-400">No performance data available</p>
+        <p className="text-muted-foreground">No performance data available</p>
       </div>
     );
   }

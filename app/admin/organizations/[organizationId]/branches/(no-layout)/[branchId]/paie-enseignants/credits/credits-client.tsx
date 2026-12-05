@@ -102,17 +102,17 @@ const STATUS_META: Record<string, { label: string; className: string }> = {
   PENDING: {
     label: "En attente",
     className:
-      "border-amber-300/70 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300",
+      "border-warning/25 bg-warning/8 text-warning-ink",
   },
   APPROVED: {
     label: "Acceptée",
     className:
-      "border-sky-300/70 bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300",
+      "border-info/25 bg-info/8 text-info-ink",
   },
   SETTLED: {
     label: "Soldée",
     className:
-      "border-emerald-300/70 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300",
+      "border-success/25 bg-success/8 text-success-ink",
   },
   REJECTED: {
     label: "Refusée",

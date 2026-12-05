@@ -52,8 +52,8 @@ export function DataTableToolbar<TData>({
   // Fonction de transformation
 
   return (
-    <div className="flex items-center justify-between">
-      <div className="flex flex-1 items-center space-x-2">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-1 flex-wrap items-center gap-2">
         <SearchInput
           placeholder="chercher un enseignant..."
           value={
@@ -62,7 +62,7 @@ export function DataTableToolbar<TData>({
           onChange={(event) =>
             table.getColumn("username")?.setFilterValue(event.target.value)
           }
-          className="h-8 w-[150px] lg:w-[250px]"
+          className="h-9 w-[180px] lg:w-[280px]"
           autoFocus={false}
         />
         {table.getColumn("nameYear") && (
@@ -88,7 +88,7 @@ export function DataTableToolbar<TData>({
           <Button
             variant="ghost"
             onClick={() => table.resetColumnFilters()}
-            className="h-8 px-2 lg:px-3"
+            className="h-9 px-2 lg:px-3"
           >
             Reset
             <IconX className="ml-2 h-4 w-4" />

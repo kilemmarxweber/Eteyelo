@@ -268,7 +268,7 @@ export function OptionUpForm({
             {errorMessage ? (
               <p
                 className={cn(
-                  "mt-2 text-center text-red-500",
+                  "mt-2 text-center text-destructive",
                   isDialog && "sm:col-span-2 text-xs",
                 )}
               >

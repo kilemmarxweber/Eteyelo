@@ -342,7 +342,7 @@ export function CoursUpForm({
             </FormControl>
             <FormDescription>{t("linkDesc")}</FormDescription>
             {atelierLinkOptions.courses.length === 0 ? (
-              <p className="text-xs text-amber-600 dark:text-amber-500">
+              <p className="text-xs text-warning-ink">
                 {t("linkNoSecondaryCourses")}
               </p>
             ) : null}
@@ -472,7 +472,7 @@ export function CoursUpForm({
             {errorMessage ? (
               <p
                 className={cn(
-                  "mt-2 text-center text-red-500",
+                  "mt-2 text-center text-destructive",
                   isDialog && "sm:col-span-2 text-xs",
                 )}
               >

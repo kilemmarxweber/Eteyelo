@@ -389,16 +389,16 @@ export default function TransactionsClient() {
             <table className="w-full min-w-[1200px] text-sm">
               <thead>
                 <tr className="border-b text-left text-muted-foreground">
-                  <th className="p-2">{t("table.type")}</th>
-                  <th className="p-2">{t("table.reference")}</th>
-                  <th className="p-2">{t("table.date")}</th>
-                  <th className="p-2">{t("table.studentLabel")}</th>
-                  <th className="p-2">{t("table.parentCashier")}</th>
-                  <th className="p-2">{t("table.classCategory")}</th>
-                  <th className="p-2">{t("table.fee")}</th>
-                  <th className="p-2">{t("table.amount")}</th>
-                  <th className="p-2">{t("table.status")}</th>
-                  <th className="p-2">{t("table.actions")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.type")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.reference")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.date")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.studentLabel")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.parentCashier")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.classCategory")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.fee")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.amount")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.status")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.actions")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -412,32 +412,32 @@ export default function TransactionsClient() {
                         row.isArchived && "bg-muted/30 text-muted-foreground",
                       )}
                     >
-                      <td className="p-2">
+                      <td className="px-3 py-2.5">
                         <Badge
                           variant="outline"
                           className={cn(
                             "font-medium",
                             isExpense
                               ? "border-rose-300/70 bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300"
-                              : "border-emerald-300/70 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300",
+                              : "border-success/25 bg-success/8 text-success-ink",
                           )}
                         >
                           {isExpense ? t("kinds.expense") : t("kinds.payment")}
                         </Badge>
                       </td>
-                      <td className="p-2 font-mono text-xs">{row.transactionRef}</td>
-                      <td className="p-2 whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-mono text-xs">{row.transactionRef}</td>
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         {formatDate(row.createdAt, localeTag)}
                       </td>
-                      <td className="p-2 font-medium">
+                      <td className="px-3 py-2.5 font-medium">
                         {isExpense
                           ? row.description || t("table.expenseFallback")
                           : row.studentName}
                       </td>
-                      <td className="p-2">
+                      <td className="px-3 py-2.5">
                         {isExpense ? row.cashierName || "—" : row.parentName}
                       </td>
-                      <td className="p-2">
+                      <td className="px-3 py-2.5">
                         {isExpense ? (
                           <div>{row.category || "—"}</div>
                         ) : (
@@ -451,7 +451,7 @@ export default function TransactionsClient() {
                           </>
                         )}
                       </td>
-                      <td className="p-2">
+                      <td className="px-3 py-2.5">
                         {isExpense ? "—" : row.fraisName || "—"}
                       </td>
                       <td
@@ -463,7 +463,7 @@ export default function TransactionsClient() {
                         {isExpense ? "−" : ""}
                         {formatAmount(row.amount, currency, localeTag)}
                       </td>
-                      <td className="p-2">
+                      <td className="px-3 py-2.5">
                         <div className="flex flex-wrap gap-1">
                           <Badge variant="outline">{row.status}</Badge>
                           {row.isArchived ? (
@@ -471,7 +471,7 @@ export default function TransactionsClient() {
                           ) : null}
                         </div>
                       </td>
-                      <td className="flex flex-wrap gap-1 p-2">
+                      <td className="px-3 py-2.5 flex flex-wrap gap-1">
                         {!row.isArchived ? (
                           <Button
                             variant="outline"

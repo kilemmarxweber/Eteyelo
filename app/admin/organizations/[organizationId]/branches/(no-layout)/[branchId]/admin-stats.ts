@@ -26,6 +26,7 @@ import {
   computeScopedDiscountAmount,
   EMPTY_DISCOUNT,
   getBestDiscountInfo,
+  getBestDiscountInfoByParentIds,
   type DiscountInfo,
 } from "@/lib/payment-discount";
 import { isFraisChargedOnAccount } from "@/lib/optional-frais";
@@ -1058,15 +1059,9 @@ async function countUnpaidEnrollments(
         .filter((id): id is string => Boolean(id)),
     ),
   );
-  const discountByParentId = new Map<string, DiscountInfo>();
-  await Promise.all(
-    parentIds.map(async (parentId) => {
-      discountByParentId.set(
-        parentId,
-        await getBestDiscountInfo(prisma, parentId, branchId),
-      );
-    }),
-  );
+  // Une requête groupée pour tous les parents (évite N+1 / saturation du pool).
+  const discountByParentId: Map<string, DiscountInfo> =
+    await getBestDiscountInfoByParentIds(prisma, parentIds, branchId);
 
   let unpaidCount = 0;
   for (const enrollment of enrollments) {

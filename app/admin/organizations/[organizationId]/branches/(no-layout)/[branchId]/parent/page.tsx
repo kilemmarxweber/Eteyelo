@@ -127,7 +127,7 @@ export default function Parents() {
             footer={
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full bg-emerald-600 transition-all"
+                  className="h-full bg-success transition-all"
                   style={{ width: `${yearRatio}%` }}
                 />
               </div>
@@ -153,13 +153,13 @@ export default function Parents() {
               {stats.byYear.map((year) => (
                 <div
                   key={year.yearId}
-                  className="flex items-center justify-between rounded-xl border border-blue-50 bg-muted/80 px-3 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-primary/8 bg-muted/80 px-3 py-2.5"
                 >
                   <div>
                     <p className="text-sm font-medium text-foreground">
                       {year.nameYear}
                       {year.isCurrentYear ? (
-                        <span className="ml-2 text-[10px] font-semibold uppercase text-emerald-700">
+                        <span className="ml-2 text-[10px] font-semibold uppercase text-success-ink">
                           Courante
                         </span>
                       ) : null}

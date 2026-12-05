@@ -14,7 +14,7 @@ import Link from "next/link";
 
 import { HomeFooter } from "@/components/home-footer";
 import { HomeNavbar } from "@/components/home-navbar";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 import { KLAMBOCORE_DEFAULT_IMAGE_PATH } from "@/lib/brand/klambocore-image";
 import { publicPageMetadata } from "@/lib/seo/page-metadata";
 import { cn } from "@/lib/utils";

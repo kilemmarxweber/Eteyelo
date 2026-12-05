@@ -104,7 +104,7 @@ export default function BulletinPDF() {
     <div className="flex flex-col gap-4">
       <button
         onClick={generatePDF}
-        className="bg-blue-600 text-white px-4 py-2 rounded"
+        className="bg-primary text-white px-4 py-2 rounded"
       >
         Générer PDF
       </button>

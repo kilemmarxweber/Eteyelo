@@ -81,17 +81,17 @@ function statusTone(status: string) {
     status === "PUBLISHED" ||
     status === "Publié"
   ) {
-    return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+    return "border-success/30 bg-success/10 text-success-ink";
   }
   if (status === "SUBMITTED" || status === "Rendu") {
-    return "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300";
+    return "border-info/30 bg-info/10 text-info-ink";
   }
   if (
     status === "DRAFT" ||
     status === "En cours" ||
     status === "Brouillon"
   ) {
-    return "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300";
+    return "border-warning/30 bg-warning/10 text-warning-ink";
   }
   if (
     status === "UPCOMING" ||
@@ -99,7 +99,7 @@ function statusTone(status: string) {
     status === "CLOSED" ||
     status === "Clôturé"
   ) {
-    return "border-slate-500/30 bg-slate-500/10 text-slate-700 dark:text-slate-300";
+    return "border-input/30 bg-muted-foreground/10 text-foreground";
   }
   return "border-border bg-muted/50 text-muted-foreground";
 }
@@ -371,7 +371,7 @@ export function DevoirDetailClient({
               </Button>
             ) : null}
             {assignment.resultsPublished ? (
-              <span className="inline-flex h-8 items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex h-8 items-center rounded-md border border-success/30 bg-success/10 px-2.5 text-xs font-medium text-success-ink">
                 Résultats publiés
               </span>
             ) : null}
@@ -463,7 +463,7 @@ export function DevoirDetailClient({
                   </span>
                 ) : null}
                 {mode === "parent" && assignment.resultsPublished ? (
-                  <span className="inline-flex items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center rounded-md border border-success/30 bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success-ink">
                     Résultats publiés
                   </span>
                 ) : null}
@@ -666,7 +666,7 @@ export function DevoirDetailClient({
                                 className={cn(
                                   "flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs",
                                   o.isCorrect
-                                    ? "border-emerald-500/30 bg-emerald-500/10"
+                                    ? "border-success/30 bg-success/10"
                                     : "border-border/70 bg-muted/20",
                                 )}
                               >
@@ -678,7 +678,7 @@ export function DevoirDetailClient({
                                   className="border-0 bg-transparent p-0 text-xs"
                                 />
                                 {o.isCorrect ? (
-                                  <CheckCircle2 className="ml-auto size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                                  <CheckCircle2 className="ml-auto size-3.5 shrink-0 text-success-ink" />
                                 ) : null}
                               </div>
                             ))}

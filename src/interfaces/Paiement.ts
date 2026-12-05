@@ -92,6 +92,12 @@ export enum StatusPaiement {
   REMBOURSE = "REMBOURSE",
 }
 
+/** Clé d'idempotence générée par le client (voir lib/idempotency-key.ts). */
+export const idempotencyKeySchema = z
+  .string()
+  .regex(/^[A-Za-z0-9_-]{16,128}$/)
+  .optional();
+
 export const paiementSchema = z.object({
   id: z.string().optional(),
   numeroRecu: z.string().optional(),
@@ -119,6 +125,9 @@ export const paiementSchema = z.object({
   classEnrollIds: z.array(z.string()).min(1, "Sélectionnez au moins un élève"),
 
   parentId: z.string().min(1, "Parent requis"),
+
+  /** Clé d'idempotence : identique pour les réessais d'un même paiement. */
+  idempotencyKey: idempotencyKeySchema,
 });
 
 export const cashierExpenseSchema = z.object({

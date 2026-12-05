@@ -28,7 +28,7 @@ import { safeInternalCallbackUrl } from "@/lib/auth/safe-callback-url";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "h-11 rounded-xl border-primary bg-input pl-10 text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/30";
+  "h-10 pl-10";
 
 export function ChangePasswordForm({
   forced,
@@ -119,7 +119,7 @@ export function ChangePasswordForm({
         </Link>
 
         <div className="mb-4 space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">
             {forced ? "Première connexion" : "Changer le mot de passe"}
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -167,7 +167,7 @@ export function ChangePasswordForm({
                 name={fieldConfig.name}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-muted-foreground">
+                    <FormLabel>
                       {fieldConfig.label}
                     </FormLabel>
                     <FormControl>
@@ -207,7 +207,7 @@ export function ChangePasswordForm({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
             >
               {submitting ? "Enregistrement…" : "Enregistrer et continuer"}
             </button>

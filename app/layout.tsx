@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { AppIntlProvider } from "@/components/app-intl-provider";
 import { AppLoadingProvider } from "@/components/app-loading-provider";
+import { NodeSyncBadge } from "@/components/node/node-sync-badge";
 import { Toaster } from "@/components/ui/sonner";
+import { isNodeMode } from "@/lib/node/config";
 import { loadMessages } from "@/lib/i18n";
 import { resolvePreferredLocale } from "@/lib/resolve-preferred-locale";
 import { intlLocaleFromUserLocale } from "@/lib/user-locale";
@@ -88,6 +90,7 @@ export default async function RootLayout({
         <AppIntlProvider locale={locale} messages={messages}>
           <AppLoadingProvider>{children}</AppLoadingProvider>
           <Toaster richColors closeButton />
+          {isNodeMode() ? <NodeSyncBadge /> : null}
         </AppIntlProvider>
       </body>
     </html>

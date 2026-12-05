@@ -56,7 +56,7 @@ export default async function BranchPickerPage({ params }: BranchPickerPageProps
       ) : null}
 
       <div className="w-full max-w-7xl space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full bg-blue-950/10 px-3 py-1 text-xs font-semibold text-foreground">
+        <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-foreground">
           <School className="size-3.5" />
           Choix de branche
         </div>

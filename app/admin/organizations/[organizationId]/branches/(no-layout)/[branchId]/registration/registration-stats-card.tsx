@@ -75,16 +75,16 @@ export function RegistrationStatsCard({
   return (
     <Card
       padding="none"
-      className="overflow-hidden border-emerald-200/70 bg-gradient-to-b from-emerald-50/80 to-card shadow-sm dark:border-emerald-900/40 dark:from-emerald-950/30"
+      className="overflow-hidden border-success/15 bg-gradient-to-b from-success/6 to-card shadow-sm"
     >
-      <CardHeader className="gap-0.5 space-y-0 border-b border-emerald-100/80 !p-4 !pb-3 dark:border-emerald-900/40">
-        <CardTitle className="flex items-center gap-2 text-base font-semibold text-emerald-950 dark:text-emerald-100">
-          <span className="flex size-8 items-center justify-center rounded-full bg-emerald-600 text-white">
+      <CardHeader className="gap-0.5 space-y-0 border-b border-success/11 !p-4 !pb-3">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold text-success-ink">
+          <span className="flex size-8 items-center justify-center rounded-full bg-success text-white">
             <IconUsers size={16} />
           </span>
           {tReg("stats.title")}
         </CardTitle>
-        <CardDescription className="text-sm text-emerald-800/80 dark:text-emerald-300/80">
+        <CardDescription className="text-sm text-success-ink/80">
           {tReg("stats.subtitle")}
         </CardDescription>
       </CardHeader>
@@ -104,13 +104,13 @@ export function RegistrationStatsCard({
           />
         </div>
 
-        <div className="rounded-xl border border-emerald-100/80 bg-white/70 px-2 pb-1 pt-2 dark:border-emerald-900/40 dark:bg-emerald-950/20">
-          <p className="px-1 text-[11px] font-medium text-emerald-800/80 dark:text-emerald-300/80">
+        <div className="rounded-xl border border-success/11 bg-card/70 px-2 pb-1 pt-2">
+          <p className="px-1 text-[11px] font-medium text-success-ink/80">
             {tReg("stats.chart")}
           </p>
           <div className="h-[92px] w-full">
             {loading ? (
-              <div className="h-full animate-pulse rounded-lg bg-emerald-100/80 dark:bg-emerald-900/40" />
+              <div className="h-full animate-pulse rounded-lg bg-success/11" />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
@@ -173,7 +173,7 @@ export function RegistrationStatsCard({
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-[11px] text-muted-foreground">
             <span>{tReg("stats.shareLabel")}</span>
-            <span className="font-medium text-emerald-800 dark:text-emerald-200">
+            <span className="font-medium text-success-ink">
               {loading ? "—" : tReg("stats.share", { pct: shareLabel })}
             </span>
           </div>
@@ -200,7 +200,7 @@ function StatBlock({
       className={cn(
         "rounded-xl border px-3 py-2.5",
         tone === "today"
-          ? "border-emerald-200 bg-emerald-50/90 dark:border-emerald-800 dark:bg-emerald-950/40"
+          ? "border-success/22 bg-success/7"
           : "border-border/70 bg-card/80",
       )}
     >
@@ -210,7 +210,7 @@ function StatBlock({
           "mt-0.5 text-2xl font-bold tabular-nums leading-none tracking-tight",
           loading && "animate-pulse",
           tone === "today"
-            ? "text-emerald-700 dark:text-emerald-300"
+            ? "text-success-ink"
             : "text-foreground",
         )}
       >

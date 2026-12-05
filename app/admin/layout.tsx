@@ -8,8 +8,9 @@ import { UserLocaleSync } from "@/components/user-locale-sync";
 import { UserThemeSync } from "@/components/user-theme-sync";
 import { AdminSessionExpiredGate } from "@/components/auth/admin-session-expired-gate";
 import { AdminShell } from "@/components/layout/admin-shell";
+import { EteyeloUiScope } from "@/components/layout/eteyelo-ui-scope";
 import { TemporaryPrivilegeBanner } from "@/components/layout/temporary-privilege-banner";
-import { auth } from "@/lib/auth";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { enforceAdminRouteAccess } from "@/lib/auth/enforce-admin-route-access";
 import { loadMessages } from "@/lib/i18n";
 import { resolvePreferredLocale } from "@/lib/resolve-preferred-locale";
@@ -38,13 +39,17 @@ export default async function AdminLayout({
   children: ReactNode;
 }) {
   const requestHeaders = await headers();
-  const session = await auth.api.getSession({
-    headers: requestHeaders,
-  });
+  // Session mémoïsée par requête : réutilisée par les guards et layouts enfants
+  // (chaque résolution déclenche plusieurs requêtes DB via customSession).
+  const session = await getCachedSession();
 
   // Soft-lock (popup) plutôt que /auth/sign-in — l’identité est en sessionStorage.
   if (!session?.user) {
-    return <AdminSessionExpiredGate />;
+    return (
+      <EteyeloUiScope>
+        <AdminSessionExpiredGate />
+      </EteyeloUiScope>
+    );
   }
 
   const pathname = requestHeaders.get("x-pathname") ?? "/admin";
@@ -64,7 +69,9 @@ export default async function AdminLayout({
   );
   const messages = await loadMessages(preferredLocale);
 
+  // Design Eteyelo : application connectée uniquement (le site public garde le sien).
   return (
+    <EteyeloUiScope>
     <ThemeProvider
       key={userId}
       attribute="class"
@@ -92,5 +99,6 @@ export default async function AdminLayout({
         )}
       </AppIntlProvider>
     </ThemeProvider>
+    </EteyeloUiScope>
   );
 }

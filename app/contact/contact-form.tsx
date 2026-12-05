@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 import { sendContactMessageAction } from "./actions";
 import { contactSchema, type ContactInput } from "./schema";
 

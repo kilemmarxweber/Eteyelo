@@ -1892,7 +1892,9 @@ export async function findOpenCheckoutForPersonAction(
     where: {
       branchId,
       personnelId: personId,
-      date: today,
+      // Même clé de jour que l'écriture (performPersonnelCheckIn) : minuit UTC
+      // du jour local de l'établissement, indépendant du fuseau du serveur.
+      date: startOfTodayParis(now),
       checkIn: { not: null },
       checkOut: null,
       earlyExit: false,

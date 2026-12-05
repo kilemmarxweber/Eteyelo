@@ -22,9 +22,9 @@ export function DataTableToolbar<TData>({
   const isFiltered = table.getState().columnFilters.length > 0;
 
   return (
-    <div className="flex flex-col gap-3 border-b border bg-card p-4 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
       <div className="relative w-full lg:max-w-[300px]">
-        <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground/40" />
+        <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <SearchInput
           placeholder={t("search")}
           value={
@@ -33,7 +33,7 @@ export function DataTableToolbar<TData>({
           onChange={(event) =>
             table.getColumn("nameCours")?.setFilterValue(event.target.value)
           }
-          className="h-11 rounded-xl bg-card pl-9 text-foreground placeholder:text-foreground/40"
+          className="h-9 pl-9"
         />
       </div>
 
@@ -62,7 +62,6 @@ export function DataTableToolbar<TData>({
           <Button
             variant="outline"
             onClick={() => table.resetColumnFilters()}
-            className="h-10 border-border text-primary hover:bg-blue-50 hover:text-blue-800"
           >
             {tc("reset")}
             <Cross2Icon className="ml-2 size-4" />

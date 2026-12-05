@@ -1,6 +1,6 @@
 import { CalendarDays, MapPin, School } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/site-ui/badge";
 import { HomeNavbar } from "@/components/home-navbar";
 import { HomeFooter } from "@/components/home-footer";
 import { filterPublicCalendarEvents } from "@/lib/calendar-event-visibility";

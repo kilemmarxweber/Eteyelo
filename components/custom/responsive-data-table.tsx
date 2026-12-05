@@ -36,7 +36,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
   ChevronRight,
+  Inbox,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -233,7 +235,7 @@ export function ResponsiveDataTable<TData, TValue>({
       <ToolbarComponent table={table} />
 
       {isMobile ? (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => {
               const rowData = row.original as TData;
@@ -241,13 +243,13 @@ export function ResponsiveDataTable<TData, TValue>({
                 <Card
                   key={row.id}
                   className={cn(
-                    "transition-all hover:shadow-md",
-                    onRowClick && "cursor-pointer",
-                    row.getIsSelected() && "ring-1 ring-primary/40",
+                    "gap-0 overflow-hidden py-0 transition-[box-shadow,border-color] hover:shadow-card-hover",
+                    onRowClick && "cursor-pointer hover:border-primary/30",
+                    row.getIsSelected() && "border-primary/40 ring-1 ring-primary/30",
                   )}
                   onClick={(event) => handleRowNavigate(event, rowData)}
                 >
-                  <CardHeader className="pb-3">
+                  <CardHeader className="gap-0 border-b px-4 py-3">
                     <div className="flex items-start justify-between gap-2">
                       {hasSelectColumn ? (
                         <Checkbox
@@ -262,13 +264,13 @@ export function ResponsiveDataTable<TData, TValue>({
                         />
                       ) : null}
                       <div className="flex-1 min-w-0">
-                        <CardTitle className="text-lg font-semibold truncate">
+                        <CardTitle className="truncate text-base font-semibold">
                           {mobileCardTitle
                             ? mobileCardTitle(rowData)
                             : `Item ${row.id}`}
                         </CardTitle>
                         {mobileCardSubtitle && (
-                          <p className="text-sm text-muted-foreground mt-1">
+                          <p className="mt-0.5 text-sm text-muted-foreground">
                             {mobileCardSubtitle(rowData)}
                           </p>
                         )}
@@ -290,8 +292,8 @@ export function ResponsiveDataTable<TData, TValue>({
                     )}
                   </CardHeader>
 
-                  <CardContent className="pt-0">
-                    <div className="space-y-3">
+                  <CardContent className="px-4 py-3">
+                    <div className="space-y-1">
                       {row.getVisibleCells().map((cell) => {
                         const column = cell.column;
                         const columnDef = column.columnDef;
@@ -314,9 +316,9 @@ export function ResponsiveDataTable<TData, TValue>({
                         return (
                           <div
                             key={cell.id}
-                            className="flex items-start justify-between gap-3 py-1.5"
+                            className="flex items-start justify-between gap-3 py-1"
                           >
-                            <span className="shrink-0 text-sm font-medium text-muted-foreground">
+                            <span className="shrink-0 pt-0.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                               {label}
                             </span>
                             <div className="min-w-0 flex-1 text-right text-sm">
@@ -328,7 +330,7 @@ export function ResponsiveDataTable<TData, TValue>({
                     </div>
 
                     {mobileCardActions && (
-                      <div className="flex gap-2 mt-4 pt-3 border-t">
+                      <div className="mt-3 flex flex-wrap gap-2 border-t pt-3">
                         {mobileCardActions(rowData)}
                       </div>
                     )}
@@ -337,15 +339,16 @@ export function ResponsiveDataTable<TData, TValue>({
               );
             })
           ) : (
-            <Card>
-              <CardContent className="flex flex-col items-center justify-center h-32">
-                <p className="text-muted-foreground text-center">{emptyText}</p>
+            <Card className="gap-0 py-0">
+              <CardContent className="flex h-32 flex-col items-center justify-center gap-2 px-4">
+                <Inbox className="size-6 text-muted-foreground/70" aria-hidden />
+                <p className="text-center text-sm text-muted-foreground">{emptyText}</p>
               </CardContent>
             </Card>
           )}
         </div>
       ) : (
-        <div className="rounded-md border">
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -372,7 +375,7 @@ export function ResponsiveDataTable<TData, TValue>({
                     key={row.id}
                     data-state={row.getIsSelected() && "selected"}
                     className={cn(
-                      "hover:bg-muted/50 transition-colors",
+                      "hover:bg-muted/40",
                       onRowClick && "cursor-pointer",
                     )}
                     onClick={(event) => handleRowNavigate(event, row.original)}
@@ -391,7 +394,7 @@ export function ResponsiveDataTable<TData, TValue>({
                 <TableRow>
                   <TableCell
                     colSpan={columns.length}
-                    className="h-24 text-center"
+                    className="h-24 text-center text-muted-foreground"
                   >
                     {emptyText}
                   </TableCell>
@@ -402,27 +405,28 @@ export function ResponsiveDataTable<TData, TValue>({
         </div>
       )}
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-sm text-muted-foreground">
           {table.getFilteredSelectedRowModel().rows.length} sur{" "}
           {table.getFilteredRowModel().rows.length} ligne(s) sélectionnée(s).
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
+            <ChevronLeft />
             Précédent
           </Button>
-          <div className="flex items-center space-x-1">
-            <span className="text-sm font-medium">Page</span>
-            <span className="text-sm">
-              {table.getState().pagination.pageIndex + 1} sur{" "}
-              {table.getPageCount()}
-            </span>
-          </div>
+          <span className="px-1 text-sm text-muted-foreground tabular-nums">
+            Page{" "}
+            <span className="font-medium text-foreground">
+              {table.getState().pagination.pageIndex + 1}
+            </span>{" "}
+            sur {Math.max(1, table.getPageCount())}
+          </span>
           <Button
             variant="outline"
             size="sm"
@@ -430,6 +434,7 @@ export function ResponsiveDataTable<TData, TValue>({
             disabled={!table.getCanNextPage()}
           >
             Suivant
+            <ChevronRight />
           </Button>
         </div>
       </div>

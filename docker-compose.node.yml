@@ -1,0 +1,62 @@
+# Serveur local Eteyelo (fonctionne sans internet, se synchronise avec le VPS).
+#
+# Premier lancement :
+#   node scripts/node-init.mjs --upstream https://votre-vps.example
+#   docker compose -f docker-compose.node.yml --env-file .env.node up -d --build
+# puis ouvrir http://localhost:3000 → page « Premier lancement ».
+#
+# La base démarre VIDE : les données de l'organisation viennent du VPS.
+
+name: eteyelo-node
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eteyelo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Lancez d'abord node scripts/node-init.mjs}
+      POSTGRES_DB: eteyelo_node
+    volumes:
+      - node-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eteyelo -d eteyelo_node"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    volumes:
+      - node-redis:/data
+
+  app:
+    build: .
+    image: eteyelo:local
+    restart: unless-stopped
+    env_file: ${ETEYELO_ENV_FILE:-.env.node}
+    ports:
+      - "${ETEYELO_PORT:-3000}:3000"
+    volumes:
+      - node-uploads:/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # Synchronisation continue avec le VPS (créations, modifications, suppressions).
+  sync-agent:
+    image: eteyelo:local
+    restart: unless-stopped
+    env_file: ${ETEYELO_ENV_FILE:-.env.node}
+    command: ["pnpm", "exec", "tsx", "scripts/node-agent.ts"]
+    depends_on:
+      app:
+        condition: service_started
+
+volumes:
+  node-db:
+  node-redis:
+  node-uploads:

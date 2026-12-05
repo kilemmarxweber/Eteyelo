@@ -33,6 +33,7 @@ import {
   IconBriefcase,
   IconBooks,
   IconNotebook,
+  IconBroadcast,
   IconMessage,
 } from "@tabler/icons-react";
 
@@ -77,6 +78,7 @@ export const iconMap: Record<string, any> = {
   cursus: IconBook,
   bibliotheque: IconBooks,
   devoirs: IconNotebook,
+  live: IconBroadcast,
   results: IconChartBar,
   notes: IconPencilCheck,
   fiches: IconFileStack,

@@ -124,7 +124,7 @@ const FraissList = ({ params }: { params: { classeId: string } }) => {
       key: "montantFrais",
       header: "Montant",
       cell: (frais: IFrais) => (
-        <div className="text-green-700 font-semibold">
+        <div className="text-success-ink font-semibold">
           {frais.montantFrais.toLocaleString("fr-FR", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
@@ -333,7 +333,7 @@ const FraissList = ({ params }: { params: { classeId: string } }) => {
                     { content: "Total", className: "font-semibold" },
                     {
                       content: formattedClassTotal,
-                      className: "font-bold tabular-nums text-green-700",
+                      className: "font-bold tabular-nums text-success-ink",
                     },
                     { colSpan: 3 },
                   ],

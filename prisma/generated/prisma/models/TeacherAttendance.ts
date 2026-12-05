@@ -37,6 +37,7 @@ export type TeacherAttendanceMinAggregateOutputType = {
   exitReason: string | null
   exitReasonCode: $Enums.AttendanceExitReason | null
   createdAt: Date | null
+  updatedAt: Date | null
   branchId: string | null
 }
 
@@ -53,6 +54,7 @@ export type TeacherAttendanceMaxAggregateOutputType = {
   exitReason: string | null
   exitReasonCode: $Enums.AttendanceExitReason | null
   createdAt: Date | null
+  updatedAt: Date | null
   branchId: string | null
 }
 
@@ -69,6 +71,7 @@ export type TeacherAttendanceCountAggregateOutputType = {
   exitReason: number
   exitReasonCode: number
   createdAt: number
+  updatedAt: number
   branchId: number
   _all: number
 }
@@ -87,6 +90,7 @@ export type TeacherAttendanceMinAggregateInputType = {
   exitReason?: true
   exitReasonCode?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
 }
 
@@ -103,6 +107,7 @@ export type TeacherAttendanceMaxAggregateInputType = {
   exitReason?: true
   exitReasonCode?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
 }
 
@@ -119,6 +124,7 @@ export type TeacherAttendanceCountAggregateInputType = {
   exitReason?: true
   exitReasonCode?: true
   createdAt?: true
+  updatedAt?: true
   branchId?: true
   _all?: true
 }
@@ -208,6 +214,7 @@ export type TeacherAttendanceGroupByOutputType = {
   exitReason: string | null
   exitReasonCode: $Enums.AttendanceExitReason | null
   createdAt: Date
+  updatedAt: Date
   branchId: string
   _count: TeacherAttendanceCountAggregateOutputType | null
   _min: TeacherAttendanceMinAggregateOutputType | null
@@ -245,6 +252,7 @@ export type TeacherAttendanceWhereInput = {
   exitReason?: Prisma.StringNullableFilter<"TeacherAttendance"> | string | null
   exitReasonCode?: Prisma.EnumAttendanceExitReasonNullableFilter<"TeacherAttendance"> | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFilter<"TeacherAttendance"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"TeacherAttendance"> | Date | string
   branchId?: Prisma.StringFilter<"TeacherAttendance"> | string
   teacher?: Prisma.XOR<Prisma.TeacherScalarRelationFilter, Prisma.TeacherWhereInput>
   session?: Prisma.XOR<Prisma.AttendanceSessionScalarRelationFilter, Prisma.AttendanceSessionWhereInput>
@@ -265,6 +273,7 @@ export type TeacherAttendanceOrderByWithRelationInput = {
   exitReason?: Prisma.SortOrderInput | Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   teacher?: Prisma.TeacherOrderByWithRelationInput
   session?: Prisma.AttendanceSessionOrderByWithRelationInput
@@ -289,6 +298,7 @@ export type TeacherAttendanceWhereUniqueInput = Prisma.AtLeast<{
   exitReason?: Prisma.StringNullableFilter<"TeacherAttendance"> | string | null
   exitReasonCode?: Prisma.EnumAttendanceExitReasonNullableFilter<"TeacherAttendance"> | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFilter<"TeacherAttendance"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"TeacherAttendance"> | Date | string
   branchId?: Prisma.StringFilter<"TeacherAttendance"> | string
   teacher?: Prisma.XOR<Prisma.TeacherScalarRelationFilter, Prisma.TeacherWhereInput>
   session?: Prisma.XOR<Prisma.AttendanceSessionScalarRelationFilter, Prisma.AttendanceSessionWhereInput>
@@ -309,6 +319,7 @@ export type TeacherAttendanceOrderByWithAggregationInput = {
   exitReason?: Prisma.SortOrderInput | Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   _count?: Prisma.TeacherAttendanceCountOrderByAggregateInput
   _max?: Prisma.TeacherAttendanceMaxOrderByAggregateInput
@@ -331,6 +342,7 @@ export type TeacherAttendanceScalarWhereWithAggregatesInput = {
   exitReason?: Prisma.StringNullableWithAggregatesFilter<"TeacherAttendance"> | string | null
   exitReasonCode?: Prisma.EnumAttendanceExitReasonNullableWithAggregatesFilter<"TeacherAttendance"> | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TeacherAttendance"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TeacherAttendance"> | Date | string
   branchId?: Prisma.StringWithAggregatesFilter<"TeacherAttendance"> | string
 }
 
@@ -345,6 +357,7 @@ export type TeacherAttendanceCreateInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teacher: Prisma.TeacherCreateNestedOneWithoutTeacherAttendanceInput
   session: Prisma.AttendanceSessionCreateNestedOneWithoutTeacherAttendanceInput
   branch: Prisma.BranchCreateNestedOneWithoutTeacherAttendanceInput
@@ -364,6 +377,7 @@ export type TeacherAttendanceUncheckedCreateInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
   absenceCase?: Prisma.AbsenceCaseUncheckedCreateNestedOneWithoutTeacherAttendanceInput
 }
@@ -379,6 +393,7 @@ export type TeacherAttendanceUpdateInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   session?: Prisma.AttendanceSessionUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeacherAttendanceNestedInput
@@ -398,6 +413,7 @@ export type TeacherAttendanceUncheckedUpdateInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   absenceCase?: Prisma.AbsenceCaseUncheckedUpdateOneWithoutTeacherAttendanceNestedInput
 }
@@ -415,6 +431,7 @@ export type TeacherAttendanceCreateManyInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
 }
 
@@ -429,6 +446,7 @@ export type TeacherAttendanceUpdateManyMutationInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TeacherAttendanceUncheckedUpdateManyInput = {
@@ -444,6 +462,7 @@ export type TeacherAttendanceUncheckedUpdateManyInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -476,6 +495,7 @@ export type TeacherAttendanceCountOrderByAggregateInput = {
   exitReason?: Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -492,6 +512,7 @@ export type TeacherAttendanceMaxOrderByAggregateInput = {
   exitReason?: Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -508,6 +529,7 @@ export type TeacherAttendanceMinOrderByAggregateInput = {
   exitReason?: Prisma.SortOrder
   exitReasonCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
 }
 
@@ -669,6 +691,7 @@ export type TeacherAttendanceCreateWithoutSessionInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teacher: Prisma.TeacherCreateNestedOneWithoutTeacherAttendanceInput
   branch: Prisma.BranchCreateNestedOneWithoutTeacherAttendanceInput
   absenceCase?: Prisma.AbsenceCaseCreateNestedOneWithoutTeacherAttendanceInput
@@ -686,6 +709,7 @@ export type TeacherAttendanceUncheckedCreateWithoutSessionInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
   absenceCase?: Prisma.AbsenceCaseUncheckedCreateNestedOneWithoutTeacherAttendanceInput
 }
@@ -732,6 +756,7 @@ export type TeacherAttendanceScalarWhereInput = {
   exitReason?: Prisma.StringNullableFilter<"TeacherAttendance"> | string | null
   exitReasonCode?: Prisma.EnumAttendanceExitReasonNullableFilter<"TeacherAttendance"> | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFilter<"TeacherAttendance"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"TeacherAttendance"> | Date | string
   branchId?: Prisma.StringFilter<"TeacherAttendance"> | string
 }
 
@@ -746,6 +771,7 @@ export type TeacherAttendanceCreateWithoutTeacherInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   session: Prisma.AttendanceSessionCreateNestedOneWithoutTeacherAttendanceInput
   branch: Prisma.BranchCreateNestedOneWithoutTeacherAttendanceInput
   absenceCase?: Prisma.AbsenceCaseCreateNestedOneWithoutTeacherAttendanceInput
@@ -763,6 +789,7 @@ export type TeacherAttendanceUncheckedCreateWithoutTeacherInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
   absenceCase?: Prisma.AbsenceCaseUncheckedCreateNestedOneWithoutTeacherAttendanceInput
 }
@@ -804,6 +831,7 @@ export type TeacherAttendanceCreateWithoutAbsenceCaseInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teacher: Prisma.TeacherCreateNestedOneWithoutTeacherAttendanceInput
   session: Prisma.AttendanceSessionCreateNestedOneWithoutTeacherAttendanceInput
   branch: Prisma.BranchCreateNestedOneWithoutTeacherAttendanceInput
@@ -822,6 +850,7 @@ export type TeacherAttendanceUncheckedCreateWithoutAbsenceCaseInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
 }
 
@@ -852,6 +881,7 @@ export type TeacherAttendanceUpdateWithoutAbsenceCaseInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   session?: Prisma.AttendanceSessionUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeacherAttendanceNestedInput
@@ -870,6 +900,7 @@ export type TeacherAttendanceUncheckedUpdateWithoutAbsenceCaseInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -884,6 +915,7 @@ export type TeacherAttendanceCreateWithoutBranchInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   teacher: Prisma.TeacherCreateNestedOneWithoutTeacherAttendanceInput
   session: Prisma.AttendanceSessionCreateNestedOneWithoutTeacherAttendanceInput
   absenceCase?: Prisma.AbsenceCaseCreateNestedOneWithoutTeacherAttendanceInput
@@ -902,6 +934,7 @@ export type TeacherAttendanceUncheckedCreateWithoutBranchInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   absenceCase?: Prisma.AbsenceCaseUncheckedCreateNestedOneWithoutTeacherAttendanceInput
 }
 
@@ -943,6 +976,7 @@ export type TeacherAttendanceCreateManySessionInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
 }
 
@@ -957,6 +991,7 @@ export type TeacherAttendanceUpdateWithoutSessionInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   absenceCase?: Prisma.AbsenceCaseUpdateOneWithoutTeacherAttendanceNestedInput
@@ -974,6 +1009,7 @@ export type TeacherAttendanceUncheckedUpdateWithoutSessionInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   absenceCase?: Prisma.AbsenceCaseUncheckedUpdateOneWithoutTeacherAttendanceNestedInput
 }
@@ -990,6 +1026,7 @@ export type TeacherAttendanceUncheckedUpdateManyWithoutSessionInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -1005,6 +1042,7 @@ export type TeacherAttendanceCreateManyTeacherInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   branchId: string
 }
 
@@ -1019,6 +1057,7 @@ export type TeacherAttendanceUpdateWithoutTeacherInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   session?: Prisma.AttendanceSessionUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   absenceCase?: Prisma.AbsenceCaseUpdateOneWithoutTeacherAttendanceNestedInput
@@ -1036,6 +1075,7 @@ export type TeacherAttendanceUncheckedUpdateWithoutTeacherInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   absenceCase?: Prisma.AbsenceCaseUncheckedUpdateOneWithoutTeacherAttendanceNestedInput
 }
@@ -1052,6 +1092,7 @@ export type TeacherAttendanceUncheckedUpdateManyWithoutTeacherInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -1068,6 +1109,7 @@ export type TeacherAttendanceCreateManyBranchInput = {
   exitReason?: string | null
   exitReasonCode?: $Enums.AttendanceExitReason | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type TeacherAttendanceUpdateWithoutBranchInput = {
@@ -1081,6 +1123,7 @@ export type TeacherAttendanceUpdateWithoutBranchInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacher?: Prisma.TeacherUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   session?: Prisma.AttendanceSessionUpdateOneRequiredWithoutTeacherAttendanceNestedInput
   absenceCase?: Prisma.AbsenceCaseUpdateOneWithoutTeacherAttendanceNestedInput
@@ -1099,6 +1142,7 @@ export type TeacherAttendanceUncheckedUpdateWithoutBranchInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   absenceCase?: Prisma.AbsenceCaseUncheckedUpdateOneWithoutTeacherAttendanceNestedInput
 }
 
@@ -1115,6 +1159,7 @@ export type TeacherAttendanceUncheckedUpdateManyWithoutBranchInput = {
   exitReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   exitReasonCode?: Prisma.NullableEnumAttendanceExitReasonFieldUpdateOperationsInput | $Enums.AttendanceExitReason | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -1132,6 +1177,7 @@ export type TeacherAttendanceSelect<ExtArgs extends runtime.Types.Extensions.Int
   exitReason?: boolean
   exitReasonCode?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   teacher?: boolean | Prisma.TeacherDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AttendanceSessionDefaultArgs<ExtArgs>
@@ -1152,6 +1198,7 @@ export type TeacherAttendanceSelectCreateManyAndReturn<ExtArgs extends runtime.T
   exitReason?: boolean
   exitReasonCode?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   teacher?: boolean | Prisma.TeacherDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AttendanceSessionDefaultArgs<ExtArgs>
@@ -1171,6 +1218,7 @@ export type TeacherAttendanceSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   exitReason?: boolean
   exitReasonCode?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
   teacher?: boolean | Prisma.TeacherDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AttendanceSessionDefaultArgs<ExtArgs>
@@ -1190,10 +1238,11 @@ export type TeacherAttendanceSelectScalar = {
   exitReason?: boolean
   exitReasonCode?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   branchId?: boolean
 }
 
-export type TeacherAttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "teacherId" | "sessionId" | "date" | "status" | "remark" | "checkIn" | "checkOut" | "earlyExit" | "exitReason" | "exitReasonCode" | "createdAt" | "branchId", ExtArgs["result"]["teacherAttendance"]>
+export type TeacherAttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "teacherId" | "sessionId" | "date" | "status" | "remark" | "checkIn" | "checkOut" | "earlyExit" | "exitReason" | "exitReasonCode" | "createdAt" | "updatedAt" | "branchId", ExtArgs["result"]["teacherAttendance"]>
 export type TeacherAttendanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   teacher?: boolean | Prisma.TeacherDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AttendanceSessionDefaultArgs<ExtArgs>
@@ -1238,6 +1287,10 @@ export type $TeacherAttendancePayload<ExtArgs extends runtime.Types.Extensions.I
     exitReason: string | null
     exitReasonCode: $Enums.AttendanceExitReason | null
     createdAt: Date
+    /**
+     * Synchro hors ligne : horodatage de dernière modification
+     */
+    updatedAt: Date
     branchId: string
   }, ExtArgs["result"]["teacherAttendance"]>
   composites: {}
@@ -1678,6 +1731,7 @@ export interface TeacherAttendanceFieldRefs {
   readonly exitReason: Prisma.FieldRef<"TeacherAttendance", 'String'>
   readonly exitReasonCode: Prisma.FieldRef<"TeacherAttendance", 'AttendanceExitReason'>
   readonly createdAt: Prisma.FieldRef<"TeacherAttendance", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"TeacherAttendance", 'DateTime'>
   readonly branchId: Prisma.FieldRef<"TeacherAttendance", 'String'>
 }
     

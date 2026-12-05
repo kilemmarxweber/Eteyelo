@@ -404,6 +404,7 @@ export type BranchWhereInput = {
   studentGrade?: Prisma.StudentGradeListRelationFilter
   parentFeedback?: Prisma.ParentFeedbackListRelationFilter
   transaction?: Prisma.TransactionListRelationFilter
+  idempotencyRecords?: Prisma.IdempotencyRecordListRelationFilter
   discountRule?: Prisma.DiscountRuleListRelationFilter
   paymentEvent?: Prisma.PaymentEventListRelationFilter
   partnaires?: Prisma.PartnaireListRelationFilter
@@ -424,6 +425,7 @@ export type BranchWhereInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentListRelationFilter
   supportTickets?: Prisma.PlatformSupportEscalationListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
+  onlineLives?: Prisma.OnlineLiveListRelationFilter
   primaryDomains?: Prisma.BranchPrimaryDomainListRelationFilter
   practicalDomains?: Prisma.PracticalDomainListRelationFilter
   rooms?: Prisma.RoomListRelationFilter
@@ -433,6 +435,7 @@ export type BranchWhereInput = {
   sourceConversations?: Prisma.ConversationListRelationFilter
   gradeModificationRequests?: Prisma.GradeModificationRequestListRelationFilter
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorListRelationFilter
+  syncDevices?: Prisma.SyncDeviceListRelationFilter
 }
 
 export type BranchOrderByWithRelationInput = {
@@ -496,6 +499,7 @@ export type BranchOrderByWithRelationInput = {
   studentGrade?: Prisma.StudentGradeOrderByRelationAggregateInput
   parentFeedback?: Prisma.ParentFeedbackOrderByRelationAggregateInput
   transaction?: Prisma.TransactionOrderByRelationAggregateInput
+  idempotencyRecords?: Prisma.IdempotencyRecordOrderByRelationAggregateInput
   discountRule?: Prisma.DiscountRuleOrderByRelationAggregateInput
   paymentEvent?: Prisma.PaymentEventOrderByRelationAggregateInput
   partnaires?: Prisma.PartnaireOrderByRelationAggregateInput
@@ -516,6 +520,7 @@ export type BranchOrderByWithRelationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentOrderByRelationAggregateInput
   supportTickets?: Prisma.PlatformSupportEscalationOrderByRelationAggregateInput
   onlineAssignments?: Prisma.OnlineAssignmentOrderByRelationAggregateInput
+  onlineLives?: Prisma.OnlineLiveOrderByRelationAggregateInput
   primaryDomains?: Prisma.BranchPrimaryDomainOrderByRelationAggregateInput
   practicalDomains?: Prisma.PracticalDomainOrderByRelationAggregateInput
   rooms?: Prisma.RoomOrderByRelationAggregateInput
@@ -525,6 +530,7 @@ export type BranchOrderByWithRelationInput = {
   sourceConversations?: Prisma.ConversationOrderByRelationAggregateInput
   gradeModificationRequests?: Prisma.GradeModificationRequestOrderByRelationAggregateInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorOrderByRelationAggregateInput
+  syncDevices?: Prisma.SyncDeviceOrderByRelationAggregateInput
 }
 
 export type BranchWhereUniqueInput = Prisma.AtLeast<{
@@ -592,6 +598,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   studentGrade?: Prisma.StudentGradeListRelationFilter
   parentFeedback?: Prisma.ParentFeedbackListRelationFilter
   transaction?: Prisma.TransactionListRelationFilter
+  idempotencyRecords?: Prisma.IdempotencyRecordListRelationFilter
   discountRule?: Prisma.DiscountRuleListRelationFilter
   paymentEvent?: Prisma.PaymentEventListRelationFilter
   partnaires?: Prisma.PartnaireListRelationFilter
@@ -612,6 +619,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   sessionPayments?: Prisma.PayrollSessionPaymentListRelationFilter
   supportTickets?: Prisma.PlatformSupportEscalationListRelationFilter
   onlineAssignments?: Prisma.OnlineAssignmentListRelationFilter
+  onlineLives?: Prisma.OnlineLiveListRelationFilter
   primaryDomains?: Prisma.BranchPrimaryDomainListRelationFilter
   practicalDomains?: Prisma.PracticalDomainListRelationFilter
   rooms?: Prisma.RoomListRelationFilter
@@ -621,6 +629,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   sourceConversations?: Prisma.ConversationListRelationFilter
   gradeModificationRequests?: Prisma.GradeModificationRequestListRelationFilter
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorListRelationFilter
+  syncDevices?: Prisma.SyncDeviceListRelationFilter
 }, "id" | "organizationId_code">
 
 export type BranchOrderByWithAggregationInput = {
@@ -745,6 +754,7 @@ export type BranchCreateInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -765,6 +775,7 @@ export type BranchCreateInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -774,6 +785,7 @@ export type BranchCreateInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateInput = {
@@ -836,6 +848,7 @@ export type BranchUncheckedCreateInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -856,6 +869,7 @@ export type BranchUncheckedCreateInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -865,6 +879,7 @@ export type BranchUncheckedCreateInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUpdateInput = {
@@ -927,6 +942,7 @@ export type BranchUpdateInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -947,6 +963,7 @@ export type BranchUpdateInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -956,6 +973,7 @@ export type BranchUpdateInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateInput = {
@@ -1018,6 +1036,7 @@ export type BranchUncheckedUpdateInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -1038,6 +1057,7 @@ export type BranchUncheckedUpdateInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -1047,6 +1067,7 @@ export type BranchUncheckedUpdateInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateManyInput = {
@@ -1723,6 +1744,20 @@ export type BranchUpdateOneRequiredWithoutDiscountRuleNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutDiscountRuleInput, Prisma.BranchUpdateWithoutDiscountRuleInput>, Prisma.BranchUncheckedUpdateWithoutDiscountRuleInput>
 }
 
+export type BranchCreateNestedOneWithoutIdempotencyRecordsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutIdempotencyRecordsInput, Prisma.BranchUncheckedCreateWithoutIdempotencyRecordsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutIdempotencyRecordsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutIdempotencyRecordsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutIdempotencyRecordsInput, Prisma.BranchUncheckedCreateWithoutIdempotencyRecordsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutIdempotencyRecordsInput
+  upsert?: Prisma.BranchUpsertWithoutIdempotencyRecordsInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutIdempotencyRecordsInput, Prisma.BranchUpdateWithoutIdempotencyRecordsInput>, Prisma.BranchUncheckedUpdateWithoutIdempotencyRecordsInput>
+}
+
 export type BranchCreateNestedOneWithoutTransactionInput = {
   create?: Prisma.XOR<Prisma.BranchCreateWithoutTransactionInput, Prisma.BranchUncheckedCreateWithoutTransactionInput>
   connectOrCreate?: Prisma.BranchCreateOrConnectWithoutTransactionInput
@@ -2205,6 +2240,34 @@ export type BranchUpdateOneWithoutTemporaryGrantsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutTemporaryGrantsInput, Prisma.BranchUpdateWithoutTemporaryGrantsInput>, Prisma.BranchUncheckedUpdateWithoutTemporaryGrantsInput>
 }
 
+export type BranchCreateNestedOneWithoutSyncDevicesInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutSyncDevicesInput, Prisma.BranchUncheckedCreateWithoutSyncDevicesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutSyncDevicesInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutSyncDevicesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutSyncDevicesInput, Prisma.BranchUncheckedCreateWithoutSyncDevicesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutSyncDevicesInput
+  upsert?: Prisma.BranchUpsertWithoutSyncDevicesInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutSyncDevicesInput, Prisma.BranchUpdateWithoutSyncDevicesInput>, Prisma.BranchUncheckedUpdateWithoutSyncDevicesInput>
+}
+
+export type BranchCreateNestedOneWithoutOnlineLivesInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutOnlineLivesInput, Prisma.BranchUncheckedCreateWithoutOnlineLivesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOnlineLivesInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutOnlineLivesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutOnlineLivesInput, Prisma.BranchUncheckedCreateWithoutOnlineLivesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOnlineLivesInput
+  upsert?: Prisma.BranchUpsertWithoutOnlineLivesInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutOnlineLivesInput, Prisma.BranchUpdateWithoutOnlineLivesInput>, Prisma.BranchUncheckedUpdateWithoutOnlineLivesInput>
+}
+
 export type BranchCreateWithoutAttendanceSessionsInput = {
   id?: string
   name: string
@@ -2264,6 +2327,7 @@ export type BranchCreateWithoutAttendanceSessionsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -2284,6 +2348,7 @@ export type BranchCreateWithoutAttendanceSessionsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -2293,6 +2358,7 @@ export type BranchCreateWithoutAttendanceSessionsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutAttendanceSessionsInput = {
@@ -2354,6 +2420,7 @@ export type BranchUncheckedCreateWithoutAttendanceSessionsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -2374,6 +2441,7 @@ export type BranchUncheckedCreateWithoutAttendanceSessionsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -2383,6 +2451,7 @@ export type BranchUncheckedCreateWithoutAttendanceSessionsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutAttendanceSessionsInput = {
@@ -2460,6 +2529,7 @@ export type BranchUpdateWithoutAttendanceSessionsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -2480,6 +2550,7 @@ export type BranchUpdateWithoutAttendanceSessionsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -2489,6 +2560,7 @@ export type BranchUpdateWithoutAttendanceSessionsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutAttendanceSessionsInput = {
@@ -2550,6 +2622,7 @@ export type BranchUncheckedUpdateWithoutAttendanceSessionsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -2570,6 +2643,7 @@ export type BranchUncheckedUpdateWithoutAttendanceSessionsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -2579,6 +2653,7 @@ export type BranchUncheckedUpdateWithoutAttendanceSessionsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutStudentAttendanceInput = {
@@ -2640,6 +2715,7 @@ export type BranchCreateWithoutStudentAttendanceInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -2660,6 +2736,7 @@ export type BranchCreateWithoutStudentAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -2669,6 +2746,7 @@ export type BranchCreateWithoutStudentAttendanceInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutStudentAttendanceInput = {
@@ -2730,6 +2808,7 @@ export type BranchUncheckedCreateWithoutStudentAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -2750,6 +2829,7 @@ export type BranchUncheckedCreateWithoutStudentAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -2759,6 +2839,7 @@ export type BranchUncheckedCreateWithoutStudentAttendanceInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutStudentAttendanceInput = {
@@ -2836,6 +2917,7 @@ export type BranchUpdateWithoutStudentAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -2856,6 +2938,7 @@ export type BranchUpdateWithoutStudentAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -2865,6 +2948,7 @@ export type BranchUpdateWithoutStudentAttendanceInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutStudentAttendanceInput = {
@@ -2926,6 +3010,7 @@ export type BranchUncheckedUpdateWithoutStudentAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -2946,6 +3031,7 @@ export type BranchUncheckedUpdateWithoutStudentAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -2955,6 +3041,7 @@ export type BranchUncheckedUpdateWithoutStudentAttendanceInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTeacherAttendanceInput = {
@@ -3016,6 +3103,7 @@ export type BranchCreateWithoutTeacherAttendanceInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -3036,6 +3124,7 @@ export type BranchCreateWithoutTeacherAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -3045,6 +3134,7 @@ export type BranchCreateWithoutTeacherAttendanceInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTeacherAttendanceInput = {
@@ -3106,6 +3196,7 @@ export type BranchUncheckedCreateWithoutTeacherAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -3126,6 +3217,7 @@ export type BranchUncheckedCreateWithoutTeacherAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -3135,6 +3227,7 @@ export type BranchUncheckedCreateWithoutTeacherAttendanceInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTeacherAttendanceInput = {
@@ -3212,6 +3305,7 @@ export type BranchUpdateWithoutTeacherAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -3232,6 +3326,7 @@ export type BranchUpdateWithoutTeacherAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -3241,6 +3336,7 @@ export type BranchUpdateWithoutTeacherAttendanceInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTeacherAttendanceInput = {
@@ -3302,6 +3398,7 @@ export type BranchUncheckedUpdateWithoutTeacherAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -3322,6 +3419,7 @@ export type BranchUncheckedUpdateWithoutTeacherAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -3331,6 +3429,7 @@ export type BranchUncheckedUpdateWithoutTeacherAttendanceInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPersonnelAttendanceInput = {
@@ -3392,6 +3491,7 @@ export type BranchCreateWithoutPersonnelAttendanceInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -3412,6 +3512,7 @@ export type BranchCreateWithoutPersonnelAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -3421,6 +3522,7 @@ export type BranchCreateWithoutPersonnelAttendanceInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPersonnelAttendanceInput = {
@@ -3482,6 +3584,7 @@ export type BranchUncheckedCreateWithoutPersonnelAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -3502,6 +3605,7 @@ export type BranchUncheckedCreateWithoutPersonnelAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -3511,6 +3615,7 @@ export type BranchUncheckedCreateWithoutPersonnelAttendanceInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPersonnelAttendanceInput = {
@@ -3588,6 +3693,7 @@ export type BranchUpdateWithoutPersonnelAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -3608,6 +3714,7 @@ export type BranchUpdateWithoutPersonnelAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -3617,6 +3724,7 @@ export type BranchUpdateWithoutPersonnelAttendanceInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPersonnelAttendanceInput = {
@@ -3678,6 +3786,7 @@ export type BranchUncheckedUpdateWithoutPersonnelAttendanceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -3698,6 +3807,7 @@ export type BranchUncheckedUpdateWithoutPersonnelAttendanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -3707,6 +3817,7 @@ export type BranchUncheckedUpdateWithoutPersonnelAttendanceInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutParentFeedbackInput = {
@@ -3768,6 +3879,7 @@ export type BranchCreateWithoutParentFeedbackInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutBranchInput
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -3788,6 +3900,7 @@ export type BranchCreateWithoutParentFeedbackInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -3797,6 +3910,7 @@ export type BranchCreateWithoutParentFeedbackInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutParentFeedbackInput = {
@@ -3858,6 +3972,7 @@ export type BranchUncheckedCreateWithoutParentFeedbackInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutBranchInput
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -3878,6 +3993,7 @@ export type BranchUncheckedCreateWithoutParentFeedbackInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -3887,6 +4003,7 @@ export type BranchUncheckedCreateWithoutParentFeedbackInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutParentFeedbackInput = {
@@ -3964,6 +4081,7 @@ export type BranchUpdateWithoutParentFeedbackInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutBranchNestedInput
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -3984,6 +4102,7 @@ export type BranchUpdateWithoutParentFeedbackInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -3993,6 +4112,7 @@ export type BranchUpdateWithoutParentFeedbackInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutParentFeedbackInput = {
@@ -4054,6 +4174,7 @@ export type BranchUncheckedUpdateWithoutParentFeedbackInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -4074,6 +4195,7 @@ export type BranchUncheckedUpdateWithoutParentFeedbackInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -4083,6 +4205,7 @@ export type BranchUncheckedUpdateWithoutParentFeedbackInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutStudentGradeInput = {
@@ -4144,6 +4267,7 @@ export type BranchCreateWithoutStudentGradeInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -4164,6 +4288,7 @@ export type BranchCreateWithoutStudentGradeInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -4173,6 +4298,7 @@ export type BranchCreateWithoutStudentGradeInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutStudentGradeInput = {
@@ -4234,6 +4360,7 @@ export type BranchUncheckedCreateWithoutStudentGradeInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -4254,6 +4381,7 @@ export type BranchUncheckedCreateWithoutStudentGradeInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -4263,6 +4391,7 @@ export type BranchUncheckedCreateWithoutStudentGradeInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutStudentGradeInput = {
@@ -4340,6 +4469,7 @@ export type BranchUpdateWithoutStudentGradeInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -4360,6 +4490,7 @@ export type BranchUpdateWithoutStudentGradeInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -4369,6 +4500,7 @@ export type BranchUpdateWithoutStudentGradeInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutStudentGradeInput = {
@@ -4430,6 +4562,7 @@ export type BranchUncheckedUpdateWithoutStudentGradeInput = {
   personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -4450,6 +4583,7 @@ export type BranchUncheckedUpdateWithoutStudentGradeInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -4459,6 +4593,7 @@ export type BranchUncheckedUpdateWithoutStudentGradeInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutFraisInput = {
@@ -4520,6 +4655,7 @@ export type BranchCreateWithoutFraisInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -4540,6 +4676,7 @@ export type BranchCreateWithoutFraisInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -4549,6 +4686,7 @@ export type BranchCreateWithoutFraisInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutFraisInput = {
@@ -4610,6 +4748,7 @@ export type BranchUncheckedCreateWithoutFraisInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -4630,6 +4769,7 @@ export type BranchUncheckedCreateWithoutFraisInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -4639,6 +4779,7 @@ export type BranchUncheckedCreateWithoutFraisInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutFraisInput = {
@@ -4716,6 +4857,7 @@ export type BranchUpdateWithoutFraisInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -4736,6 +4878,7 @@ export type BranchUpdateWithoutFraisInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -4745,6 +4888,7 @@ export type BranchUpdateWithoutFraisInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutFraisInput = {
@@ -4806,6 +4950,7 @@ export type BranchUncheckedUpdateWithoutFraisInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -4826,6 +4971,7 @@ export type BranchUncheckedUpdateWithoutFraisInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -4835,6 +4981,7 @@ export type BranchUncheckedUpdateWithoutFraisInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTypeFraisInput = {
@@ -4896,6 +5043,7 @@ export type BranchCreateWithoutTypeFraisInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -4916,6 +5064,7 @@ export type BranchCreateWithoutTypeFraisInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -4925,6 +5074,7 @@ export type BranchCreateWithoutTypeFraisInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTypeFraisInput = {
@@ -4986,6 +5136,7 @@ export type BranchUncheckedCreateWithoutTypeFraisInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -5006,6 +5157,7 @@ export type BranchUncheckedCreateWithoutTypeFraisInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -5015,6 +5167,7 @@ export type BranchUncheckedCreateWithoutTypeFraisInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTypeFraisInput = {
@@ -5092,6 +5245,7 @@ export type BranchUpdateWithoutTypeFraisInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -5112,6 +5266,7 @@ export type BranchUpdateWithoutTypeFraisInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -5121,6 +5276,7 @@ export type BranchUpdateWithoutTypeFraisInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTypeFraisInput = {
@@ -5182,6 +5338,7 @@ export type BranchUncheckedUpdateWithoutTypeFraisInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -5202,6 +5359,7 @@ export type BranchUncheckedUpdateWithoutTypeFraisInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -5211,6 +5369,7 @@ export type BranchUncheckedUpdateWithoutTypeFraisInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutClassesInput = {
@@ -5272,6 +5431,7 @@ export type BranchCreateWithoutClassesInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -5292,6 +5452,7 @@ export type BranchCreateWithoutClassesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -5301,6 +5462,7 @@ export type BranchCreateWithoutClassesInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutClassesInput = {
@@ -5362,6 +5524,7 @@ export type BranchUncheckedCreateWithoutClassesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -5382,6 +5545,7 @@ export type BranchUncheckedCreateWithoutClassesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -5391,6 +5555,7 @@ export type BranchUncheckedCreateWithoutClassesInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutClassesInput = {
@@ -5468,6 +5633,7 @@ export type BranchUpdateWithoutClassesInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -5488,6 +5654,7 @@ export type BranchUpdateWithoutClassesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -5497,6 +5664,7 @@ export type BranchUpdateWithoutClassesInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutClassesInput = {
@@ -5558,6 +5726,7 @@ export type BranchUncheckedUpdateWithoutClassesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -5578,6 +5747,7 @@ export type BranchUncheckedUpdateWithoutClassesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -5587,6 +5757,7 @@ export type BranchUncheckedUpdateWithoutClassesInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutCreneauInput = {
@@ -5648,6 +5819,7 @@ export type BranchCreateWithoutCreneauInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -5668,6 +5840,7 @@ export type BranchCreateWithoutCreneauInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -5677,6 +5850,7 @@ export type BranchCreateWithoutCreneauInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutCreneauInput = {
@@ -5738,6 +5912,7 @@ export type BranchUncheckedCreateWithoutCreneauInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -5758,6 +5933,7 @@ export type BranchUncheckedCreateWithoutCreneauInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -5767,6 +5943,7 @@ export type BranchUncheckedCreateWithoutCreneauInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutCreneauInput = {
@@ -5844,6 +6021,7 @@ export type BranchUpdateWithoutCreneauInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -5864,6 +6042,7 @@ export type BranchUpdateWithoutCreneauInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -5873,6 +6052,7 @@ export type BranchUpdateWithoutCreneauInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutCreneauInput = {
@@ -5934,6 +6114,7 @@ export type BranchUncheckedUpdateWithoutCreneauInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -5954,6 +6135,7 @@ export type BranchUncheckedUpdateWithoutCreneauInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -5963,6 +6145,7 @@ export type BranchUncheckedUpdateWithoutCreneauInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutOptionInput = {
@@ -6024,6 +6207,7 @@ export type BranchCreateWithoutOptionInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -6044,6 +6228,7 @@ export type BranchCreateWithoutOptionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -6053,6 +6238,7 @@ export type BranchCreateWithoutOptionInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutOptionInput = {
@@ -6114,6 +6300,7 @@ export type BranchUncheckedCreateWithoutOptionInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -6134,6 +6321,7 @@ export type BranchUncheckedCreateWithoutOptionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -6143,6 +6331,7 @@ export type BranchUncheckedCreateWithoutOptionInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutOptionInput = {
@@ -6220,6 +6409,7 @@ export type BranchUpdateWithoutOptionInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -6240,6 +6430,7 @@ export type BranchUpdateWithoutOptionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -6249,6 +6440,7 @@ export type BranchUpdateWithoutOptionInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutOptionInput = {
@@ -6310,6 +6502,7 @@ export type BranchUncheckedUpdateWithoutOptionInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -6330,6 +6523,7 @@ export type BranchUncheckedUpdateWithoutOptionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -6339,6 +6533,7 @@ export type BranchUncheckedUpdateWithoutOptionInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutSectionInput = {
@@ -6400,6 +6595,7 @@ export type BranchCreateWithoutSectionInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -6420,6 +6616,7 @@ export type BranchCreateWithoutSectionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -6429,6 +6626,7 @@ export type BranchCreateWithoutSectionInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutSectionInput = {
@@ -6490,6 +6688,7 @@ export type BranchUncheckedCreateWithoutSectionInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -6510,6 +6709,7 @@ export type BranchUncheckedCreateWithoutSectionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -6519,6 +6719,7 @@ export type BranchUncheckedCreateWithoutSectionInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutSectionInput = {
@@ -6596,6 +6797,7 @@ export type BranchUpdateWithoutSectionInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -6616,6 +6818,7 @@ export type BranchUpdateWithoutSectionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -6625,6 +6828,7 @@ export type BranchUpdateWithoutSectionInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutSectionInput = {
@@ -6686,6 +6890,7 @@ export type BranchUncheckedUpdateWithoutSectionInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -6706,6 +6911,7 @@ export type BranchUncheckedUpdateWithoutSectionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -6715,6 +6921,7 @@ export type BranchUncheckedUpdateWithoutSectionInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutSchoolYearInput = {
@@ -6776,6 +6983,7 @@ export type BranchCreateWithoutSchoolYearInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -6796,6 +7004,7 @@ export type BranchCreateWithoutSchoolYearInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -6805,6 +7014,7 @@ export type BranchCreateWithoutSchoolYearInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutSchoolYearInput = {
@@ -6866,6 +7076,7 @@ export type BranchUncheckedCreateWithoutSchoolYearInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -6886,6 +7097,7 @@ export type BranchUncheckedCreateWithoutSchoolYearInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -6895,6 +7107,7 @@ export type BranchUncheckedCreateWithoutSchoolYearInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutSchoolYearInput = {
@@ -6972,6 +7185,7 @@ export type BranchUpdateWithoutSchoolYearInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -6992,6 +7206,7 @@ export type BranchUpdateWithoutSchoolYearInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -7001,6 +7216,7 @@ export type BranchUpdateWithoutSchoolYearInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutSchoolYearInput = {
@@ -7062,6 +7278,7 @@ export type BranchUncheckedUpdateWithoutSchoolYearInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -7082,6 +7299,7 @@ export type BranchUncheckedUpdateWithoutSchoolYearInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -7091,6 +7309,7 @@ export type BranchUncheckedUpdateWithoutSchoolYearInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutClassEnrollmentInput = {
@@ -7152,6 +7371,7 @@ export type BranchCreateWithoutClassEnrollmentInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -7172,6 +7392,7 @@ export type BranchCreateWithoutClassEnrollmentInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -7181,6 +7402,7 @@ export type BranchCreateWithoutClassEnrollmentInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutClassEnrollmentInput = {
@@ -7242,6 +7464,7 @@ export type BranchUncheckedCreateWithoutClassEnrollmentInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -7262,6 +7485,7 @@ export type BranchUncheckedCreateWithoutClassEnrollmentInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -7271,6 +7495,7 @@ export type BranchUncheckedCreateWithoutClassEnrollmentInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutClassEnrollmentInput = {
@@ -7348,6 +7573,7 @@ export type BranchUpdateWithoutClassEnrollmentInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -7368,6 +7594,7 @@ export type BranchUpdateWithoutClassEnrollmentInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -7377,6 +7604,7 @@ export type BranchUpdateWithoutClassEnrollmentInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutClassEnrollmentInput = {
@@ -7438,6 +7666,7 @@ export type BranchUncheckedUpdateWithoutClassEnrollmentInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -7458,6 +7687,7 @@ export type BranchUncheckedUpdateWithoutClassEnrollmentInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -7467,6 +7697,7 @@ export type BranchUncheckedUpdateWithoutClassEnrollmentInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTeacherProfileDocumentsInput = {
@@ -7529,6 +7760,7 @@ export type BranchCreateWithoutTeacherProfileDocumentsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -7548,6 +7780,7 @@ export type BranchCreateWithoutTeacherProfileDocumentsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -7557,6 +7790,7 @@ export type BranchCreateWithoutTeacherProfileDocumentsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTeacherProfileDocumentsInput = {
@@ -7619,6 +7853,7 @@ export type BranchUncheckedCreateWithoutTeacherProfileDocumentsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -7638,6 +7873,7 @@ export type BranchUncheckedCreateWithoutTeacherProfileDocumentsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -7647,6 +7883,7 @@ export type BranchUncheckedCreateWithoutTeacherProfileDocumentsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTeacherProfileDocumentsInput = {
@@ -7725,6 +7962,7 @@ export type BranchUpdateWithoutTeacherProfileDocumentsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -7744,6 +7982,7 @@ export type BranchUpdateWithoutTeacherProfileDocumentsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -7753,6 +7992,7 @@ export type BranchUpdateWithoutTeacherProfileDocumentsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTeacherProfileDocumentsInput = {
@@ -7815,6 +8055,7 @@ export type BranchUncheckedUpdateWithoutTeacherProfileDocumentsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -7834,6 +8075,7 @@ export type BranchUncheckedUpdateWithoutTeacherProfileDocumentsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -7843,6 +8085,7 @@ export type BranchUncheckedUpdateWithoutTeacherProfileDocumentsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTeachingInput = {
@@ -7904,6 +8147,7 @@ export type BranchCreateWithoutTeachingInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -7924,6 +8168,7 @@ export type BranchCreateWithoutTeachingInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -7933,6 +8178,7 @@ export type BranchCreateWithoutTeachingInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTeachingInput = {
@@ -7994,6 +8240,7 @@ export type BranchUncheckedCreateWithoutTeachingInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -8014,6 +8261,7 @@ export type BranchUncheckedCreateWithoutTeachingInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -8023,6 +8271,7 @@ export type BranchUncheckedCreateWithoutTeachingInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTeachingInput = {
@@ -8100,6 +8349,7 @@ export type BranchUpdateWithoutTeachingInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -8120,6 +8370,7 @@ export type BranchUpdateWithoutTeachingInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -8129,6 +8380,7 @@ export type BranchUpdateWithoutTeachingInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTeachingInput = {
@@ -8190,6 +8442,7 @@ export type BranchUncheckedUpdateWithoutTeachingInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -8210,6 +8463,7 @@ export type BranchUncheckedUpdateWithoutTeachingInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -8219,6 +8473,7 @@ export type BranchUncheckedUpdateWithoutTeachingInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutCoursInput = {
@@ -8280,6 +8535,7 @@ export type BranchCreateWithoutCoursInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -8300,6 +8556,7 @@ export type BranchCreateWithoutCoursInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -8309,6 +8566,7 @@ export type BranchCreateWithoutCoursInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutCoursInput = {
@@ -8370,6 +8628,7 @@ export type BranchUncheckedCreateWithoutCoursInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -8390,6 +8649,7 @@ export type BranchUncheckedCreateWithoutCoursInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -8399,6 +8659,7 @@ export type BranchUncheckedCreateWithoutCoursInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutCoursInput = {
@@ -8476,6 +8737,7 @@ export type BranchUpdateWithoutCoursInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -8496,6 +8758,7 @@ export type BranchUpdateWithoutCoursInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -8505,6 +8768,7 @@ export type BranchUpdateWithoutCoursInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutCoursInput = {
@@ -8566,6 +8830,7 @@ export type BranchUncheckedUpdateWithoutCoursInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -8586,6 +8851,7 @@ export type BranchUncheckedUpdateWithoutCoursInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -8595,6 +8861,7 @@ export type BranchUncheckedUpdateWithoutCoursInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutAtelierCourseLinksInput = {
@@ -8657,6 +8924,7 @@ export type BranchCreateWithoutAtelierCourseLinksInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -8676,6 +8944,7 @@ export type BranchCreateWithoutAtelierCourseLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -8685,6 +8954,7 @@ export type BranchCreateWithoutAtelierCourseLinksInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutAtelierCourseLinksInput = {
@@ -8747,6 +9017,7 @@ export type BranchUncheckedCreateWithoutAtelierCourseLinksInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -8766,6 +9037,7 @@ export type BranchUncheckedCreateWithoutAtelierCourseLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -8775,6 +9047,7 @@ export type BranchUncheckedCreateWithoutAtelierCourseLinksInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutAtelierCourseLinksInput = {
@@ -8853,6 +9126,7 @@ export type BranchUpdateWithoutAtelierCourseLinksInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -8872,6 +9146,7 @@ export type BranchUpdateWithoutAtelierCourseLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -8881,6 +9156,7 @@ export type BranchUpdateWithoutAtelierCourseLinksInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutAtelierCourseLinksInput = {
@@ -8943,6 +9219,7 @@ export type BranchUncheckedUpdateWithoutAtelierCourseLinksInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -8962,6 +9239,7 @@ export type BranchUncheckedUpdateWithoutAtelierCourseLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -8971,6 +9249,7 @@ export type BranchUncheckedUpdateWithoutAtelierCourseLinksInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutCoursPonderationsInput = {
@@ -9032,6 +9311,7 @@ export type BranchCreateWithoutCoursPonderationsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -9052,6 +9332,7 @@ export type BranchCreateWithoutCoursPonderationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -9061,6 +9342,7 @@ export type BranchCreateWithoutCoursPonderationsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutCoursPonderationsInput = {
@@ -9122,6 +9404,7 @@ export type BranchUncheckedCreateWithoutCoursPonderationsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -9142,6 +9425,7 @@ export type BranchUncheckedCreateWithoutCoursPonderationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -9151,6 +9435,7 @@ export type BranchUncheckedCreateWithoutCoursPonderationsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutCoursPonderationsInput = {
@@ -9228,6 +9513,7 @@ export type BranchUpdateWithoutCoursPonderationsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -9248,6 +9534,7 @@ export type BranchUpdateWithoutCoursPonderationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -9257,6 +9544,7 @@ export type BranchUpdateWithoutCoursPonderationsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutCoursPonderationsInput = {
@@ -9318,6 +9606,7 @@ export type BranchUncheckedUpdateWithoutCoursPonderationsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -9338,6 +9627,7 @@ export type BranchUncheckedUpdateWithoutCoursPonderationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -9347,6 +9637,7 @@ export type BranchUncheckedUpdateWithoutCoursPonderationsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutCalendarEventInput = {
@@ -9408,6 +9699,7 @@ export type BranchCreateWithoutCalendarEventInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -9428,6 +9720,7 @@ export type BranchCreateWithoutCalendarEventInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -9437,6 +9730,7 @@ export type BranchCreateWithoutCalendarEventInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutCalendarEventInput = {
@@ -9498,6 +9792,7 @@ export type BranchUncheckedCreateWithoutCalendarEventInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -9518,6 +9813,7 @@ export type BranchUncheckedCreateWithoutCalendarEventInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -9527,6 +9823,7 @@ export type BranchUncheckedCreateWithoutCalendarEventInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutCalendarEventInput = {
@@ -9604,6 +9901,7 @@ export type BranchUpdateWithoutCalendarEventInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -9624,6 +9922,7 @@ export type BranchUpdateWithoutCalendarEventInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -9633,6 +9932,7 @@ export type BranchUpdateWithoutCalendarEventInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutCalendarEventInput = {
@@ -9694,6 +9994,7 @@ export type BranchUncheckedUpdateWithoutCalendarEventInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -9714,6 +10015,7 @@ export type BranchUncheckedUpdateWithoutCalendarEventInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -9723,6 +10025,7 @@ export type BranchUncheckedUpdateWithoutCalendarEventInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutEventTypeInput = {
@@ -9784,6 +10087,7 @@ export type BranchCreateWithoutEventTypeInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -9804,6 +10108,7 @@ export type BranchCreateWithoutEventTypeInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -9813,6 +10118,7 @@ export type BranchCreateWithoutEventTypeInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutEventTypeInput = {
@@ -9874,6 +10180,7 @@ export type BranchUncheckedCreateWithoutEventTypeInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -9894,6 +10201,7 @@ export type BranchUncheckedCreateWithoutEventTypeInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -9903,6 +10211,7 @@ export type BranchUncheckedCreateWithoutEventTypeInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutEventTypeInput = {
@@ -9980,6 +10289,7 @@ export type BranchUpdateWithoutEventTypeInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -10000,6 +10310,7 @@ export type BranchUpdateWithoutEventTypeInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -10009,6 +10320,7 @@ export type BranchUpdateWithoutEventTypeInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutEventTypeInput = {
@@ -10070,6 +10382,7 @@ export type BranchUncheckedUpdateWithoutEventTypeInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -10090,6 +10403,7 @@ export type BranchUncheckedUpdateWithoutEventTypeInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -10099,6 +10413,7 @@ export type BranchUncheckedUpdateWithoutEventTypeInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutSemesterInput = {
@@ -10160,6 +10475,7 @@ export type BranchCreateWithoutSemesterInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -10180,6 +10496,7 @@ export type BranchCreateWithoutSemesterInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -10189,6 +10506,7 @@ export type BranchCreateWithoutSemesterInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutSemesterInput = {
@@ -10250,6 +10568,7 @@ export type BranchUncheckedCreateWithoutSemesterInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -10270,6 +10589,7 @@ export type BranchUncheckedCreateWithoutSemesterInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -10279,6 +10599,7 @@ export type BranchUncheckedCreateWithoutSemesterInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutSemesterInput = {
@@ -10356,6 +10677,7 @@ export type BranchUpdateWithoutSemesterInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -10376,6 +10698,7 @@ export type BranchUpdateWithoutSemesterInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -10385,6 +10708,7 @@ export type BranchUpdateWithoutSemesterInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutSemesterInput = {
@@ -10446,6 +10770,7 @@ export type BranchUncheckedUpdateWithoutSemesterInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -10466,6 +10791,7 @@ export type BranchUncheckedUpdateWithoutSemesterInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -10475,6 +10801,7 @@ export type BranchUncheckedUpdateWithoutSemesterInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPeriodInput = {
@@ -10536,6 +10863,7 @@ export type BranchCreateWithoutPeriodInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -10556,6 +10884,7 @@ export type BranchCreateWithoutPeriodInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -10565,6 +10894,7 @@ export type BranchCreateWithoutPeriodInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPeriodInput = {
@@ -10626,6 +10956,7 @@ export type BranchUncheckedCreateWithoutPeriodInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -10646,6 +10977,7 @@ export type BranchUncheckedCreateWithoutPeriodInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -10655,6 +10987,7 @@ export type BranchUncheckedCreateWithoutPeriodInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPeriodInput = {
@@ -10732,6 +11065,7 @@ export type BranchUpdateWithoutPeriodInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -10752,6 +11086,7 @@ export type BranchUpdateWithoutPeriodInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -10761,6 +11096,7 @@ export type BranchUpdateWithoutPeriodInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPeriodInput = {
@@ -10822,6 +11158,7 @@ export type BranchUncheckedUpdateWithoutPeriodInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -10842,6 +11179,7 @@ export type BranchUncheckedUpdateWithoutPeriodInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -10851,6 +11189,7 @@ export type BranchUncheckedUpdateWithoutPeriodInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPeriodResultLockInput = {
@@ -10912,6 +11251,7 @@ export type BranchCreateWithoutPeriodResultLockInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -10932,6 +11272,7 @@ export type BranchCreateWithoutPeriodResultLockInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -10941,6 +11282,7 @@ export type BranchCreateWithoutPeriodResultLockInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPeriodResultLockInput = {
@@ -11002,6 +11344,7 @@ export type BranchUncheckedCreateWithoutPeriodResultLockInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -11022,6 +11365,7 @@ export type BranchUncheckedCreateWithoutPeriodResultLockInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -11031,6 +11375,7 @@ export type BranchUncheckedCreateWithoutPeriodResultLockInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPeriodResultLockInput = {
@@ -11108,6 +11453,7 @@ export type BranchUpdateWithoutPeriodResultLockInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -11128,6 +11474,7 @@ export type BranchUpdateWithoutPeriodResultLockInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -11137,6 +11484,7 @@ export type BranchUpdateWithoutPeriodResultLockInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPeriodResultLockInput = {
@@ -11198,6 +11546,7 @@ export type BranchUncheckedUpdateWithoutPeriodResultLockInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -11218,6 +11567,7 @@ export type BranchUncheckedUpdateWithoutPeriodResultLockInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -11227,6 +11577,7 @@ export type BranchUncheckedUpdateWithoutPeriodResultLockInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutFicheInput = {
@@ -11288,6 +11639,7 @@ export type BranchCreateWithoutFicheInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -11308,6 +11660,7 @@ export type BranchCreateWithoutFicheInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -11317,6 +11670,7 @@ export type BranchCreateWithoutFicheInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutFicheInput = {
@@ -11378,6 +11732,7 @@ export type BranchUncheckedCreateWithoutFicheInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -11398,6 +11753,7 @@ export type BranchUncheckedCreateWithoutFicheInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -11407,6 +11763,7 @@ export type BranchUncheckedCreateWithoutFicheInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutFicheInput = {
@@ -11484,6 +11841,7 @@ export type BranchUpdateWithoutFicheInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -11504,6 +11862,7 @@ export type BranchUpdateWithoutFicheInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -11513,6 +11872,7 @@ export type BranchUpdateWithoutFicheInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutFicheInput = {
@@ -11574,6 +11934,7 @@ export type BranchUncheckedUpdateWithoutFicheInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -11594,6 +11955,7 @@ export type BranchUncheckedUpdateWithoutFicheInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -11603,6 +11965,7 @@ export type BranchUncheckedUpdateWithoutFicheInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutInvoiceInput = {
@@ -11664,6 +12027,7 @@ export type BranchCreateWithoutInvoiceInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -11684,6 +12048,7 @@ export type BranchCreateWithoutInvoiceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -11693,6 +12058,7 @@ export type BranchCreateWithoutInvoiceInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutInvoiceInput = {
@@ -11754,6 +12120,7 @@ export type BranchUncheckedCreateWithoutInvoiceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -11774,6 +12141,7 @@ export type BranchUncheckedCreateWithoutInvoiceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -11783,6 +12151,7 @@ export type BranchUncheckedCreateWithoutInvoiceInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutInvoiceInput = {
@@ -11860,6 +12229,7 @@ export type BranchUpdateWithoutInvoiceInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -11880,6 +12250,7 @@ export type BranchUpdateWithoutInvoiceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -11889,6 +12260,7 @@ export type BranchUpdateWithoutInvoiceInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutInvoiceInput = {
@@ -11950,6 +12322,7 @@ export type BranchUncheckedUpdateWithoutInvoiceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -11970,6 +12343,7 @@ export type BranchUncheckedUpdateWithoutInvoiceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -11979,6 +12353,7 @@ export type BranchUncheckedUpdateWithoutInvoiceInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPaymentBatchInput = {
@@ -12040,6 +12415,7 @@ export type BranchCreateWithoutPaymentBatchInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -12060,6 +12436,7 @@ export type BranchCreateWithoutPaymentBatchInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -12069,6 +12446,7 @@ export type BranchCreateWithoutPaymentBatchInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPaymentBatchInput = {
@@ -12130,6 +12508,7 @@ export type BranchUncheckedCreateWithoutPaymentBatchInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -12150,6 +12529,7 @@ export type BranchUncheckedCreateWithoutPaymentBatchInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -12159,6 +12539,7 @@ export type BranchUncheckedCreateWithoutPaymentBatchInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPaymentBatchInput = {
@@ -12236,6 +12617,7 @@ export type BranchUpdateWithoutPaymentBatchInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -12256,6 +12638,7 @@ export type BranchUpdateWithoutPaymentBatchInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -12265,6 +12648,7 @@ export type BranchUpdateWithoutPaymentBatchInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPaymentBatchInput = {
@@ -12326,6 +12710,7 @@ export type BranchUncheckedUpdateWithoutPaymentBatchInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -12346,6 +12731,7 @@ export type BranchUncheckedUpdateWithoutPaymentBatchInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -12355,6 +12741,7 @@ export type BranchUncheckedUpdateWithoutPaymentBatchInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutFamilyPaymentInput = {
@@ -12416,6 +12803,7 @@ export type BranchCreateWithoutFamilyPaymentInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -12436,6 +12824,7 @@ export type BranchCreateWithoutFamilyPaymentInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -12445,6 +12834,7 @@ export type BranchCreateWithoutFamilyPaymentInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutFamilyPaymentInput = {
@@ -12506,6 +12896,7 @@ export type BranchUncheckedCreateWithoutFamilyPaymentInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -12526,6 +12917,7 @@ export type BranchUncheckedCreateWithoutFamilyPaymentInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -12535,6 +12927,7 @@ export type BranchUncheckedCreateWithoutFamilyPaymentInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutFamilyPaymentInput = {
@@ -12612,6 +13005,7 @@ export type BranchUpdateWithoutFamilyPaymentInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -12632,6 +13026,7 @@ export type BranchUpdateWithoutFamilyPaymentInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -12641,6 +13036,7 @@ export type BranchUpdateWithoutFamilyPaymentInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutFamilyPaymentInput = {
@@ -12702,6 +13098,7 @@ export type BranchUncheckedUpdateWithoutFamilyPaymentInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -12722,6 +13119,7 @@ export type BranchUncheckedUpdateWithoutFamilyPaymentInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -12731,6 +13129,7 @@ export type BranchUncheckedUpdateWithoutFamilyPaymentInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutCashierExpenseInput = {
@@ -12792,6 +13191,7 @@ export type BranchCreateWithoutCashierExpenseInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -12812,6 +13212,7 @@ export type BranchCreateWithoutCashierExpenseInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -12821,6 +13222,7 @@ export type BranchCreateWithoutCashierExpenseInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutCashierExpenseInput = {
@@ -12882,6 +13284,7 @@ export type BranchUncheckedCreateWithoutCashierExpenseInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -12902,6 +13305,7 @@ export type BranchUncheckedCreateWithoutCashierExpenseInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -12911,6 +13315,7 @@ export type BranchUncheckedCreateWithoutCashierExpenseInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutCashierExpenseInput = {
@@ -12988,6 +13393,7 @@ export type BranchUpdateWithoutCashierExpenseInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -13008,6 +13414,7 @@ export type BranchUpdateWithoutCashierExpenseInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -13017,6 +13424,7 @@ export type BranchUpdateWithoutCashierExpenseInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutCashierExpenseInput = {
@@ -13078,6 +13486,7 @@ export type BranchUncheckedUpdateWithoutCashierExpenseInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -13098,6 +13507,7 @@ export type BranchUncheckedUpdateWithoutCashierExpenseInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -13107,6 +13517,7 @@ export type BranchUncheckedUpdateWithoutCashierExpenseInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutCashierOpeningBalanceInput = {
@@ -13168,6 +13579,7 @@ export type BranchCreateWithoutCashierOpeningBalanceInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -13188,6 +13600,7 @@ export type BranchCreateWithoutCashierOpeningBalanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -13197,6 +13610,7 @@ export type BranchCreateWithoutCashierOpeningBalanceInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutCashierOpeningBalanceInput = {
@@ -13258,6 +13672,7 @@ export type BranchUncheckedCreateWithoutCashierOpeningBalanceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -13278,6 +13693,7 @@ export type BranchUncheckedCreateWithoutCashierOpeningBalanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -13287,6 +13703,7 @@ export type BranchUncheckedCreateWithoutCashierOpeningBalanceInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutCashierOpeningBalanceInput = {
@@ -13364,6 +13781,7 @@ export type BranchUpdateWithoutCashierOpeningBalanceInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -13384,6 +13802,7 @@ export type BranchUpdateWithoutCashierOpeningBalanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -13393,6 +13812,7 @@ export type BranchUpdateWithoutCashierOpeningBalanceInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutCashierOpeningBalanceInput = {
@@ -13454,6 +13874,7 @@ export type BranchUncheckedUpdateWithoutCashierOpeningBalanceInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -13474,6 +13895,7 @@ export type BranchUncheckedUpdateWithoutCashierOpeningBalanceInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -13483,6 +13905,7 @@ export type BranchUncheckedUpdateWithoutCashierOpeningBalanceInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPaymentAllocationInput = {
@@ -13544,6 +13967,7 @@ export type BranchCreateWithoutPaymentAllocationInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -13564,6 +13988,7 @@ export type BranchCreateWithoutPaymentAllocationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -13573,6 +13998,7 @@ export type BranchCreateWithoutPaymentAllocationInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPaymentAllocationInput = {
@@ -13634,6 +14060,7 @@ export type BranchUncheckedCreateWithoutPaymentAllocationInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -13654,6 +14081,7 @@ export type BranchUncheckedCreateWithoutPaymentAllocationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -13663,6 +14091,7 @@ export type BranchUncheckedCreateWithoutPaymentAllocationInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPaymentAllocationInput = {
@@ -13740,6 +14169,7 @@ export type BranchUpdateWithoutPaymentAllocationInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -13760,6 +14190,7 @@ export type BranchUpdateWithoutPaymentAllocationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -13769,6 +14200,7 @@ export type BranchUpdateWithoutPaymentAllocationInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPaymentAllocationInput = {
@@ -13830,6 +14262,7 @@ export type BranchUncheckedUpdateWithoutPaymentAllocationInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -13850,6 +14283,7 @@ export type BranchUncheckedUpdateWithoutPaymentAllocationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -13859,6 +14293,7 @@ export type BranchUncheckedUpdateWithoutPaymentAllocationInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutMobileMoneyTransactionInput = {
@@ -13920,6 +14355,7 @@ export type BranchCreateWithoutMobileMoneyTransactionInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -13940,6 +14376,7 @@ export type BranchCreateWithoutMobileMoneyTransactionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -13949,6 +14386,7 @@ export type BranchCreateWithoutMobileMoneyTransactionInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutMobileMoneyTransactionInput = {
@@ -14010,6 +14448,7 @@ export type BranchUncheckedCreateWithoutMobileMoneyTransactionInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -14030,6 +14469,7 @@ export type BranchUncheckedCreateWithoutMobileMoneyTransactionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -14039,6 +14479,7 @@ export type BranchUncheckedCreateWithoutMobileMoneyTransactionInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutMobileMoneyTransactionInput = {
@@ -14116,6 +14557,7 @@ export type BranchUpdateWithoutMobileMoneyTransactionInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -14136,6 +14578,7 @@ export type BranchUpdateWithoutMobileMoneyTransactionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -14145,6 +14588,7 @@ export type BranchUpdateWithoutMobileMoneyTransactionInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutMobileMoneyTransactionInput = {
@@ -14206,6 +14650,7 @@ export type BranchUncheckedUpdateWithoutMobileMoneyTransactionInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -14226,6 +14671,7 @@ export type BranchUncheckedUpdateWithoutMobileMoneyTransactionInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -14235,6 +14681,7 @@ export type BranchUncheckedUpdateWithoutMobileMoneyTransactionInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPaymentEventInput = {
@@ -14297,6 +14744,7 @@ export type BranchCreateWithoutPaymentEventInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
@@ -14316,6 +14764,7 @@ export type BranchCreateWithoutPaymentEventInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -14325,6 +14774,7 @@ export type BranchCreateWithoutPaymentEventInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPaymentEventInput = {
@@ -14387,6 +14837,7 @@ export type BranchUncheckedCreateWithoutPaymentEventInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
@@ -14406,6 +14857,7 @@ export type BranchUncheckedCreateWithoutPaymentEventInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -14415,6 +14867,7 @@ export type BranchUncheckedCreateWithoutPaymentEventInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPaymentEventInput = {
@@ -14493,6 +14946,7 @@ export type BranchUpdateWithoutPaymentEventInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
@@ -14512,6 +14966,7 @@ export type BranchUpdateWithoutPaymentEventInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -14521,6 +14976,7 @@ export type BranchUpdateWithoutPaymentEventInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPaymentEventInput = {
@@ -14583,6 +15039,7 @@ export type BranchUncheckedUpdateWithoutPaymentEventInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
@@ -14602,6 +15059,7 @@ export type BranchUncheckedUpdateWithoutPaymentEventInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -14611,6 +15069,7 @@ export type BranchUncheckedUpdateWithoutPaymentEventInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutDiscountRuleInput = {
@@ -14673,6 +15132,7 @@ export type BranchCreateWithoutDiscountRuleInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
@@ -14692,6 +15152,7 @@ export type BranchCreateWithoutDiscountRuleInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -14701,6 +15162,7 @@ export type BranchCreateWithoutDiscountRuleInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutDiscountRuleInput = {
@@ -14763,6 +15225,7 @@ export type BranchUncheckedCreateWithoutDiscountRuleInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
@@ -14782,6 +15245,7 @@ export type BranchUncheckedCreateWithoutDiscountRuleInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -14791,6 +15255,7 @@ export type BranchUncheckedCreateWithoutDiscountRuleInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutDiscountRuleInput = {
@@ -14869,6 +15334,7 @@ export type BranchUpdateWithoutDiscountRuleInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
@@ -14888,6 +15354,7 @@ export type BranchUpdateWithoutDiscountRuleInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -14897,6 +15364,7 @@ export type BranchUpdateWithoutDiscountRuleInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutDiscountRuleInput = {
@@ -14959,6 +15427,7 @@ export type BranchUncheckedUpdateWithoutDiscountRuleInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
@@ -14978,6 +15447,7 @@ export type BranchUncheckedUpdateWithoutDiscountRuleInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -14987,385 +15457,10 @@ export type BranchUncheckedUpdateWithoutDiscountRuleInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
-export type BranchCreateWithoutTransactionInput = {
-  id?: string
-  name: string
-  code?: string | null
-  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  description?: string | null
-  note?: string | null
-  adresse?: string | null
-  province?: string | null
-  ville?: string | null
-  commune?: string | null
-  pays?: string | null
-  idnat?: string | null
-  tel?: string | null
-  latitude: number
-  longitude: number
-  attendanceRadius?: number
-  typebranch: $Enums.TypeBrache
-  educationSystem?: $Enums.EducationSystem
-  locale?: string | null
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
-  cycles?: Prisma.BranchCycleCreateNestedManyWithoutBranchInput
-  studentAttendance?: Prisma.StudentAttendanceCreateNestedManyWithoutBranchInput
-  branchemembers?: Prisma.BranchMemberCreateNestedManyWithoutBranchInput
-  classes?: Prisma.ClasseCreateNestedManyWithoutBranchInput
-  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutBranchInput
-  paymentBatch?: Prisma.PaymentBatchCreateNestedManyWithoutBranchInput
-  familyPayment?: Prisma.FamilyPaymentCreateNestedManyWithoutBranchInput
-  fiche?: Prisma.ficheCreateNestedManyWithoutBranchInput
-  eventType?: Prisma.EventTypeCreateNestedManyWithoutBranchInput
-  period?: Prisma.periodCreateNestedManyWithoutBranchInput
-  cours?: Prisma.CoursCreateNestedManyWithoutBranchInput
-  schoolYear?: Prisma.SchoolYearCreateNestedManyWithoutBranchInput
-  typeFrais?: Prisma.TypeFraisCreateNestedManyWithoutBranchInput
-  option?: Prisma.OptionCreateNestedManyWithoutBranchInput
-  coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutBranchInput
-  classEnrollment?: Prisma.ClassEnrollmentCreateNestedManyWithoutBranchInput
-  section?: Prisma.SectionCreateNestedManyWithoutBranchInput
-  semester?: Prisma.semesterCreateNestedManyWithoutBranchInput
-  frais?: Prisma.FraisCreateNestedManyWithoutBranchInput
-  calendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutBranchInput
-  periodResultLock?: Prisma.PeriodResultLockCreateNestedManyWithoutBranchInput
-  cashierExpense?: Prisma.CashierExpenseCreateNestedManyWithoutBranchInput
-  cashierOpeningBalance?: Prisma.CashierOpeningBalanceCreateNestedManyWithoutBranchInput
-  invoice?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
-  creneau?: Prisma.CreneauCreateNestedManyWithoutBranchInput
-  paymentAllocation?: Prisma.PaymentAllocationCreateNestedManyWithoutBranchInput
-  teaching?: Prisma.TeachingCreateNestedManyWithoutBranchInput
-  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionCreateNestedManyWithoutBranchInput
-  branchInvitation?: Prisma.BranchInvitationCreateNestedManyWithoutBranchInput
-  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBranchInput
-  teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutBranchInput
-  personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutBranchInput
-  studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
-  parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
-  discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
-  paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
-  partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
-  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
-  registrationRequests?: Prisma.RegistrationRequestCreateNestedManyWithoutBranchInput
-  registrationInfos?: Prisma.BranchRegistrationInfoCreateNestedManyWithoutBranchInput
-  jobApplications?: Prisma.JobApplicationCreateNestedManyWithoutBranchInput
-  teacherProfileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutBranchInput
-  targetStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutTargetBranchInput
-  sourceStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutSourceBranchInput
-  atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryBranchInput
-  issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutBranchInput
-  libraryBooks?: Prisma.LibraryBookCreateNestedManyWithoutBranchInput
-  libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
-  payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
-  teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
-  salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
-  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
-  supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
-  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
-  primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
-  practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
-  rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
-  rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
-  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutBranchInput
-  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
-  sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
-  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
-  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
-}
-
-export type BranchUncheckedCreateWithoutTransactionInput = {
-  id?: string
-  name: string
-  code?: string | null
-  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  description?: string | null
-  note?: string | null
-  adresse?: string | null
-  province?: string | null
-  ville?: string | null
-  commune?: string | null
-  pays?: string | null
-  idnat?: string | null
-  tel?: string | null
-  latitude: number
-  longitude: number
-  attendanceRadius?: number
-  organizationId: string
-  typebranch: $Enums.TypeBrache
-  educationSystem?: $Enums.EducationSystem
-  locale?: string | null
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  cycles?: Prisma.BranchCycleUncheckedCreateNestedManyWithoutBranchInput
-  studentAttendance?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutBranchInput
-  branchemembers?: Prisma.BranchMemberUncheckedCreateNestedManyWithoutBranchInput
-  classes?: Prisma.ClasseUncheckedCreateNestedManyWithoutBranchInput
-  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutBranchInput
-  paymentBatch?: Prisma.PaymentBatchUncheckedCreateNestedManyWithoutBranchInput
-  familyPayment?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutBranchInput
-  fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutBranchInput
-  eventType?: Prisma.EventTypeUncheckedCreateNestedManyWithoutBranchInput
-  period?: Prisma.periodUncheckedCreateNestedManyWithoutBranchInput
-  cours?: Prisma.CoursUncheckedCreateNestedManyWithoutBranchInput
-  schoolYear?: Prisma.SchoolYearUncheckedCreateNestedManyWithoutBranchInput
-  typeFrais?: Prisma.TypeFraisUncheckedCreateNestedManyWithoutBranchInput
-  option?: Prisma.OptionUncheckedCreateNestedManyWithoutBranchInput
-  coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutBranchInput
-  classEnrollment?: Prisma.ClassEnrollmentUncheckedCreateNestedManyWithoutBranchInput
-  section?: Prisma.SectionUncheckedCreateNestedManyWithoutBranchInput
-  semester?: Prisma.semesterUncheckedCreateNestedManyWithoutBranchInput
-  frais?: Prisma.FraisUncheckedCreateNestedManyWithoutBranchInput
-  calendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutBranchInput
-  periodResultLock?: Prisma.PeriodResultLockUncheckedCreateNestedManyWithoutBranchInput
-  cashierExpense?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutBranchInput
-  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedCreateNestedManyWithoutBranchInput
-  invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
-  creneau?: Prisma.CreneauUncheckedCreateNestedManyWithoutBranchInput
-  paymentAllocation?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutBranchInput
-  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutBranchInput
-  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedCreateNestedManyWithoutBranchInput
-  branchInvitation?: Prisma.BranchInvitationUncheckedCreateNestedManyWithoutBranchInput
-  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBranchInput
-  teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutBranchInput
-  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutBranchInput
-  studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
-  parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
-  discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
-  paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
-  partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
-  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
-  registrationRequests?: Prisma.RegistrationRequestUncheckedCreateNestedManyWithoutBranchInput
-  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedCreateNestedManyWithoutBranchInput
-  jobApplications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutBranchInput
-  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutBranchInput
-  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutTargetBranchInput
-  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutSourceBranchInput
-  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryBranchInput
-  issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutBranchInput
-  libraryBooks?: Prisma.LibraryBookUncheckedCreateNestedManyWithoutBranchInput
-  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
-  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
-  teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
-  salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
-  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
-  supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
-  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
-  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
-  practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
-  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
-  rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
-  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutBranchInput
-  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
-  sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
-  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
-  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
-}
-
-export type BranchCreateOrConnectWithoutTransactionInput = {
-  where: Prisma.BranchWhereUniqueInput
-  create: Prisma.XOR<Prisma.BranchCreateWithoutTransactionInput, Prisma.BranchUncheckedCreateWithoutTransactionInput>
-}
-
-export type BranchUpsertWithoutTransactionInput = {
-  update: Prisma.XOR<Prisma.BranchUpdateWithoutTransactionInput, Prisma.BranchUncheckedUpdateWithoutTransactionInput>
-  create: Prisma.XOR<Prisma.BranchCreateWithoutTransactionInput, Prisma.BranchUncheckedCreateWithoutTransactionInput>
-  where?: Prisma.BranchWhereInput
-}
-
-export type BranchUpdateToOneWithWhereWithoutTransactionInput = {
-  where?: Prisma.BranchWhereInput
-  data: Prisma.XOR<Prisma.BranchUpdateWithoutTransactionInput, Prisma.BranchUncheckedUpdateWithoutTransactionInput>
-}
-
-export type BranchUpdateWithoutTransactionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
-  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
-  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
-  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
-  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
-  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
-  cycles?: Prisma.BranchCycleUpdateManyWithoutBranchNestedInput
-  studentAttendance?: Prisma.StudentAttendanceUpdateManyWithoutBranchNestedInput
-  branchemembers?: Prisma.BranchMemberUpdateManyWithoutBranchNestedInput
-  classes?: Prisma.ClasseUpdateManyWithoutBranchNestedInput
-  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutBranchNestedInput
-  paymentBatch?: Prisma.PaymentBatchUpdateManyWithoutBranchNestedInput
-  familyPayment?: Prisma.FamilyPaymentUpdateManyWithoutBranchNestedInput
-  fiche?: Prisma.ficheUpdateManyWithoutBranchNestedInput
-  eventType?: Prisma.EventTypeUpdateManyWithoutBranchNestedInput
-  period?: Prisma.periodUpdateManyWithoutBranchNestedInput
-  cours?: Prisma.CoursUpdateManyWithoutBranchNestedInput
-  schoolYear?: Prisma.SchoolYearUpdateManyWithoutBranchNestedInput
-  typeFrais?: Prisma.TypeFraisUpdateManyWithoutBranchNestedInput
-  option?: Prisma.OptionUpdateManyWithoutBranchNestedInput
-  coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutBranchNestedInput
-  classEnrollment?: Prisma.ClassEnrollmentUpdateManyWithoutBranchNestedInput
-  section?: Prisma.SectionUpdateManyWithoutBranchNestedInput
-  semester?: Prisma.semesterUpdateManyWithoutBranchNestedInput
-  frais?: Prisma.FraisUpdateManyWithoutBranchNestedInput
-  calendarEvent?: Prisma.CalendarEventUpdateManyWithoutBranchNestedInput
-  periodResultLock?: Prisma.PeriodResultLockUpdateManyWithoutBranchNestedInput
-  cashierExpense?: Prisma.CashierExpenseUpdateManyWithoutBranchNestedInput
-  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUpdateManyWithoutBranchNestedInput
-  invoice?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
-  creneau?: Prisma.CreneauUpdateManyWithoutBranchNestedInput
-  paymentAllocation?: Prisma.PaymentAllocationUpdateManyWithoutBranchNestedInput
-  teaching?: Prisma.TeachingUpdateManyWithoutBranchNestedInput
-  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUpdateManyWithoutBranchNestedInput
-  branchInvitation?: Prisma.BranchInvitationUpdateManyWithoutBranchNestedInput
-  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBranchNestedInput
-  teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutBranchNestedInput
-  personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutBranchNestedInput
-  studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
-  parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
-  discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
-  paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
-  partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
-  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
-  registrationRequests?: Prisma.RegistrationRequestUpdateManyWithoutBranchNestedInput
-  registrationInfos?: Prisma.BranchRegistrationInfoUpdateManyWithoutBranchNestedInput
-  jobApplications?: Prisma.JobApplicationUpdateManyWithoutBranchNestedInput
-  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutBranchNestedInput
-  targetStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutTargetBranchNestedInput
-  sourceStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutSourceBranchNestedInput
-  atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryBranchNestedInput
-  issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutBranchNestedInput
-  libraryBooks?: Prisma.LibraryBookUpdateManyWithoutBranchNestedInput
-  libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
-  payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
-  teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
-  salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
-  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
-  supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
-  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
-  primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
-  practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
-  rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
-  rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
-  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutBranchNestedInput
-  appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
-  sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
-  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
-  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
-}
-
-export type BranchUncheckedUpdateWithoutTransactionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
-  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
-  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
-  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
-  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  cycles?: Prisma.BranchCycleUncheckedUpdateManyWithoutBranchNestedInput
-  studentAttendance?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutBranchNestedInput
-  branchemembers?: Prisma.BranchMemberUncheckedUpdateManyWithoutBranchNestedInput
-  classes?: Prisma.ClasseUncheckedUpdateManyWithoutBranchNestedInput
-  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutBranchNestedInput
-  paymentBatch?: Prisma.PaymentBatchUncheckedUpdateManyWithoutBranchNestedInput
-  familyPayment?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutBranchNestedInput
-  fiche?: Prisma.ficheUncheckedUpdateManyWithoutBranchNestedInput
-  eventType?: Prisma.EventTypeUncheckedUpdateManyWithoutBranchNestedInput
-  period?: Prisma.periodUncheckedUpdateManyWithoutBranchNestedInput
-  cours?: Prisma.CoursUncheckedUpdateManyWithoutBranchNestedInput
-  schoolYear?: Prisma.SchoolYearUncheckedUpdateManyWithoutBranchNestedInput
-  typeFrais?: Prisma.TypeFraisUncheckedUpdateManyWithoutBranchNestedInput
-  option?: Prisma.OptionUncheckedUpdateManyWithoutBranchNestedInput
-  coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutBranchNestedInput
-  classEnrollment?: Prisma.ClassEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
-  section?: Prisma.SectionUncheckedUpdateManyWithoutBranchNestedInput
-  semester?: Prisma.semesterUncheckedUpdateManyWithoutBranchNestedInput
-  frais?: Prisma.FraisUncheckedUpdateManyWithoutBranchNestedInput
-  calendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutBranchNestedInput
-  periodResultLock?: Prisma.PeriodResultLockUncheckedUpdateManyWithoutBranchNestedInput
-  cashierExpense?: Prisma.CashierExpenseUncheckedUpdateManyWithoutBranchNestedInput
-  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedUpdateManyWithoutBranchNestedInput
-  invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
-  creneau?: Prisma.CreneauUncheckedUpdateManyWithoutBranchNestedInput
-  paymentAllocation?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutBranchNestedInput
-  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutBranchNestedInput
-  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedUpdateManyWithoutBranchNestedInput
-  branchInvitation?: Prisma.BranchInvitationUncheckedUpdateManyWithoutBranchNestedInput
-  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBranchNestedInput
-  teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutBranchNestedInput
-  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutBranchNestedInput
-  studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
-  parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
-  discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
-  paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
-  partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
-  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
-  registrationRequests?: Prisma.RegistrationRequestUncheckedUpdateManyWithoutBranchNestedInput
-  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedUpdateManyWithoutBranchNestedInput
-  jobApplications?: Prisma.JobApplicationUncheckedUpdateManyWithoutBranchNestedInput
-  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutBranchNestedInput
-  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutTargetBranchNestedInput
-  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutSourceBranchNestedInput
-  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryBranchNestedInput
-  issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutBranchNestedInput
-  libraryBooks?: Prisma.LibraryBookUncheckedUpdateManyWithoutBranchNestedInput
-  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
-  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
-  teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
-  salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
-  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
-  supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
-  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
-  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
-  practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
-  rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
-  rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
-  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutBranchNestedInput
-  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
-  sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
-  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
-  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
-}
-
-export type BranchCreateWithoutGradeModificationRequestsInput = {
+export type BranchCreateWithoutIdempotencyRecordsInput = {
   id?: string
   name: string
   code?: string | null
@@ -15445,6 +15540,7 @@ export type BranchCreateWithoutGradeModificationRequestsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -15452,10 +15548,12 @@ export type BranchCreateWithoutGradeModificationRequestsInput = {
   absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutBranchInput
   appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
-export type BranchUncheckedCreateWithoutGradeModificationRequestsInput = {
+export type BranchUncheckedCreateWithoutIdempotencyRecordsInput = {
   id?: string
   name: string
   code?: string | null
@@ -15535,6 +15633,784 @@ export type BranchUncheckedCreateWithoutGradeModificationRequestsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutIdempotencyRecordsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutIdempotencyRecordsInput, Prisma.BranchUncheckedCreateWithoutIdempotencyRecordsInput>
+}
+
+export type BranchUpsertWithoutIdempotencyRecordsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutIdempotencyRecordsInput, Prisma.BranchUncheckedUpdateWithoutIdempotencyRecordsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutIdempotencyRecordsInput, Prisma.BranchUncheckedCreateWithoutIdempotencyRecordsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutIdempotencyRecordsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutIdempotencyRecordsInput, Prisma.BranchUncheckedUpdateWithoutIdempotencyRecordsInput>
+}
+
+export type BranchUpdateWithoutIdempotencyRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  cycles?: Prisma.BranchCycleUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
+  transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutIdempotencyRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUncheckedUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUncheckedUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUncheckedUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUncheckedUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUncheckedUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUncheckedUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUncheckedUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUncheckedUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUncheckedUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUncheckedUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUncheckedUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUncheckedUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUncheckedUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
+  transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUncheckedUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutTransactionInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  cycles?: Prisma.BranchCycleCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutTransactionInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  organizationId: string
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberUncheckedCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseUncheckedCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeUncheckedCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodUncheckedCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursUncheckedCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearUncheckedCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisUncheckedCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionUncheckedCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionUncheckedCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterUncheckedCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisUncheckedCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauUncheckedCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookUncheckedCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutTransactionInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutTransactionInput, Prisma.BranchUncheckedCreateWithoutTransactionInput>
+}
+
+export type BranchUpsertWithoutTransactionInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutTransactionInput, Prisma.BranchUncheckedUpdateWithoutTransactionInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutTransactionInput, Prisma.BranchUncheckedCreateWithoutTransactionInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutTransactionInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutTransactionInput, Prisma.BranchUncheckedUpdateWithoutTransactionInput>
+}
+
+export type BranchUpdateWithoutTransactionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  cycles?: Prisma.BranchCycleUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutTransactionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUncheckedUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUncheckedUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUncheckedUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUncheckedUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUncheckedUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUncheckedUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUncheckedUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUncheckedUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUncheckedUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUncheckedUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUncheckedUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUncheckedUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUncheckedUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUncheckedUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutGradeModificationRequestsInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  cycles?: Prisma.BranchCycleCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
+  transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutGradeModificationRequestsInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  organizationId: string
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberUncheckedCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseUncheckedCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeUncheckedCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodUncheckedCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursUncheckedCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearUncheckedCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisUncheckedCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionUncheckedCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionUncheckedCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterUncheckedCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisUncheckedCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauUncheckedCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
+  transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookUncheckedCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -15543,6 +16419,7 @@ export type BranchUncheckedCreateWithoutGradeModificationRequestsInput = {
   appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutGradeModificationRequestsInput = {
@@ -15621,6 +16498,7 @@ export type BranchUpdateWithoutGradeModificationRequestsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -15641,6 +16519,7 @@ export type BranchUpdateWithoutGradeModificationRequestsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -15649,6 +16528,7 @@ export type BranchUpdateWithoutGradeModificationRequestsInput = {
   appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutGradeModificationRequestsInput = {
@@ -15711,6 +16591,7 @@ export type BranchUncheckedUpdateWithoutGradeModificationRequestsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -15731,6 +16612,7 @@ export type BranchUncheckedUpdateWithoutGradeModificationRequestsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -15739,6 +16621,7 @@ export type BranchUncheckedUpdateWithoutGradeModificationRequestsInput = {
   appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutAbsenceCasesInput = {
@@ -15801,6 +16684,7 @@ export type BranchCreateWithoutAbsenceCasesInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -15821,6 +16705,7 @@ export type BranchCreateWithoutAbsenceCasesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -15829,6 +16714,7 @@ export type BranchCreateWithoutAbsenceCasesInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutAbsenceCasesInput = {
@@ -15891,6 +16777,7 @@ export type BranchUncheckedCreateWithoutAbsenceCasesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -15911,6 +16798,7 @@ export type BranchUncheckedCreateWithoutAbsenceCasesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -15919,6 +16807,7 @@ export type BranchUncheckedCreateWithoutAbsenceCasesInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutAbsenceCasesInput = {
@@ -15997,6 +16886,7 @@ export type BranchUpdateWithoutAbsenceCasesInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -16017,6 +16907,7 @@ export type BranchUpdateWithoutAbsenceCasesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -16025,6 +16916,7 @@ export type BranchUpdateWithoutAbsenceCasesInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutAbsenceCasesInput = {
@@ -16087,6 +16979,7 @@ export type BranchUncheckedUpdateWithoutAbsenceCasesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -16107,6 +17000,7 @@ export type BranchUncheckedUpdateWithoutAbsenceCasesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -16115,6 +17009,7 @@ export type BranchUncheckedUpdateWithoutAbsenceCasesInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutAppNotificationsInput = {
@@ -16177,6 +17072,7 @@ export type BranchCreateWithoutAppNotificationsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -16197,6 +17093,7 @@ export type BranchCreateWithoutAppNotificationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -16205,6 +17102,7 @@ export type BranchCreateWithoutAppNotificationsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutAppNotificationsInput = {
@@ -16267,6 +17165,7 @@ export type BranchUncheckedCreateWithoutAppNotificationsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -16287,6 +17186,7 @@ export type BranchUncheckedCreateWithoutAppNotificationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -16295,6 +17195,7 @@ export type BranchUncheckedCreateWithoutAppNotificationsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutAppNotificationsInput = {
@@ -16373,6 +17274,7 @@ export type BranchUpdateWithoutAppNotificationsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -16393,6 +17295,7 @@ export type BranchUpdateWithoutAppNotificationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -16401,6 +17304,7 @@ export type BranchUpdateWithoutAppNotificationsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutAppNotificationsInput = {
@@ -16463,6 +17367,7 @@ export type BranchUncheckedUpdateWithoutAppNotificationsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -16483,6 +17388,7 @@ export type BranchUncheckedUpdateWithoutAppNotificationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -16491,6 +17397,7 @@ export type BranchUncheckedUpdateWithoutAppNotificationsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPayrollPolicyInput = {
@@ -16553,6 +17460,7 @@ export type BranchCreateWithoutPayrollPolicyInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -16572,6 +17480,7 @@ export type BranchCreateWithoutPayrollPolicyInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -16581,6 +17490,7 @@ export type BranchCreateWithoutPayrollPolicyInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPayrollPolicyInput = {
@@ -16643,6 +17553,7 @@ export type BranchUncheckedCreateWithoutPayrollPolicyInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -16662,6 +17573,7 @@ export type BranchUncheckedCreateWithoutPayrollPolicyInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -16671,6 +17583,7 @@ export type BranchUncheckedCreateWithoutPayrollPolicyInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPayrollPolicyInput = {
@@ -16749,6 +17662,7 @@ export type BranchUpdateWithoutPayrollPolicyInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -16768,6 +17682,7 @@ export type BranchUpdateWithoutPayrollPolicyInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -16777,6 +17692,7 @@ export type BranchUpdateWithoutPayrollPolicyInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPayrollPolicyInput = {
@@ -16839,6 +17755,7 @@ export type BranchUncheckedUpdateWithoutPayrollPolicyInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -16858,6 +17775,7 @@ export type BranchUncheckedUpdateWithoutPayrollPolicyInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -16867,6 +17785,7 @@ export type BranchUncheckedUpdateWithoutPayrollPolicyInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTeacherPayslipsInput = {
@@ -16929,6 +17848,7 @@ export type BranchCreateWithoutTeacherPayslipsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -16948,6 +17868,7 @@ export type BranchCreateWithoutTeacherPayslipsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -16957,6 +17878,7 @@ export type BranchCreateWithoutTeacherPayslipsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTeacherPayslipsInput = {
@@ -17019,6 +17941,7 @@ export type BranchUncheckedCreateWithoutTeacherPayslipsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -17038,6 +17961,7 @@ export type BranchUncheckedCreateWithoutTeacherPayslipsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -17047,6 +17971,7 @@ export type BranchUncheckedCreateWithoutTeacherPayslipsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTeacherPayslipsInput = {
@@ -17125,6 +18050,7 @@ export type BranchUpdateWithoutTeacherPayslipsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -17144,6 +18070,7 @@ export type BranchUpdateWithoutTeacherPayslipsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -17153,6 +18080,7 @@ export type BranchUpdateWithoutTeacherPayslipsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTeacherPayslipsInput = {
@@ -17215,6 +18143,7 @@ export type BranchUncheckedUpdateWithoutTeacherPayslipsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -17234,6 +18163,7 @@ export type BranchUncheckedUpdateWithoutTeacherPayslipsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -17243,6 +18173,7 @@ export type BranchUncheckedUpdateWithoutTeacherPayslipsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutSessionPaymentsInput = {
@@ -17305,6 +18236,7 @@ export type BranchCreateWithoutSessionPaymentsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -17324,6 +18256,7 @@ export type BranchCreateWithoutSessionPaymentsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -17333,6 +18266,7 @@ export type BranchCreateWithoutSessionPaymentsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutSessionPaymentsInput = {
@@ -17395,6 +18329,7 @@ export type BranchUncheckedCreateWithoutSessionPaymentsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -17414,6 +18349,7 @@ export type BranchUncheckedCreateWithoutSessionPaymentsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -17423,6 +18359,7 @@ export type BranchUncheckedCreateWithoutSessionPaymentsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutSessionPaymentsInput = {
@@ -17501,6 +18438,7 @@ export type BranchUpdateWithoutSessionPaymentsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -17520,6 +18458,7 @@ export type BranchUpdateWithoutSessionPaymentsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -17529,6 +18468,7 @@ export type BranchUpdateWithoutSessionPaymentsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutSessionPaymentsInput = {
@@ -17591,6 +18531,7 @@ export type BranchUncheckedUpdateWithoutSessionPaymentsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -17610,6 +18551,7 @@ export type BranchUncheckedUpdateWithoutSessionPaymentsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -17619,6 +18561,7 @@ export type BranchUncheckedUpdateWithoutSessionPaymentsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutSalaryAdvancesInput = {
@@ -17681,6 +18624,7 @@ export type BranchCreateWithoutSalaryAdvancesInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -17700,6 +18644,7 @@ export type BranchCreateWithoutSalaryAdvancesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -17709,6 +18654,7 @@ export type BranchCreateWithoutSalaryAdvancesInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutSalaryAdvancesInput = {
@@ -17771,6 +18717,7 @@ export type BranchUncheckedCreateWithoutSalaryAdvancesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -17790,6 +18737,7 @@ export type BranchUncheckedCreateWithoutSalaryAdvancesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -17799,6 +18747,7 @@ export type BranchUncheckedCreateWithoutSalaryAdvancesInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutSalaryAdvancesInput = {
@@ -17877,6 +18826,7 @@ export type BranchUpdateWithoutSalaryAdvancesInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -17896,6 +18846,7 @@ export type BranchUpdateWithoutSalaryAdvancesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -17905,6 +18856,7 @@ export type BranchUpdateWithoutSalaryAdvancesInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutSalaryAdvancesInput = {
@@ -17967,6 +18919,7 @@ export type BranchUncheckedUpdateWithoutSalaryAdvancesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -17986,6 +18939,7 @@ export type BranchUncheckedUpdateWithoutSalaryAdvancesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -17995,6 +18949,7 @@ export type BranchUncheckedUpdateWithoutSalaryAdvancesInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutOrganizationInput = {
@@ -18056,6 +19011,7 @@ export type BranchCreateWithoutOrganizationInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -18076,6 +19032,7 @@ export type BranchCreateWithoutOrganizationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -18085,6 +19042,7 @@ export type BranchCreateWithoutOrganizationInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutOrganizationInput = {
@@ -18146,6 +19104,7 @@ export type BranchUncheckedCreateWithoutOrganizationInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -18166,6 +19125,7 @@ export type BranchUncheckedCreateWithoutOrganizationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -18175,6 +19135,7 @@ export type BranchUncheckedCreateWithoutOrganizationInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutOrganizationInput = {
@@ -18293,6 +19254,7 @@ export type BranchCreateWithoutPracticalDomainsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -18313,6 +19275,7 @@ export type BranchCreateWithoutPracticalDomainsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
@@ -18321,6 +19284,7 @@ export type BranchCreateWithoutPracticalDomainsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPracticalDomainsInput = {
@@ -18383,6 +19347,7 @@ export type BranchUncheckedCreateWithoutPracticalDomainsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -18403,6 +19368,7 @@ export type BranchUncheckedCreateWithoutPracticalDomainsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
@@ -18411,6 +19377,7 @@ export type BranchUncheckedCreateWithoutPracticalDomainsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPracticalDomainsInput = {
@@ -18489,6 +19456,7 @@ export type BranchUpdateWithoutPracticalDomainsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -18509,6 +19477,7 @@ export type BranchUpdateWithoutPracticalDomainsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
@@ -18517,6 +19486,7 @@ export type BranchUpdateWithoutPracticalDomainsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPracticalDomainsInput = {
@@ -18579,6 +19549,7 @@ export type BranchUncheckedUpdateWithoutPracticalDomainsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -18599,6 +19570,7 @@ export type BranchUncheckedUpdateWithoutPracticalDomainsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
@@ -18607,6 +19579,7 @@ export type BranchUncheckedUpdateWithoutPracticalDomainsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutRoomsInput = {
@@ -18669,6 +19642,7 @@ export type BranchCreateWithoutRoomsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -18689,6 +19663,7 @@ export type BranchCreateWithoutRoomsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
@@ -18697,6 +19672,7 @@ export type BranchCreateWithoutRoomsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutRoomsInput = {
@@ -18759,6 +19735,7 @@ export type BranchUncheckedCreateWithoutRoomsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -18779,6 +19756,7 @@ export type BranchUncheckedCreateWithoutRoomsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
@@ -18787,6 +19765,7 @@ export type BranchUncheckedCreateWithoutRoomsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutRoomsInput = {
@@ -18865,6 +19844,7 @@ export type BranchUpdateWithoutRoomsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -18885,6 +19865,7 @@ export type BranchUpdateWithoutRoomsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
@@ -18893,6 +19874,7 @@ export type BranchUpdateWithoutRoomsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutRoomsInput = {
@@ -18955,6 +19937,7 @@ export type BranchUncheckedUpdateWithoutRoomsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -18975,6 +19958,7 @@ export type BranchUncheckedUpdateWithoutRoomsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
@@ -18983,6 +19967,7 @@ export type BranchUncheckedUpdateWithoutRoomsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutRotationSlotsInput = {
@@ -19045,6 +20030,7 @@ export type BranchCreateWithoutRotationSlotsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -19065,6 +20051,7 @@ export type BranchCreateWithoutRotationSlotsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -19073,6 +20060,7 @@ export type BranchCreateWithoutRotationSlotsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutRotationSlotsInput = {
@@ -19135,6 +20123,7 @@ export type BranchUncheckedCreateWithoutRotationSlotsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -19155,6 +20144,7 @@ export type BranchUncheckedCreateWithoutRotationSlotsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -19163,6 +20153,7 @@ export type BranchUncheckedCreateWithoutRotationSlotsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutRotationSlotsInput = {
@@ -19241,6 +20232,7 @@ export type BranchUpdateWithoutRotationSlotsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -19261,6 +20253,7 @@ export type BranchUpdateWithoutRotationSlotsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -19269,6 +20262,7 @@ export type BranchUpdateWithoutRotationSlotsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutRotationSlotsInput = {
@@ -19331,6 +20325,7 @@ export type BranchUncheckedUpdateWithoutRotationSlotsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -19351,6 +20346,7 @@ export type BranchUncheckedUpdateWithoutRotationSlotsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -19359,6 +20355,7 @@ export type BranchUncheckedUpdateWithoutRotationSlotsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutAttendanceFaceDescriptorsInput = {
@@ -19421,6 +20418,7 @@ export type BranchCreateWithoutAttendanceFaceDescriptorsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -19441,6 +20439,7 @@ export type BranchCreateWithoutAttendanceFaceDescriptorsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -19449,6 +20448,7 @@ export type BranchCreateWithoutAttendanceFaceDescriptorsInput = {
   appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutAttendanceFaceDescriptorsInput = {
@@ -19511,6 +20511,7 @@ export type BranchUncheckedCreateWithoutAttendanceFaceDescriptorsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -19531,6 +20532,7 @@ export type BranchUncheckedCreateWithoutAttendanceFaceDescriptorsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -19539,6 +20541,7 @@ export type BranchUncheckedCreateWithoutAttendanceFaceDescriptorsInput = {
   appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutAttendanceFaceDescriptorsInput = {
@@ -19617,6 +20620,7 @@ export type BranchUpdateWithoutAttendanceFaceDescriptorsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -19637,6 +20641,7 @@ export type BranchUpdateWithoutAttendanceFaceDescriptorsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -19645,6 +20650,7 @@ export type BranchUpdateWithoutAttendanceFaceDescriptorsInput = {
   appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutAttendanceFaceDescriptorsInput = {
@@ -19707,6 +20713,7 @@ export type BranchUncheckedUpdateWithoutAttendanceFaceDescriptorsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -19727,6 +20734,7 @@ export type BranchUncheckedUpdateWithoutAttendanceFaceDescriptorsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -19735,6 +20743,7 @@ export type BranchUncheckedUpdateWithoutAttendanceFaceDescriptorsInput = {
   appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutCyclesInput = {
@@ -19796,6 +20805,7 @@ export type BranchCreateWithoutCyclesInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -19816,6 +20826,7 @@ export type BranchCreateWithoutCyclesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -19825,6 +20836,7 @@ export type BranchCreateWithoutCyclesInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutCyclesInput = {
@@ -19886,6 +20898,7 @@ export type BranchUncheckedCreateWithoutCyclesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -19906,6 +20919,7 @@ export type BranchUncheckedCreateWithoutCyclesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -19915,6 +20929,7 @@ export type BranchUncheckedCreateWithoutCyclesInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutCyclesInput = {
@@ -19992,6 +21007,7 @@ export type BranchUpdateWithoutCyclesInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -20012,6 +21028,7 @@ export type BranchUpdateWithoutCyclesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -20021,6 +21038,7 @@ export type BranchUpdateWithoutCyclesInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutCyclesInput = {
@@ -20082,6 +21100,7 @@ export type BranchUncheckedUpdateWithoutCyclesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -20102,6 +21121,7 @@ export type BranchUncheckedUpdateWithoutCyclesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -20111,6 +21131,7 @@ export type BranchUncheckedUpdateWithoutCyclesInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPrimaryDomainsInput = {
@@ -20173,6 +21194,7 @@ export type BranchCreateWithoutPrimaryDomainsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -20193,6 +21215,7 @@ export type BranchCreateWithoutPrimaryDomainsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
   rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
@@ -20201,6 +21224,7 @@ export type BranchCreateWithoutPrimaryDomainsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPrimaryDomainsInput = {
@@ -20263,6 +21287,7 @@ export type BranchUncheckedCreateWithoutPrimaryDomainsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -20283,6 +21308,7 @@ export type BranchUncheckedCreateWithoutPrimaryDomainsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
   rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
@@ -20291,6 +21317,7 @@ export type BranchUncheckedCreateWithoutPrimaryDomainsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPrimaryDomainsInput = {
@@ -20369,6 +21396,7 @@ export type BranchUpdateWithoutPrimaryDomainsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -20389,6 +21417,7 @@ export type BranchUpdateWithoutPrimaryDomainsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
   rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
@@ -20397,6 +21426,7 @@ export type BranchUpdateWithoutPrimaryDomainsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPrimaryDomainsInput = {
@@ -20459,6 +21489,7 @@ export type BranchUncheckedUpdateWithoutPrimaryDomainsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -20479,6 +21510,7 @@ export type BranchUncheckedUpdateWithoutPrimaryDomainsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
   rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
@@ -20487,6 +21519,7 @@ export type BranchUncheckedUpdateWithoutPrimaryDomainsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutRegistrationInfosInput = {
@@ -20549,6 +21582,7 @@ export type BranchCreateWithoutRegistrationInfosInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -20568,6 +21602,7 @@ export type BranchCreateWithoutRegistrationInfosInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -20577,6 +21612,7 @@ export type BranchCreateWithoutRegistrationInfosInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutRegistrationInfosInput = {
@@ -20639,6 +21675,7 @@ export type BranchUncheckedCreateWithoutRegistrationInfosInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -20658,6 +21695,7 @@ export type BranchUncheckedCreateWithoutRegistrationInfosInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -20667,6 +21705,7 @@ export type BranchUncheckedCreateWithoutRegistrationInfosInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutRegistrationInfosInput = {
@@ -20745,6 +21784,7 @@ export type BranchUpdateWithoutRegistrationInfosInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -20764,6 +21804,7 @@ export type BranchUpdateWithoutRegistrationInfosInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -20773,6 +21814,7 @@ export type BranchUpdateWithoutRegistrationInfosInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutRegistrationInfosInput = {
@@ -20835,6 +21877,7 @@ export type BranchUncheckedUpdateWithoutRegistrationInfosInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -20854,6 +21897,7 @@ export type BranchUncheckedUpdateWithoutRegistrationInfosInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -20863,6 +21907,7 @@ export type BranchUncheckedUpdateWithoutRegistrationInfosInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutRegistrationRequestsInput = {
@@ -20925,6 +21970,7 @@ export type BranchCreateWithoutRegistrationRequestsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -20944,6 +21990,7 @@ export type BranchCreateWithoutRegistrationRequestsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -20953,6 +22000,7 @@ export type BranchCreateWithoutRegistrationRequestsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutRegistrationRequestsInput = {
@@ -21015,6 +22063,7 @@ export type BranchUncheckedCreateWithoutRegistrationRequestsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -21034,6 +22083,7 @@ export type BranchUncheckedCreateWithoutRegistrationRequestsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -21043,6 +22093,7 @@ export type BranchUncheckedCreateWithoutRegistrationRequestsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutRegistrationRequestsInput = {
@@ -21121,6 +22172,7 @@ export type BranchUpdateWithoutRegistrationRequestsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -21140,6 +22192,7 @@ export type BranchUpdateWithoutRegistrationRequestsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -21149,6 +22202,7 @@ export type BranchUpdateWithoutRegistrationRequestsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutRegistrationRequestsInput = {
@@ -21211,6 +22265,7 @@ export type BranchUncheckedUpdateWithoutRegistrationRequestsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -21230,6 +22285,7 @@ export type BranchUncheckedUpdateWithoutRegistrationRequestsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -21239,6 +22295,7 @@ export type BranchUncheckedUpdateWithoutRegistrationRequestsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutJobApplicationsInput = {
@@ -21301,6 +22358,7 @@ export type BranchCreateWithoutJobApplicationsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -21320,6 +22378,7 @@ export type BranchCreateWithoutJobApplicationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -21329,6 +22388,7 @@ export type BranchCreateWithoutJobApplicationsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutJobApplicationsInput = {
@@ -21391,6 +22451,7 @@ export type BranchUncheckedCreateWithoutJobApplicationsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -21410,6 +22471,7 @@ export type BranchUncheckedCreateWithoutJobApplicationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -21419,6 +22481,7 @@ export type BranchUncheckedCreateWithoutJobApplicationsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutJobApplicationsInput = {
@@ -21497,6 +22560,7 @@ export type BranchUpdateWithoutJobApplicationsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -21516,6 +22580,7 @@ export type BranchUpdateWithoutJobApplicationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -21525,6 +22590,7 @@ export type BranchUpdateWithoutJobApplicationsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutJobApplicationsInput = {
@@ -21587,6 +22653,7 @@ export type BranchUncheckedUpdateWithoutJobApplicationsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -21606,6 +22673,7 @@ export type BranchUncheckedUpdateWithoutJobApplicationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -21615,6 +22683,7 @@ export type BranchUncheckedUpdateWithoutJobApplicationsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutPartnairesInput = {
@@ -21677,6 +22746,7 @@ export type BranchCreateWithoutPartnairesInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
@@ -21696,6 +22766,7 @@ export type BranchCreateWithoutPartnairesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -21705,6 +22776,7 @@ export type BranchCreateWithoutPartnairesInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutPartnairesInput = {
@@ -21767,6 +22839,7 @@ export type BranchUncheckedCreateWithoutPartnairesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
@@ -21786,6 +22859,7 @@ export type BranchUncheckedCreateWithoutPartnairesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -21795,6 +22869,7 @@ export type BranchUncheckedCreateWithoutPartnairesInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutPartnairesInput = {
@@ -21873,6 +22948,7 @@ export type BranchUpdateWithoutPartnairesInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
@@ -21892,6 +22968,7 @@ export type BranchUpdateWithoutPartnairesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -21901,6 +22978,7 @@ export type BranchUpdateWithoutPartnairesInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutPartnairesInput = {
@@ -21963,6 +23041,7 @@ export type BranchUncheckedUpdateWithoutPartnairesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
@@ -21982,6 +23061,7 @@ export type BranchUncheckedUpdateWithoutPartnairesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -21991,6 +23071,7 @@ export type BranchUncheckedUpdateWithoutPartnairesInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutBranchemembersInput = {
@@ -22052,6 +23133,7 @@ export type BranchCreateWithoutBranchemembersInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -22072,6 +23154,7 @@ export type BranchCreateWithoutBranchemembersInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -22081,6 +23164,7 @@ export type BranchCreateWithoutBranchemembersInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutBranchemembersInput = {
@@ -22142,6 +23226,7 @@ export type BranchUncheckedCreateWithoutBranchemembersInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -22162,6 +23247,7 @@ export type BranchUncheckedCreateWithoutBranchemembersInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -22171,6 +23257,7 @@ export type BranchUncheckedCreateWithoutBranchemembersInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutBranchemembersInput = {
@@ -22248,6 +23335,7 @@ export type BranchUpdateWithoutBranchemembersInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -22268,6 +23356,7 @@ export type BranchUpdateWithoutBranchemembersInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -22277,6 +23366,7 @@ export type BranchUpdateWithoutBranchemembersInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutBranchemembersInput = {
@@ -22338,6 +23428,7 @@ export type BranchUncheckedUpdateWithoutBranchemembersInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -22358,6 +23449,7 @@ export type BranchUncheckedUpdateWithoutBranchemembersInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -22367,6 +23459,7 @@ export type BranchUncheckedUpdateWithoutBranchemembersInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTargetStudentLinksInput = {
@@ -22429,6 +23522,7 @@ export type BranchCreateWithoutTargetStudentLinksInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -22448,6 +23542,7 @@ export type BranchCreateWithoutTargetStudentLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -22457,6 +23552,7 @@ export type BranchCreateWithoutTargetStudentLinksInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTargetStudentLinksInput = {
@@ -22519,6 +23615,7 @@ export type BranchUncheckedCreateWithoutTargetStudentLinksInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -22538,6 +23635,7 @@ export type BranchUncheckedCreateWithoutTargetStudentLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -22547,6 +23645,7 @@ export type BranchUncheckedCreateWithoutTargetStudentLinksInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTargetStudentLinksInput = {
@@ -22614,6 +23713,7 @@ export type BranchCreateWithoutSourceStudentLinksInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -22633,6 +23733,7 @@ export type BranchCreateWithoutSourceStudentLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -22642,6 +23743,7 @@ export type BranchCreateWithoutSourceStudentLinksInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutSourceStudentLinksInput = {
@@ -22704,6 +23806,7 @@ export type BranchUncheckedCreateWithoutSourceStudentLinksInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -22723,6 +23826,7 @@ export type BranchUncheckedCreateWithoutSourceStudentLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -22732,6 +23836,7 @@ export type BranchUncheckedCreateWithoutSourceStudentLinksInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutSourceStudentLinksInput = {
@@ -22810,6 +23915,7 @@ export type BranchUpdateWithoutTargetStudentLinksInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -22829,6 +23935,7 @@ export type BranchUpdateWithoutTargetStudentLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -22838,6 +23945,7 @@ export type BranchUpdateWithoutTargetStudentLinksInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTargetStudentLinksInput = {
@@ -22900,6 +24008,7 @@ export type BranchUncheckedUpdateWithoutTargetStudentLinksInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -22919,6 +24028,7 @@ export type BranchUncheckedUpdateWithoutTargetStudentLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -22928,6 +24038,7 @@ export type BranchUncheckedUpdateWithoutTargetStudentLinksInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUpsertWithoutSourceStudentLinksInput = {
@@ -23001,6 +24112,7 @@ export type BranchUpdateWithoutSourceStudentLinksInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -23020,6 +24132,7 @@ export type BranchUpdateWithoutSourceStudentLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -23029,6 +24142,7 @@ export type BranchUpdateWithoutSourceStudentLinksInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutSourceStudentLinksInput = {
@@ -23091,6 +24205,7 @@ export type BranchUncheckedUpdateWithoutSourceStudentLinksInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -23110,6 +24225,7 @@ export type BranchUncheckedUpdateWithoutSourceStudentLinksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -23119,6 +24235,7 @@ export type BranchUncheckedUpdateWithoutSourceStudentLinksInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutIssuedDocumentsInput = {
@@ -23181,6 +24298,7 @@ export type BranchCreateWithoutIssuedDocumentsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -23200,6 +24318,7 @@ export type BranchCreateWithoutIssuedDocumentsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -23209,6 +24328,7 @@ export type BranchCreateWithoutIssuedDocumentsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutIssuedDocumentsInput = {
@@ -23271,6 +24391,7 @@ export type BranchUncheckedCreateWithoutIssuedDocumentsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -23290,6 +24411,7 @@ export type BranchUncheckedCreateWithoutIssuedDocumentsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -23299,6 +24421,7 @@ export type BranchUncheckedCreateWithoutIssuedDocumentsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutIssuedDocumentsInput = {
@@ -23377,6 +24500,7 @@ export type BranchUpdateWithoutIssuedDocumentsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -23396,6 +24520,7 @@ export type BranchUpdateWithoutIssuedDocumentsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -23405,6 +24530,7 @@ export type BranchUpdateWithoutIssuedDocumentsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutIssuedDocumentsInput = {
@@ -23467,6 +24593,7 @@ export type BranchUncheckedUpdateWithoutIssuedDocumentsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -23486,6 +24613,7 @@ export type BranchUncheckedUpdateWithoutIssuedDocumentsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -23495,6 +24623,7 @@ export type BranchUncheckedUpdateWithoutIssuedDocumentsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutBranchInvitationInput = {
@@ -23556,6 +24685,7 @@ export type BranchCreateWithoutBranchInvitationInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -23576,6 +24706,7 @@ export type BranchCreateWithoutBranchInvitationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -23585,6 +24716,7 @@ export type BranchCreateWithoutBranchInvitationInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutBranchInvitationInput = {
@@ -23646,6 +24778,7 @@ export type BranchUncheckedCreateWithoutBranchInvitationInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -23666,6 +24799,7 @@ export type BranchUncheckedCreateWithoutBranchInvitationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -23675,6 +24809,7 @@ export type BranchUncheckedCreateWithoutBranchInvitationInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutBranchInvitationInput = {
@@ -23752,6 +24887,7 @@ export type BranchUpdateWithoutBranchInvitationInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -23772,6 +24908,7 @@ export type BranchUpdateWithoutBranchInvitationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -23781,6 +24918,7 @@ export type BranchUpdateWithoutBranchInvitationInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutBranchInvitationInput = {
@@ -23842,6 +24980,7 @@ export type BranchUncheckedUpdateWithoutBranchInvitationInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -23862,6 +25001,7 @@ export type BranchUncheckedUpdateWithoutBranchInvitationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -23871,6 +25011,7 @@ export type BranchUncheckedUpdateWithoutBranchInvitationInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutLibraryCatalogSourcesInput = {
@@ -23933,6 +25074,7 @@ export type BranchCreateWithoutLibraryCatalogSourcesInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -23952,6 +25094,7 @@ export type BranchCreateWithoutLibraryCatalogSourcesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -23961,6 +25104,7 @@ export type BranchCreateWithoutLibraryCatalogSourcesInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutLibraryCatalogSourcesInput = {
@@ -24023,6 +25167,7 @@ export type BranchUncheckedCreateWithoutLibraryCatalogSourcesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -24042,6 +25187,7 @@ export type BranchUncheckedCreateWithoutLibraryCatalogSourcesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -24051,6 +25197,7 @@ export type BranchUncheckedCreateWithoutLibraryCatalogSourcesInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutLibraryCatalogSourcesInput = {
@@ -24129,6 +25276,7 @@ export type BranchUpdateWithoutLibraryCatalogSourcesInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -24148,6 +25296,7 @@ export type BranchUpdateWithoutLibraryCatalogSourcesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -24157,6 +25306,7 @@ export type BranchUpdateWithoutLibraryCatalogSourcesInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutLibraryCatalogSourcesInput = {
@@ -24219,6 +25369,7 @@ export type BranchUncheckedUpdateWithoutLibraryCatalogSourcesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -24238,6 +25389,7 @@ export type BranchUncheckedUpdateWithoutLibraryCatalogSourcesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -24247,6 +25399,7 @@ export type BranchUncheckedUpdateWithoutLibraryCatalogSourcesInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutLibraryBooksInput = {
@@ -24309,6 +25462,7 @@ export type BranchCreateWithoutLibraryBooksInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -24328,6 +25482,7 @@ export type BranchCreateWithoutLibraryBooksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -24337,6 +25492,7 @@ export type BranchCreateWithoutLibraryBooksInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutLibraryBooksInput = {
@@ -24399,6 +25555,7 @@ export type BranchUncheckedCreateWithoutLibraryBooksInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -24418,6 +25575,7 @@ export type BranchUncheckedCreateWithoutLibraryBooksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -24427,6 +25585,7 @@ export type BranchUncheckedCreateWithoutLibraryBooksInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutLibraryBooksInput = {
@@ -24505,6 +25664,7 @@ export type BranchUpdateWithoutLibraryBooksInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -24524,6 +25684,7 @@ export type BranchUpdateWithoutLibraryBooksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -24533,6 +25694,7 @@ export type BranchUpdateWithoutLibraryBooksInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutLibraryBooksInput = {
@@ -24595,6 +25757,7 @@ export type BranchUncheckedUpdateWithoutLibraryBooksInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -24614,6 +25777,7 @@ export type BranchUncheckedUpdateWithoutLibraryBooksInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -24623,6 +25787,7 @@ export type BranchUncheckedUpdateWithoutLibraryBooksInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutOrganizationSupportBranchScopesInput = {
@@ -24685,6 +25850,7 @@ export type BranchCreateWithoutOrganizationSupportBranchScopesInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -24704,6 +25870,7 @@ export type BranchCreateWithoutOrganizationSupportBranchScopesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -24713,6 +25880,7 @@ export type BranchCreateWithoutOrganizationSupportBranchScopesInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutOrganizationSupportBranchScopesInput = {
@@ -24775,6 +25943,7 @@ export type BranchUncheckedCreateWithoutOrganizationSupportBranchScopesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -24794,6 +25963,7 @@ export type BranchUncheckedCreateWithoutOrganizationSupportBranchScopesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -24803,6 +25973,7 @@ export type BranchUncheckedCreateWithoutOrganizationSupportBranchScopesInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutOrganizationSupportBranchScopesInput = {
@@ -24881,6 +26052,7 @@ export type BranchUpdateWithoutOrganizationSupportBranchScopesInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -24900,6 +26072,7 @@ export type BranchUpdateWithoutOrganizationSupportBranchScopesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -24909,6 +26082,7 @@ export type BranchUpdateWithoutOrganizationSupportBranchScopesInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutOrganizationSupportBranchScopesInput = {
@@ -24971,6 +26145,7 @@ export type BranchUncheckedUpdateWithoutOrganizationSupportBranchScopesInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -24990,6 +26165,7 @@ export type BranchUncheckedUpdateWithoutOrganizationSupportBranchScopesInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -24999,6 +26175,7 @@ export type BranchUncheckedUpdateWithoutOrganizationSupportBranchScopesInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutSupportTicketsInput = {
@@ -25061,6 +26238,7 @@ export type BranchCreateWithoutSupportTicketsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -25080,6 +26258,7 @@ export type BranchCreateWithoutSupportTicketsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -25089,6 +26268,7 @@ export type BranchCreateWithoutSupportTicketsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutSupportTicketsInput = {
@@ -25151,6 +26331,7 @@ export type BranchUncheckedCreateWithoutSupportTicketsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -25170,6 +26351,7 @@ export type BranchUncheckedCreateWithoutSupportTicketsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -25179,6 +26361,7 @@ export type BranchUncheckedCreateWithoutSupportTicketsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutSupportTicketsInput = {
@@ -25257,6 +26440,7 @@ export type BranchUpdateWithoutSupportTicketsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -25276,6 +26460,7 @@ export type BranchUpdateWithoutSupportTicketsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -25285,6 +26470,7 @@ export type BranchUpdateWithoutSupportTicketsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutSupportTicketsInput = {
@@ -25347,6 +26533,7 @@ export type BranchUncheckedUpdateWithoutSupportTicketsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -25366,6 +26553,7 @@ export type BranchUncheckedUpdateWithoutSupportTicketsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -25375,6 +26563,7 @@ export type BranchUncheckedUpdateWithoutSupportTicketsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutOnlineAssignmentsInput = {
@@ -25437,6 +26626,7 @@ export type BranchCreateWithoutOnlineAssignmentsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -25456,6 +26646,7 @@ export type BranchCreateWithoutOnlineAssignmentsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -25465,6 +26656,7 @@ export type BranchCreateWithoutOnlineAssignmentsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutOnlineAssignmentsInput = {
@@ -25527,6 +26719,7 @@ export type BranchUncheckedCreateWithoutOnlineAssignmentsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -25546,6 +26739,7 @@ export type BranchUncheckedCreateWithoutOnlineAssignmentsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -25555,6 +26749,7 @@ export type BranchUncheckedCreateWithoutOnlineAssignmentsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutOnlineAssignmentsInput = {
@@ -25633,6 +26828,7 @@ export type BranchUpdateWithoutOnlineAssignmentsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -25652,6 +26848,7 @@ export type BranchUpdateWithoutOnlineAssignmentsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -25661,6 +26858,7 @@ export type BranchUpdateWithoutOnlineAssignmentsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutOnlineAssignmentsInput = {
@@ -25723,6 +26921,7 @@ export type BranchUncheckedUpdateWithoutOnlineAssignmentsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -25742,6 +26941,7 @@ export type BranchUncheckedUpdateWithoutOnlineAssignmentsInput = {
   salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -25751,6 +26951,7 @@ export type BranchUncheckedUpdateWithoutOnlineAssignmentsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutSourceConversationsInput = {
@@ -25813,6 +27014,7 @@ export type BranchCreateWithoutSourceConversationsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -25833,6 +27035,7 @@ export type BranchCreateWithoutSourceConversationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -25841,6 +27044,7 @@ export type BranchCreateWithoutSourceConversationsInput = {
   appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutSourceConversationsInput = {
@@ -25903,6 +27107,7 @@ export type BranchUncheckedCreateWithoutSourceConversationsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -25923,6 +27128,7 @@ export type BranchUncheckedCreateWithoutSourceConversationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -25931,6 +27137,7 @@ export type BranchUncheckedCreateWithoutSourceConversationsInput = {
   appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutSourceConversationsInput = {
@@ -26009,6 +27216,7 @@ export type BranchUpdateWithoutSourceConversationsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -26029,6 +27237,7 @@ export type BranchUpdateWithoutSourceConversationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -26037,6 +27246,7 @@ export type BranchUpdateWithoutSourceConversationsInput = {
   appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutSourceConversationsInput = {
@@ -26099,6 +27309,7 @@ export type BranchUncheckedUpdateWithoutSourceConversationsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -26119,6 +27330,7 @@ export type BranchUncheckedUpdateWithoutSourceConversationsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -26127,6 +27339,7 @@ export type BranchUncheckedUpdateWithoutSourceConversationsInput = {
   appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTemporaryGrantsInput = {
@@ -26188,6 +27401,7 @@ export type BranchCreateWithoutTemporaryGrantsInput = {
   studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
@@ -26208,6 +27422,7 @@ export type BranchCreateWithoutTemporaryGrantsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
@@ -26217,6 +27432,7 @@ export type BranchCreateWithoutTemporaryGrantsInput = {
   sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTemporaryGrantsInput = {
@@ -26278,6 +27494,7 @@ export type BranchUncheckedCreateWithoutTemporaryGrantsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
   transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
   discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
   paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
   partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
@@ -26298,6 +27515,7 @@ export type BranchUncheckedCreateWithoutTemporaryGrantsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
   practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
@@ -26307,6 +27525,7 @@ export type BranchUncheckedCreateWithoutTemporaryGrantsInput = {
   sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTemporaryGrantsInput = {
@@ -26384,6 +27603,7 @@ export type BranchUpdateWithoutTemporaryGrantsInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -26404,6 +27624,7 @@ export type BranchUpdateWithoutTemporaryGrantsInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -26413,6 +27634,7 @@ export type BranchUpdateWithoutTemporaryGrantsInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTemporaryGrantsInput = {
@@ -26474,6 +27696,784 @@ export type BranchUncheckedUpdateWithoutTemporaryGrantsInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUncheckedUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutSyncDevicesInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  cycles?: Prisma.BranchCycleCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
+  transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutSyncDevicesInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  organizationId: string
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberUncheckedCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseUncheckedCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeUncheckedCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodUncheckedCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursUncheckedCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearUncheckedCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisUncheckedCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionUncheckedCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionUncheckedCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterUncheckedCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisUncheckedCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauUncheckedCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
+  transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookUncheckedCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  onlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutSyncDevicesInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutSyncDevicesInput, Prisma.BranchUncheckedCreateWithoutSyncDevicesInput>
+}
+
+export type BranchUpsertWithoutSyncDevicesInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutSyncDevicesInput, Prisma.BranchUncheckedUpdateWithoutSyncDevicesInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutSyncDevicesInput, Prisma.BranchUncheckedCreateWithoutSyncDevicesInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutSyncDevicesInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutSyncDevicesInput, Prisma.BranchUncheckedUpdateWithoutSyncDevicesInput>
+}
+
+export type BranchUpdateWithoutSyncDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  cycles?: Prisma.BranchCycleUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
+  transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutSyncDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUncheckedUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUncheckedUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUncheckedUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUncheckedUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUncheckedUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUncheckedUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUncheckedUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUncheckedUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUncheckedUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUncheckedUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUncheckedUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUncheckedUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUncheckedUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
+  transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUncheckedUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUncheckedUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutOnlineLivesInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  cycles?: Prisma.BranchCycleCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackCreateNestedManyWithoutBranchInput
+  transaction?: Prisma.TransactionCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutOnlineLivesInput = {
+  id?: string
+  name: string
+  code?: string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: string | null
+  note?: string | null
+  adresse?: string | null
+  province?: string | null
+  ville?: string | null
+  commune?: string | null
+  pays?: string | null
+  idnat?: string | null
+  tel?: string | null
+  latitude: number
+  longitude: number
+  attendanceRadius?: number
+  organizationId: string
+  typebranch: $Enums.TypeBrache
+  educationSystem?: $Enums.EducationSystem
+  locale?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedCreateNestedManyWithoutBranchInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  branchemembers?: Prisma.BranchMemberUncheckedCreateNestedManyWithoutBranchInput
+  classes?: Prisma.ClasseUncheckedCreateNestedManyWithoutBranchInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutBranchInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedCreateNestedManyWithoutBranchInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutBranchInput
+  fiche?: Prisma.ficheUncheckedCreateNestedManyWithoutBranchInput
+  eventType?: Prisma.EventTypeUncheckedCreateNestedManyWithoutBranchInput
+  period?: Prisma.periodUncheckedCreateNestedManyWithoutBranchInput
+  cours?: Prisma.CoursUncheckedCreateNestedManyWithoutBranchInput
+  schoolYear?: Prisma.SchoolYearUncheckedCreateNestedManyWithoutBranchInput
+  typeFrais?: Prisma.TypeFraisUncheckedCreateNestedManyWithoutBranchInput
+  option?: Prisma.OptionUncheckedCreateNestedManyWithoutBranchInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedCreateNestedManyWithoutBranchInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  section?: Prisma.SectionUncheckedCreateNestedManyWithoutBranchInput
+  semester?: Prisma.semesterUncheckedCreateNestedManyWithoutBranchInput
+  frais?: Prisma.FraisUncheckedCreateNestedManyWithoutBranchInput
+  calendarEvent?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutBranchInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedCreateNestedManyWithoutBranchInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutBranchInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedCreateNestedManyWithoutBranchInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  creneau?: Prisma.CreneauUncheckedCreateNestedManyWithoutBranchInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutBranchInput
+  teaching?: Prisma.TeachingUncheckedCreateNestedManyWithoutBranchInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedCreateNestedManyWithoutBranchInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedCreateNestedManyWithoutBranchInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBranchInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  studentGrade?: Prisma.StudentGradeUncheckedCreateNestedManyWithoutBranchInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedCreateNestedManyWithoutBranchInput
+  transaction?: Prisma.TransactionUncheckedCreateNestedManyWithoutBranchInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutBranchInput
+  discountRule?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutBranchInput
+  paymentEvent?: Prisma.PaymentEventUncheckedCreateNestedManyWithoutBranchInput
+  partnaires?: Prisma.PartnaireUncheckedCreateNestedManyWithoutBranchInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUncheckedCreateNestedManyWithoutBranchInput
+  registrationRequests?: Prisma.RegistrationRequestUncheckedCreateNestedManyWithoutBranchInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUncheckedCreateNestedManyWithoutBranchInput
+  jobApplications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutBranchInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUncheckedCreateNestedManyWithoutBranchInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutTargetBranchInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUncheckedCreateNestedManyWithoutSourceBranchInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUncheckedCreateNestedManyWithoutSecondaryBranchInput
+  issuedDocuments?: Prisma.IssuedDocumentUncheckedCreateNestedManyWithoutBranchInput
+  libraryBooks?: Prisma.LibraryBookUncheckedCreateNestedManyWithoutBranchInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUncheckedCreateNestedManyWithoutBranchInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUncheckedCreateNestedOneWithoutBranchInput
+  teacherPayslips?: Prisma.TeacherPayslipUncheckedCreateNestedManyWithoutBranchInput
+  salaryAdvances?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutBranchInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutBranchInput
+  supportTickets?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutBranchInput
+  onlineAssignments?: Prisma.OnlineAssignmentUncheckedCreateNestedManyWithoutBranchInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUncheckedCreateNestedManyWithoutBranchInput
+  practicalDomains?: Prisma.PracticalDomainUncheckedCreateNestedManyWithoutBranchInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
+  rotationSlots?: Prisma.RotationSlotUncheckedCreateNestedManyWithoutBranchInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutBranchInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutBranchInput
+  sourceConversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutSourceBranchInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutBranchInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedCreateNestedManyWithoutBranchInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutOnlineLivesInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutOnlineLivesInput, Prisma.BranchUncheckedCreateWithoutOnlineLivesInput>
+}
+
+export type BranchUpsertWithoutOnlineLivesInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutOnlineLivesInput, Prisma.BranchUncheckedUpdateWithoutOnlineLivesInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutOnlineLivesInput, Prisma.BranchUncheckedCreateWithoutOnlineLivesInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutOnlineLivesInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutOnlineLivesInput, Prisma.BranchUncheckedUpdateWithoutOnlineLivesInput>
+}
+
+export type BranchUpdateWithoutOnlineLivesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  cycles?: Prisma.BranchCycleUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
+  transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
+  discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
+  paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
+  partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
+  organizationSupportBranchScopes?: Prisma.OrganizationSupportBranchScopeUpdateManyWithoutBranchNestedInput
+  registrationRequests?: Prisma.RegistrationRequestUpdateManyWithoutBranchNestedInput
+  registrationInfos?: Prisma.BranchRegistrationInfoUpdateManyWithoutBranchNestedInput
+  jobApplications?: Prisma.JobApplicationUpdateManyWithoutBranchNestedInput
+  teacherProfileDocuments?: Prisma.TeacherProfileDocumentUpdateManyWithoutBranchNestedInput
+  targetStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutTargetBranchNestedInput
+  sourceStudentLinks?: Prisma.StudentBranchLinkUpdateManyWithoutSourceBranchNestedInput
+  atelierCourseLinks?: Prisma.AtelierCourseLinkUpdateManyWithoutSecondaryBranchNestedInput
+  issuedDocuments?: Prisma.IssuedDocumentUpdateManyWithoutBranchNestedInput
+  libraryBooks?: Prisma.LibraryBookUpdateManyWithoutBranchNestedInput
+  libraryCatalogSources?: Prisma.LibraryCatalogSourceUpdateManyWithoutBranchNestedInput
+  payrollPolicy?: Prisma.BranchPayrollPolicyUpdateOneWithoutBranchNestedInput
+  teacherPayslips?: Prisma.TeacherPayslipUpdateManyWithoutBranchNestedInput
+  salaryAdvances?: Prisma.SalaryAdvanceUpdateManyWithoutBranchNestedInput
+  sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
+  supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
+  onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
+  practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
+  rotationSlots?: Prisma.RotationSlotUpdateManyWithoutBranchNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutBranchNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutBranchNestedInput
+  sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
+  attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutOnlineLivesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adresse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ville?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commune?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pays?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idnat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  attendanceRadius?: Prisma.IntFieldUpdateOperationsInput | number
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  typebranch?: Prisma.EnumTypeBracheFieldUpdateOperationsInput | $Enums.TypeBrache
+  educationSystem?: Prisma.EnumEducationSystemFieldUpdateOperationsInput | $Enums.EducationSystem
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examExportMeta?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cycles?: Prisma.BranchCycleUncheckedUpdateManyWithoutBranchNestedInput
+  studentAttendance?: Prisma.StudentAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  branchemembers?: Prisma.BranchMemberUncheckedUpdateManyWithoutBranchNestedInput
+  classes?: Prisma.ClasseUncheckedUpdateManyWithoutBranchNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutBranchNestedInput
+  paymentBatch?: Prisma.PaymentBatchUncheckedUpdateManyWithoutBranchNestedInput
+  familyPayment?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  fiche?: Prisma.ficheUncheckedUpdateManyWithoutBranchNestedInput
+  eventType?: Prisma.EventTypeUncheckedUpdateManyWithoutBranchNestedInput
+  period?: Prisma.periodUncheckedUpdateManyWithoutBranchNestedInput
+  cours?: Prisma.CoursUncheckedUpdateManyWithoutBranchNestedInput
+  schoolYear?: Prisma.SchoolYearUncheckedUpdateManyWithoutBranchNestedInput
+  typeFrais?: Prisma.TypeFraisUncheckedUpdateManyWithoutBranchNestedInput
+  option?: Prisma.OptionUncheckedUpdateManyWithoutBranchNestedInput
+  coursPonderations?: Prisma.CoursOptionPonderationUncheckedUpdateManyWithoutBranchNestedInput
+  classEnrollment?: Prisma.ClassEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  section?: Prisma.SectionUncheckedUpdateManyWithoutBranchNestedInput
+  semester?: Prisma.semesterUncheckedUpdateManyWithoutBranchNestedInput
+  frais?: Prisma.FraisUncheckedUpdateManyWithoutBranchNestedInput
+  calendarEvent?: Prisma.CalendarEventUncheckedUpdateManyWithoutBranchNestedInput
+  periodResultLock?: Prisma.PeriodResultLockUncheckedUpdateManyWithoutBranchNestedInput
+  cashierExpense?: Prisma.CashierExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  cashierOpeningBalance?: Prisma.CashierOpeningBalanceUncheckedUpdateManyWithoutBranchNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  creneau?: Prisma.CreneauUncheckedUpdateManyWithoutBranchNestedInput
+  paymentAllocation?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutBranchNestedInput
+  teaching?: Prisma.TeachingUncheckedUpdateManyWithoutBranchNestedInput
+  mobileMoneyTransaction?: Prisma.MobileMoneyTransactionUncheckedUpdateManyWithoutBranchNestedInput
+  branchInvitation?: Prisma.BranchInvitationUncheckedUpdateManyWithoutBranchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBranchNestedInput
+  teacherAttendance?: Prisma.TeacherAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  personnelAttendance?: Prisma.PersonnelAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
+  parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
+  transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -26503,6 +28503,7 @@ export type BranchUncheckedUpdateWithoutTemporaryGrantsInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateManyOrganizationInput = {
@@ -26590,6 +28591,7 @@ export type BranchUpdateWithoutOrganizationInput = {
   studentGrade?: Prisma.StudentGradeUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUpdateManyWithoutBranchNestedInput
@@ -26610,6 +28612,7 @@ export type BranchUpdateWithoutOrganizationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
@@ -26619,6 +28622,7 @@ export type BranchUpdateWithoutOrganizationInput = {
   sourceConversations?: Prisma.ConversationUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutOrganizationInput = {
@@ -26680,6 +28684,7 @@ export type BranchUncheckedUpdateWithoutOrganizationInput = {
   studentGrade?: Prisma.StudentGradeUncheckedUpdateManyWithoutBranchNestedInput
   parentFeedback?: Prisma.ParentFeedbackUncheckedUpdateManyWithoutBranchNestedInput
   transaction?: Prisma.TransactionUncheckedUpdateManyWithoutBranchNestedInput
+  idempotencyRecords?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutBranchNestedInput
   discountRule?: Prisma.DiscountRuleUncheckedUpdateManyWithoutBranchNestedInput
   paymentEvent?: Prisma.PaymentEventUncheckedUpdateManyWithoutBranchNestedInput
   partnaires?: Prisma.PartnaireUncheckedUpdateManyWithoutBranchNestedInput
@@ -26700,6 +28705,7 @@ export type BranchUncheckedUpdateWithoutOrganizationInput = {
   sessionPayments?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutBranchNestedInput
   supportTickets?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutBranchNestedInput
   onlineAssignments?: Prisma.OnlineAssignmentUncheckedUpdateManyWithoutBranchNestedInput
+  onlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutBranchNestedInput
   primaryDomains?: Prisma.BranchPrimaryDomainUncheckedUpdateManyWithoutBranchNestedInput
   practicalDomains?: Prisma.PracticalDomainUncheckedUpdateManyWithoutBranchNestedInput
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
@@ -26709,6 +28715,7 @@ export type BranchUncheckedUpdateWithoutOrganizationInput = {
   sourceConversations?: Prisma.ConversationUncheckedUpdateManyWithoutSourceBranchNestedInput
   gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutBranchNestedInput
   attendanceFaceDescriptors?: Prisma.AttendanceFaceDescriptorUncheckedUpdateManyWithoutBranchNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateManyWithoutOrganizationInput = {
@@ -26778,6 +28785,7 @@ export type BranchCountOutputType = {
   studentGrade: number
   parentFeedback: number
   transaction: number
+  idempotencyRecords: number
   discountRule: number
   paymentEvent: number
   partnaires: number
@@ -26797,6 +28805,7 @@ export type BranchCountOutputType = {
   sessionPayments: number
   supportTickets: number
   onlineAssignments: number
+  onlineLives: number
   primaryDomains: number
   practicalDomains: number
   rooms: number
@@ -26806,6 +28815,7 @@ export type BranchCountOutputType = {
   sourceConversations: number
   gradeModificationRequests: number
   attendanceFaceDescriptors: number
+  syncDevices: number
 }
 
 export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -26844,6 +28854,7 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   studentGrade?: boolean | BranchCountOutputTypeCountStudentGradeArgs
   parentFeedback?: boolean | BranchCountOutputTypeCountParentFeedbackArgs
   transaction?: boolean | BranchCountOutputTypeCountTransactionArgs
+  idempotencyRecords?: boolean | BranchCountOutputTypeCountIdempotencyRecordsArgs
   discountRule?: boolean | BranchCountOutputTypeCountDiscountRuleArgs
   paymentEvent?: boolean | BranchCountOutputTypeCountPaymentEventArgs
   partnaires?: boolean | BranchCountOutputTypeCountPartnairesArgs
@@ -26863,6 +28874,7 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   sessionPayments?: boolean | BranchCountOutputTypeCountSessionPaymentsArgs
   supportTickets?: boolean | BranchCountOutputTypeCountSupportTicketsArgs
   onlineAssignments?: boolean | BranchCountOutputTypeCountOnlineAssignmentsArgs
+  onlineLives?: boolean | BranchCountOutputTypeCountOnlineLivesArgs
   primaryDomains?: boolean | BranchCountOutputTypeCountPrimaryDomainsArgs
   practicalDomains?: boolean | BranchCountOutputTypeCountPracticalDomainsArgs
   rooms?: boolean | BranchCountOutputTypeCountRoomsArgs
@@ -26872,6 +28884,7 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   sourceConversations?: boolean | BranchCountOutputTypeCountSourceConversationsArgs
   gradeModificationRequests?: boolean | BranchCountOutputTypeCountGradeModificationRequestsArgs
   attendanceFaceDescriptors?: boolean | BranchCountOutputTypeCountAttendanceFaceDescriptorsArgs
+  syncDevices?: boolean | BranchCountOutputTypeCountSyncDevicesArgs
 }
 
 /**
@@ -27132,6 +29145,13 @@ export type BranchCountOutputTypeCountTransactionArgs<ExtArgs extends runtime.Ty
 /**
  * BranchCountOutputType without action
  */
+export type BranchCountOutputTypeCountIdempotencyRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IdempotencyRecordWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
 export type BranchCountOutputTypeCountDiscountRuleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DiscountRuleWhereInput
 }
@@ -27265,6 +29285,13 @@ export type BranchCountOutputTypeCountOnlineAssignmentsArgs<ExtArgs extends runt
 /**
  * BranchCountOutputType without action
  */
+export type BranchCountOutputTypeCountOnlineLivesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
 export type BranchCountOutputTypeCountPrimaryDomainsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BranchPrimaryDomainWhereInput
 }
@@ -27323,6 +29350,13 @@ export type BranchCountOutputTypeCountGradeModificationRequestsArgs<ExtArgs exte
  */
 export type BranchCountOutputTypeCountAttendanceFaceDescriptorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AttendanceFaceDescriptorWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountSyncDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SyncDeviceWhereInput
 }
 
 
@@ -27387,6 +29421,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   studentGrade?: boolean | Prisma.Branch$studentGradeArgs<ExtArgs>
   parentFeedback?: boolean | Prisma.Branch$parentFeedbackArgs<ExtArgs>
   transaction?: boolean | Prisma.Branch$transactionArgs<ExtArgs>
+  idempotencyRecords?: boolean | Prisma.Branch$idempotencyRecordsArgs<ExtArgs>
   discountRule?: boolean | Prisma.Branch$discountRuleArgs<ExtArgs>
   paymentEvent?: boolean | Prisma.Branch$paymentEventArgs<ExtArgs>
   partnaires?: boolean | Prisma.Branch$partnairesArgs<ExtArgs>
@@ -27407,6 +29442,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   sessionPayments?: boolean | Prisma.Branch$sessionPaymentsArgs<ExtArgs>
   supportTickets?: boolean | Prisma.Branch$supportTicketsArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Branch$onlineAssignmentsArgs<ExtArgs>
+  onlineLives?: boolean | Prisma.Branch$onlineLivesArgs<ExtArgs>
   primaryDomains?: boolean | Prisma.Branch$primaryDomainsArgs<ExtArgs>
   practicalDomains?: boolean | Prisma.Branch$practicalDomainsArgs<ExtArgs>
   rooms?: boolean | Prisma.Branch$roomsArgs<ExtArgs>
@@ -27416,6 +29452,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   sourceConversations?: boolean | Prisma.Branch$sourceConversationsArgs<ExtArgs>
   gradeModificationRequests?: boolean | Prisma.Branch$gradeModificationRequestsArgs<ExtArgs>
   attendanceFaceDescriptors?: boolean | Prisma.Branch$attendanceFaceDescriptorsArgs<ExtArgs>
+  syncDevices?: boolean | Prisma.Branch$syncDevicesArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
@@ -27540,6 +29577,7 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   studentGrade?: boolean | Prisma.Branch$studentGradeArgs<ExtArgs>
   parentFeedback?: boolean | Prisma.Branch$parentFeedbackArgs<ExtArgs>
   transaction?: boolean | Prisma.Branch$transactionArgs<ExtArgs>
+  idempotencyRecords?: boolean | Prisma.Branch$idempotencyRecordsArgs<ExtArgs>
   discountRule?: boolean | Prisma.Branch$discountRuleArgs<ExtArgs>
   paymentEvent?: boolean | Prisma.Branch$paymentEventArgs<ExtArgs>
   partnaires?: boolean | Prisma.Branch$partnairesArgs<ExtArgs>
@@ -27560,6 +29598,7 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   sessionPayments?: boolean | Prisma.Branch$sessionPaymentsArgs<ExtArgs>
   supportTickets?: boolean | Prisma.Branch$supportTicketsArgs<ExtArgs>
   onlineAssignments?: boolean | Prisma.Branch$onlineAssignmentsArgs<ExtArgs>
+  onlineLives?: boolean | Prisma.Branch$onlineLivesArgs<ExtArgs>
   primaryDomains?: boolean | Prisma.Branch$primaryDomainsArgs<ExtArgs>
   practicalDomains?: boolean | Prisma.Branch$practicalDomainsArgs<ExtArgs>
   rooms?: boolean | Prisma.Branch$roomsArgs<ExtArgs>
@@ -27569,6 +29608,7 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   sourceConversations?: boolean | Prisma.Branch$sourceConversationsArgs<ExtArgs>
   gradeModificationRequests?: boolean | Prisma.Branch$gradeModificationRequestsArgs<ExtArgs>
   attendanceFaceDescriptors?: boolean | Prisma.Branch$attendanceFaceDescriptorsArgs<ExtArgs>
+  syncDevices?: boolean | Prisma.Branch$syncDevicesArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BranchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -27617,6 +29657,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     studentGrade: Prisma.$StudentGradePayload<ExtArgs>[]
     parentFeedback: Prisma.$ParentFeedbackPayload<ExtArgs>[]
     transaction: Prisma.$TransactionPayload<ExtArgs>[]
+    idempotencyRecords: Prisma.$IdempotencyRecordPayload<ExtArgs>[]
     discountRule: Prisma.$DiscountRulePayload<ExtArgs>[]
     paymentEvent: Prisma.$PaymentEventPayload<ExtArgs>[]
     partnaires: Prisma.$PartnairePayload<ExtArgs>[]
@@ -27637,6 +29678,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     sessionPayments: Prisma.$PayrollSessionPaymentPayload<ExtArgs>[]
     supportTickets: Prisma.$PlatformSupportEscalationPayload<ExtArgs>[]
     onlineAssignments: Prisma.$OnlineAssignmentPayload<ExtArgs>[]
+    onlineLives: Prisma.$OnlineLivePayload<ExtArgs>[]
     primaryDomains: Prisma.$BranchPrimaryDomainPayload<ExtArgs>[]
     practicalDomains: Prisma.$PracticalDomainPayload<ExtArgs>[]
     rooms: Prisma.$RoomPayload<ExtArgs>[]
@@ -27646,6 +29688,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     sourceConversations: Prisma.$ConversationPayload<ExtArgs>[]
     gradeModificationRequests: Prisma.$GradeModificationRequestPayload<ExtArgs>[]
     attendanceFaceDescriptors: Prisma.$AttendanceFaceDescriptorPayload<ExtArgs>[]
+    syncDevices: Prisma.$SyncDevicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -28114,6 +30157,7 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   studentGrade<T extends Prisma.Branch$studentGradeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$studentGradeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentGradePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   parentFeedback<T extends Prisma.Branch$parentFeedbackArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$parentFeedbackArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParentFeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transaction<T extends Prisma.Branch$transactionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$transactionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  idempotencyRecords<T extends Prisma.Branch$idempotencyRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$idempotencyRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdempotencyRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   discountRule<T extends Prisma.Branch$discountRuleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$discountRuleArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscountRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentEvent<T extends Prisma.Branch$paymentEventArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$paymentEventArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   partnaires<T extends Prisma.Branch$partnairesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$partnairesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnairePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -28134,6 +30178,7 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   sessionPayments<T extends Prisma.Branch$sessionPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$sessionPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollSessionPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   supportTickets<T extends Prisma.Branch$supportTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$supportTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformSupportEscalationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   onlineAssignments<T extends Prisma.Branch$onlineAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$onlineAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  onlineLives<T extends Prisma.Branch$onlineLivesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$onlineLivesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   primaryDomains<T extends Prisma.Branch$primaryDomainsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$primaryDomainsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchPrimaryDomainPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   practicalDomains<T extends Prisma.Branch$practicalDomainsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$practicalDomainsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PracticalDomainPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   rooms<T extends Prisma.Branch$roomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -28143,6 +30188,7 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   sourceConversations<T extends Prisma.Branch$sourceConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$sourceConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gradeModificationRequests<T extends Prisma.Branch$gradeModificationRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$gradeModificationRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradeModificationRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceFaceDescriptors<T extends Prisma.Branch$attendanceFaceDescriptorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$attendanceFaceDescriptorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceFaceDescriptorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  syncDevices<T extends Prisma.Branch$syncDevicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$syncDevicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -29437,6 +31483,30 @@ export type Branch$transactionArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Branch.idempotencyRecords
+ */
+export type Branch$idempotencyRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IdempotencyRecord
+   */
+  select?: Prisma.IdempotencyRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IdempotencyRecord
+   */
+  omit?: Prisma.IdempotencyRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IdempotencyRecordInclude<ExtArgs> | null
+  where?: Prisma.IdempotencyRecordWhereInput
+  orderBy?: Prisma.IdempotencyRecordOrderByWithRelationInput | Prisma.IdempotencyRecordOrderByWithRelationInput[]
+  cursor?: Prisma.IdempotencyRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IdempotencyRecordScalarFieldEnum | Prisma.IdempotencyRecordScalarFieldEnum[]
+}
+
+/**
  * Branch.discountRule
  */
 export type Branch$discountRuleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -29912,6 +31982,30 @@ export type Branch$onlineAssignmentsArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * Branch.onlineLives
+ */
+export type Branch$onlineLivesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLive
+   */
+  select?: Prisma.OnlineLiveSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLive
+   */
+  omit?: Prisma.OnlineLiveOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveWhereInput
+  orderBy?: Prisma.OnlineLiveOrderByWithRelationInput | Prisma.OnlineLiveOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveScalarFieldEnum | Prisma.OnlineLiveScalarFieldEnum[]
+}
+
+/**
  * Branch.primaryDomains
  */
 export type Branch$primaryDomainsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -30125,6 +32219,30 @@ export type Branch$attendanceFaceDescriptorsArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.AttendanceFaceDescriptorScalarFieldEnum | Prisma.AttendanceFaceDescriptorScalarFieldEnum[]
+}
+
+/**
+ * Branch.syncDevices
+ */
+export type Branch$syncDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SyncDevice
+   */
+  select?: Prisma.SyncDeviceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SyncDevice
+   */
+  omit?: Prisma.SyncDeviceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SyncDeviceInclude<ExtArgs> | null
+  where?: Prisma.SyncDeviceWhereInput
+  orderBy?: Prisma.SyncDeviceOrderByWithRelationInput | Prisma.SyncDeviceOrderByWithRelationInput[]
+  cursor?: Prisma.SyncDeviceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SyncDeviceScalarFieldEnum | Prisma.SyncDeviceScalarFieldEnum[]
 }
 
 /**

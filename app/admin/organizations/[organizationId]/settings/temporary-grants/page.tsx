@@ -146,15 +146,15 @@ export default function TemporaryGrantsPage({
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Card className="border-amber-500/20 bg-amber-500/5">
+        <Card className="border-warning/20 bg-warning/5">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center justify-between text-sm font-medium text-amber-700 dark:text-amber-300">
+            <CardTitle className="flex items-center justify-between text-sm font-medium text-warning-ink">
               <span>Privilèges Actifs</span>
-              <Clock className="h-4 w-4 text-amber-600" />
+              <Clock className="h-4 w-4 text-warning-ink" />
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
-            <div className="text-2xl font-bold text-amber-900 dark:text-amber-100">{activeGrants.length}</div>
+            <div className="text-2xl font-bold text-warning-ink">{activeGrants.length}</div>
             <p className="text-xs text-muted-foreground">En cours d'utilisation</p>
           </CardContent>
         </Card>
@@ -174,9 +174,9 @@ export default function TemporaryGrantsPage({
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center justify-between text-sm font-medium text-emerald-700 dark:text-emerald-300">
+            <CardTitle className="flex items-center justify-between text-sm font-medium text-success-ink">
               <span>Révoqués / Expirés</span>
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 text-success-ink" />
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
@@ -189,7 +189,7 @@ export default function TemporaryGrantsPage({
       <Card>
         <CardHeader className="gap-1.5 space-y-0">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Clock className="h-5 w-5 text-amber-500" /> Privilèges Temporaires Actifs
+            <Clock className="h-5 w-5 text-warning-ink" /> Privilèges Temporaires Actifs
           </CardTitle>
           <CardDescription>
             Liste des accès temporaires en cours de validité.
@@ -225,7 +225,7 @@ export default function TemporaryGrantsPage({
                     </TableCell>
                     <TableCell>
                       <div className="flex flex-wrap items-center gap-1">
-                        <Badge variant="outline" className="font-mono bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/30">
+                        <Badge variant="outline" className="font-mono bg-warning/10 text-warning-ink border-warning/30">
                           {grant.resource}:{grant.action}
                         </Badge>
                         {writeActionIncludesRead(grant.action) ? (
@@ -241,7 +241,7 @@ export default function TemporaryGrantsPage({
                     <TableCell className="text-xs">
                       {grant.grantedBy.name}
                     </TableCell>
-                    <TableCell className="text-xs font-mono font-semibold text-amber-700 dark:text-amber-300">
+                    <TableCell className="text-xs font-mono font-semibold text-warning-ink">
                       {new Date(grant.expiresAt).toLocaleString("fr-FR")}
                     </TableCell>
                     <TableCell className="text-right">

@@ -390,7 +390,7 @@ export default function AdminDashboard() {
     <>
       {showFeedback && showParents && variant === "parent" ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md min-w-[320px] flex-shrink-0 rounded-2xl bg-white p-6 text-center shadow-xl">
+          <div className="w-full max-w-md min-w-[320px] flex-shrink-0 rounded-2xl bg-card p-6 text-center shadow-xl">
             <h2 className="mb-5 text-lg font-bold">
               {t("feedback.title")}
             </h2>
@@ -419,18 +419,18 @@ export default function AdminDashboard() {
 
             {selectedRating != null && selectedRating <= 2 ? (
               <div className="mb-4 text-left">
-                <label className="text-sm font-medium text-red-600">
+                <label className="text-sm font-medium text-destructive">
                   {t("feedback.explain")}
                 </label>
                 <textarea
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  className="mt-2 w-full resize-none rounded-lg border p-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
+                  className="mt-2 w-full resize-none rounded-lg border p-3 text-sm focus:outline-none focus:ring-2 focus:ring-destructive/60"
                   rows={3}
                   placeholder={t("feedback.placeholder")}
                 />
                 {error ? (
-                  <p className="mt-1 text-xs text-red-500">{error}</p>
+                  <p className="mt-1 text-xs text-destructive">{error}</p>
                 ) : null}
               </div>
             ) : null}
@@ -478,7 +478,7 @@ export default function AdminDashboard() {
                 setComment("");
                 setError("");
               }}
-              className="w-full rounded-xl bg-blue-600 py-3 font-medium text-white disabled:opacity-50"
+              className="w-full rounded-xl bg-primary py-3 font-medium text-white disabled:opacity-50"
             >
               {t("feedback.send")}
             </button>

@@ -61,15 +61,15 @@ export function AdminTopBar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 flex min-h-16 shrink-0 items-center justify-between gap-3 border-b bg-white/95 px-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(0px,env(safe-area-inset-top))] shadow-sm backdrop-blur",
-        "supports-backdrop-filter:bg-white/85 md:px-6",
+        "sticky top-0 z-40 flex min-h-16 shrink-0 items-center justify-between gap-3 border-b bg-card/95 px-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(0px,env(safe-area-inset-top))] shadow-sm backdrop-blur",
+        "supports-backdrop-filter:bg-card/85 md:px-6",
       )}
     >
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wide text-blue-950/60">
+        <p className="text-xs font-semibold uppercase tracking-wide text-primary/60">
           Administration
         </p>
-        <h1 className="truncate text-lg font-bold leading-tight text-slate-950 sm:text-xl">
+        <h1 className="truncate text-lg font-bold leading-tight text-foreground sm:text-xl">
           {title}
         </h1>
       </div>
@@ -79,7 +79,7 @@ export function AdminTopBar() {
           type="button"
           variant="ghost"
           size="icon"
-          className="size-10 rounded-full text-slate-600 hover:bg-slate-100 hover:text-blue-950"
+          className="size-10 rounded-full text-muted-foreground hover:bg-muted hover:text-primary"
           aria-label="Notifications"
           title="Notifications (bientot)"
         >
@@ -91,7 +91,7 @@ export function AdminTopBar() {
           variant="outline"
           size="sm"
           onClick={() => void handleSignOut()}
-          className="h-10 rounded-full border-blue-950/20 px-3 text-blue-950 hover:bg-blue-950 hover:text-white sm:px-4"
+          className="h-10 rounded-full border-primary/20 px-3 text-primary hover:bg-primary/90 hover:text-white sm:px-4"
         >
           <LogOut className="size-4 sm:mr-2" />
           <span className="hidden sm:inline">Deconnexion</span>

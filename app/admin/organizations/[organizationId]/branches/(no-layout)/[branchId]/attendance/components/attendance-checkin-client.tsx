@@ -928,7 +928,7 @@ export function AttendanceCheckInClient({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-10 text-red-600 hover:bg-red-500/10 hover:text-red-600"
+                className="size-10 text-destructive hover:bg-destructive/10 hover:text-destructive"
                 aria-label={t("checkInUi.printPdf")}
                 title={t("checkInUi.printPdf")}
                 disabled={pdfBusyKey === "teachers"}
@@ -942,7 +942,7 @@ export function AttendanceCheckInClient({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-10 text-red-600 hover:bg-red-500/10 hover:text-red-600"
+                className="size-10 text-destructive hover:bg-destructive/10 hover:text-destructive"
                 aria-label={t("checkInUi.printPdf")}
                 title={t("checkInUi.printPdf")}
                 disabled={pdfBusyKey === "personnel"}

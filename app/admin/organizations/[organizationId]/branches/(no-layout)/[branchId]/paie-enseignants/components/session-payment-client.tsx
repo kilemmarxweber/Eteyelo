@@ -442,7 +442,7 @@ export default function SessionPaymentClient() {
                   </div>
                 </div>
                 {replacesId ? (
-                  <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+                  <p className="mt-2 text-xs text-warning-ink">
                     {t("preview.correction", { id: replacesId.slice(-6) })}
                   </p>
                 ) : null}
@@ -499,43 +499,43 @@ export default function SessionPaymentClient() {
             <table className="w-full min-w-[1100px] text-sm">
               <thead>
                 <tr className="border-b text-left text-muted-foreground">
-                  <th className="p-2">{t("table.date")}</th>
-                  <th className="p-2">{t("table.agent")}</th>
-                  <th className="p-2">{t("table.type")}</th>
-                  <th className="p-2">{t("table.schedule")}</th>
-                  <th className="p-2">{t("table.late")}</th>
-                  <th className="p-2">{t("table.initial")}</th>
-                  <th className="p-2">{t("table.deduction")}</th>
-                  <th className="p-2">{t("table.net")}</th>
-                  <th className="p-2">{t("table.status")}</th>
-                  <th className="p-2">{t("table.validatedBy")}</th>
-                  <th className="p-2">{t("table.actions")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.date")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.agent")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.type")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.schedule")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.late")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.initial")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.deduction")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.net")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.status")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.validatedBy")}</th>
+                  <th className="h-10 px-3 align-middle font-medium text-foreground">{t("table.actions")}</th>
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   <tr>
-                    <td className="p-3 text-muted-foreground" colSpan={11}>
+                    <td className="px-3 py-2.5 text-muted-foreground" colSpan={11}>
                       {t("loading")}
                     </td>
                   </tr>
                 ) : rows.length === 0 ? (
                   <tr>
-                    <td className="p-3 text-muted-foreground" colSpan={11}>
+                    <td className="px-3 py-2.5 text-muted-foreground" colSpan={11}>
                       {t("empty")}
                     </td>
                   </tr>
                 ) : (
                   rows.map((row) => (
-                    <tr key={row.id} className="border-b last:border-0 align-top">
-                      <td className="p-2 whitespace-nowrap">
+                    <tr key={row.id} className="border-border border-b last:border-0 align-top transition-colors hover:bg-muted/40">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         {formatDate(row.sessionDate, localeTag)}
                       </td>
-                      <td className="p-2">{row.agentName}</td>
-                      <td className="p-2 whitespace-nowrap">
+                      <td className="px-3 py-2.5">{row.agentName}</td>
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         {t(`payTypes.${row.payType}`)}
                       </td>
-                      <td className="p-2 whitespace-nowrap text-xs">
+                      <td className="px-3 py-2.5 whitespace-nowrap text-xs">
                         <div>
                           {formatClock(row.scheduledStart, localeTag)} →{" "}
                           {formatClock(row.actualArrival, localeTag)}
@@ -544,7 +544,7 @@ export default function SessionPaymentClient() {
                           {row.durationMinutes} min
                         </div>
                       </td>
-                      <td className="p-2 whitespace-nowrap text-xs">
+                      <td className="px-3 py-2.5 whitespace-nowrap text-xs">
                         <div>
                           {row.rawLateMinutes.toFixed(0)} min (
                           {t("table.deductibleShort")}{" "}
@@ -554,22 +554,22 @@ export default function SessionPaymentClient() {
                           {t("table.graceShort")} {row.graceMinutes}
                         </div>
                       </td>
-                      <td className="p-2 whitespace-nowrap">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         {formatPayrollAmount(row.initialAmount, row.currency)}
                       </td>
-                      <td className="p-2 whitespace-nowrap">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         {formatPayrollAmount(row.deductionAmount, row.currency)}
                       </td>
-                      <td className="p-2 whitespace-nowrap font-medium">
+                      <td className="px-3 py-2.5 whitespace-nowrap font-medium">
                         {formatPayrollAmount(row.netAmount, row.currency)}
                       </td>
-                      <td className="p-2 whitespace-nowrap">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         {row.status === "VOIDED" ? (
                           <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                             {t("status.VOIDED")}
                           </span>
                         ) : (
-                          <span className="text-xs font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                          <span className="text-xs font-medium uppercase tracking-wide text-success-ink">
                             {t("status.CONFIRMED")}
                           </span>
                         )}
@@ -579,13 +579,13 @@ export default function SessionPaymentClient() {
                           </div>
                         ) : null}
                       </td>
-                      <td className="p-2 text-xs">
+                      <td className="px-3 py-2.5 text-xs">
                         <div>{row.validatedByName}</div>
                         <div className="text-muted-foreground">
                           {formatDate(row.validatedAt, localeTag)}
                         </div>
                       </td>
-                      <td className="p-2">
+                      <td className="px-3 py-2.5">
                         {row.status === "CONFIRMED" ? (
                           <Button
                             type="button"
