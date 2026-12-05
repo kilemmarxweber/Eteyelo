@@ -190,7 +190,7 @@ function getMonthRange(date: Date) {
 
 export async function getSessionUser() {
   const requestHeaders = await headers();
-  const session = await auth.api.getSession({ headers: requestHeaders });
+  const session = await getCachedSession();
 
   if (!session?.user) return null;
 

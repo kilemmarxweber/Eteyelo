@@ -403,27 +403,26 @@ export const createCoursOptionPonderationAction = action
     });
 
     const levels = resolvePonderationLevels(input);
+    // Vérifie tous les doublons en une requête, avant toute création
+    // (plus de création partielle si un doublon est trouvé en cours de boucle).
+    const duplicate = await prisma.coursOptionPonderation.findFirst({
+      where: {
+        branchId,
+        coursId: input.coursId,
+        optionId: { in: optionIds },
+        level: { in: levels },
+      },
+      select: { id: true },
+    });
+    if (duplicate) {
+      throw new Error(
+        "Cette ponderation existe deja pour ce cours et cette option",
+      );
+    }
+
     const saved = [];
     for (const optionId of optionIds) {
       for (const level of levels) {
-        const existing = await prisma.coursOptionPonderation.findUnique({
-          where: {
-            branchId_coursId_optionId_level: {
-              branchId,
-              coursId: input.coursId,
-              optionId,
-              level,
-            },
-          },
-          select: { id: true },
-        });
-
-        if (existing) {
-          throw new Error(
-            "Cette ponderation existe deja pour ce cours et cette option",
-          );
-        }
-
         saved.push(
           await prisma.coursOptionPonderation.create({
             data: {

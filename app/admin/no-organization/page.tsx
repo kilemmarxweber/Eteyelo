@@ -1,3 +1,4 @@
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -35,7 +36,7 @@ async function getPlatformOwnerContact() {
 
 export default async function NoOrganizationPage() {
   const requestHeaders = await headers();
-  const session = await auth.api.getSession({ headers: requestHeaders });
+  const session = await getCachedSession();
 
   if (!session?.user) {
     redirect("/auth/sign-in");

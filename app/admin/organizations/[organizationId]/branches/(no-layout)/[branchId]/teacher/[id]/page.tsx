@@ -1,8 +1,8 @@
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { BranchPageShell } from "@/components/layout/branch-page-shell";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { notFound } from "next/navigation";
-import { headers } from "next/headers";
 import {
   canAccessBranchAreaAsync,
   getBranchAreaMutationFlags,
@@ -66,7 +66,7 @@ const SingleTeacherPage = async ({
 }: {
   params: Promise<{ organizationId: string; branchId: string; id: string }>;
 }) => {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   if (!session?.user?.id) notFound();
 
   const { typebranch, branchId, organizationId, userId } =

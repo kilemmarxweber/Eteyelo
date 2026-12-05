@@ -1575,30 +1575,88 @@ export const getPaymentReportContextAction = action.handler(async () => {
 /* ======================================================
    GET ALL PAYMENTS
 ====================================================== */
-export const getAllPaiementAction = action.handler(async () => {
+const paymentListUserSelect = {
+  branchMember: {
+    select: {
+      member: {
+        select: {
+          user: {
+            select: { name: true, prenom: true, postnom: true, sexe: true },
+          },
+        },
+      },
+    },
+  },
+} as const;
+
+/**
+ * Liste des paiements d'une période (`from` inclus, `to` exclu, ISO).
+ * Sans période : tout l'historique (compatibilité).
+ * Seuls les champs affichés sont lus ; le statut de règlement (solde / acompte)
+ * reste exact grâce au cumul des paiements antérieurs calculé en base.
+ */
+export const getAllPaiementAction = action
+  .input(
+    z
+      .object({
+        from: z.string().datetime().optional(),
+        to: z.string().datetime().optional(),
+      })
+      .optional(),
+  )
+  .handler(async ({ input }) => {
   const { branchId, userId, session } = await requireFinanceBranchContext();
   const cashierScope = resolveCashierSelfScope(session, userId);
+  const from = input?.from ? new Date(input.from) : null;
+  const to = input?.to ? new Date(input.to) : null;
+  const scopeWhere = {
+    branchId,
+    ...(cashierScope ? { createdByUserId: cashierScope } : {}),
+  };
+
   const paiements = await prisma.familyPayment.findMany({
     where: {
-      branchId,
-      ...(cashierScope ? { createdByUserId: cashierScope } : {}),
+      ...scopeWhere,
+      ...(from || to
+        ? {
+            createdAt: {
+              ...(from ? { gte: from } : {}),
+              ...(to ? { lt: to } : {}),
+            },
+          }
+        : {}),
     },
-    include: {
+    select: {
+      id: true,
+      amount: true,
+      receivedCurrency: true,
+      receivedAmount: true,
+      exchangeRateUsed: true,
+      method: true,
+      status: true,
+      transactionRef: true,
+      notes: true,
+      createdAt: true,
+      classEnrollmentId: true,
+      fraisId: true,
       frais: {
-        include: { classe: true, typeFrais: true },
+        select: { id: true, nameFrais: true, montantFrais: true },
       },
       classEnrollment: {
-        include: {
+        select: {
+          id: true,
           student: {
-            include: {
-              ...linkedUserInclude,
+            select: {
+              ...paymentListUserSelect,
               parent: {
-                include: linkedUserInclude,
+                select: { id: true, ...paymentListUserSelect },
               },
             },
           },
-          schoolYear: true,
-          classe: true,
+          schoolYear: { select: { nameYear: true } },
+          classe: {
+            select: { id: true, nameClasse: true, codeClasse: true, cycle: true },
+          },
         },
       },
     },
@@ -1607,6 +1665,43 @@ export const getAllPaiementAction = action.handler(async () => {
 
   const settlementById = new Map<string, "SOLDE" | "ACOMPTE" | "COMPLEMENT">();
   const paidBeforeByKey = new Map<string, number>();
+
+  // Cumul VALIDE avant la période, pour les seuls couples (inscription, frais)
+  // présents : une agrégation au lieu de charger tout l'historique.
+  if (from && paiements.length > 0) {
+    const enrollmentIds = Array.from(
+      new Set(
+        paiements
+          .map((p) => p.classEnrollmentId)
+          .filter((id): id is string => Boolean(id)),
+      ),
+    );
+    const fraisIds = Array.from(
+      new Set(
+        paiements.map((p) => p.fraisId).filter((id): id is string => Boolean(id)),
+      ),
+    );
+    if (enrollmentIds.length > 0 && fraisIds.length > 0) {
+      const priorSums = await prisma.familyPayment.groupBy({
+        by: ["classEnrollmentId", "fraisId"],
+        where: {
+          ...scopeWhere,
+          status: StatusPaiement.VALIDE,
+          createdAt: { lt: from },
+          classEnrollmentId: { in: enrollmentIds },
+          fraisId: { in: fraisIds },
+        },
+        _sum: { amount: true },
+      });
+      for (const row of priorSums) {
+        paidBeforeByKey.set(
+          `${row.classEnrollmentId ?? ""}:${row.fraisId ?? ""}`,
+          Number(row._sum.amount ?? 0),
+        );
+      }
+    }
+  }
+
   const chronological = [...paiements].sort((a, b) => {
     const byDate = a.createdAt.getTime() - b.createdAt.getTime();
     return byDate !== 0 ? byDate : a.id.localeCompare(b.id);
@@ -1674,7 +1769,7 @@ export const getAllPaiementAction = action.handler(async () => {
         }
       : null,
   }));
-});
+  });
 
 /* ======================================================
    UPDATE STATUS

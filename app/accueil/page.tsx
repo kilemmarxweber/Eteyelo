@@ -1,26 +1,14 @@
 import {
-  Search,
   School,
   GraduationCap,
   Users,
   Trophy,
-  BarChart3,
-  ChevronDown,
-  MapPin,
-  Facebook,
-  Instagram,
-  Youtube,
-  Mail,
-  Phone,
-  Globe,
   ArrowRight,
   CheckCircle2,
-  UserPlus,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/site-ui/button";
-import { Input } from "@/components/site-ui/input";
 import { Badge } from "@/components/site-ui/badge";
 import { HeroRotatingContent } from "@/components/home/hero-rotating-content";
 import { HeroSchoolRotator } from "@/components/home/hero-school-rotator";
@@ -35,8 +23,9 @@ import { HomeSideImageRotator } from "@/components/home/home-side-image-rotator"
 import { HomeFooter } from "@/components/home-footer";
 import { HomeNavbar } from "@/components/home-navbar";
 import { HomeBranchVideoPromo } from "@/components/home/home-branch-video-promo";
-import { KlambocoreLogoMark } from "@/components/brand/klambocore-logo-mark";
+import { HomeResultsRotator } from "@/components/home/home-results-rotator";
 import { galleryImages, getHomeData } from "@/lib/home/home-data";
+import { socialLinks } from "@/lib/home/social-links";
 import {
   JsonLd,
   organizationJsonLd,
@@ -44,37 +33,30 @@ import {
 } from "@/lib/seo/json-ld";
 
 export const dynamic = "force-dynamic";
-const socialLinks = [
-  { icon: Facebook, label: "Facebook", className: "bg-blue-600" },
-  { icon: Instagram, label: "Instagram", className: "bg-pink-600" },
-  { icon: Youtube, label: "YouTube", className: "bg-red-600" },
-  { icon: Globe, label: "Site web", className: "bg-blue-950" },
-];
-
-const serviceMenuItems = [
+const quickServices = [
   {
-    label: "Gestion scolaire",
-    href: "#services",
-    description: "Classes, notes, prÃ©sences et administration.",
     icon: School,
+    title: "Établissements",
+    text: "Trouvez écoles, instituts et universités partout en RDC.",
+    href: "/etablissements",
+    iconClassName: "bg-blue-950 text-white",
+    haloClassName: "bg-blue-50",
   },
   {
-    label: "FiliÃ¨res",
-    href: "/filieres",
-    description: "Formations, options et parcours disponibles.",
     icon: GraduationCap,
+    title: "Filières",
+    text: "Découvrez les formations et spécialisations disponibles.",
+    href: "/etablissements",
+    iconClassName: "bg-cyan-500 text-white",
+    haloClassName: "bg-cyan-50",
   },
   {
-    label: "RÃ©sultats",
-    href: "#resultats",
-    description: "Bulletins, classements et performances.",
-    icon: BarChart3,
-  },
-  {
-    label: "Inscription Ã©cole",
+    icon: CheckCircle2,
+    title: "Inscrire une école",
+    text: "Ajoutez votre établissement et augmentez votre visibilité.",
     href: "/inscription-ecole",
-    description: "Ajoutez votre Ã©tablissement sur Klambocore.",
-    icon: UserPlus,
+    iconClassName: "bg-emerald-500 text-white",
+    haloClassName: "bg-emerald-50",
   },
 ];
 
@@ -132,101 +114,18 @@ export default async function HomePage() {
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       {/* TOP BAR */}
       <div className="bg-blue-950 text-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-3 items-center gap-2 px-3 py-2 text-[10px] sm:px-6 sm:text-xs">
-          <span className="text-left">🇨🇩 Marketing & Communication</span>
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-3 py-2 text-[11px] sm:grid sm:grid-cols-3 sm:px-6 sm:text-xs">
+          <span className="hidden text-left sm:block">🇨🇩 Marketing & Communication</span>
 
           <span className="text-center">
             🏫 Écoles, instituts & universités
           </span>
 
-          <span className="text-right">📊 Résultats en ligne</span>
+          <span className="hidden text-right sm:block">📊 Résultats en ligne</span>
         </div>
       </div>
 
       <HomeNavbar />
-      {/* NAVBAR */}
-      <header className="hidden">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-4 sm:gap-5 sm:px-6">
-          <Link
-            href="/"
-            className="flex min-w-0 flex-1 items-center gap-2.5 sm:flex-none"
-          >
-            <KlambocoreLogoMark priority />
-            <span className="truncate text-xl font-black text-blue-700">
-              Klambocore
-            </span>
-          </Link>
-
-          <div className="relative hidden flex-1 md:block">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-blue-950" />
-            <Input
-              className="rounded-full border-blue-100 bg-blue-50/70 pl-10 text-blue-950 placeholder:text-blue-950/45 focus-visible:ring-blue-950"
-              placeholder="Rechercher une école, ville ou filière..."
-            />
-          </div>
-
-          {/* NAVBAR LINKS */}
-          <nav className="hidden items-center gap-5 text-sm font-medium text-slate-600 lg:flex">
-            <div className="group relative">
-              <button
-                type="button"
-                className="flex items-center gap-1 rounded-full px-1 py-2 transition hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-950"
-              >
-                Services
-                <ChevronDown className="h-4 w-4 transition duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
-              </button>
-
-              <div className="invisible absolute left-1/2 top-full z-50 w-[26rem] -translate-x-1/2 translate-y-3 rounded-3xl border border-blue-100 bg-white p-3 opacity-0 shadow-2xl shadow-blue-950/10 transition duration-200 group-hover:visible group-hover:translate-y-2 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-2 group-focus-within:opacity-100">
-                <div className="grid gap-2">
-                  {serviceMenuItems.map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      className="flex items-start gap-3 rounded-2xl p-3 transition hover:bg-blue-50"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-950 text-white">
-                        <item.icon className="h-5 w-5" />
-                      </span>
-                      <span>
-                        <span className="block font-black text-blue-950">
-                          {item.label}
-                        </span>
-                        <span className="mt-1 block text-xs leading-5 text-slate-500">
-                          {item.description}
-                        </span>
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-            {[
-              ["Établissements", "#etablissements"],
-              ["Résultats", "#resultats"],
-              ["Contact", "#contact"],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                className="relative transition hover:text-blue-600 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-
-          <Button
-            variant="outline"
-            className="hidden rounded-full border-blue-950 text-blue-950 hover:bg-blue-950 hover:text-white sm:inline-flex"
-          >
-            Se connecter
-          </Button>
-
-          <Button className="rounded-full bg-blue-600 text-xs hover:bg-blue-700 sm:text-sm">
-            Inscrire une école
-          </Button>
-        </div>
-      </header>
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 text-white">
@@ -257,85 +156,60 @@ export default async function HomePage() {
       </section>
 
       {/* QUICK SERVICES */}
-      <section className="mx-auto -mt-10 max-w-7xl px-6">
+      <section className="mx-auto -mt-10 max-w-7xl px-4 sm:px-6">
         <div className="relative z-10 grid gap-4 rounded-[2rem] border border-blue-100 bg-white/95 p-4 shadow-2xl shadow-blue-950/10 backdrop-blur md:grid-cols-3">
-          {[
-            {
-              icon: School,
-              title: "Établissements",
-              text: "Trouvez écoles, instituts et universités partout en RDC.",
-            },
-            {
-              icon: GraduationCap,
-              title: "Filières",
-              text: "Découvrez les formations et spécialisations disponibles.",
-            },
-            {
-              icon: CheckCircle2,
-              title: "Inscrire une école",
-              text: "Ajoutez votre établissement et augmentez votre visibilité.",
-            },
-          ].map((item, index) => {
-            const iconClassName = [
-              "bg-blue-950 text-white",
-              "bg-cyan-500 text-white",
-              "bg-emerald-500 text-white",
-            ][index];
-            const haloClassName = ["bg-blue-50", "bg-cyan-50", "bg-emerald-50"][
-              index
-            ];
-
-            return (
+          {quickServices.map((item, index) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              className="group relative overflow-hidden rounded-3xl border border-blue-100 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
               <div
-                key={item.title}
-                className="group relative overflow-hidden rounded-3xl border border-blue-100 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/10"
-              >
+                aria-hidden
+                className={`absolute -right-10 -top-10 h-28 w-28 rounded-full ${item.haloClassName}`}
+              />
+              <div className="relative flex items-start justify-between gap-4">
                 <div
-                  className={`absolute -right-10 -top-10 h-28 w-28 rounded-full ${haloClassName}`}
-                />
-                <div className="relative flex items-start justify-between gap-4">
-                  <div
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg ${iconClassName}`}
-                  >
-                    <item.icon className="h-7 w-7" />
-                  </div>
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-black text-blue-950">
-                    0{index + 1}
+                  className={`flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg ${item.iconClassName}`}
+                >
+                  <item.icon className="h-7 w-7" />
+                </div>
+                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-black text-blue-950">
+                  0{index + 1}
+                </span>
+              </div>
+              <div className="relative mt-6">
+                <h3 className="text-xl font-black text-blue-950">
+                  {item.title}
+                </h3>
+                <p className="mt-3 min-h-12 text-sm leading-6 text-slate-500">
+                  {item.text}
+                </p>
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="text-sm font-bold text-blue-700">
+                    Explorer
+                  </span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-950 text-white transition group-hover:translate-x-1">
+                    <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
-                <div className="relative mt-6">
-                  <h3 className="text-xl font-black text-blue-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 min-h-12 text-sm leading-6 text-slate-500">
-                    {item.text}
-                  </p>
-                  <div className="mt-5 flex items-center justify-between">
-                    <span className="text-sm font-bold text-blue-700">
-                      Explorer
-                    </span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-950 text-white transition group-hover:translate-x-1">
-                      <ArrowRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </div>
               </div>
-            );
-          })}
+            </Link>
+          ))}
         </div>
       </section>
 
       {/* À LA UNE + IMAGE DROITE */}
-      <section id="etablissements" className="mx-auto max-w-7xl px-6 py-14">
+      <section id="etablissements" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <HomeFeaturedSectionHeader segments={stats.segments} />
 
           <Link
             href="/etablissements"
-            className="rounded-full bg-blue-100 px-4 py-2 text-sm font-bold text-blue-700 hover:bg-blue-200"
+            className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-4 py-2 text-sm font-bold text-blue-700 transition hover:bg-blue-200"
           >
-            Voir tous les établissements{" "}
-            <ArrowRight className="inline h-4 w-4" />
+            Voir tous les établissements
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
@@ -351,7 +225,7 @@ export default async function HomePage() {
           </div>
 
           {/* BLOC IMAGE DROITE — photos d’événements, sinon photos d’établissement */}
-          <div className="relative h-[500px] self-start overflow-hidden rounded-3xl bg-slate-100 shadow-2xl shadow-blue-950/15">
+          <div className="relative h-[320px] self-start overflow-hidden rounded-3xl sm:h-[420px] lg:h-[500px] bg-slate-100 shadow-2xl shadow-blue-950/15">
             <HomeSideImageRotator
               images={rightSliderImages}
               intervalMs={6000}
@@ -361,14 +235,14 @@ export default async function HomePage() {
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="bg-white py-20">
-        <div className="mx-auto max-w-7xl px-6">
+      <section id="services" className="scroll-mt-24 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center">
             <Badge className="bg-cyan-100 text-cyan-700">
               Solutions informatiques
             </Badge>
 
-            <h2 className="mt-3 text-4xl font-black text-blue-950">
+            <h2 className="mt-3 text-3xl font-black text-blue-950 sm:text-4xl">
               Digitalisez la gestion de votre établissement
             </h2>
           </div>
@@ -424,9 +298,10 @@ export default async function HomePage() {
                 <div className="mt-6">
                   <Link
                     href="/produits-digitaux"
-                    className="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition group-hover:bg-blue-600 group-hover:text-white"
+                    aria-label={`En savoir plus : ${item.title}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition group-hover:bg-blue-600 group-hover:text-white"
                   >
-                    En savoir plus →
+                    En savoir plus <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -479,14 +354,14 @@ export default async function HomePage() {
       </section>
 
       {/* RESULTATS + ANNIVERSAIRES */}
-      <section id="resultats" className="mx-auto max-w-7xl px-6 py-14">
+      <section id="resultats" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-3xl bg-blue-950 p-8 text-white sm:p-10">
             <Badge className="bg-white/10 text-cyan-300">Résultats</Badge>
 
             <div className="mt-6 grid gap-6 md:grid-cols-[1fr_170px] md:items-center">
               <div>
-                <h2 className="text-4xl font-black">
+                <h2 className="text-3xl font-black sm:text-4xl">
                   Résultats scolaires en ligne
                 </h2>
                 <p className="mt-4 text-slate-300">
@@ -502,7 +377,11 @@ export default async function HomePage() {
                 </Button>
               </div>
 
-              <div className="relative mx-auto flex h-36 w-36 items-center justify-center rounded-full bg-cyan-400/20">
+              <div
+                role="img"
+                aria-label={`Taux de réussite : ${successRate} %`}
+                className="relative mx-auto flex h-36 w-36 items-center justify-center rounded-full bg-cyan-400/20"
+              >
                 <div
                   className="absolute inset-0 rounded-full"
                   style={{
@@ -519,194 +398,19 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200">
+          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-7">
             <Badge className="bg-cyan-100 text-cyan-700">
               🏆 Meilleurs élèves
             </Badge>
 
-            <h2 className="mt-3 text-3xl font-black">Résultats par école</h2>
+            <h2 className="mt-3 text-3xl font-black text-blue-950">Résultats par école</h2>
 
             <p className="mt-2 text-sm text-slate-500">
               Découvrez les 3 meilleurs élèves des établissements partenaires
               avec leurs performances.
             </p>
 
-            <div className="hidden">
-              {[
-                {
-                  school: "CS La Fortune",
-                  city: "Lubumbashi",
-                  students: [
-                    {
-                      studentid: "1e",
-                      name: "Grâce M.",
-                      percent: "89%",
-                      image:
-                        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop",
-                    },
-                    {
-                      studentid: "2e",
-                      name: "David K.",
-                      percent: "87%",
-                      image:
-                        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
-                    },
-                    {
-                      studentid: "3e",
-                      name: "Sarah L.",
-                      percent: "85%",
-                      image:
-                        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=300&auto=format&fit=crop",
-                    },
-                  ],
-                },
-                {
-                  school: "Bakhita",
-                  city: "Cabinda",
-                  students: [
-                    {
-                      studentid: "1ec",
-                      name: "Jonathan K.",
-                      percent: "91%",
-                      image:
-                        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
-                    },
-                    {
-                      studentid: "2ec",
-                      name: "Esther B.",
-                      percent: "86%",
-                      image:
-                        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=300&auto=format&fit=crop",
-                    },
-                    {
-                      studentid: "3ec",
-                      name: "Samuel M.",
-                      percent: "84%",
-                      image:
-                        "https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=300&auto=format&fit=crop",
-                    },
-                  ],
-                },
-                {
-                  school: "Padre Pitra",
-                  city: "Cabinda",
-                  students: [
-                    {
-                      studentid: "22",
-                      name: "Miguel A.",
-                      percent: "90%",
-                      image:
-                        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=300&auto=format&fit=crop",
-                    },
-                    {
-                      studentid: "23",
-                      name: "Helena P.",
-                      percent: "88%",
-                      image:
-                        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop",
-                    },
-                    {
-                      studentid: "24",
-                      name: "Carlos D.",
-                      percent: "82%",
-                      image:
-                        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
-                    },
-                  ],
-                },
-              ].map((result, index) => (
-                <div
-                  key={result.school}
-                  className="absolute inset-0 opacity-0 motion-reduce:animate-none"
-                  style={{
-                    animation: "school-result-fade 12s infinite",
-                    animationDelay: `${index * 4}s`,
-                  }}
-                >
-                  <div className="mb-3 flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-bold uppercase text-cyan-700">
-                        {result.city}
-                      </p>
-                      <h3 className="text-lg font-black text-blue-950">
-                        {result.school}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    {result.students.map((student, rank) => (
-                      <div
-                        key={student.studentid}
-                        className="rounded-2xl border border-blue-100 bg-blue-50/50 p-3"
-                      >
-                        <div
-                          className="mb-2 h-12 w-12 rounded-full bg-cover bg-center ring-4 ring-white"
-                          style={{ backgroundImage: `url('${student.image}')` }}
-                        />
-                        <p className="text-sm font-black">
-                          #{rank + 1} {student.name}
-                        </p>
-                        <p className="text-sm font-bold text-cyan-700">
-                          {student.percent}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="relative mt-6 h-[200px] overflow-hidden">
-              {resultSlides.length > 0 ? (
-                resultSlides.map((result, index) => (
-                  <div
-                    key={result.school}
-                    className="absolute inset-0 opacity-0 motion-reduce:animate-none"
-                    style={{
-                      animation: "school-result-fade 12s infinite",
-                      animationDelay: `${index * 4}s`,
-                    }}
-                  >
-                    <div className="mb-3">
-                      <p className="text-xs font-bold uppercase text-cyan-700">
-                        {result.city}
-                      </p>
-                      <h3 className="text-lg font-black text-blue-950">
-                        {result.school}
-                      </h3>
-                    </div>
-
-                    <div className="grid gap-3 sm:grid-cols-3">
-                      {result.students.map((student, rank) => (
-                        <div
-                          key={student.studentid}
-                          className="rounded-2xl border border-blue-100 bg-blue-50/50 p-3"
-                        >
-                          <div
-                            className="mb-2 h-12 w-12 rounded-full bg-cover bg-center ring-4 ring-white"
-                            style={{
-                              backgroundImage: `url('${student.image}')`,
-                            }}
-                          />
-
-                          <p className="text-sm font-black">
-                            #{rank + 1} {student.name}
-                          </p>
-
-                          <p className="text-sm font-bold text-cyan-700">
-                            {student.percent}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-blue-100 bg-blue-50/50 p-5 text-center text-sm text-slate-500">
-                  Aucun résultat disponible pour le moment.
-                </div>
-              )}
-            </div>
+            <HomeResultsRotator slides={resultSlides} />
           </div>
         </div>
       </section>
@@ -714,194 +418,111 @@ export default async function HomePage() {
       <HomeBranchesMapSection locations={mapLocations} />
 
       {/* PARTENAIRES */}
-      <section className="bg-white py-12">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <h2 className="text-xl font-black text-blue-950">
-            Nos partenaires officiels
-          </h2>
+      {partners.length > 0 ? (
+        <section id="partenaires" className="scroll-mt-24 bg-white py-12">
+          <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
+            <h2 className="text-xl font-black text-blue-950">
+              Nos partenaires officiels
+            </h2>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {partners.map((partner, index) => (
-              <div
-                key={`${partner.name}-${index}`}
-                className="flex min-w-[120px] flex-col items-center justify-center gap-2"
-              >
-                {partner.website ? (
-                  <Link
-                    href={partner.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-blue-50 ring-1 ring-blue-100 transition group-hover:scale-110">
-                      {partner.logo || partner.image ? (
-                        <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-blue-50 ring-1 ring-blue-100">
-                          <Image
-                            src={partner.logo || partner.image}
-                            alt={partner.name}
-                            fill
-                            className="object-cover"
-                          />
-                        </div>
-                      ) : (
-                        <School className="h-5 w-5 text-blue-700" />
-                      )}
-                    </div>
-                  </Link>
-                ) : (
-                  <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-blue-50 ring-1 ring-blue-100">
-                    {partner.logo || partner.image ? (
-                      <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-blue-50 ring-1 ring-blue-100">
+            <ul className="mt-8 flex flex-wrap items-start justify-center gap-x-10 gap-y-6">
+              {partners.map((partner, index) => {
+                const logo = partner.logo || partner.image;
+                const content = (
+                  <>
+                    <span className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-blue-50 ring-1 ring-blue-100 transition group-hover:scale-110">
+                      {logo ? (
                         <Image
-                          src={partner.logo || partner.image}
-                          alt={partner.name}
+                          src={logo}
+                          alt=""
                           fill
+                          sizes="48px"
+                          unoptimized
                           className="object-cover"
                         />
-                      </div>
+                      ) : (
+                        <School aria-hidden className="h-5 w-5 text-blue-700" />
+                      )}
+                    </span>
+                    <span className="text-center leading-tight">
+                      <span className="block text-xs font-bold text-blue-900">
+                        {partner.name}
+                      </span>
+                      <span className="mt-0.5 block text-[10px] font-medium text-blue-500">
+                        {partner.type || "Partenaire"}
+                      </span>
+                    </span>
+                  </>
+                );
+                const itemClass =
+                  "group flex w-[120px] flex-col items-center gap-2 rounded-2xl p-2";
+
+                return (
+                  <li key={`${partner.name}-${index}`}>
+                    {partner.website ? (
+                      <a
+                        href={partner.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${itemClass} transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600`}
+                      >
+                        {content}
+                      </a>
                     ) : (
-                      <School className="h-5 w-5 text-blue-700" />
+                      <div className={itemClass}>{content}</div>
                     )}
-                  </div>
-                )}
-
-                <div className="text-center leading-tight">
-                  <p className="text-xs font-bold text-blue-900">
-                    {partner.name}
-                  </p>
-
-                  <p className="mt-0.5 text-[10px] font-medium text-blue-500">
-                    {partner.type || "Partenaire"}
-                  </p>
-                </div>
-              </div>
-            ))}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* SOCIAL */}
       <section className="bg-slate-50 py-16">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <h2 className="text-3xl font-black">Suivez la vie des écoles</h2>
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
+          <h2 className="text-3xl font-black text-blue-950">
+            Suivez la vie des écoles
+          </h2>
           <p className="mt-3 text-slate-500">
             Photos, annonces, événements, résultats et nouvelles inscriptions.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {socialLinks.map(({ icon: Icon, label, className }) => (
-              <Button
-                key={label}
-                className={`rounded-full px-5 text-white hover:opacity-90 ${className}`}
-              >
-                <Icon className="mr-2 h-4 w-4" />
-                {label}
-              </Button>
-            ))}
+            {socialLinks.map(({ icon: Icon, label, className, href }) =>
+              href ? (
+                <Button
+                  key={label}
+                  asChild
+                  className={`rounded-full px-5 text-white hover:opacity-90 ${className}`}
+                >
+                  <a
+                    href={href}
+                    {...(href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    <Icon className="mr-2 h-4 w-4" />
+                    {label}
+                  </a>
+                </Button>
+              ) : (
+                <span
+                  key={label}
+                  title="Bientôt disponible"
+                  className={`inline-flex h-10 cursor-default items-center rounded-full px-5 text-sm font-medium text-white opacity-60 ${className}`}
+                >
+                  <Icon className="mr-2 h-4 w-4" />
+                  {label}
+                </span>
+              ),
+            )}
           </div>
         </div>
       </section>
 
       <HomeFooter />
-      {/* FOOTER */}
-      <footer id="contact" className="hidden">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600">
-                <School />
-              </div>
-              <div>
-                <h3 className="text-2xl font-black">Klambocore</h3>
-                <p className="text-xs text-blue-200/70">
-                  Marketing scolaire RDC
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-5 text-sm leading-6 text-blue-100/70">
-              Plateforme moderne pour découvrir, promouvoir et digitaliser les
-              établissements scolaires en RDC.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-black text-white">Services</h4>
-            <ul className="mt-5 space-y-3 text-sm text-blue-100/70">
-              {[
-                ["Établissements", "/etablissements"],
-                ["Inscription école", "/inscription-ecole"],
-                ["Filières", "/filieres"],
-                ["Résultats en ligne", "/resultats"],
-              ].map(([label, href]) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    className="relative inline-block transition hover:text-white after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-white after:transition-all after:duration-300 hover:after:w-full"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-black text-white">Entreprise</h4>
-            <ul className="mt-5 space-y-3 text-sm text-blue-100/70">
-              {[
-                ["À propos", "/a-propos"],
-                ["Contact", "/contact"],
-                ["Support", "/support"],
-                ["Partenaires", "/partenaires"],
-              ].map(([label, href]) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    className="relative inline-block transition hover:text-white after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-white after:transition-all after:duration-300 hover:after:w-full"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-black text-white">Contact</h4>
-            <div className="mt-5 space-y-4 text-sm text-blue-100/70">
-              <p className="flex items-center gap-2">
-                <Phone className="h-4 w-4" /> +243 844 952 966
-              </p>
-              <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4" /> contact@klambocore.com
-              </p>
-              <p className="flex items-center gap-2">
-                <MapPin className="h-4 w-4" /> Kinshasa, RDC
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-4 border-t border-white/10 px-6 py-6 text-center text-sm text-blue-100/60 md:flex-row md:items-center md:justify-between md:text-left">
-          <p>
-            © {new Date().getFullYear()} Klambocore Sarl — Tous droits réservés.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-5 md:justify-end">
-            <Link href="/conditions" className="transition hover:text-white">
-              Conditions d'utilisation
-            </Link>
-
-            <Link
-              href="/confidentialite"
-              className="transition hover:text-white"
-            >
-              Politique de confidentialité
-            </Link>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

@@ -65,14 +65,14 @@ export function HeroRotatingContent({
 
   return (
     <>
-      <h2
+      <h1
         className={`text-4xl font-black leading-tight text-white transition-all duration-300 sm:text-5xl md:text-6xl ${transitionClass(isTransitioning)}`}
       >
         {segment.heroTitleBefore}{" "}
         <span className="text-xl text-yellow-300 sm:text-2xl md:text-3xl">
           Afrique
         </span>
-      </h2>
+      </h1>
 
       <p
         className={`mx-auto mt-4 w-full text-base leading-7 text-blue-50 transition-all duration-300 sm:w-[36rem] sm:text-lg lg:mx-0 ${transitionClass(isTransitioning)}`}

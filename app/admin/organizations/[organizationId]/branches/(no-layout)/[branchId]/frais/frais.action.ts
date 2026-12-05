@@ -357,16 +357,23 @@ export const createFraisAction = action
     const groupKey = targets.length > 1 ? randomUUID() : null;
     let created = null;
 
+    // Classes ayant déjà ce frais : une requête au lieu d'une par classe.
+    const existingFraisClasseIds = new Set(
+      (
+        await prisma.frais.findMany({
+          where: {
+            branchId,
+            nameFrais,
+            classeId: { in: targets.map((target) => target.id) },
+            schoolYearId: currentYear.id,
+          },
+          select: { classeId: true },
+        })
+      ).map((row) => row.classeId),
+    );
+
     for (const target of targets) {
-      const existFrais = await prisma.frais.findFirst({
-        where: {
-          branchId,
-          nameFrais,
-          classeId: target.id,
-          schoolYearId: currentYear.id,
-        },
-      });
-      if (existFrais) continue;
+      if (existingFraisClasseIds.has(target.id)) continue;
 
       created = await prisma.frais.create({
         data: {
@@ -691,16 +698,17 @@ export const calculateFraisBalanceAction = action
       throw new Error("Inscription non trouvee");
     }
 
-    const paiements = await prisma.familyPayment.findMany({
+    const paidAggregate = await prisma.familyPayment.aggregate({
       where: {
         fraisId,
         classEnrollmentId: classEnrollment.id,
         status: "VALIDE",
         branchId,
       },
+      _sum: { amount: true },
     });
 
-    const totalPaye = paiements.reduce((sum, p) => sum + Number(p.amount), 0);
+    const totalPaye = Number(paidAggregate._sum.amount ?? 0);
     const montantDu = Number(frais.montantFrais);
     const solde = montantDu - totalPaye;
 

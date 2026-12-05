@@ -1,23 +1,8 @@
-import {
-  Facebook,
-  Globe,
-  Instagram,
-  Mail,
-  MapPin,
-  Phone,
-  Youtube,
-} from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { KlambocoreLogoMark } from "@/components/brand/klambocore-logo-mark";
-import { Button } from "@/components/site-ui/button";
-
-const socialLinks = [
-  { icon: Facebook, label: "Facebook", className: "bg-blue-600" },
-  { icon: Instagram, label: "Instagram", className: "bg-pink-600" },
-  { icon: Youtube, label: "YouTube", className: "bg-red-600" },
-  { icon: Globe, label: "Site web", className: "bg-blue-950" },
-];
+import { socialLinks } from "@/lib/home/social-links";
 
 const footerLinkClass =
   "relative inline-block transition hover:text-white after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-white after:transition-all after:duration-300 hover:after:w-full";
@@ -35,25 +20,41 @@ export function HomeFooter() {
           </Link>
 
           <p className="mt-5 text-sm leading-6 text-blue-100/70">
-            Plateforme moderne pour decouvrir, promouvoir et digitaliser les
-            etablissements scolaires en RDC.
+            Plateforme moderne pour découvrir, promouvoir et digitaliser les
+            établissements scolaires en RDC.
           </p>
 
           <div className="mt-6">
             <p className="text-sm font-bold text-white">
-              Suivez la vie des ecoles
+              Suivez la vie des écoles
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {socialLinks.map(({ icon: Icon, label, className }) => (
-                <Button
-                  key={label}
-                  size="icon"
-                  className={`h-9 w-9 rounded-full text-white hover:opacity-90 ${className}`}
-                  aria-label={label}
-                >
-                  <Icon className="h-4 w-4" />
-                </Button>
-              ))}
+              {socialLinks.map(({ icon: Icon, label, className, href }) =>
+                href ? (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    title={label}
+                    {...(href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${className}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <span
+                    key={label}
+                    role="img"
+                    aria-label={`${label} (bientôt disponible)`}
+                    title={`${label} — bientôt disponible`}
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-white opacity-50 ${className}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </span>
+                ),
+              )}
             </div>
           </div>
         </div>
@@ -62,15 +63,15 @@ export function HomeFooter() {
           <h4 className="font-black text-white">Services</h4>
           <ul className="mt-5 space-y-3 text-sm text-blue-100/70">
             {[
-              ["Etablissements", "/etablissements"],
-              ["Inscription ecole", "/inscription-ecole"],
-              ["Filieres", "/filieres"],
-              ["Resultats en ligne", "/resultats"],
+              ["Établissements", "/etablissements"],
+              ["Inscription école", "/inscription-ecole"],
+              ["Inscription élève", "/inscription"],
+              ["Résultats en ligne", "/resultats"],
             ].map(([label, href]) => (
               <li key={label}>
-                <a href={href} className={footerLinkClass}>
+                <Link href={href} className={footerLinkClass}>
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -80,15 +81,15 @@ export function HomeFooter() {
           <h4 className="font-black text-white">Entreprise</h4>
           <ul className="mt-5 space-y-3 text-sm text-blue-100/70">
             {[
-              ["A propos", "/about"],
+              ["À propos", "/about"],
               ["Contact", "/contact"],
               ["Support", "/support"],
-              ["Partenaires", "/partenaires"],
+              ["Partenaires", "/#partenaires"],
             ].map(([label, href]) => (
               <li key={label}>
-                <a href={href} className={footerLinkClass}>
+                <Link href={href} className={footerLinkClass}>
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -97,12 +98,12 @@ export function HomeFooter() {
         <div>
           <h4 className="font-black text-white">Contact</h4>
           <div className="mt-5 space-y-4 text-sm text-blue-100/70">
-            <p className="flex items-center gap-2">
+            <a href="tel:+243844952966" className="flex items-center gap-2 transition hover:text-white">
               <Phone className="h-4 w-4" /> +243 844 952 966
-            </p>
-            <p className="flex items-center gap-2">
+            </a>
+            <a href="mailto:contact@klambocore.com" className="flex items-center gap-2 transition hover:text-white">
               <Mail className="h-4 w-4" /> contact@klambocore.com
-            </p>
+            </a>
             <p className="flex items-center gap-2">
               <MapPin className="h-4 w-4" /> Kinshasa, RDC
             </p>
@@ -112,14 +113,13 @@ export function HomeFooter() {
 
       <div className="flex flex-col gap-3 border-t border-white/10 px-6 py-6 text-center text-sm text-blue-100/60 md:flex-row md:items-center md:justify-between md:text-left">
         <p>
-          © {new Date().getFullYear()} Klambocore Sarl - Tous droits reserves.
+          © {new Date().getFullYear()} Klambocore Sarl — Tous droits réservés.
         </p>
 
         <div className="flex flex-wrap justify-center gap-5">
           {[
             ["Conditions", "/terms"],
-            ["Confidentialite", "/privacy"],
-            ["Cookies", "/cookies"],
+            ["Confidentialité", "/privacy"],
           ].map(([label, href]) => (
             <Link
               key={label}

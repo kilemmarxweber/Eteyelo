@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { notFound } from "next/navigation";
 import {
   Card,
@@ -9,11 +9,10 @@ import {
 } from "@/components/ui/card";
 import { BackLink } from "@/components/ui/back-link";
 import { CreateOrganizationForm } from "@/app/admin/organizations/new/components/create-organization-form";
-import { auth } from "@/lib/auth";
 import { canCreateOrganization } from "@/lib/auth/organization-access";
 
 export default async function NewOrganizationPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
 
   if (!session?.user || !canCreateOrganization(session.user.role)) {
     notFound();

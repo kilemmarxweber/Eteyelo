@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import {
@@ -130,9 +130,7 @@ function assertScheduleWriteAccess(
 }
 
 async function getScheduleContext(): Promise<ScheduleContext> {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const session = await getCachedSession();
 
   const branchId = session?.branch?.id ?? session?.session?.activeBranchId;
   const organizationId =

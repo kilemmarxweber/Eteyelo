@@ -1,5 +1,4 @@
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import {
   APP_ROLE,
   ORG_ROLE,
@@ -11,7 +10,7 @@ import { prisma } from "@/lib/prisma";
 import { getOrganizationSupportAgentForUser } from "@/lib/support/organization-support";
 
 export async function getAuthSession() {
-  return auth.api.getSession({ headers: await headers() });
+  return getCachedSession();
 }
 
 export async function isActivePlatformSupportAgentUser(

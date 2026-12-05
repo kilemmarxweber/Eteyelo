@@ -1,7 +1,6 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { InviteMemberControls } from "./invite-member-controls";
 import { OrganizationMembersView } from "./members-view";
-import { auth } from "@/lib/auth";
 import { getOrganizationInvitationsConfig } from "@/lib/invitations/config";
 import { isPlatformOwnerRole } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
@@ -15,7 +14,7 @@ export default async function OrganizationMembersPage({
   const { organizationId } = await params;
   await enforceOrganizationManagerPage(organizationId);
 
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   const isOwner = isPlatformOwnerRole(session?.user?.role);
   const config = await getOrganizationInvitationsConfig(organizationId);
 

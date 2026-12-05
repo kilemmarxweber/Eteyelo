@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { notFound, redirect } from "next/navigation";
 
 import { getOrganizationAccessAction } from "@/app/admin/organizations/actions";
@@ -30,7 +30,7 @@ export default async function AdminOrganizationHomePage({
 }) {
   const { organizationId } = await params;
 
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   const membership =
     session?.user?.id != null
       ? await getOrganizationMembership(session.user.id, organizationId)

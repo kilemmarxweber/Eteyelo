@@ -106,19 +106,30 @@ export async function ensureMaternelleAcademicStructure(
   >;
   const options: MaternelleLevelOption[] = [];
 
+  // Options de tous les niveaux en une requête (au lieu d'un findFirst par niveau).
+  const existingLevelOptions = await db.option.findMany({
+    where: {
+      branchId,
+      codeOption: {
+        in: MATERNELLE_CLASS_LEVELS.map((level) =>
+          maternelleLevelOptionCode(level),
+        ),
+      },
+    },
+    select: {
+      id: true,
+      nameOption: true,
+      codeOption: true,
+      statusOption: true,
+    },
+  });
+
   for (const level of MATERNELLE_CLASS_LEVELS) {
     const codeOption = maternelleLevelOptionCode(level);
     const nameOption = maternelleLevelOptionName(level);
 
-    let option = await db.option.findFirst({
-      where: { branchId, codeOption },
-      select: {
-        id: true,
-        nameOption: true,
-        codeOption: true,
-        statusOption: true,
-      },
-    });
+    let option =
+      existingLevelOptions.find((row) => row.codeOption === codeOption) ?? null;
 
     if (!option) {
       option = await db.option.create({

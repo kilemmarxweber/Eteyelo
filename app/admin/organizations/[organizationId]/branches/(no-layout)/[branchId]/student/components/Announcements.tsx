@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { auth } from "@/lib/auth";
 import {
   canManageOrganization,
@@ -8,9 +8,7 @@ import { ORG_ROLE } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 
 const Announcements = async () => {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const session = await getCachedSession();
 
   const userId = session?.user?.id;
   const branchId = session?.branch?.id ?? session?.session?.activeBranchId;

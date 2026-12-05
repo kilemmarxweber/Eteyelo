@@ -4,6 +4,7 @@ import {
   BarChart3,
   ChevronDown,
   GraduationCap,
+  LogIn,
   Menu,
   School,
   Search,
@@ -11,63 +12,35 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { SubmitHandler } from "react-hook-form";
-import { useForm } from "react-hook-form";
-import { useAppRouter as useRouter } from "@/hooks/use-app-router";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "sonner";
-import { z } from "zod";
 
 import { KlambocoreLogoMark } from "@/components/brand/klambocore-logo-mark";
 import { Button } from "@/components/site-ui/button";
 import { Input } from "@/components/site-ui/input";
 // Design Eteyelo pour les appels de connexion uniquement.
 import { Button as AppButton } from "@/components/ui/button";
-import { Input as AppInput } from "@/components/ui/input";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "@/components/ui/form";
 import { UserNav } from "@/components/user-nav";
 import { authClient } from "@/lib/auth-client";
-import { useAppLoading } from "@/hooks/use-app-loading";
 
-export const authSchema = z.discriminatedUnion("mode", [
-  z.object({
-    mode: z.literal("login"),
-    email: z.string().trim().email(),
-    password: z.string().min(6),
-  }),
-  z.object({
-    mode: z.literal("signup"),
-    name: z.string().min(2),
-    email: z.string().trim().email(),
-    password: z.string().min(6),
-  }),
-]);
-
-export type AuthValues = z.infer<typeof authSchema>;
+const SIGN_IN_HREF = "/auth/sign-in";
 
 const serviceMenuItems = [
   {
     label: "Gestion scolaire",
-    href: "#services",
+    href: "/#services",
     description: "Classes, notes, présences et administration.",
     icon: School,
   },
   {
-    label: "Filières",
-    href: "/filieres",
-    description: "Formations, options et parcours disponibles.",
+    label: "Établissements",
+    href: "/etablissements",
+    description: "Écoles, instituts, universités et leurs filières.",
     icon: GraduationCap,
   },
   {
     label: "Résultats",
-    href: "#resultats",
+    href: "/resultats",
     description: "Bulletins, classements et performances.",
     icon: BarChart3,
   },
@@ -79,136 +52,82 @@ const serviceMenuItems = [
   },
 ];
 
+const navLinks = [
+  ["Établissements", "/etablissements"],
+  ["Résultats", "/resultats"],
+  ["Support", "/support"],
+  ["Contact", "/contact"],
+] as const;
+
+/** Recherche d'établissement : envoie vers /etablissements?q=… */
+function SiteSearch({ className, compact }: { className?: string; compact?: boolean }) {
+  return (
+    <form action="/etablissements" method="get" role="search" className={className}>
+      <label htmlFor={compact ? "site-search-mobile" : "site-search"} className="sr-only">
+        Rechercher un établissement
+      </label>
+      <div className="relative">
+        <Search
+          aria-hidden
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-blue-950/60"
+        />
+        <Input
+          id={compact ? "site-search-mobile" : "site-search"}
+          name="q"
+          type="search"
+          autoComplete="off"
+          className="rounded-full border-blue-100 bg-blue-50/70 pl-10 text-blue-950 placeholder:text-blue-950/45 focus-visible:ring-blue-950"
+          placeholder={
+            compact ? "Rechercher une école…" : "Rechercher une école, une ville…"
+          }
+        />
+      </div>
+    </form>
+  );
+}
+
 export function HomeNavbar() {
   const [open, setOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
-  const [isRedirecting, setIsRedirecting] = useState(false);
-  const { data: session } = authClient.useSession();
-  const router = useRouter();
-  const { withLoading } = useAppLoading();
-  const form = useForm<AuthValues>({
-    resolver: zodResolver(authSchema),
-    defaultValues: {
-      mode: "login",
-      email: "",
-      password: "",
-      name: "",
-    } as AuthValues,
-  });
-
-  const isSubmitting = form.formState.isSubmitting || isRedirecting;
+  const { data: session, isPending } = authClient.useSession();
+  const pathname = usePathname();
 
   const closeMobileMenu = () => {
     setOpen(false);
     setMobileServicesOpen(false);
   };
 
-  const openAuthDrawer = () => {
-    closeMobileMenu();
-    setAuthOpen(true);
-  };
-
-  const resolveDashboardPath = async () => {
-    return withLoading(async () => {
-      try {
-        const redirectRes = await fetch("/api/auth/post-login-redirect", {
-          credentials: "include",
-        });
-
-        const redirectBody = (await redirectRes.json()) as { path?: string };
-
-        return redirectRes.ok && redirectBody.path
-          ? redirectBody.path
-          : "/admin/";
-      } catch {
-        return "/admin/";
-      }
-    });
-  };
-
-  const goToDashboard = async () => {
-    setIsRedirecting(true);
-
-    const destination = await resolveDashboardPath();
-
-    setAuthOpen(false);
-    closeMobileMenu();
-    router.push(destination);
-    setIsRedirecting(false);
-  };
-
-  const onSubmit: SubmitHandler<AuthValues> = async (values) => {
-    form.clearErrors();
-
-    if (values.mode === "login") {
-      const { error } = await authClient.signIn.email({
-        email: values.email,
-        password: values.password,
-      });
-
-      if (error) {
-        form.setError("root", { message: error.message });
-        toast.error(error.message);
-        return;
-      }
-
-      toast.success("Bienvenue !");
-      await goToDashboard();
-      return;
-    }
-
-    const { error } = await authClient.signUp.email({
-      name: values.name,
-      email: values.email,
-      password: values.password,
-      callbackURL: "/auth/sign-in",
-    });
-
-    if (error) {
-      form.setError("root", { message: error.message });
-      toast.error(error.message);
-      return;
-    }
-
-    toast.success("Compte créé !");
-    setAuthMode("login");
-    form.reset({
-      mode: "login",
-      email: values.email,
-      password: "",
-    });
-  };
+  // Ferme le menu mobile à chaque navigation et sur Échap.
+  useEffect(() => {
+    setOpen(false);
+    setMobileServicesOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
-    form.setValue("mode", authMode);
-    // Ne pas dépendre de `form` (nouvelle ref à chaque render → boucle).
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- setValue est stable
-  }, [authMode]);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      setMobileServicesOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-  const switchMode = () => {
-    const next = authMode === "login" ? "signup" : "login";
-
-    setAuthMode(next);
-    form.reset({
-      mode: next,
-      email: "",
-      password: "",
-      name: "",
-    });
-  };
+  const isActive = (href: string) =>
+    !href.includes("#") && pathname?.startsWith(href);
 
   const mobileLinkClass =
-    "block rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-700";
+    "block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-700";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-blue-100 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-blue-100 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <Link
-          href="/accueil"
+          href="/"
           onClick={closeMobileMenu}
-          className="flex min-w-0 flex-1 items-center gap-2.5"
+          aria-label="Klambocore — accueil"
+          className="flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none"
         >
           <KlambocoreLogoMark priority />
           <span className="truncate text-xl font-black text-blue-700">
@@ -216,36 +135,33 @@ export function HomeNavbar() {
           </span>
         </Link>
 
-        <div className="relative hidden flex-1 xl:block">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-blue-950" />
-          <Input
-            className="rounded-full border-blue-100 bg-blue-50/70 pl-10 text-blue-950 placeholder:text-blue-950/45 focus-visible:ring-blue-950"
-            placeholder="Rechercher une école, ville ou filière..."
-          />
-        </div>
+        <SiteSearch className="hidden flex-1 xl:block" />
 
-        <nav className="hidden items-center gap-5 text-sm font-medium text-slate-600 lg:flex">
+        <nav
+          aria-label="Navigation principale"
+          className="hidden flex-1 items-center justify-end gap-5 text-sm font-medium text-slate-600 lg:flex xl:flex-none"
+        >
           <div className="group relative -my-3 py-3 after:absolute after:left-0 after:top-full after:h-4 after:w-full after:content-['']">
             <button
               type="button"
-              className="flex items-center gap-1 rounded-full px-1 py-2 transition hover:text-blue-600"
+              aria-haspopup="true"
+              className="flex items-center gap-1 rounded-full px-1 py-2 transition hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-950"
             >
               Services
-              <ChevronDown className="h-4 w-4 transition duration-300 group-hover:rotate-180" />
+              <ChevronDown className="h-4 w-4 transition duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
             </button>
 
-            <div className="invisible absolute left-1/2 top-[calc(100%-0.25rem)] z-50 w-[26rem] -translate-x-1/2 translate-y-3 rounded-3xl border border-blue-100 bg-white p-3 opacity-0 shadow-2xl shadow-blue-950/10 transition duration-200 group-hover:visible group-hover:translate-y-1 group-hover:opacity-100">
+            <div className="invisible absolute left-1/2 top-[calc(100%-0.25rem)] z-50 w-[26rem] -translate-x-1/2 translate-y-3 rounded-3xl border border-blue-100 bg-white p-3 opacity-0 shadow-2xl shadow-blue-950/10 transition duration-200 group-hover:visible group-hover:translate-y-1 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-1 group-focus-within:opacity-100">
               <div className="grid gap-2">
                 {serviceMenuItems.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="flex items-start gap-3 rounded-2xl p-3 transition hover:bg-blue-50"
+                    className="flex items-start gap-3 rounded-2xl p-3 transition hover:bg-blue-50 focus-visible:bg-blue-50 focus-visible:outline-none"
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-950 text-white">
                       <item.icon className="h-5 w-5" />
                     </span>
-
                     <span>
                       <span className="block font-black text-blue-950">
                         {item.label}
@@ -260,15 +176,12 @@ export function HomeNavbar() {
             </div>
           </div>
 
-          {[
-            ["Support", "/support"],
-            ["Résultats", "#resultats"],
-            ["Contact", "/contact"],
-          ].map(([label, href]) => (
+          {navLinks.map(([label, href]) => (
             <Link
               key={label}
               href={href}
-              className="relative transition hover:text-blue-600 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
+              aria-current={isActive(href) ? "page" : undefined}
+              className="relative transition hover:text-blue-600 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full aria-[current=page]:text-blue-700 aria-[current=page]:after:w-full"
             >
               {label}
             </Link>
@@ -278,8 +191,15 @@ export function HomeNavbar() {
         {session?.user ? (
           <UserNav />
         ) : (
-          <AppButton onClick={openAuthDrawer} className="eteyelo-ui font-sans">
-            Se connecter
+          <AppButton
+            asChild
+            className="eteyelo-ui shrink-0 font-sans"
+            aria-busy={isPending || undefined}
+          >
+            <Link href={SIGN_IN_HREF}>
+              <LogIn className="size-4" />
+              <span>Se connecter</span>
+            </Link>
           </AppButton>
         )}
 
@@ -289,52 +209,42 @@ export function HomeNavbar() {
             setOpen((value) => !value);
             setMobileServicesOpen(false);
           }}
-          className="rounded-xl border border-blue-100 p-2 text-blue-950 transition hover:bg-blue-50 lg:hidden"
+          className="rounded-xl border border-blue-100 p-2 text-blue-950 transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-950 lg:hidden"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={open}
+          aria-controls="home-mobile-menu"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-blue-100 bg-white lg:hidden">
+        <div
+          id="home-mobile-menu"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-blue-100 bg-white shadow-lg shadow-blue-950/5 lg:hidden"
+        >
           <div className="mx-auto max-w-7xl space-y-2 px-4 py-4 sm:px-6">
-            <div className="relative md:hidden">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-blue-950" />
-              <Input
-                className="rounded-full border-blue-100 bg-blue-50/70 pl-10"
-                placeholder="Rechercher..."
-              />
-            </div>
+            <SiteSearch compact className="pb-2 xl:hidden" />
 
-            <Link
-              href="#etablissements"
-              onClick={closeMobileMenu}
-              className={mobileLinkClass}
-            >
-              Établissements
-            </Link>
-
-            <Link
-              href="#resultats"
-              onClick={closeMobileMenu}
-              className={mobileLinkClass}
-            >
-              Résultats
-            </Link>
-
-            <Link
-              href="#contact"
-              onClick={closeMobileMenu}
-              className={mobileLinkClass}
-            >
-              Contact
-            </Link>
+            <nav aria-label="Navigation mobile" className="grid gap-1">
+              {navLinks.map(([label, href]) => (
+                <Link
+                  key={label}
+                  href={href}
+                  onClick={closeMobileMenu}
+                  aria-current={isActive(href) ? "page" : undefined}
+                  className={`${mobileLinkClass} aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700`}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
 
             <div className="rounded-2xl bg-blue-50 p-3">
               <button
                 type="button"
                 onClick={() => setMobileServicesOpen((value) => !value)}
+                aria-expanded={mobileServicesOpen}
                 className="flex w-full items-center justify-between rounded-xl px-2 py-2 text-left text-sm font-black text-blue-950 transition hover:bg-white"
               >
                 Services
@@ -357,7 +267,6 @@ export function HomeNavbar() {
                       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-950 text-white">
                         <item.icon className="h-4 w-4" />
                       </span>
-
                       <span className="font-semibold text-blue-950">
                         {item.label}
                       </span>
@@ -367,279 +276,16 @@ export function HomeNavbar() {
               )}
             </div>
 
-            <div className="grid gap-2 pt-2 sm:grid-cols-2">
-              {session?.user ? (
-                <div className="hidden justify-center lg:flex">
-                  <UserNav />
-                </div>
-              ) : (
-                <AppButton
-                  onClick={openAuthDrawer}
-                  className="eteyelo-ui hidden font-sans lg:inline-flex"
-                >
-                  Se connecter
-                </AppButton>
-              )}
-              <Button
-                asChild
-                className="hidden rounded-full bg-blue-600 hover:bg-blue-700 lg:inline-flex"
-              >
-                <Link href="/inscription-ecole">Inscrire une école</Link>
-              </Button>
-              <Button
-                asChild
-                className="
-    group
-    relative
-    hidden
-    overflow-hidden
-    rounded-full
-    border-0
-    bg-gradient-to-r
-    from-blue-600
-    via-cyan-500
-    to-blue-700
-    px-6
-    font-semibold
-    text-white
-    shadow-[0_0_20px_rgba(59,130,246,.35)]
-    transition-all
-    duration-300
-    hover:scale-105
-    hover:shadow-[0_0_35px_rgba(34,211,238,.8)]
-    lg:inline-flex
-  "
-              >
-                <Link
-                  href="/inscription-ecole"
-                  className="relative flex items-center gap-2"
-                >
-                  {/* Effet électrique */}
-                  <span className="absolute inset-0 overflow-hidden rounded-full">
-                    <span className="electric-line" />
-                  </span>
-
-                  <span className="relative z-10 flex items-center gap-2">
-                    ⚡ Inscrire une école
-                  </span>
-                </Link>
-              </Button>
-            </div>
+            <Button
+              asChild
+              className="w-full rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-700 font-semibold text-white shadow-[0_0_20px_rgba(59,130,246,.35)] hover:opacity-95"
+            >
+              <Link href="/inscription-ecole" onClick={closeMobileMenu}>
+                ⚡ Inscrire une école
+              </Link>
+            </Button>
           </div>
         </div>
-      )}
-
-      {authOpen && (
-        <>
-          {/* OVERLAY */}
-          <div
-            onClick={() => setAuthOpen(false)}
-            className="eteyelo-ui fixed inset-0 z-[1000] bg-foreground/40 backdrop-blur-sm"
-          />
-
-          {/* DRAWER */}
-          <div
-            className="
-        eteyelo-ui font-sans
-        fixed right-0 top-0 z-[1001]
-        h-screen w-full max-w-[450px]
-        bg-card text-card-foreground
-        border-l border-border shadow-2xl
-      "
-          >
-            <div className="relative flex h-full flex-col overflow-hidden">
-              {/* Glow */}
-              <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
-
-              {/* HEADER */}
-              <div className="flex items-center justify-between border-b border-border p-6">
-                <div>
-                  <h2 className="text-xl font-semibold tracking-tight">
-                    {authMode === "login" ? "Connexion" : "Créer un compte"}
-                  </h2>
-                  <p className="text-sm text-muted-foreground">
-                    {authMode === "login"
-                      ? "Accédez à votre espace Klambocore Sarl"
-                      : "Rejoignez Klambocore Sarl"}
-                  </p>
-                </div>
-
-                {/* 🔥 FIX ICI (IMPORTANT) */}
-                <button
-                  type="button"
-                  onClick={() => setAuthOpen(false)}
-                  className="relative z-[1002] rounded-lg border border-border p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <X className="size-5" />
-                </button>
-              </div>
-              <Form {...form}>
-                <form
-                  method="post"
-                  className="flex flex-col gap-5 p-5 md:p-7"
-                  noValidate
-                  onSubmit={form.handleSubmit(
-                    onSubmit as SubmitHandler<AuthValues>,
-                  )}
-                >
-                  {/* BODY */}
-                  <div className="flex-1 p-6">
-                    <div className="space-y-4">
-                      <input type="hidden" {...form.register("mode")} />
-                      {/* NAME (SIGNUP ONLY) */}
-                      {authMode === "signup" && (
-                        <div>
-                          <label className="mb-1.5 block text-sm font-medium text-foreground">
-                            Nom d'utilisateur
-                          </label>
-
-                          <FormField
-                            control={form.control}
-                            name="name"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <AppInput
-                                    {...field}
-                                    type="text"
-                                    autoComplete="name"
-                                    placeholder="Jean Dupont"
-                                    className="h-10"
-                                    disabled={isSubmitting}
-                                  />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {/* EMAIL */}
-                      <div>
-                        <label className="mb-1.5 block text-sm font-medium text-foreground">
-                          Adresse email
-                        </label>
-
-                        <FormField
-                          control={form.control}
-                          name="email"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormControl>
-                                <AppInput
-                                  {...field}
-                                  type="email"
-                                  placeholder="vous@klambocore.example"
-                                  className="h-10"
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-
-                      {/* PASSWORD */}
-                      <div>
-                        <label className="mb-1.5 block text-sm font-medium text-foreground">
-                          Mot de passe
-                        </label>
-
-                        <FormField
-                          control={form.control}
-                          name="password"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormControl>
-                                <AppInput
-                                  {...field}
-                                  type="password"
-                                  placeholder={
-                                    authMode === "login"
-                                      ? "********"
-                                      : "Min 8 caractères"
-                                  }
-                                  className="h-10"
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-
-                      {/* ERROR */}
-                      {form.formState.errors.root?.message &&
-                        authMode === "login" && (
-                          <p className="text-xs text-destructive">
-                            {String(form.formState.errors.root.message)}
-                          </p>
-                        )}
-
-                      {/* SUBMIT BUTTON */}
-                      <AppButton
-                        size="lg"
-                        className="w-full"
-                        disabled={isSubmitting}
-                        type="submit"
-                      >
-                        {authMode === "login"
-                          ? "Se connecter"
-                          : "Créer un compte"}
-                      </AppButton>
-
-                      {/* SOCIAL */}
-                      <div className="relative py-2">
-                        <div className="absolute inset-0 flex items-center">
-                          <div className="w-full border-t border-border" />
-                        </div>
-                      </div>
-                      {authMode === "login" ? (
-                        <>
-                          <div className="relative flex justify-center">
-                            <span className="bg-card px-3 text-xs text-muted-foreground">
-                              ou continuer avec
-                            </span>
-                          </div>
-                          <AppButton
-                            variant="outline"
-                            size="lg"
-                            className="w-full"
-                          >
-                            Google
-                          </AppButton>
-                        </>
-                      ) : (
-                        ""
-                      )}
-                    </div>
-                  </div>
-
-                  {/* FOOTER SWITCH (TON BUTTON EXISTANT RESTE IDENTIQUE) */}
-                  <div className="border-t border-border p-6">
-                    <p className="text-center text-sm text-muted-foreground">
-                      {authMode === "login"
-                        ? "Pas encore de compte ?"
-                        : "Déjà inscrit ?"}
-                    </p>
-
-                    <AppButton
-                      variant="outline"
-                      className="mt-3 w-full"
-                      type="button"
-                      onClick={switchMode}
-                    >
-                      {authMode === "login"
-                        ? "Créer un compte"
-                        : "Se connecter"}
-                    </AppButton>
-                  </div>
-                </form>
-              </Form>
-            </div>
-          </div>
-        </>
       )}
     </header>
   );

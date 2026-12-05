@@ -1,5 +1,6 @@
 import { branchDocumentName } from "@/lib/branch-document-name";
 import { prisma } from "@/lib/prisma";
+import { forEachBatch } from "@/lib/prisma-batch";
 import {
   computeScopedDiscountAmount,
   EMPTY_DISCOUNT,
@@ -483,7 +484,32 @@ export async function getFinanceReport(params: {
   });
   const branchIds = branches.map((b) => b.id);
 
-  const [invoices, payments, expenses, fraisBudget, studentDetailBlock] =
+  // Paiements / dépenses : cumulés par lots (forEachBatch) au lieu de charger
+  // chaque ligne de toutes les écoles en mémoire.
+  type MonthBucket = { label: string; sum: number };
+  const paymentAgg = {
+    total: 0,
+    byBranch: new Map<string, number>(),
+    byMonth: new Map<string, MonthBucket>(),
+    byMethod: new Map<string, number>(),
+  };
+  const expenseAgg = {
+    total: 0,
+    byBranch: new Map<string, number>(),
+    byMonth: new Map<string, MonthBucket>(),
+  };
+  const bumpMonth = (
+    map: Map<string, MonthBucket>,
+    createdAt: Date,
+    amount: number,
+  ) => {
+    const key = monthKey(createdAt);
+    const bucket = map.get(key) ?? { label: monthLabelFr(createdAt), sum: 0 };
+    bucket.sum += amount;
+    map.set(key, bucket);
+  };
+
+  const [invoices, , , fraisBudget, studentDetailBlock] =
     await Promise.all([
       prisma.invoice.findMany({
         where: {
@@ -506,26 +532,61 @@ export async function getFinanceReport(params: {
           branchId: true,
         },
       }),
-      prisma.familyPayment.findMany({
-        where: {
-          ...branchFilter,
-          status: "VALIDE",
-          classEnrollment: {
-            ...enrollmentYearFilter,
-            ...enrollmentClasseFilter,
-          },
+      forEachBatch(
+        (page) =>
+          prisma.familyPayment.findMany({
+            where: {
+              ...branchFilter,
+              status: "VALIDE",
+              classEnrollment: {
+                ...enrollmentYearFilter,
+                ...enrollmentClasseFilter,
+              },
+            },
+            select: {
+              id: true,
+              amount: true,
+              method: true,
+              createdAt: true,
+              branchId: true,
+            },
+            ...page,
+          }),
+        (rows) => {
+          for (const p of rows) {
+            const amount = Number(p.amount);
+            paymentAgg.total += amount;
+            paymentAgg.byBranch.set(
+              p.branchId,
+              (paymentAgg.byBranch.get(p.branchId) ?? 0) + amount,
+            );
+            paymentAgg.byMethod.set(
+              p.method,
+              (paymentAgg.byMethod.get(p.method) ?? 0) + amount,
+            );
+            bumpMonth(paymentAgg.byMonth, p.createdAt, amount);
+          }
         },
-        select: {
-          amount: true,
-          method: true,
-          createdAt: true,
-          branchId: true,
+      ),
+      forEachBatch(
+        (page) =>
+          prisma.cashierExpense.findMany({
+            where: branchFilter,
+            select: { id: true, amount: true, createdAt: true, branchId: true },
+            ...page,
+          }),
+        (rows) => {
+          for (const e of rows) {
+            const amount = Number(e.amount);
+            expenseAgg.total += amount;
+            expenseAgg.byBranch.set(
+              e.branchId,
+              (expenseAgg.byBranch.get(e.branchId) ?? 0) + amount,
+            );
+            bumpMonth(expenseAgg.byMonth, e.createdAt, amount);
+          }
         },
-      }),
-      prisma.cashierExpense.findMany({
-        where: branchFilter,
-        select: { amount: true, createdAt: true, branchId: true },
-      }),
+      ),
       computeBudgetFromFrais({
         scope: params.scope,
         schoolYearIds: params.schoolYearIds,
@@ -580,8 +641,8 @@ export async function getFinanceReport(params: {
       0,
     );
 
-  const recoltes = payments.reduce((sum, p) => sum + Number(p.amount), 0);
-  const depenses = expenses.reduce((sum, e) => sum + Number(e.amount), 0);
+  const recoltes = paymentAgg.total;
+  const depenses = expenseAgg.total;
 
   // Recouvrement : factures si présentes, sinon paiements validés vs budget frais.
   const paidBasis = useInvoices ? paidAmountFromInvoices : recoltes;
@@ -589,35 +650,30 @@ export async function getFinanceReport(params: {
   const tauxRecouvrement = pct(paidBasis, budgetAnnuel);
 
   const monthMap = new Map<string, FinanceMonthRow & { sort: string }>();
-  for (const p of payments) {
-    const key = monthKey(p.createdAt);
+  for (const [key, bucket] of paymentAgg.byMonth) {
     const row = monthMap.get(key) ?? {
       month: key,
-      label: monthLabelFr(p.createdAt),
+      label: bucket.label,
       recoltes: 0,
       depenses: 0,
       sort: key,
     };
-    row.recoltes += Number(p.amount);
+    row.recoltes += bucket.sum;
     monthMap.set(key, row);
   }
-  for (const e of expenses) {
-    const key = monthKey(e.createdAt);
+  for (const [key, bucket] of expenseAgg.byMonth) {
     const row = monthMap.get(key) ?? {
       month: key,
-      label: monthLabelFr(e.createdAt),
+      label: bucket.label,
       recoltes: 0,
       depenses: 0,
       sort: key,
     };
-    row.depenses += Number(e.amount);
+    row.depenses += bucket.sum;
     monthMap.set(key, row);
   }
 
-  const methodMap = new Map<string, number>();
-  for (const p of payments) {
-    methodMap.set(p.method, (methodMap.get(p.method) ?? 0) + Number(p.amount));
-  }
+  const methodMap = paymentAgg.byMethod;
 
   const byBranch = branches.map((b) => {
     const bInvoices = invoices.filter((i) => i.branchId === b.id);
@@ -633,12 +689,8 @@ export async function getFinanceReport(params: {
       (sum, inv) => sum + Number(inv.paidAmount ?? 0),
       0,
     );
-    const bRecoltes = payments
-      .filter((p) => p.branchId === b.id)
-      .reduce((sum, p) => sum + Number(p.amount), 0);
-    const bDepenses = expenses
-      .filter((e) => e.branchId === b.id)
-      .reduce((sum, e) => sum + Number(e.amount), 0);
+    const bRecoltes = paymentAgg.byBranch.get(b.id) ?? 0;
+    const bDepenses = expenseAgg.byBranch.get(b.id) ?? 0;
     const paidBranch = invoiceBudget > 0 ? paid : bRecoltes;
     return {
       branchId: b.id,

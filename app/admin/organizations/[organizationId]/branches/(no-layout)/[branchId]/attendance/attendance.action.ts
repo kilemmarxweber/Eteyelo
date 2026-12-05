@@ -1,5 +1,6 @@
 "use server";
 
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { prisma } from "@/lib/prisma"; // Assumes Prisma client is in lib/prisma
 import { action } from "@/lib/zsa";
 import { Day } from "@/prisma/generated/prisma/client";
@@ -1039,17 +1040,9 @@ export async function getTeacherCurrentSessions(teacherId: string) {
       },
     },
 
-    include: {
-      branchMember: {
-        include: {
-          member: {
-            include: {
-              user: true,
-            },
-          },
-        },
-      },
-
+    // Seuls les créneaux du jour servent ici ; les élèves sont chargés plus bas
+    // uniquement pour les sessions actives (pas pour toutes les classes).
+    select: {
       teaching: {
         where: {
           OR: [
@@ -1062,36 +1055,13 @@ export async function getTeacherCurrentSessions(teacherId: string) {
             },
           ],
         },
-        include: {
+        select: {
+          id: true,
           Schedule: {
             where: {
               day: today,
             },
-          },
-          cours: true,
-          classe: {
-            include: {
-              classEnrollment: {
-                where: {
-                  branchId,
-                },
-                include: {
-                  student: {
-                    include: {
-                      branchMember: {
-                        include: {
-                          member: {
-                            include: {
-                              user: true,
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
+            select: { id: true, hour: true },
           },
         },
       },
@@ -1178,9 +1148,7 @@ export async function checkTeacherAttendanceNeeded({
 }) {
   try {
     const requestHeaders = await headers();
-    const session = await auth.api.getSession({
-      headers: requestHeaders,
-    });
+    const session = await getCachedSession();
 
     const userId = session?.user?.id;
     if (!userId) return null;

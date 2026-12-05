@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { auth } from "@/lib/auth";
 import {
   consumeAdminCreatedUserPlainPassword,
@@ -158,9 +158,7 @@ async function syncTeacherTitulaire(input: {
 }
 
 export async function getCurrentBranch() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const session = await getCachedSession();
 
   const branchId = session?.session?.activeBranchId;
   const organizationId =
@@ -618,9 +616,7 @@ export const getTeachersAction = action.handler(
       return [];
     }
 
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    });
+    const session = await getCachedSession();
     const orgMember = await prisma.member.findFirst({
       where: { userId: sessionUserId, organizationId },
       select: { role: true },
@@ -802,9 +798,7 @@ export const getTeacherDashboardStatsAction = action
       throw new Error("Action non autorisee");
     }
 
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    });
+    const session = await getCachedSession();
     const orgMember = await prisma.member.findFirst({
       where: { userId, organizationId },
       select: { role: true },

@@ -1,13 +1,12 @@
 "use server";
 
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 
 import { prisma } from "@/lib/prisma";
 import { requireBranchContext } from "@/lib/auth/require-branch-context";
 import { getTeacherAttendanceReadScope } from "@/lib/auth/data-scope";
 import { orgRoleLabel } from "@/lib/org-role-labels";
 import { memberIsAttendanceOwner } from "@/lib/attendance/owner-pointage";
-import { auth } from "@/lib/auth";
 import { getServerTranslator } from "@/lib/i18n-server";
 import { resolvePreferredLocale } from "@/lib/resolve-preferred-locale";
 import { intlLocaleFromUserLocale } from "@/lib/user-locale";
@@ -34,7 +33,7 @@ import {
 } from "./attendance-report-types";
 
 async function getReportIntlLocale() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   const locale = await resolvePreferredLocale(
     (session?.user as { locale?: string | null } | undefined)?.locale,
   );

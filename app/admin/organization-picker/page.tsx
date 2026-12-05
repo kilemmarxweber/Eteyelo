@@ -1,13 +1,13 @@
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { redirect } from "next/navigation";
 import { Building2 } from "lucide-react";
-import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { listAccessibleOrganizationMemberships } from "@/lib/auth/org-membership";
 import { isPlatformOwnerRole } from "@/lib/permissions";
 import { OrganizationPickerClient } from "./organization-picker-client";
 
 export default async function OrganizationPickerPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   if (!session?.user?.id) {
     redirect("/auth/sign-in");
   }

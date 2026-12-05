@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { notFound } from "next/navigation";
 import { IconUser } from "@tabler/icons-react";
 
@@ -84,9 +84,7 @@ const SingleStudentPage = async ({
 }: {
   params: Promise<{ organizationId: string; branchId: string; id: string }>;
 }) => {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const session = await getCachedSession();
 
   if (!session?.user?.id) {
     notFound();

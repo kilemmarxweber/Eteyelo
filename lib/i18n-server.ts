@@ -1,7 +1,6 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { createTranslator, type AbstractIntlMessages } from "next-intl";
 
-import { auth } from "@/lib/auth";
 import { loadMessages, type I18nNamespace } from "@/lib/i18n";
 import { intlLocaleFromUserLocale } from "@/lib/user-locale";
 import { resolvePreferredLocale } from "@/lib/resolve-preferred-locale";
@@ -9,7 +8,7 @@ import { resolvePreferredLocale } from "@/lib/resolve-preferred-locale";
 type TranslateValues = Record<string, string | number | Date | boolean | null | undefined>;
 
 export async function getServerTranslator(namespace: I18nNamespace) {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   const locale = await resolvePreferredLocale(
     (session?.user as { locale?: string | null } | undefined)?.locale,
   );

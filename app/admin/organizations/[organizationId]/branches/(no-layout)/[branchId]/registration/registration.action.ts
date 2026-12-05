@@ -828,26 +828,23 @@ export const getRegistrationOptionsAction = action.handler(async () => {
     await requireRegistrationContext();
   const hasSecondaire =
     cycles.includes("SECONDAIRE") || typebranch === "SECONDAIRE";
-  if (
-    hasSecondaire &&
-    !isAngolaSecondarySystem("SECONDAIRE", educationSystem)
-  ) {
-    await ensureSecondaryCtebStructure(prisma, branchId);
-  }
   const isAngolaPrimary =
     cycles.includes("PRIMAIRE") &&
     isAngolaPrimarySystem("PRIMAIRE", educationSystem);
-  if (isAngolaPrimary) {
-    await ensureAngolaPrimaryStructure(prisma, branchId);
-  }
-  const primaryStructure = cycles.includes("PRIMAIRE")
-    ? isAngolaPrimary
-      ? null
-      : await ensurePrimaryAcademicStructure(prisma, branchId)
-    : null;
-  const maternelleStructure = cycles.includes("MATERNELLE")
-    ? await ensureMaternelleAcademicStructure(prisma, branchId)
-    : null;
+  // Cycles indépendants (sections / options distinctes) : synchronisés en parallèle.
+  const [, primaryStructure, maternelleStructure] = await Promise.all([
+    hasSecondaire && !isAngolaSecondarySystem("SECONDAIRE", educationSystem)
+      ? ensureSecondaryCtebStructure(prisma, branchId)
+      : null,
+    cycles.includes("PRIMAIRE")
+      ? isAngolaPrimary
+        ? ensureAngolaPrimaryStructure(prisma, branchId).then(() => null)
+        : ensurePrimaryAcademicStructure(prisma, branchId)
+      : null,
+    cycles.includes("MATERNELLE")
+      ? ensureMaternelleAcademicStructure(prisma, branchId)
+      : null,
+  ]);
   const [schoolYears, classes, options, sections, branch, annualCounts, creneaux, typeFrais, registrationStats] = await Promise.all([
     prisma.schoolYear.findMany({
       where: { branchId, isArchived: false },

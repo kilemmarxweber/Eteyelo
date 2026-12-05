@@ -1,5 +1,5 @@
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import Link from "next/link";
-import { headers } from "next/headers";
 import {
   ArrowRight,
   Building2,
@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { auth } from "@/lib/auth";
 import { isPlatformOwnerRole } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { getPrimaryRoleLabel } from "@/lib/sidebar-menu";
@@ -19,7 +18,7 @@ import { cn } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   const name = resolveUserDisplayName(session?.user);
   const roleLabel = getPrimaryRoleLabel(session);
   const isPlatformOwner = isPlatformOwnerRole(session?.user?.role);

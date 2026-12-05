@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { forEachBatch } from "@/lib/prisma-batch";
 import { PRESENT_STATUSES } from "./definitions";
 import {
   buildBranchIdFilter,
@@ -158,13 +159,23 @@ function bumpStatus(
   else if (status === "EXCUSED") counts.excused += 1;
 }
 
-function buildTrack(rows: AttendanceRawRow[]): TrackAttendanceReport {
+/**
+ * Agrégation incrémentale : les lignes arrivent par lots (voir `forEachBatch`)
+ * et seuls les compteurs / incidents restent en mémoire, pas toutes les lignes.
+ */
+function createTrackAccumulator() {
   const statusCounts = new Map<string, number>();
   const monthMap = new Map<string, AttendanceMonthRow & { sort: string }>();
   const personMap = new Map<string, AttendancePersonDetailRow>();
   const incidents: AttendanceIncidentRow[] = [];
+  let total = 0;
+  let presentLike = 0;
 
-  for (const row of rows) {
+  const add = (row: AttendanceRawRow) => {
+    total += 1;
+    if ((PRESENT_STATUSES as readonly string[]).includes(row.status)) {
+      presentLike += 1;
+    }
     statusCounts.set(row.status, (statusCounts.get(row.status) ?? 0) + 1);
 
     const key = monthKey(row.day);
@@ -213,54 +224,53 @@ function buildTrack(rows: AttendanceRawRow[]): TrackAttendanceReport {
         remark: row.remark || "—",
       });
     }
-  }
+  };
 
-  const total = rows.length;
-  const presentLike = rows.filter((r) =>
-    (PRESENT_STATUSES as readonly string[]).includes(r.status),
-  ).length;
+  const finish = (): TrackAttendanceReport => {
+    const byStatus: AttendanceStatusRow[] = [
+      "PRESENT",
+      "ABSENT",
+      "LATE",
+      "EXCUSED",
+    ].map((key) => ({
+      key,
+      name: STATUS_LABELS[key] ?? key,
+      value: statusCounts.get(key) ?? 0,
+    }));
 
-  const byStatus: AttendanceStatusRow[] = [
-    "PRESENT",
-    "ABSENT",
-    "LATE",
-    "EXCUSED",
-  ].map((key) => ({
-    key,
-    name: STATUS_LABELS[key] ?? key,
-    value: statusCounts.get(key) ?? 0,
-  }));
+    const byMonth = Array.from(monthMap.values())
+      .sort((a, b) => a.sort.localeCompare(b.sort))
+      .map(({ sort: _s, ...rest }) => rest);
 
-  const byMonth = Array.from(monthMap.values())
-    .sort((a, b) => a.sort.localeCompare(b.sort))
-    .map(({ sort: _s, ...rest }) => rest);
+    const details = Array.from(personMap.values())
+      .filter((p) => p.absent > 0 || p.late > 0)
+      .sort((a, b) => {
+        const byAbs = b.absent - a.absent;
+        if (byAbs !== 0) return byAbs;
+        const byLate = b.late - a.late;
+        if (byLate !== 0) return byLate;
+        const byBranch = a.branch.localeCompare(b.branch, "fr");
+        if (byBranch !== 0) return byBranch;
+        return a.name.localeCompare(b.name, "fr");
+      });
 
-  const details = Array.from(personMap.values())
-    .filter((p) => p.absent > 0 || p.late > 0)
-    .sort((a, b) => {
-      const byAbs = b.absent - a.absent;
-      if (byAbs !== 0) return byAbs;
-      const byLate = b.late - a.late;
-      if (byLate !== 0) return byLate;
-      const byBranch = a.branch.localeCompare(b.branch, "fr");
-      if (byBranch !== 0) return byBranch;
+    incidents.sort((a, b) => {
+      const byDate = b.dateSort.localeCompare(a.dateSort);
+      if (byDate !== 0) return byDate;
       return a.name.localeCompare(b.name, "fr");
     });
 
-  incidents.sort((a, b) => {
-    const byDate = b.dateSort.localeCompare(a.dateSort);
-    if (byDate !== 0) return byDate;
-    return a.name.localeCompare(b.name, "fr");
-  });
-
-  return {
-    total,
-    presentRate: pct(presentLike, total),
-    byStatus,
-    byMonth,
-    details,
-    incidents,
+    return {
+      total,
+      presentRate: pct(presentLike, total),
+      byStatus,
+      byMonth,
+      details,
+      incidents,
+    };
   };
+
+  return { add, finish };
 }
 
 const userSelect = {
@@ -279,189 +289,199 @@ export async function getAttendanceReport(params: {
     params.schoolYearIds.length > 0
       ? { schoolYearId: { in: params.schoolYearIds } }
       : {};
+  const sessionWhere =
+    params.schoolYearIds.length > 0 ? { session: sessionYearFilter } : {};
 
-  const [studentRows, teacherRows, personnelRows] = await Promise.all([
-    prisma.studentAttendance.findMany({
-      where: {
-        ...branchFilter,
-        ...(params.schoolYearIds.length > 0
-          ? { session: sessionYearFilter }
-          : {}),
-      },
-      select: {
-        status: true,
-        recordedAt: true,
-        checkIn: true,
-        checkOut: true,
-        earlyExit: true,
-        remark: true,
-        studentId: true,
-        student: {
+  const students = createTrackAccumulator();
+  const teachers = createTrackAccumulator();
+  const personnel = createTrackAccumulator();
+
+  // Lecture par lots (forEachBatch) : la mémoire ne dépend plus du nombre
+  // total de pointages (plusieurs années × toutes les écoles).
+  await Promise.all([
+    forEachBatch(
+      (page) =>
+        prisma.studentAttendance.findMany({
+          where: { ...branchFilter, ...sessionWhere },
           select: {
-            branchMember: {
+            id: true,
+            status: true,
+            recordedAt: true,
+            checkIn: true,
+            checkOut: true,
+            earlyExit: true,
+            remark: true,
+            studentId: true,
+            student: {
               select: {
-                member: {
+                branchMember: {
                   select: {
-                    user: { select: userSelect },
+                    member: {
+                      select: {
+                        user: { select: userSelect },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            branch: { select: { name: true } },
+            session: {
+              select: {
+                endTime: true,
+                teaching: {
+                  select: {
+                    classe: {
+                      select: { nameClasse: true, codeClasse: true },
+                    },
                   },
                 },
               },
             },
           },
-        },
-        branch: { select: { name: true } },
-        session: {
-          select: {
-            endTime: true,
-            teaching: {
-              select: {
-                classe: {
-                  select: { nameClasse: true, codeClasse: true },
-                },
-              },
-            },
-          },
-        },
+          ...page,
+        }),
+      (rows) => {
+        for (const r of rows) {
+          const user = r.student?.branchMember?.member?.user ?? null;
+          const classe = r.session?.teaching?.classe;
+          const role =
+            classe?.nameClasse?.trim() ||
+            classe?.codeClasse?.trim() ||
+            "Élève";
+          const isAbsentLike = r.status === "ABSENT" || r.status === "EXCUSED";
+          students.add({
+            personId: r.studentId,
+            status: r.status,
+            day: r.recordedAt,
+            at: r.checkIn ?? r.recordedAt,
+            endAt: isAbsentLike
+              ? null
+              : (r.checkOut ??
+                (r.earlyExit ? null : (r.session?.endTime ?? null))),
+            matricule: user?.username?.trim() || "—",
+            name: formatPersonName(user),
+            role,
+            branch: r.branch?.name?.trim() || "—",
+            remark: r.remark?.trim() || "",
+          });
+        }
       },
-    }),
-    prisma.teacherAttendance.findMany({
-      where: {
-        ...branchFilter,
-        ...(params.schoolYearIds.length > 0
-          ? { session: sessionYearFilter }
-          : {}),
-      },
-      select: {
-        status: true,
-        date: true,
-        createdAt: true,
-        checkIn: true,
-        checkOut: true,
-        earlyExit: true,
-        remark: true,
-        teacherId: true,
-        teacher: {
+    ),
+    forEachBatch(
+      (page) =>
+        prisma.teacherAttendance.findMany({
+          where: { ...branchFilter, ...sessionWhere },
           select: {
-            branchMember: {
+            id: true,
+            status: true,
+            date: true,
+            createdAt: true,
+            checkIn: true,
+            checkOut: true,
+            earlyExit: true,
+            remark: true,
+            teacherId: true,
+            teacher: {
               select: {
-                role: true,
-                member: {
-                  select: {
-                    user: { select: userSelect },
-                  },
-                },
-              },
-            },
-          },
-        },
-        branch: { select: { name: true } },
-        session: { select: { endTime: true, startTime: true } },
-      },
-    }),
-    prisma.personnelAttendance.findMany({
-      where: branchFilter,
-      select: {
-        status: true,
-        date: true,
-        checkIn: true,
-        checkOut: true,
-        createdAt: true,
-        remark: true,
-        personnelId: true,
-        personnel: {
-          select: {
-            branchMember: {
-              select: {
-                role: true,
-                member: {
+                branchMember: {
                   select: {
                     role: true,
-                    user: { select: userSelect },
+                    member: {
+                      select: {
+                        user: { select: userSelect },
+                      },
+                    },
                   },
                 },
               },
             },
+            branch: { select: { name: true } },
+            session: { select: { endTime: true, startTime: true } },
           },
-        },
-        branch: { select: { name: true } },
+          ...page,
+        }),
+      (rows) => {
+        for (const r of rows) {
+          const user = r.teacher?.branchMember?.member?.user ?? null;
+          const isAbsentLike = r.status === "ABSENT" || r.status === "EXCUSED";
+          teachers.add({
+            personId: r.teacherId,
+            status: r.status,
+            day: r.date,
+            at: r.checkIn ?? (hasClockTime(r.date) ? r.date : r.createdAt),
+            endAt: isAbsentLike
+              ? null
+              : (r.checkOut ??
+                (r.earlyExit ? null : (r.session?.endTime ?? null))),
+            matricule: user?.username?.trim() || "—",
+            name: formatPersonName(user),
+            role: roleLabel(r.teacher?.branchMember?.role, "Enseignant"),
+            branch: r.branch?.name?.trim() || "—",
+            remark: r.remark?.trim() || "",
+          });
+        }
       },
-    }),
+    ),
+    forEachBatch(
+      (page) =>
+        prisma.personnelAttendance.findMany({
+          where: branchFilter,
+          select: {
+            id: true,
+            status: true,
+            date: true,
+            checkIn: true,
+            checkOut: true,
+            createdAt: true,
+            remark: true,
+            personnelId: true,
+            personnel: {
+              select: {
+                branchMember: {
+                  select: {
+                    role: true,
+                    member: {
+                      select: {
+                        role: true,
+                        user: { select: userSelect },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            branch: { select: { name: true } },
+          },
+          ...page,
+        }),
+      (rows) => {
+        for (const r of rows) {
+          const bm = r.personnel?.branchMember;
+          const user = bm?.member?.user ?? null;
+          const fromBranch = bm?.role ? roleLabel(bm.role, "Personnel") : null;
+          const fromMember = bm?.member?.role?.trim() || null;
+          const isAbsentLike = r.status === "ABSENT" || r.status === "EXCUSED";
+          personnel.add({
+            personId: r.personnelId,
+            status: r.status,
+            day: r.date,
+            at: r.checkIn ?? (hasClockTime(r.date) ? r.date : r.createdAt),
+            endAt: isAbsentLike ? null : (r.checkOut ?? null),
+            matricule: user?.username?.trim() || "—",
+            name: formatPersonName(user),
+            role: fromBranch || fromMember || "Personnel",
+            branch: r.branch?.name?.trim() || "—",
+            remark: r.remark?.trim() || "",
+          });
+        }
+      },
+    ),
   ]);
 
   return {
-    students: buildTrack(
-      studentRows.map((r) => {
-        const user = r.student?.branchMember?.member?.user ?? null;
-        const classe = r.session?.teaching?.classe;
-        const role =
-          classe?.nameClasse?.trim() ||
-          classe?.codeClasse?.trim() ||
-          "Élève";
-        const isAbsentLike = r.status === "ABSENT" || r.status === "EXCUSED";
-        return {
-          personId: r.studentId,
-          status: r.status,
-          day: r.recordedAt,
-          at: r.checkIn ?? r.recordedAt,
-          endAt: isAbsentLike
-            ? null
-            : (r.checkOut ??
-              (r.earlyExit ? null : (r.session?.endTime ?? null))),
-          matricule: user?.username?.trim() || "—",
-          name: formatPersonName(user),
-          role,
-          branch: r.branch?.name?.trim() || "—",
-          remark: r.remark?.trim() || "",
-        };
-      }),
-    ),
-    teachers: buildTrack(
-      teacherRows.map((r) => {
-        const user = r.teacher?.branchMember?.member?.user ?? null;
-        const isAbsentLike = r.status === "ABSENT" || r.status === "EXCUSED";
-        return {
-          personId: r.teacherId,
-          status: r.status,
-          day: r.date,
-          at:
-            r.checkIn ??
-            (hasClockTime(r.date) ? r.date : r.createdAt),
-          endAt: isAbsentLike
-            ? null
-            : (r.checkOut ??
-              (r.earlyExit ? null : (r.session?.endTime ?? null))),
-          matricule: user?.username?.trim() || "—",
-          name: formatPersonName(user),
-          role: roleLabel(r.teacher?.branchMember?.role, "Enseignant"),
-          branch: r.branch?.name?.trim() || "—",
-          remark: r.remark?.trim() || "",
-        };
-      }),
-    ),
-    personnel: buildTrack(
-      personnelRows.map((r) => {
-        const bm = r.personnel?.branchMember;
-        const user = bm?.member?.user ?? null;
-        const fromBranch = bm?.role
-          ? roleLabel(bm.role, "Personnel")
-          : null;
-        const fromMember = bm?.member?.role?.trim() || null;
-        const isAbsentLike = r.status === "ABSENT" || r.status === "EXCUSED";
-        return {
-          personId: r.personnelId,
-          status: r.status,
-          day: r.date,
-          at:
-            r.checkIn ??
-            (hasClockTime(r.date) ? r.date : r.createdAt),
-          endAt: isAbsentLike ? null : (r.checkOut ?? null),
-          matricule: user?.username?.trim() || "—",
-          name: formatPersonName(user),
-          role: fromBranch || fromMember || "Personnel",
-          branch: r.branch?.name?.trim() || "—",
-          remark: r.remark?.trim() || "",
-        };
-      }),
-    ),
+    students: students.finish(),
+    teachers: teachers.finish(),
+    personnel: personnel.finish(),
   };
 }

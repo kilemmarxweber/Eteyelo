@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -7,7 +7,7 @@ import { AccountView } from "./account-view";
 export const dynamic = "force-dynamic";
 
 export default async function AdminAccountPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   if (!session?.user) {
     redirect("/auth/sign-in?callbackUrl=/admin/account");
   }

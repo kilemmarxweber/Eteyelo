@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import ProfileForm from "@/app/admin/settings/profile-form";
@@ -7,7 +7,7 @@ import { getCurrentProfileAction } from "@/app/admin/settings/profile.action";
 export const dynamic = "force-dynamic";
 
 export default async function SettingsProfile() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   if (!session?.user) {
     redirect("/auth/sign-in");
   }

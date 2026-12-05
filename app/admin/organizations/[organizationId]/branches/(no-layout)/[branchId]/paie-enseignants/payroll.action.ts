@@ -761,18 +761,23 @@ export const recalculateTeacherPayslipsAction = action
     let missingExchangeRate = false;
     let skippedPaid = 0;
     let skippedNoForfait = 0;
+    // Bulletins déjà payés du mois : une requête au lieu d'une par agent.
+    const paidBranchMemberIds = new Set(
+      (
+        await prisma.teacherPayslip.findMany({
+          where: {
+            branchId: context.branchId,
+            branchMemberId: { in: agents.map((agent) => agent.branchMemberId) },
+            year: input.year,
+            month: input.month,
+            status: "PAID",
+          },
+          select: { branchMemberId: true },
+        })
+      ).map((row) => row.branchMemberId),
+    );
     for (const agent of agents) {
-      const paid = await prisma.teacherPayslip.findFirst({
-        where: {
-          branchId: context.branchId,
-          branchMemberId: agent.branchMemberId,
-          year: input.year,
-          month: input.month,
-          status: "PAID",
-        },
-        select: { id: true },
-      });
-      if (paid) {
+      if (paidBranchMemberIds.has(agent.branchMemberId)) {
         skippedPaid += 1;
         continue;
       }

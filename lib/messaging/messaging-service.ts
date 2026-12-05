@@ -1037,26 +1037,38 @@ async function insertMessageAndNotify(
   const href = `/admin/organizations/${params.organizationId}/messagerie?c=${params.conversationId}`;
   const preview = previewMessageBody(params.body, 90);
 
-  for (const recipient of recipients) {
-    if (recipient.mutedAt) continue;
-    const existing = await tx.appNotification.findFirst({
-      where: { messageId: message.id, userId: recipient.userId },
-      select: { id: true },
-    });
-    if (existing) continue;
-    await tx.appNotification.create({
-      data: {
-        organizationId: params.organizationId,
-        branchId: params.sourceBranchId ?? null,
-        userId: recipient.userId,
-        type: "MESSAGE",
-        title: senderName,
-        body: preview,
-        href,
-        conversationId: params.conversationId,
-        messageId: message.id,
-      },
-    });
+  // Notifications en 2 requêtes au total (au lieu de 2 par destinataire) :
+  // un message à un groupe de centaines de parents reste instantané.
+  const notifiedUserIds = recipients
+    .filter((recipient) => !recipient.mutedAt)
+    .map((recipient) => recipient.userId);
+  if (notifiedUserIds.length > 0) {
+    const alreadyNotified = new Set(
+      (
+        await tx.appNotification.findMany({
+          where: { messageId: message.id, userId: { in: notifiedUserIds } },
+          select: { userId: true },
+        })
+      ).map((row) => row.userId),
+    );
+    const toCreate = Array.from(new Set(notifiedUserIds)).filter(
+      (userId) => !alreadyNotified.has(userId),
+    );
+    if (toCreate.length > 0) {
+      await tx.appNotification.createMany({
+        data: toCreate.map((userId) => ({
+          organizationId: params.organizationId,
+          branchId: params.sourceBranchId ?? null,
+          userId,
+          type: "MESSAGE" as const,
+          title: senderName,
+          body: preview,
+          href,
+          conversationId: params.conversationId,
+          messageId: message.id,
+        })),
+      });
+    }
   }
 
   return message;

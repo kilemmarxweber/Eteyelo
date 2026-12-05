@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { MessageSquareOff } from "lucide-react";
@@ -63,7 +63,7 @@ export default async function OrganizationMessagingPage({
     notFound();
   }
 
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getCachedSession();
   if (!session?.user?.id) {
     redirect("/auth/sign-in");
   }

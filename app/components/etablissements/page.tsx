@@ -32,10 +32,29 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function EtablissementsPage() {
+export default async function EtablissementsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ q?: string | string[] }>;
+}) {
+  const rawQuery = (await searchParams)?.q;
+  const query = (Array.isArray(rawQuery) ? rawQuery[0] : rawQuery)
+    ?.trim()
+    .slice(0, 80);
+
   const branches = await prisma.branch.findMany({
     where: {
       isActive: true,
+      ...(query
+        ? {
+            OR: [
+              { name: { contains: query, mode: "insensitive" as const } },
+              { ville: { contains: query, mode: "insensitive" as const } },
+              { adresse: { contains: query, mode: "insensitive" as const } },
+              { pays: { contains: query, mode: "insensitive" as const } },
+            ],
+          }
+        : {}),
     },
     orderBy: {
       createdAt: "desc",
@@ -110,6 +129,31 @@ export default async function EtablissementsPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-14">
+        {query ? (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted-foreground">
+              {cards.length} résultat{cards.length > 1 ? "s" : ""} pour{" "}
+              <span className="font-semibold text-foreground">« {query} »</span>
+            </p>
+            <Link
+              href="/etablissements"
+              className="text-sm font-semibold text-primary hover:underline"
+            >
+              Voir tous les établissements
+            </Link>
+          </div>
+        ) : null}
+        {cards.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-border bg-card px-6 py-14 text-center">
+            <School className="mx-auto size-10 text-muted-foreground/60" />
+            <p className="mt-4 font-semibold text-foreground">
+              Aucun établissement trouvé
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Essayez un autre nom d’école ou une autre ville.
+            </p>
+          </div>
+        ) : null}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((branch) => (
               <Link key={branch.id} href={`/etablissements/${branch.id}`}>

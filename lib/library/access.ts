@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { getCachedSession } from "@/lib/auth/get-session-cached";
 import { notFound } from "next/navigation";
 
 import { auth } from "@/lib/auth";
@@ -178,9 +178,7 @@ export async function resolveLibraryFileAccess(bookId: string): Promise<
     }
   | { ok: false; status: 401 | 403 | 404 }
 > {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const session = await getCachedSession();
 
   const userId = session?.user?.id;
   const organizationId =

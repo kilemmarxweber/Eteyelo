@@ -89,20 +89,35 @@ export async function ensurePrimaryAcademicStructure(
   const optionsByLevel = {} as Record<PrimaryClassLevel, PrimaryLevelOption>;
   const options: PrimaryLevelOption[] = [];
 
+  // Options des 6 niveaux en une requête (au lieu d'un findFirst par niveau).
+  const levelCodes = PRIMARY_CLASS_LEVELS.map((level) =>
+    primaryLevelOptionCode(level),
+  );
+  const levelNames = PRIMARY_CLASS_LEVELS.map((level) =>
+    primaryLevelOptionName(level),
+  );
+  const existingLevelOptions = await db.option.findMany({
+    where: {
+      branchId,
+      OR: [
+        { codeOption: { in: levelCodes } },
+        { nameOption: { in: levelNames, mode: "insensitive" } },
+      ],
+    },
+    select: { id: true, nameOption: true, codeOption: true, statusOption: true },
+  });
+
   for (const level of PRIMARY_CLASS_LEVELS) {
     const codeOption = primaryLevelOptionCode(level);
     const nameOption = primaryLevelOptionName(level);
+    const nameKey = nameOption.toLowerCase();
 
-    let option = await db.option.findFirst({
-      where: {
-        branchId,
-        OR: [
-          { codeOption },
-          { nameOption: { equals: nameOption, mode: "insensitive" } },
-        ],
-      },
-      select: { id: true, nameOption: true, codeOption: true, statusOption: true },
-    });
+    let option =
+      existingLevelOptions.find(
+        (row) =>
+          row.codeOption === codeOption ||
+          row.nameOption.toLowerCase() === nameKey,
+      ) ?? null;
 
     if (!option) {
       option = await db.option.create({
@@ -166,9 +181,10 @@ export async function ensurePrimaryAcademicStructure(
         id: { in: options.map((o) => o.id) },
       },
     },
-    select: { id: true, nameOption: true },
+    select: { id: true, nameOption: true, statusOption: true },
   });
-  if (legacy) {
+  // Déjà désactivée : rien à écrire (évite une écriture à chaque ouverture).
+  if (legacy && legacy.statusOption !== false) {
     await db.option.update({
       where: { id: legacy.id },
       data: { statusOption: false },
@@ -209,26 +225,30 @@ export async function ensurePrimaryAcademicStructure(
       select: { coursId: true, ponderation: true },
     });
     if (legacyWeights.length > 0) {
-      for (const levelOption of options) {
-        for (const weight of legacyWeights) {
-          const existing = await db.coursOptionPonderation.findFirst({
-            where: {
-              branchId,
-              coursId: weight.coursId,
-              optionId: levelOption.id,
-            },
-            select: { id: true },
-          });
-          if (existing) continue;
-          await db.coursOptionPonderation.create({
-            data: {
-              branchId,
-              coursId: weight.coursId,
-              optionId: levelOption.id,
-              ponderation: weight.ponderation,
-            },
-          });
-        }
+      // Pondérations déjà présentes : une lecture au lieu d'une par (cours × niveau).
+      const existingWeights = await db.coursOptionPonderation.findMany({
+        where: {
+          branchId,
+          optionId: { in: options.map((o) => o.id) },
+          coursId: { in: legacyWeights.map((w) => w.coursId) },
+        },
+        select: { coursId: true, optionId: true },
+      });
+      const existingKeys = new Set(
+        existingWeights.map((w) => `${w.optionId}:${w.coursId}`),
+      );
+      const missing = options.flatMap((levelOption) =>
+        legacyWeights
+          .filter((w) => !existingKeys.has(`${levelOption.id}:${w.coursId}`))
+          .map((w) => ({
+            branchId,
+            coursId: w.coursId,
+            optionId: levelOption.id,
+            ponderation: w.ponderation,
+          })),
+      );
+      if (missing.length > 0) {
+        await db.coursOptionPonderation.createMany({ data: missing });
       }
     }
   }

@@ -177,6 +177,43 @@ function mapGroupedToReceipt(
   };
 }
 
+/** Période affichée, en heure locale du navigateur : [start, end[. */
+function getDateRange(filter: string) {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  let end = new Date(start);
+
+  switch (filter) {
+    case "week": {
+      const day = start.getDay();
+      const diff = (day + 6) % 7;
+      start.setDate(start.getDate() - diff);
+      end = new Date(start);
+      end.setDate(start.getDate() + 7);
+      break;
+    }
+    case "month": {
+      start.setDate(1);
+      end = new Date(start);
+      end.setMonth(start.getMonth() + 1);
+      break;
+    }
+    case "year": {
+      start.setMonth(0, 1);
+      end = new Date(start);
+      end.setFullYear(start.getFullYear() + 1);
+      break;
+    }
+    case "today":
+    default:
+      end = new Date(start);
+      end.setDate(start.getDate() + 1);
+      break;
+  }
+
+  return { start, end };
+}
+
 const PaiementsTable = ({
   refreshKey,
   onChanged,
@@ -211,10 +248,18 @@ const PaiementsTable = ({
   const [branding, setBranding] = useState<SchoolReportContext | null>(null);
   const [exportingPdf, setExportingPdf] = useState(false);
 
+  // Le serveur ne renvoie que la période choisie (aujourd'hui par défaut),
+  // pas tout l'historique des paiements de l'établissement.
   useEffect(() => {
+    let cancelled = false;
     const fetchData = async () => {
       setLoading(true);
-      const [data, error] = await getAllPaiementAction();
+      const { start, end } = getDateRange(dateRangeFilter);
+      const [data, error] = await getAllPaiementAction({
+        from: start.toISOString(),
+        to: end.toISOString(),
+      });
+      if (cancelled) return;
 
       if (error || !data) {
         setPaiements([]);
@@ -227,7 +272,10 @@ const PaiementsTable = ({
     };
 
     fetchData();
-  }, [refreshKey]);
+    return () => {
+      cancelled = true;
+    };
+  }, [refreshKey, dateRangeFilter]);
 
   useEffect(() => {
     const loadBranding = async () => {
@@ -358,42 +406,6 @@ const PaiementsTable = ({
       };
     });
   }, [paiements]);
-
-  const getDateRange = (filter: string) => {
-    const start = new Date();
-    start.setHours(0, 0, 0, 0);
-    let end = new Date(start);
-
-    switch (filter) {
-      case "week": {
-        const day = start.getDay();
-        const diff = (day + 6) % 7;
-        start.setDate(start.getDate() - diff);
-        end = new Date(start);
-        end.setDate(start.getDate() + 7);
-        break;
-      }
-      case "month": {
-        start.setDate(1);
-        end = new Date(start);
-        end.setMonth(start.getMonth() + 1);
-        break;
-      }
-      case "year": {
-        start.setMonth(0, 1);
-        end = new Date(start);
-        end.setFullYear(start.getFullYear() + 1);
-        break;
-      }
-      case "today":
-      default:
-        end = new Date(start);
-        end.setDate(start.getDate() + 1);
-        break;
-    }
-
-    return { start, end };
-  };
 
   const dateRangeOptions = [
     { value: "today", label: t("table.today") },
