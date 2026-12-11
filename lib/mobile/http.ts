@@ -43,6 +43,20 @@ export function mobileErrorStatus(error: unknown, fallback = 500) {
   return fallback;
 }
 
+/**
+ * Réponse d'erreur sûre : seules les erreurs métier (MessagingError) sont
+ * renvoyées telles quelles. Toute autre exception (Prisma, réseau, bug)
+ * est journalisée côté serveur et masquée — son message peut contenir des
+ * noms de tables, requêtes ou chemins internes.
+ */
+export function mobileErrorResponse(error: unknown, fallback: string) {
+  if (error instanceof MessagingError) {
+    return jsonError(error.message, error.statusCode);
+  }
+  console.error("[mobile-api]", error);
+  return jsonError(fallback, 500);
+}
+
 export function requireSession(session: MobileSession | null) {
   if (!session?.user?.id) {
     return null;

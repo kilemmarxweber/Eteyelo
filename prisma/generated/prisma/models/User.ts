@@ -360,6 +360,7 @@ export type UserWhereInput = {
   syncDevices?: Prisma.SyncDeviceListRelationFilter
   hostedOnlineLives?: Prisma.OnlineLiveListRelationFilter
   onlineLiveMessages?: Prisma.OnlineLiveMessageListRelationFilter
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -420,6 +421,7 @@ export type UserOrderByWithRelationInput = {
   syncDevices?: Prisma.SyncDeviceOrderByRelationAggregateInput
   hostedOnlineLives?: Prisma.OnlineLiveOrderByRelationAggregateInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageOrderByRelationAggregateInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -483,6 +485,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   syncDevices?: Prisma.SyncDeviceListRelationFilter
   hostedOnlineLives?: Prisma.OnlineLiveListRelationFilter
   onlineLiveMessages?: Prisma.OnlineLiveMessageListRelationFilter
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestListRelationFilter
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -601,6 +604,7 @@ export type UserCreateInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -661,6 +665,7 @@ export type UserUncheckedCreateInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -721,6 +726,7 @@ export type UserUpdateInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -781,6 +787,7 @@ export type UserUncheckedUpdateInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1451,6 +1458,20 @@ export type UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutHostedOnlineLivesInput, Prisma.UserUpdateWithoutHostedOnlineLivesInput>, Prisma.UserUncheckedUpdateWithoutHostedOnlineLivesInput>
 }
 
+export type UserCreateNestedOneWithoutOnlineLiveInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveInvitationsInput, Prisma.UserUncheckedCreateWithoutOnlineLiveInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOnlineLiveInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOnlineLiveInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveInvitationsInput, Prisma.UserUncheckedCreateWithoutOnlineLiveInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOnlineLiveInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutOnlineLiveInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOnlineLiveInvitationsInput, Prisma.UserUpdateWithoutOnlineLiveInvitationsInput>, Prisma.UserUncheckedUpdateWithoutOnlineLiveInvitationsInput>
+}
+
 export type UserCreateNestedOneWithoutOnlineLiveMessagesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveMessagesInput, Prisma.UserUncheckedCreateWithoutOnlineLiveMessagesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutOnlineLiveMessagesInput
@@ -1522,6 +1543,7 @@ export type UserCreateWithoutParentSatisfactionDispatchesInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutParentSatisfactionDispatchesInput = {
@@ -1581,6 +1603,7 @@ export type UserUncheckedCreateWithoutParentSatisfactionDispatchesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutParentSatisfactionDispatchesInput = {
@@ -1656,6 +1679,7 @@ export type UserUpdateWithoutParentSatisfactionDispatchesInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutParentSatisfactionDispatchesInput = {
@@ -1715,6 +1739,7 @@ export type UserUncheckedUpdateWithoutParentSatisfactionDispatchesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFamilyPaymentsCreatedInput = {
@@ -1774,6 +1799,7 @@ export type UserCreateWithoutFamilyPaymentsCreatedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFamilyPaymentsCreatedInput = {
@@ -1833,6 +1859,7 @@ export type UserUncheckedCreateWithoutFamilyPaymentsCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFamilyPaymentsCreatedInput = {
@@ -1908,6 +1935,7 @@ export type UserUpdateWithoutFamilyPaymentsCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFamilyPaymentsCreatedInput = {
@@ -1967,6 +1995,7 @@ export type UserUncheckedUpdateWithoutFamilyPaymentsCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCashierExpensesCreatedInput = {
@@ -2026,6 +2055,7 @@ export type UserCreateWithoutCashierExpensesCreatedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCashierExpensesCreatedInput = {
@@ -2085,6 +2115,7 @@ export type UserUncheckedCreateWithoutCashierExpensesCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCashierExpensesCreatedInput = {
@@ -2160,6 +2191,7 @@ export type UserUpdateWithoutCashierExpensesCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCashierExpensesCreatedInput = {
@@ -2219,6 +2251,7 @@ export type UserUncheckedUpdateWithoutCashierExpensesCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGradeModificationRequestsInput = {
@@ -2278,6 +2311,7 @@ export type UserCreateWithoutGradeModificationRequestsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGradeModificationRequestsInput = {
@@ -2337,6 +2371,7 @@ export type UserUncheckedCreateWithoutGradeModificationRequestsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGradeModificationRequestsInput = {
@@ -2401,6 +2436,7 @@ export type UserCreateWithoutReviewedGradeModificationsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedGradeModificationsInput = {
@@ -2460,6 +2496,7 @@ export type UserUncheckedCreateWithoutReviewedGradeModificationsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedGradeModificationsInput = {
@@ -2535,6 +2572,7 @@ export type UserUpdateWithoutGradeModificationRequestsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGradeModificationRequestsInput = {
@@ -2594,6 +2632,7 @@ export type UserUncheckedUpdateWithoutGradeModificationRequestsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedGradeModificationsInput = {
@@ -2664,6 +2703,7 @@ export type UserUpdateWithoutReviewedGradeModificationsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedGradeModificationsInput = {
@@ -2723,6 +2763,7 @@ export type UserUncheckedUpdateWithoutReviewedGradeModificationsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAbsenceCasesInput = {
@@ -2782,6 +2823,7 @@ export type UserCreateWithoutAbsenceCasesInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAbsenceCasesInput = {
@@ -2841,6 +2883,7 @@ export type UserUncheckedCreateWithoutAbsenceCasesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAbsenceCasesInput = {
@@ -2905,6 +2948,7 @@ export type UserCreateWithoutReviewedAbsenceCasesInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedAbsenceCasesInput = {
@@ -2964,6 +3008,7 @@ export type UserUncheckedCreateWithoutReviewedAbsenceCasesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedAbsenceCasesInput = {
@@ -3039,6 +3084,7 @@ export type UserUpdateWithoutAbsenceCasesInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAbsenceCasesInput = {
@@ -3098,6 +3144,7 @@ export type UserUncheckedUpdateWithoutAbsenceCasesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedAbsenceCasesInput = {
@@ -3168,6 +3215,7 @@ export type UserUpdateWithoutReviewedAbsenceCasesInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedAbsenceCasesInput = {
@@ -3227,6 +3275,7 @@ export type UserUncheckedUpdateWithoutReviewedAbsenceCasesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAppNotificationsInput = {
@@ -3286,6 +3335,7 @@ export type UserCreateWithoutAppNotificationsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAppNotificationsInput = {
@@ -3345,6 +3395,7 @@ export type UserUncheckedCreateWithoutAppNotificationsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAppNotificationsInput = {
@@ -3420,6 +3471,7 @@ export type UserUpdateWithoutAppNotificationsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAppNotificationsInput = {
@@ -3479,6 +3531,7 @@ export type UserUncheckedUpdateWithoutAppNotificationsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionPaymentsValidatedInput = {
@@ -3538,6 +3591,7 @@ export type UserCreateWithoutSessionPaymentsValidatedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionPaymentsValidatedInput = {
@@ -3597,6 +3651,7 @@ export type UserUncheckedCreateWithoutSessionPaymentsValidatedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionPaymentsValidatedInput = {
@@ -3661,6 +3716,7 @@ export type UserCreateWithoutSessionPaymentsVoidedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionPaymentsVoidedInput = {
@@ -3720,6 +3776,7 @@ export type UserUncheckedCreateWithoutSessionPaymentsVoidedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionPaymentsVoidedInput = {
@@ -3795,6 +3852,7 @@ export type UserUpdateWithoutSessionPaymentsValidatedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionPaymentsValidatedInput = {
@@ -3854,6 +3912,7 @@ export type UserUncheckedUpdateWithoutSessionPaymentsValidatedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutSessionPaymentsVoidedInput = {
@@ -3924,6 +3983,7 @@ export type UserUpdateWithoutSessionPaymentsVoidedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionPaymentsVoidedInput = {
@@ -3983,6 +4043,7 @@ export type UserUncheckedUpdateWithoutSessionPaymentsVoidedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSalaryAdvancesRequestedInput = {
@@ -4042,6 +4103,7 @@ export type UserCreateWithoutSalaryAdvancesRequestedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSalaryAdvancesRequestedInput = {
@@ -4101,6 +4163,7 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRequestedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSalaryAdvancesRequestedInput = {
@@ -4165,6 +4228,7 @@ export type UserCreateWithoutSalaryAdvancesReviewedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSalaryAdvancesReviewedInput = {
@@ -4224,6 +4288,7 @@ export type UserUncheckedCreateWithoutSalaryAdvancesReviewedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSalaryAdvancesReviewedInput = {
@@ -4299,6 +4364,7 @@ export type UserUpdateWithoutSalaryAdvancesRequestedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSalaryAdvancesRequestedInput = {
@@ -4358,6 +4424,7 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRequestedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutSalaryAdvancesReviewedInput = {
@@ -4428,6 +4495,7 @@ export type UserUpdateWithoutSalaryAdvancesReviewedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSalaryAdvancesReviewedInput = {
@@ -4487,6 +4555,7 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesReviewedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -4546,6 +4615,7 @@ export type UserCreateWithoutSessionsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -4605,6 +4675,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -4680,6 +4751,7 @@ export type UserUpdateWithoutSessionsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -4739,6 +4811,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -4798,6 +4871,7 @@ export type UserCreateWithoutAccountsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -4857,6 +4931,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -4932,6 +5007,7 @@ export type UserUpdateWithoutAccountsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -4991,6 +5067,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMembersInput = {
@@ -5050,6 +5127,7 @@ export type UserCreateWithoutMembersInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMembersInput = {
@@ -5109,6 +5187,7 @@ export type UserUncheckedCreateWithoutMembersInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMembersInput = {
@@ -5184,6 +5263,7 @@ export type UserUpdateWithoutMembersInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembersInput = {
@@ -5243,6 +5323,7 @@ export type UserUncheckedUpdateWithoutMembersInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInvitationsInput = {
@@ -5302,6 +5383,7 @@ export type UserCreateWithoutInvitationsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInvitationsInput = {
@@ -5361,6 +5443,7 @@ export type UserUncheckedCreateWithoutInvitationsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInvitationsInput = {
@@ -5436,6 +5519,7 @@ export type UserUpdateWithoutInvitationsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvitationsInput = {
@@ -5495,6 +5579,7 @@ export type UserUncheckedUpdateWithoutInvitationsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPlatformSupportAgentInput = {
@@ -5554,6 +5639,7 @@ export type UserCreateWithoutPlatformSupportAgentInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPlatformSupportAgentInput = {
@@ -5613,6 +5699,7 @@ export type UserUncheckedCreateWithoutPlatformSupportAgentInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPlatformSupportAgentInput = {
@@ -5688,6 +5775,7 @@ export type UserUpdateWithoutPlatformSupportAgentInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlatformSupportAgentInput = {
@@ -5747,6 +5835,7 @@ export type UserUncheckedUpdateWithoutPlatformSupportAgentInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPlatformEscalationsRequestedInput = {
@@ -5806,6 +5895,7 @@ export type UserCreateWithoutPlatformEscalationsRequestedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPlatformEscalationsRequestedInput = {
@@ -5865,6 +5955,7 @@ export type UserUncheckedCreateWithoutPlatformEscalationsRequestedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPlatformEscalationsRequestedInput = {
@@ -5940,6 +6031,7 @@ export type UserUpdateWithoutPlatformEscalationsRequestedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlatformEscalationsRequestedInput = {
@@ -5999,6 +6091,7 @@ export type UserUncheckedUpdateWithoutPlatformEscalationsRequestedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationsCreatedInput = {
@@ -6058,6 +6151,7 @@ export type UserCreateWithoutConversationsCreatedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationsCreatedInput = {
@@ -6117,6 +6211,7 @@ export type UserUncheckedCreateWithoutConversationsCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationsCreatedInput = {
@@ -6192,6 +6287,7 @@ export type UserUpdateWithoutConversationsCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsCreatedInput = {
@@ -6251,6 +6347,7 @@ export type UserUncheckedUpdateWithoutConversationsCreatedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationParticipantsInput = {
@@ -6310,6 +6407,7 @@ export type UserCreateWithoutConversationParticipantsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationParticipantsInput = {
@@ -6369,6 +6467,7 @@ export type UserUncheckedCreateWithoutConversationParticipantsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationParticipantsInput = {
@@ -6444,6 +6543,7 @@ export type UserUpdateWithoutConversationParticipantsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationParticipantsInput = {
@@ -6503,6 +6603,7 @@ export type UserUncheckedUpdateWithoutConversationParticipantsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentMessagesInput = {
@@ -6562,6 +6663,7 @@ export type UserCreateWithoutSentMessagesInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentMessagesInput = {
@@ -6621,6 +6723,7 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentMessagesInput = {
@@ -6696,6 +6799,7 @@ export type UserUpdateWithoutSentMessagesInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentMessagesInput = {
@@ -6755,6 +6859,7 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNoticeAcksInput = {
@@ -6814,6 +6919,7 @@ export type UserCreateWithoutNoticeAcksInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNoticeAcksInput = {
@@ -6873,6 +6979,7 @@ export type UserUncheckedCreateWithoutNoticeAcksInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNoticeAcksInput = {
@@ -6948,6 +7055,7 @@ export type UserUpdateWithoutNoticeAcksInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNoticeAcksInput = {
@@ -7007,6 +7115,7 @@ export type UserUncheckedUpdateWithoutNoticeAcksInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMessageDeliveryReceiptsInput = {
@@ -7066,6 +7175,7 @@ export type UserCreateWithoutMessageDeliveryReceiptsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMessageDeliveryReceiptsInput = {
@@ -7125,6 +7235,7 @@ export type UserUncheckedCreateWithoutMessageDeliveryReceiptsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMessageDeliveryReceiptsInput = {
@@ -7200,6 +7311,7 @@ export type UserUpdateWithoutMessageDeliveryReceiptsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessageDeliveryReceiptsInput = {
@@ -7259,6 +7371,7 @@ export type UserUncheckedUpdateWithoutMessageDeliveryReceiptsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMessageArchivesInput = {
@@ -7318,6 +7431,7 @@ export type UserCreateWithoutMessageArchivesInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMessageArchivesInput = {
@@ -7377,6 +7491,7 @@ export type UserUncheckedCreateWithoutMessageArchivesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMessageArchivesInput = {
@@ -7452,6 +7567,7 @@ export type UserUpdateWithoutMessageArchivesInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessageArchivesInput = {
@@ -7511,6 +7627,7 @@ export type UserUncheckedUpdateWithoutMessageArchivesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMessagingAuditLogsInput = {
@@ -7570,6 +7687,7 @@ export type UserCreateWithoutMessagingAuditLogsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMessagingAuditLogsInput = {
@@ -7629,6 +7747,7 @@ export type UserUncheckedCreateWithoutMessagingAuditLogsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMessagingAuditLogsInput = {
@@ -7704,6 +7823,7 @@ export type UserUpdateWithoutMessagingAuditLogsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessagingAuditLogsInput = {
@@ -7763,6 +7883,7 @@ export type UserUncheckedUpdateWithoutMessagingAuditLogsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutUserPresencesInput = {
@@ -7822,6 +7943,7 @@ export type UserCreateWithoutUserPresencesInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserPresencesInput = {
@@ -7881,6 +8003,7 @@ export type UserUncheckedCreateWithoutUserPresencesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserPresencesInput = {
@@ -7956,6 +8079,7 @@ export type UserUpdateWithoutUserPresencesInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserPresencesInput = {
@@ -8015,6 +8139,7 @@ export type UserUncheckedUpdateWithoutUserPresencesInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCallsStartedInput = {
@@ -8074,6 +8199,7 @@ export type UserCreateWithoutCallsStartedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCallsStartedInput = {
@@ -8133,6 +8259,7 @@ export type UserUncheckedCreateWithoutCallsStartedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCallsStartedInput = {
@@ -8197,6 +8324,7 @@ export type UserCreateWithoutCallsReceivedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCallsReceivedInput = {
@@ -8256,6 +8384,7 @@ export type UserUncheckedCreateWithoutCallsReceivedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCallsReceivedInput = {
@@ -8331,6 +8460,7 @@ export type UserUpdateWithoutCallsStartedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCallsStartedInput = {
@@ -8390,6 +8520,7 @@ export type UserUncheckedUpdateWithoutCallsStartedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutCallsReceivedInput = {
@@ -8460,6 +8591,7 @@ export type UserUpdateWithoutCallsReceivedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCallsReceivedInput = {
@@ -8519,6 +8651,7 @@ export type UserUncheckedUpdateWithoutCallsReceivedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTemporaryGrantsInput = {
@@ -8578,6 +8711,7 @@ export type UserCreateWithoutTemporaryGrantsInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTemporaryGrantsInput = {
@@ -8637,6 +8771,7 @@ export type UserUncheckedCreateWithoutTemporaryGrantsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTemporaryGrantsInput = {
@@ -8701,6 +8836,7 @@ export type UserCreateWithoutGrantsGivenInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGrantsGivenInput = {
@@ -8760,6 +8896,7 @@ export type UserUncheckedCreateWithoutGrantsGivenInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGrantsGivenInput = {
@@ -8824,6 +8961,7 @@ export type UserCreateWithoutGrantsRevokedInput = {
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGrantsRevokedInput = {
@@ -8883,6 +9021,7 @@ export type UserUncheckedCreateWithoutGrantsRevokedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGrantsRevokedInput = {
@@ -8958,6 +9097,7 @@ export type UserUpdateWithoutTemporaryGrantsInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTemporaryGrantsInput = {
@@ -9017,6 +9157,7 @@ export type UserUncheckedUpdateWithoutTemporaryGrantsInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutGrantsGivenInput = {
@@ -9087,6 +9228,7 @@ export type UserUpdateWithoutGrantsGivenInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGrantsGivenInput = {
@@ -9146,6 +9288,7 @@ export type UserUncheckedUpdateWithoutGrantsGivenInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutGrantsRevokedInput = {
@@ -9216,6 +9359,7 @@ export type UserUpdateWithoutGrantsRevokedInput = {
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGrantsRevokedInput = {
@@ -9275,6 +9419,7 @@ export type UserUncheckedUpdateWithoutGrantsRevokedInput = {
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSyncDevicesInput = {
@@ -9334,6 +9479,7 @@ export type UserCreateWithoutSyncDevicesInput = {
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSyncDevicesInput = {
@@ -9393,6 +9539,7 @@ export type UserUncheckedCreateWithoutSyncDevicesInput = {
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSyncDevicesInput = {
@@ -9468,6 +9615,7 @@ export type UserUpdateWithoutSyncDevicesInput = {
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSyncDevicesInput = {
@@ -9527,6 +9675,7 @@ export type UserUncheckedUpdateWithoutSyncDevicesInput = {
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutHostedOnlineLivesInput = {
@@ -9586,6 +9735,7 @@ export type UserCreateWithoutHostedOnlineLivesInput = {
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutHostedOnlineLivesInput = {
@@ -9645,6 +9795,7 @@ export type UserUncheckedCreateWithoutHostedOnlineLivesInput = {
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutHostedOnlineLivesInput = {
@@ -9720,6 +9871,7 @@ export type UserUpdateWithoutHostedOnlineLivesInput = {
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHostedOnlineLivesInput = {
@@ -9778,6 +9930,263 @@ export type UserUncheckedUpdateWithoutHostedOnlineLivesInput = {
   salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutOnlineLiveInvitationsInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutOnlineLiveInvitationsInput = {
+  id?: string
+  username?: string | null
+  email?: string | null
+  archivedEmail?: string | null
+  telephone?: string | null
+  postnom?: string | null
+  prenom?: string | null
+  dateOfBirth?: Date | string | null
+  sexe?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  address?: string | null
+  statusUser?: boolean | null
+  mustChangePassword?: boolean
+  theme?: string | null
+  locale?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutUserInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedCreateNestedOneWithoutUserInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedCreateNestedManyWithoutRequesterUserInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutUserInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedCreateNestedManyWithoutReviewedByInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  appNotifications?: Prisma.AppNotificationUncheckedCreateNestedManyWithoutUserInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedCreateNestedManyWithoutUserInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedCreateNestedManyWithoutCreatedByUserInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutValidatedByInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedCreateNestedManyWithoutVoidedByInput
+  conversationsCreated?: Prisma.ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedCreateNestedManyWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedCreateNestedManyWithoutUserInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedCreateNestedManyWithoutUserInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedCreateNestedManyWithoutActorInput
+  userPresences?: Prisma.UserPresenceUncheckedCreateNestedManyWithoutUserInput
+  callsStarted?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCallerInput
+  callsReceived?: Prisma.CallSessionUncheckedCreateNestedManyWithoutCalleeInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutUserInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutGrantedByInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedCreateNestedManyWithoutRevokedByInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutRequestedByInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedCreateNestedManyWithoutReviewedByInput
+  noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
+  syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutOnlineLiveInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveInvitationsInput, Prisma.UserUncheckedCreateWithoutOnlineLiveInvitationsInput>
+}
+
+export type UserUpsertWithoutOnlineLiveInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOnlineLiveInvitationsInput, Prisma.UserUncheckedUpdateWithoutOnlineLiveInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOnlineLiveInvitationsInput, Prisma.UserUncheckedCreateWithoutOnlineLiveInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOnlineLiveInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOnlineLiveInvitationsInput, Prisma.UserUncheckedUpdateWithoutOnlineLiveInvitationsInput>
+}
+
+export type UserUpdateWithoutOnlineLiveInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveMessages?: Prisma.OnlineLiveMessageUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOnlineLiveInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telephone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postnom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prenom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sexe?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusUser?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  theme?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutUserNestedInput
+  platformSupportAgent?: Prisma.PlatformSupportAgentUncheckedUpdateOneWithoutUserNestedInput
+  platformEscalationsRequested?: Prisma.PlatformSupportEscalationUncheckedUpdateManyWithoutRequesterUserNestedInput
+  absenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutUserNestedInput
+  reviewedAbsenceCases?: Prisma.AbsenceCaseUncheckedUpdateManyWithoutReviewedByNestedInput
+  gradeModificationRequests?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedGradeModifications?: Prisma.GradeModificationRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  appNotifications?: Prisma.AppNotificationUncheckedUpdateManyWithoutUserNestedInput
+  parentSatisfactionDispatches?: Prisma.ParentSatisfactionDispatchUncheckedUpdateManyWithoutUserNestedInput
+  familyPaymentsCreated?: Prisma.FamilyPaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  cashierExpensesCreated?: Prisma.CashierExpenseUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  sessionPaymentsValidated?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutValidatedByNestedInput
+  sessionPaymentsVoided?: Prisma.PayrollSessionPaymentUncheckedUpdateManyWithoutVoidedByNestedInput
+  conversationsCreated?: Prisma.ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+  conversationParticipants?: Prisma.ConversationParticipantUncheckedUpdateManyWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messageDeliveryReceipts?: Prisma.MessageDeliveryReceiptUncheckedUpdateManyWithoutUserNestedInput
+  messageArchives?: Prisma.UserMessageArchiveUncheckedUpdateManyWithoutUserNestedInput
+  messagingAuditLogs?: Prisma.MessagingAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  userPresences?: Prisma.UserPresenceUncheckedUpdateManyWithoutUserNestedInput
+  callsStarted?: Prisma.CallSessionUncheckedUpdateManyWithoutCallerNestedInput
+  callsReceived?: Prisma.CallSessionUncheckedUpdateManyWithoutCalleeNestedInput
+  temporaryGrants?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutUserNestedInput
+  grantsGiven?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutGrantedByNestedInput
+  grantsRevoked?: Prisma.TemporaryGrantUncheckedUpdateManyWithoutRevokedByNestedInput
+  salaryAdvancesRequested?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutRequestedByNestedInput
+  salaryAdvancesReviewed?: Prisma.SalaryAdvanceUncheckedUpdateManyWithoutReviewedByNestedInput
+  noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
+  syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
+  hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
   onlineLiveMessages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -9838,6 +10247,7 @@ export type UserCreateWithoutOnlineLiveMessagesInput = {
   noticeAcks?: Prisma.NoticeAckCreateNestedManyWithoutUserInput
   syncDevices?: Prisma.SyncDeviceCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveCreateNestedManyWithoutHostInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOnlineLiveMessagesInput = {
@@ -9897,6 +10307,7 @@ export type UserUncheckedCreateWithoutOnlineLiveMessagesInput = {
   noticeAcks?: Prisma.NoticeAckUncheckedCreateNestedManyWithoutUserInput
   syncDevices?: Prisma.SyncDeviceUncheckedCreateNestedManyWithoutUserInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedCreateNestedManyWithoutHostInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOnlineLiveMessagesInput = {
@@ -9972,6 +10383,7 @@ export type UserUpdateWithoutOnlineLiveMessagesInput = {
   noticeAcks?: Prisma.NoticeAckUpdateManyWithoutUserNestedInput
   syncDevices?: Prisma.SyncDeviceUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUpdateManyWithoutHostNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOnlineLiveMessagesInput = {
@@ -10031,6 +10443,7 @@ export type UserUncheckedUpdateWithoutOnlineLiveMessagesInput = {
   noticeAcks?: Prisma.NoticeAckUncheckedUpdateManyWithoutUserNestedInput
   syncDevices?: Prisma.SyncDeviceUncheckedUpdateManyWithoutUserNestedInput
   hostedOnlineLives?: Prisma.OnlineLiveUncheckedUpdateManyWithoutHostNestedInput
+  onlineLiveInvitations?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -10072,6 +10485,7 @@ export type UserCountOutputType = {
   syncDevices: number
   hostedOnlineLives: number
   onlineLiveMessages: number
+  onlineLiveInvitations: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10108,6 +10522,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   syncDevices?: boolean | UserCountOutputTypeCountSyncDevicesArgs
   hostedOnlineLives?: boolean | UserCountOutputTypeCountHostedOnlineLivesArgs
   onlineLiveMessages?: boolean | UserCountOutputTypeCountOnlineLiveMessagesArgs
+  onlineLiveInvitations?: boolean | UserCountOutputTypeCountOnlineLiveInvitationsArgs
 }
 
 /**
@@ -10351,6 +10766,13 @@ export type UserCountOutputTypeCountOnlineLiveMessagesArgs<ExtArgs extends runti
   where?: Prisma.OnlineLiveMessageWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOnlineLiveInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveGuestWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -10410,6 +10832,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   syncDevices?: boolean | Prisma.User$syncDevicesArgs<ExtArgs>
   hostedOnlineLives?: boolean | Prisma.User$hostedOnlineLivesArgs<ExtArgs>
   onlineLiveMessages?: boolean | Prisma.User$onlineLiveMessagesArgs<ExtArgs>
+  onlineLiveInvitations?: boolean | Prisma.User$onlineLiveInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -10527,6 +10950,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   syncDevices?: boolean | Prisma.User$syncDevicesArgs<ExtArgs>
   hostedOnlineLives?: boolean | Prisma.User$hostedOnlineLivesArgs<ExtArgs>
   onlineLiveMessages?: boolean | Prisma.User$onlineLiveMessagesArgs<ExtArgs>
+  onlineLiveInvitations?: boolean | Prisma.User$onlineLiveInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -10569,6 +10993,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     syncDevices: Prisma.$SyncDevicePayload<ExtArgs>[]
     hostedOnlineLives: Prisma.$OnlineLivePayload<ExtArgs>[]
     onlineLiveMessages: Prisma.$OnlineLiveMessagePayload<ExtArgs>[]
+    onlineLiveInvitations: Prisma.$OnlineLiveGuestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -11028,6 +11453,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   syncDevices<T extends Prisma.User$syncDevicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$syncDevicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hostedOnlineLives<T extends Prisma.User$hostedOnlineLivesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$hostedOnlineLivesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   onlineLiveMessages<T extends Prisma.User$onlineLiveMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$onlineLiveMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  onlineLiveInvitations<T extends Prisma.User$onlineLiveInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$onlineLiveInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveGuestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12281,6 +12707,30 @@ export type User$onlineLiveMessagesArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.OnlineLiveMessageScalarFieldEnum | Prisma.OnlineLiveMessageScalarFieldEnum[]
+}
+
+/**
+ * User.onlineLiveInvitations
+ */
+export type User$onlineLiveInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLiveGuest
+   */
+  select?: Prisma.OnlineLiveGuestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLiveGuest
+   */
+  omit?: Prisma.OnlineLiveGuestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveGuestInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveGuestWhereInput
+  orderBy?: Prisma.OnlineLiveGuestOrderByWithRelationInput | Prisma.OnlineLiveGuestOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveGuestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveGuestScalarFieldEnum | Prisma.OnlineLiveGuestScalarFieldEnum[]
 }
 
 /**

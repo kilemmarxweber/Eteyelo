@@ -3,6 +3,7 @@ import {
   getMobileSession,
   jsonError,
   jsonOk,
+  mobileErrorResponse,
   requireSession,
 } from "@/lib/mobile/http";
 import { prisma } from "@/lib/prisma";
@@ -124,11 +125,7 @@ export async function GET(request: Request, context: Ctx) {
 
     return jsonOk({ items });
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Présence indisponible.",
-      status,
-    );
+    return mobileErrorResponse(error, "Présence indisponible.");
   }
 }
 
@@ -175,10 +172,6 @@ export async function POST(request: Request, context: Ctx) {
 
     return jsonOk({ ok: true, organizations: targets.length });
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Heartbeat présence échoué.",
-      status,
-    );
+    return mobileErrorResponse(error, "Heartbeat présence échoué.");
   }
 }

@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model OnlineLive
- * Cours en ligne / réunion en direct (LiveKit) pour une ou plusieurs classes.
+ * Cours en ligne / réunion en direct (LiveKit) : classe(s) et / ou invités.
  */
 export type OnlineLiveModel = runtime.Types.Result.DefaultSelection<Prisma.$OnlineLivePayload>
 
@@ -324,6 +324,7 @@ export type OnlineLiveWhereInput = {
   host?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   classes?: Prisma.OnlineLiveClassListRelationFilter
   attendances?: Prisma.OnlineLiveAttendanceListRelationFilter
+  guests?: Prisma.OnlineLiveGuestListRelationFilter
   messages?: Prisma.OnlineLiveMessageListRelationFilter
 }
 
@@ -356,6 +357,7 @@ export type OnlineLiveOrderByWithRelationInput = {
   host?: Prisma.UserOrderByWithRelationInput
   classes?: Prisma.OnlineLiveClassOrderByRelationAggregateInput
   attendances?: Prisma.OnlineLiveAttendanceOrderByRelationAggregateInput
+  guests?: Prisma.OnlineLiveGuestOrderByRelationAggregateInput
   messages?: Prisma.OnlineLiveMessageOrderByRelationAggregateInput
 }
 
@@ -391,6 +393,7 @@ export type OnlineLiveWhereUniqueInput = Prisma.AtLeast<{
   host?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   classes?: Prisma.OnlineLiveClassListRelationFilter
   attendances?: Prisma.OnlineLiveAttendanceListRelationFilter
+  guests?: Prisma.OnlineLiveGuestListRelationFilter
   messages?: Prisma.OnlineLiveMessageListRelationFilter
 }, "id">
 
@@ -475,6 +478,7 @@ export type OnlineLiveCreateInput = {
   host: Prisma.UserCreateNestedOneWithoutHostedOnlineLivesInput
   classes?: Prisma.OnlineLiveClassCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutLiveInput
 }
 
@@ -503,6 +507,7 @@ export type OnlineLiveUncheckedCreateInput = {
   updatedAt?: Date | string
   classes?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutLiveInput
 }
 
@@ -531,6 +536,7 @@ export type OnlineLiveUpdateInput = {
   host?: Prisma.UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput
   classes?: Prisma.OnlineLiveClassUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUpdateManyWithoutLiveNestedInput
 }
 
@@ -559,6 +565,7 @@ export type OnlineLiveUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutLiveNestedInput
 }
 
@@ -927,6 +934,20 @@ export type OnlineLiveUpdateOneRequiredWithoutAttendancesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OnlineLiveUpdateToOneWithWhereWithoutAttendancesInput, Prisma.OnlineLiveUpdateWithoutAttendancesInput>, Prisma.OnlineLiveUncheckedUpdateWithoutAttendancesInput>
 }
 
+export type OnlineLiveCreateNestedOneWithoutGuestsInput = {
+  create?: Prisma.XOR<Prisma.OnlineLiveCreateWithoutGuestsInput, Prisma.OnlineLiveUncheckedCreateWithoutGuestsInput>
+  connectOrCreate?: Prisma.OnlineLiveCreateOrConnectWithoutGuestsInput
+  connect?: Prisma.OnlineLiveWhereUniqueInput
+}
+
+export type OnlineLiveUpdateOneRequiredWithoutGuestsNestedInput = {
+  create?: Prisma.XOR<Prisma.OnlineLiveCreateWithoutGuestsInput, Prisma.OnlineLiveUncheckedCreateWithoutGuestsInput>
+  connectOrCreate?: Prisma.OnlineLiveCreateOrConnectWithoutGuestsInput
+  upsert?: Prisma.OnlineLiveUpsertWithoutGuestsInput
+  connect?: Prisma.OnlineLiveWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OnlineLiveUpdateToOneWithWhereWithoutGuestsInput, Prisma.OnlineLiveUpdateWithoutGuestsInput>, Prisma.OnlineLiveUncheckedUpdateWithoutGuestsInput>
+}
+
 export type OnlineLiveCreateNestedOneWithoutMessagesInput = {
   create?: Prisma.XOR<Prisma.OnlineLiveCreateWithoutMessagesInput, Prisma.OnlineLiveUncheckedCreateWithoutMessagesInput>
   connectOrCreate?: Prisma.OnlineLiveCreateOrConnectWithoutMessagesInput
@@ -965,6 +986,7 @@ export type OnlineLiveCreateWithoutHostInput = {
   teacher?: Prisma.TeacherCreateNestedOneWithoutOnlineLivesInput
   classes?: Prisma.OnlineLiveClassCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutLiveInput
 }
 
@@ -992,6 +1014,7 @@ export type OnlineLiveUncheckedCreateWithoutHostInput = {
   updatedAt?: Date | string
   classes?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutLiveInput
 }
 
@@ -1073,6 +1096,7 @@ export type OnlineLiveCreateWithoutTeacherInput = {
   host: Prisma.UserCreateNestedOneWithoutHostedOnlineLivesInput
   classes?: Prisma.OnlineLiveClassCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutLiveInput
 }
 
@@ -1100,6 +1124,7 @@ export type OnlineLiveUncheckedCreateWithoutTeacherInput = {
   updatedAt?: Date | string
   classes?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutLiveInput
 }
 
@@ -1153,6 +1178,7 @@ export type OnlineLiveCreateWithoutCoursInput = {
   host: Prisma.UserCreateNestedOneWithoutHostedOnlineLivesInput
   classes?: Prisma.OnlineLiveClassCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutLiveInput
 }
 
@@ -1180,6 +1206,7 @@ export type OnlineLiveUncheckedCreateWithoutCoursInput = {
   updatedAt?: Date | string
   classes?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutLiveInput
 }
 
@@ -1233,6 +1260,7 @@ export type OnlineLiveCreateWithoutBranchInput = {
   host: Prisma.UserCreateNestedOneWithoutHostedOnlineLivesInput
   classes?: Prisma.OnlineLiveClassCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutLiveInput
 }
 
@@ -1260,6 +1288,7 @@ export type OnlineLiveUncheckedCreateWithoutBranchInput = {
   updatedAt?: Date | string
   classes?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutLiveInput
 }
 
@@ -1313,6 +1342,7 @@ export type OnlineLiveCreateWithoutClassesInput = {
   teacher?: Prisma.TeacherCreateNestedOneWithoutOnlineLivesInput
   host: Prisma.UserCreateNestedOneWithoutHostedOnlineLivesInput
   attendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutLiveInput
 }
 
@@ -1340,6 +1370,7 @@ export type OnlineLiveUncheckedCreateWithoutClassesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutLiveInput
 }
 
@@ -1383,6 +1414,7 @@ export type OnlineLiveUpdateWithoutClassesInput = {
   teacher?: Prisma.TeacherUpdateOneWithoutOnlineLivesNestedInput
   host?: Prisma.UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUpdateManyWithoutLiveNestedInput
 }
 
@@ -1410,6 +1442,7 @@ export type OnlineLiveUncheckedUpdateWithoutClassesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutLiveNestedInput
 }
 
@@ -1437,6 +1470,7 @@ export type OnlineLiveCreateWithoutAttendancesInput = {
   teacher?: Prisma.TeacherCreateNestedOneWithoutOnlineLivesInput
   host: Prisma.UserCreateNestedOneWithoutHostedOnlineLivesInput
   classes?: Prisma.OnlineLiveClassCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutLiveInput
 }
 
@@ -1464,6 +1498,7 @@ export type OnlineLiveUncheckedCreateWithoutAttendancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   classes?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutLiveInput
   messages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutLiveInput
 }
 
@@ -1507,6 +1542,7 @@ export type OnlineLiveUpdateWithoutAttendancesInput = {
   teacher?: Prisma.TeacherUpdateOneWithoutOnlineLivesNestedInput
   host?: Prisma.UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput
   classes?: Prisma.OnlineLiveClassUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUpdateManyWithoutLiveNestedInput
 }
 
@@ -1534,6 +1570,135 @@ export type OnlineLiveUncheckedUpdateWithoutAttendancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutLiveNestedInput
+  messages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutLiveNestedInput
+}
+
+export type OnlineLiveCreateWithoutGuestsInput = {
+  id?: string
+  organizationId: string
+  schoolYearId?: string | null
+  kind?: $Enums.OnlineLiveKind
+  status?: $Enums.OnlineLiveStatus
+  title: string
+  description?: string | null
+  scheduledAt: Date | string
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  chatEnabled?: boolean
+  notifiedAt?: Date | string | null
+  registerSyncedAt?: Date | string | null
+  registerSyncedById?: string | null
+  videoFilter?: string | null
+  stageRequestsEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutOnlineLivesInput
+  cours?: Prisma.CoursCreateNestedOneWithoutOnlineLivesInput
+  teacher?: Prisma.TeacherCreateNestedOneWithoutOnlineLivesInput
+  host: Prisma.UserCreateNestedOneWithoutHostedOnlineLivesInput
+  classes?: Prisma.OnlineLiveClassCreateNestedManyWithoutLiveInput
+  attendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutLiveInput
+  messages?: Prisma.OnlineLiveMessageCreateNestedManyWithoutLiveInput
+}
+
+export type OnlineLiveUncheckedCreateWithoutGuestsInput = {
+  id?: string
+  organizationId: string
+  branchId: string
+  schoolYearId?: string | null
+  kind?: $Enums.OnlineLiveKind
+  status?: $Enums.OnlineLiveStatus
+  title: string
+  description?: string | null
+  courseId?: string | null
+  teacherId?: string | null
+  hostUserId: string
+  scheduledAt: Date | string
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  chatEnabled?: boolean
+  notifiedAt?: Date | string | null
+  registerSyncedAt?: Date | string | null
+  registerSyncedById?: string | null
+  videoFilter?: string | null
+  stageRequestsEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  classes?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutLiveInput
+  attendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutLiveInput
+  messages?: Prisma.OnlineLiveMessageUncheckedCreateNestedManyWithoutLiveInput
+}
+
+export type OnlineLiveCreateOrConnectWithoutGuestsInput = {
+  where: Prisma.OnlineLiveWhereUniqueInput
+  create: Prisma.XOR<Prisma.OnlineLiveCreateWithoutGuestsInput, Prisma.OnlineLiveUncheckedCreateWithoutGuestsInput>
+}
+
+export type OnlineLiveUpsertWithoutGuestsInput = {
+  update: Prisma.XOR<Prisma.OnlineLiveUpdateWithoutGuestsInput, Prisma.OnlineLiveUncheckedUpdateWithoutGuestsInput>
+  create: Prisma.XOR<Prisma.OnlineLiveCreateWithoutGuestsInput, Prisma.OnlineLiveUncheckedCreateWithoutGuestsInput>
+  where?: Prisma.OnlineLiveWhereInput
+}
+
+export type OnlineLiveUpdateToOneWithWhereWithoutGuestsInput = {
+  where?: Prisma.OnlineLiveWhereInput
+  data: Prisma.XOR<Prisma.OnlineLiveUpdateWithoutGuestsInput, Prisma.OnlineLiveUncheckedUpdateWithoutGuestsInput>
+}
+
+export type OnlineLiveUpdateWithoutGuestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolYearId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumOnlineLiveKindFieldUpdateOperationsInput | $Enums.OnlineLiveKind
+  status?: Prisma.EnumOnlineLiveStatusFieldUpdateOperationsInput | $Enums.OnlineLiveStatus
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  chatEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registerSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registerSyncedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageRequestsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutOnlineLivesNestedInput
+  cours?: Prisma.CoursUpdateOneWithoutOnlineLivesNestedInput
+  teacher?: Prisma.TeacherUpdateOneWithoutOnlineLivesNestedInput
+  host?: Prisma.UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput
+  classes?: Prisma.OnlineLiveClassUpdateManyWithoutLiveNestedInput
+  attendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutLiveNestedInput
+  messages?: Prisma.OnlineLiveMessageUpdateManyWithoutLiveNestedInput
+}
+
+export type OnlineLiveUncheckedUpdateWithoutGuestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolYearId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumOnlineLiveKindFieldUpdateOperationsInput | $Enums.OnlineLiveKind
+  status?: Prisma.EnumOnlineLiveStatusFieldUpdateOperationsInput | $Enums.OnlineLiveStatus
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hostUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  chatEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registerSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registerSyncedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageRequestsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  classes?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutLiveNestedInput
+  attendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutLiveNestedInput
 }
 
@@ -1562,6 +1727,7 @@ export type OnlineLiveCreateWithoutMessagesInput = {
   host: Prisma.UserCreateNestedOneWithoutHostedOnlineLivesInput
   classes?: Prisma.OnlineLiveClassCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestCreateNestedManyWithoutLiveInput
 }
 
 export type OnlineLiveUncheckedCreateWithoutMessagesInput = {
@@ -1589,6 +1755,7 @@ export type OnlineLiveUncheckedCreateWithoutMessagesInput = {
   updatedAt?: Date | string
   classes?: Prisma.OnlineLiveClassUncheckedCreateNestedManyWithoutLiveInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedCreateNestedManyWithoutLiveInput
+  guests?: Prisma.OnlineLiveGuestUncheckedCreateNestedManyWithoutLiveInput
 }
 
 export type OnlineLiveCreateOrConnectWithoutMessagesInput = {
@@ -1632,6 +1799,7 @@ export type OnlineLiveUpdateWithoutMessagesInput = {
   host?: Prisma.UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput
   classes?: Prisma.OnlineLiveClassUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUpdateManyWithoutLiveNestedInput
 }
 
 export type OnlineLiveUncheckedUpdateWithoutMessagesInput = {
@@ -1659,6 +1827,7 @@ export type OnlineLiveUncheckedUpdateWithoutMessagesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutLiveNestedInput
 }
 
 export type OnlineLiveCreateManyHostInput = {
@@ -1709,6 +1878,7 @@ export type OnlineLiveUpdateWithoutHostInput = {
   teacher?: Prisma.TeacherUpdateOneWithoutOnlineLivesNestedInput
   classes?: Prisma.OnlineLiveClassUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUpdateManyWithoutLiveNestedInput
 }
 
@@ -1736,6 +1906,7 @@ export type OnlineLiveUncheckedUpdateWithoutHostInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutLiveNestedInput
 }
 
@@ -1811,6 +1982,7 @@ export type OnlineLiveUpdateWithoutTeacherInput = {
   host?: Prisma.UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput
   classes?: Prisma.OnlineLiveClassUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUpdateManyWithoutLiveNestedInput
 }
 
@@ -1838,6 +2010,7 @@ export type OnlineLiveUncheckedUpdateWithoutTeacherInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutLiveNestedInput
 }
 
@@ -1913,6 +2086,7 @@ export type OnlineLiveUpdateWithoutCoursInput = {
   host?: Prisma.UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput
   classes?: Prisma.OnlineLiveClassUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUpdateManyWithoutLiveNestedInput
 }
 
@@ -1940,6 +2114,7 @@ export type OnlineLiveUncheckedUpdateWithoutCoursInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutLiveNestedInput
 }
 
@@ -2015,6 +2190,7 @@ export type OnlineLiveUpdateWithoutBranchInput = {
   host?: Prisma.UserUpdateOneRequiredWithoutHostedOnlineLivesNestedInput
   classes?: Prisma.OnlineLiveClassUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUpdateManyWithoutLiveNestedInput
 }
 
@@ -2042,6 +2218,7 @@ export type OnlineLiveUncheckedUpdateWithoutBranchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classes?: Prisma.OnlineLiveClassUncheckedUpdateManyWithoutLiveNestedInput
   attendances?: Prisma.OnlineLiveAttendanceUncheckedUpdateManyWithoutLiveNestedInput
+  guests?: Prisma.OnlineLiveGuestUncheckedUpdateManyWithoutLiveNestedInput
   messages?: Prisma.OnlineLiveMessageUncheckedUpdateManyWithoutLiveNestedInput
 }
 
@@ -2077,12 +2254,14 @@ export type OnlineLiveUncheckedUpdateManyWithoutBranchInput = {
 export type OnlineLiveCountOutputType = {
   classes: number
   attendances: number
+  guests: number
   messages: number
 }
 
 export type OnlineLiveCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   classes?: boolean | OnlineLiveCountOutputTypeCountClassesArgs
   attendances?: boolean | OnlineLiveCountOutputTypeCountAttendancesArgs
+  guests?: boolean | OnlineLiveCountOutputTypeCountGuestsArgs
   messages?: boolean | OnlineLiveCountOutputTypeCountMessagesArgs
 }
 
@@ -2108,6 +2287,13 @@ export type OnlineLiveCountOutputTypeCountClassesArgs<ExtArgs extends runtime.Ty
  */
 export type OnlineLiveCountOutputTypeCountAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OnlineLiveAttendanceWhereInput
+}
+
+/**
+ * OnlineLiveCountOutputType without action
+ */
+export type OnlineLiveCountOutputTypeCountGuestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OnlineLiveGuestWhereInput
 }
 
 /**
@@ -2147,6 +2333,7 @@ export type OnlineLiveSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   host?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   classes?: boolean | Prisma.OnlineLive$classesArgs<ExtArgs>
   attendances?: boolean | Prisma.OnlineLive$attendancesArgs<ExtArgs>
+  guests?: boolean | Prisma.OnlineLive$guestsArgs<ExtArgs>
   messages?: boolean | Prisma.OnlineLive$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.OnlineLiveCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["onlineLive"]>
@@ -2242,6 +2429,7 @@ export type OnlineLiveInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   host?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   classes?: boolean | Prisma.OnlineLive$classesArgs<ExtArgs>
   attendances?: boolean | Prisma.OnlineLive$attendancesArgs<ExtArgs>
+  guests?: boolean | Prisma.OnlineLive$guestsArgs<ExtArgs>
   messages?: boolean | Prisma.OnlineLive$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.OnlineLiveCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -2267,6 +2455,7 @@ export type $OnlineLivePayload<ExtArgs extends runtime.Types.Extensions.Internal
     host: Prisma.$UserPayload<ExtArgs>
     classes: Prisma.$OnlineLiveClassPayload<ExtArgs>[]
     attendances: Prisma.$OnlineLiveAttendancePayload<ExtArgs>[]
+    guests: Prisma.$OnlineLiveGuestPayload<ExtArgs>[]
     messages: Prisma.$OnlineLiveMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2704,6 +2893,7 @@ export interface Prisma__OnlineLiveClient<T, Null = never, ExtArgs extends runti
   host<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   classes<T extends Prisma.OnlineLive$classesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OnlineLive$classesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendances<T extends Prisma.OnlineLive$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OnlineLive$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  guests<T extends Prisma.OnlineLive$guestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OnlineLive$guestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveGuestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messages<T extends Prisma.OnlineLive$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OnlineLive$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineLiveMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3240,6 +3430,30 @@ export type OnlineLive$attendancesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.OnlineLiveAttendanceScalarFieldEnum | Prisma.OnlineLiveAttendanceScalarFieldEnum[]
+}
+
+/**
+ * OnlineLive.guests
+ */
+export type OnlineLive$guestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OnlineLiveGuest
+   */
+  select?: Prisma.OnlineLiveGuestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OnlineLiveGuest
+   */
+  omit?: Prisma.OnlineLiveGuestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OnlineLiveGuestInclude<ExtArgs> | null
+  where?: Prisma.OnlineLiveGuestWhereInput
+  orderBy?: Prisma.OnlineLiveGuestOrderByWithRelationInput | Prisma.OnlineLiveGuestOrderByWithRelationInput[]
+  cursor?: Prisma.OnlineLiveGuestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OnlineLiveGuestScalarFieldEnum | Prisma.OnlineLiveGuestScalarFieldEnum[]
 }
 
 /**

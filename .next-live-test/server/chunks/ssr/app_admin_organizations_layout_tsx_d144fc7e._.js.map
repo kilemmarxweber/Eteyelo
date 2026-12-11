@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 6, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/kilemmarxweber/Desktop/Eteyelo/app/admin/organizations/layout.tsx"],"sourcesContent":["import { getCachedSession } from \"@/lib/auth/get-session-cached\";\r\nimport { redirect } from \"next/navigation\";\r\nimport { auth } from \"@/lib/auth\";\r\n\r\nexport default async function Layout({\r\n  children,\r\n}: {\r\n  children: React.ReactNode;\r\n}) {\r\n  const session = await getCachedSession();\r\n\r\n  if (!session) redirect(\"/auth/sign-in\");\r\n  return <>{children}</>;\r\n}\r\n"],"names":[],"mappings":";;;;;AAAA;AACA;AAAA;;;;;;;;AAGe,eAAe,OAAO,EACnC,QAAQ,EAGT;IACC,MAAM,UAAU,MAAM,IAAA,2JAAgB;IAEtC,IAAI,CAAC,SAAS,IAAA,iMAAQ,EAAC;IACvB,qBAAO;kBAAG;;AACZ","debugId":null}}]
+}

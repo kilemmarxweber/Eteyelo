@@ -116,7 +116,7 @@ export const NOTIFICATION_EVENT_META: Array<{
   {
     key: "liveCourse",
     label: "Cours en ligne (live)",
-    hint: "Alerte élèves et parents des classes concernées quand un live est programmé ou démarre.",
+    hint: "Live programmé ou démarré. WhatsApp / Klambo : élèves et parents des classes, et invités. Mail : enseignants, personnel et élèves invités.",
   },
 ];
 

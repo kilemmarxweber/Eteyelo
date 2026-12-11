@@ -510,6 +510,7 @@ export const ModelName = {
   OnlineLive: 'OnlineLive',
   OnlineLiveClass: 'OnlineLiveClass',
   OnlineLiveAttendance: 'OnlineLiveAttendance',
+  OnlineLiveGuest: 'OnlineLiveGuest',
   OnlineLiveMessage: 'OnlineLiveMessage'
 } as const
 
@@ -526,7 +527,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "parent" | "student" | "attendanceSession" | "studentAttendance" | "teacherAttendance" | "personnelAttendance" | "parentFeedback" | "parentSatisfactionDispatch" | "studentGrade" | "personnel" | "frais" | "typeFrais" | "classe" | "creneau" | "option" | "section" | "schoolYear" | "classEnrollment" | "teacher" | "teacherProfileDocument" | "teaching" | "cours" | "atelierCourseLink" | "coursOptionPonderation" | "schedule" | "calendarEvent" | "eventType" | "semester" | "period" | "periodResultLock" | "fiche" | "invoice" | "paymentBatch" | "familyPayment" | "cashierExpense" | "cashierOpeningBalance" | "exchangeRate" | "paymentAllocation" | "mobileMoneyTransaction" | "paymentEvent" | "discountRule" | "idempotencyRecord" | "transaction" | "gradeModificationRequest" | "absenceCase" | "appNotification" | "branchPayrollPolicy" | "teacherPayslip" | "teacherPayslipLine" | "payrollSessionPayment" | "salaryAdvance" | "salaryAdvanceInstallment" | "session" | "account" | "verification" | "organization" | "organizationRole" | "member" | "invitation" | "branch" | "practicalDomain" | "room" | "practicalDomainCours" | "rotationSlot" | "rotationSlotItem" | "attendanceFaceDescriptor" | "branchCycle" | "branchPrimaryDomain" | "branchRegistrationInfo" | "registrationRequest" | "jobApplication" | "partnaire" | "branchMember" | "branchMemberCycle" | "studentBranchLink" | "issuedDocument" | "branchInvitation" | "libraryCatalogSource" | "libraryBook" | "platformSupportAgent" | "organizationSupportAgent" | "organizationSupportBranchScope" | "platformSupportEscalation" | "onlineAssignment" | "onlineQuestion" | "onlineQuestionOption" | "onlineSubmission" | "onlineAnswer" | "onlineSubmissionFile" | "conversation" | "conversationParticipant" | "message" | "noticeAck" | "messageDeliveryReceipt" | "userMessageArchive" | "messagingAuditLog" | "messageAttachment" | "userPresence" | "callSession" | "temporaryGrant" | "syncDevice" | "syncNode" | "nodeChange" | "nodeConflict" | "syncNodeSnapshot" | "syncNodeScope" | "syncMutation" | "syncChange" | "syncMeta" | "onlineLive" | "onlineLiveClass" | "onlineLiveAttendance" | "onlineLiveMessage"
+    modelProps: "user" | "parent" | "student" | "attendanceSession" | "studentAttendance" | "teacherAttendance" | "personnelAttendance" | "parentFeedback" | "parentSatisfactionDispatch" | "studentGrade" | "personnel" | "frais" | "typeFrais" | "classe" | "creneau" | "option" | "section" | "schoolYear" | "classEnrollment" | "teacher" | "teacherProfileDocument" | "teaching" | "cours" | "atelierCourseLink" | "coursOptionPonderation" | "schedule" | "calendarEvent" | "eventType" | "semester" | "period" | "periodResultLock" | "fiche" | "invoice" | "paymentBatch" | "familyPayment" | "cashierExpense" | "cashierOpeningBalance" | "exchangeRate" | "paymentAllocation" | "mobileMoneyTransaction" | "paymentEvent" | "discountRule" | "idempotencyRecord" | "transaction" | "gradeModificationRequest" | "absenceCase" | "appNotification" | "branchPayrollPolicy" | "teacherPayslip" | "teacherPayslipLine" | "payrollSessionPayment" | "salaryAdvance" | "salaryAdvanceInstallment" | "session" | "account" | "verification" | "organization" | "organizationRole" | "member" | "invitation" | "branch" | "practicalDomain" | "room" | "practicalDomainCours" | "rotationSlot" | "rotationSlotItem" | "attendanceFaceDescriptor" | "branchCycle" | "branchPrimaryDomain" | "branchRegistrationInfo" | "registrationRequest" | "jobApplication" | "partnaire" | "branchMember" | "branchMemberCycle" | "studentBranchLink" | "issuedDocument" | "branchInvitation" | "libraryCatalogSource" | "libraryBook" | "platformSupportAgent" | "organizationSupportAgent" | "organizationSupportBranchScope" | "platformSupportEscalation" | "onlineAssignment" | "onlineQuestion" | "onlineQuestionOption" | "onlineSubmission" | "onlineAnswer" | "onlineSubmissionFile" | "conversation" | "conversationParticipant" | "message" | "noticeAck" | "messageDeliveryReceipt" | "userMessageArchive" | "messagingAuditLog" | "messageAttachment" | "userPresence" | "callSession" | "temporaryGrant" | "syncDevice" | "syncNode" | "nodeChange" | "nodeConflict" | "syncNodeSnapshot" | "syncNodeScope" | "syncMutation" | "syncChange" | "syncMeta" | "onlineLive" | "onlineLiveClass" | "onlineLiveAttendance" | "onlineLiveGuest" | "onlineLiveMessage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -8892,6 +8893,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    OnlineLiveGuest: {
+      payload: Prisma.$OnlineLiveGuestPayload<ExtArgs>
+      fields: Prisma.OnlineLiveGuestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OnlineLiveGuestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OnlineLiveGuestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>
+        }
+        findFirst: {
+          args: Prisma.OnlineLiveGuestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OnlineLiveGuestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>
+        }
+        findMany: {
+          args: Prisma.OnlineLiveGuestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>[]
+        }
+        create: {
+          args: Prisma.OnlineLiveGuestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>
+        }
+        createMany: {
+          args: Prisma.OnlineLiveGuestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OnlineLiveGuestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>[]
+        }
+        delete: {
+          args: Prisma.OnlineLiveGuestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>
+        }
+        update: {
+          args: Prisma.OnlineLiveGuestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>
+        }
+        deleteMany: {
+          args: Prisma.OnlineLiveGuestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OnlineLiveGuestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OnlineLiveGuestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>[]
+        }
+        upsert: {
+          args: Prisma.OnlineLiveGuestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OnlineLiveGuestPayload>
+        }
+        aggregate: {
+          args: Prisma.OnlineLiveGuestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOnlineLiveGuest>
+        }
+        groupBy: {
+          args: Prisma.OnlineLiveGuestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OnlineLiveGuestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OnlineLiveGuestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OnlineLiveGuestCountAggregateOutputType> | number
+        }
+      }
+    }
     OnlineLiveMessage: {
       payload: Prisma.$OnlineLiveMessagePayload<ExtArgs>
       fields: Prisma.OnlineLiveMessageFieldRefs
@@ -11022,6 +11097,25 @@ export const OnlineLiveAttendanceScalarFieldEnum = {
 export type OnlineLiveAttendanceScalarFieldEnum = (typeof OnlineLiveAttendanceScalarFieldEnum)[keyof typeof OnlineLiveAttendanceScalarFieldEnum]
 
 
+export const OnlineLiveGuestScalarFieldEnum = {
+  id: 'id',
+  liveId: 'liveId',
+  userId: 'userId',
+  role: 'role',
+  invitedById: 'invitedById',
+  notifiedAt: 'notifiedAt',
+  firstJoinedAt: 'firstJoinedAt',
+  lastSeenAt: 'lastSeenAt',
+  watchedSeconds: 'watchedSeconds',
+  handRaisedAt: 'handRaisedAt',
+  canSpeak: 'canSpeak',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OnlineLiveGuestScalarFieldEnum = (typeof OnlineLiveGuestScalarFieldEnum)[keyof typeof OnlineLiveGuestScalarFieldEnum]
+
+
 export const OnlineLiveMessageScalarFieldEnum = {
   id: 'id',
   liveId: 'liveId',
@@ -12045,6 +12139,20 @@ export type EnumOnlineLiveAttendanceStatusFieldRefInput<$PrismaModel> = FieldRef
 export type ListEnumOnlineLiveAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OnlineLiveAttendanceStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'OnlineLiveGuestRole'
+ */
+export type EnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OnlineLiveGuestRole'>
+    
+
+
+/**
+ * Reference to a field of type 'OnlineLiveGuestRole[]'
+ */
+export type ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OnlineLiveGuestRole[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -12309,6 +12417,7 @@ export type GlobalOmitConfig = {
   onlineLive?: Prisma.OnlineLiveOmit
   onlineLiveClass?: Prisma.OnlineLiveClassOmit
   onlineLiveAttendance?: Prisma.OnlineLiveAttendanceOmit
+  onlineLiveGuest?: Prisma.OnlineLiveGuestOmit
   onlineLiveMessage?: Prisma.OnlineLiveMessageOmit
 }
 

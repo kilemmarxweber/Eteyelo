@@ -50,7 +50,13 @@ export function canAccessOnlineAssignments(session: unknown): boolean {
   );
 }
 
-export async function enforceOnlineAssignmentAccess(): Promise<OnlineAssignmentAccess> {
+export async function enforceOnlineAssignmentAccess(options?: {
+  /**
+   * Compte résolu « parent » : refusé, sauf si l'appelant l'admet (membre du
+   * personnel aussi parent d'élève, invité à une réunion en ligne).
+   */
+  admitParent?: (who: { userId: string; branchId: string }) => Promise<boolean>;
+}): Promise<OnlineAssignmentAccess> {
   const ctx = await requireBranchContext();
   if (!isOnlineAssignmentsBranch(ctx.typebranch)) {
     notFound();
@@ -61,10 +67,18 @@ export async function enforceOnlineAssignmentAccess(): Promise<OnlineAssignmentA
   }
 
   const role = resolveCursusViewerRole(ctx.session) ?? "admin";
-  if (role === "parent") {
+  const admittedParent =
+    role === "parent" &&
+    Boolean(await options?.admitParent?.({ userId: ctx.userId, branchId }));
+  if (role === "parent" && !admittedParent) {
     notFound();
   }
-  if (role !== "student" && !canAccessOnlineAssignments(ctx.session) && role !== "admin") {
+  if (
+    role !== "student" &&
+    !admittedParent &&
+    !canAccessOnlineAssignments(ctx.session) &&
+    role !== "admin"
+  ) {
     notFound();
   }
 

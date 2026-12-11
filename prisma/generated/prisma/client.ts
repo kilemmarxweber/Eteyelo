@@ -602,7 +602,7 @@ export type SyncChange = Prisma.SyncChangeModel
 export type SyncMeta = Prisma.SyncMetaModel
 /**
  * Model OnlineLive
- * Cours en ligne / réunion en direct (LiveKit) pour une ou plusieurs classes.
+ * Cours en ligne / réunion en direct (LiveKit) : classe(s) et / ou invités.
  */
 export type OnlineLive = Prisma.OnlineLiveModel
 /**
@@ -615,6 +615,13 @@ export type OnlineLiveClass = Prisma.OnlineLiveClassModel
  * Présence élève pendant un live : auto-signalement + validation enseignant.
  */
 export type OnlineLiveAttendance = Prisma.OnlineLiveAttendanceModel
+/**
+ * Model OnlineLiveGuest
+ * Invité nominatif d'un live, hors classes ciblées : enseignant qui suit un
+ * cours, ou enseignant / personnel / élève convié à une réunion.
+ * Séparé de la présence élève : n'alimente jamais le registre officiel.
+ */
+export type OnlineLiveGuest = Prisma.OnlineLiveGuestModel
 /**
  * Model OnlineLiveMessage
  * 

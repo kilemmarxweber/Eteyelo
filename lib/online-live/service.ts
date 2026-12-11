@@ -10,6 +10,20 @@ import {
   resolveTeacherIdForUser,
 } from "@/lib/online-assignments/access";
 import { hmToUtcTimeDate } from "@/lib/creneau-saturday";
+import { OnlineLiveError } from "@/lib/online-live/errors";
+import {
+  audienceError,
+  ONLINE_LIVE_MAX_GUESTS,
+  resolveLiveSeat,
+  uniqueGuests,
+  type OnlineLiveGuestInput,
+} from "@/lib/online-live/guest-policy";
+import {
+  hasOnlineLiveInvitation,
+  resolveGuestsToInvite,
+  searchOnlineLiveInvitees,
+  type InviteScope,
+} from "@/lib/online-live/guests";
 import { prisma } from "@/lib/prisma";
 import {
   calendarDateKeyInTimezone,
@@ -20,6 +34,7 @@ import {
   closeOnlineLiveRoom,
   isOnlineLiveSfuConfigured,
   mintOnlineLiveToken,
+  removeOnlineLiveParticipant,
   setOnlineLiveSpeaker,
 } from "@/lib/online-live/sfu";
 import { isOnlineLiveVideoFilterId } from "@/lib/online-live/video-filters";
@@ -29,20 +44,15 @@ import {
   ONLINE_LIVE_MESSAGE_MAX,
   ONLINE_LIVE_ONLINE_MS,
   type OnlineLiveAttendanceValue,
+  type OnlineLiveGuestRoleValue,
+  type OnlineLiveGuestRow,
   type OnlineLiveKindValue,
   type OnlineLiveListItem,
   type OnlineLiveRosterRow,
   type OnlineLiveState,
 } from "@/lib/online-live/types";
 
-export class OnlineLiveError extends Error {
-  status: number;
-  constructor(message: string, status = 400) {
-    super(message);
-    this.name = "OnlineLiveError";
-    this.status = status;
-  }
-}
+export { OnlineLiveError };
 
 /* ------------------------------------------------------------------ */
 /* Accès                                                               */
@@ -60,7 +70,8 @@ export type OnlineLiveViewer = {
 
 /**
  * Même périmètre que les devoirs en ligne : admin école + enseignant + élève,
- * branches Primaire / Secondaire. Les parents sont alertés par messagerie.
+ * branches Primaire / Secondaire, plus les invités nominatifs (personnel).
+ * Les parents sont alertés par messagerie.
  */
 /*
  * Profil du spectateur (enseignant / élève + classe) : stable pendant un live,
@@ -95,7 +106,10 @@ function storeViewerProfile(
 }
 
 export async function resolveOnlineLiveViewer(): Promise<OnlineLiveViewer> {
-  const access = await enforceOnlineAssignmentAccess();
+  const access = await enforceOnlineAssignmentAccess({
+    // Membre du personnel aussi parent d'élève : admis s'il est invité.
+    admitParent: hasOnlineLiveInvitation,
+  });
   const isAdmin = canManageOrganization(access.session);
   const profileKey = `${access.mode}|${access.userId}|${access.branchId}|${access.teacherId ?? ""}`;
   const cached = cachedViewerProfile(profileKey);
@@ -147,6 +161,7 @@ type LiveAccessRow = {
   teacherId: string | null;
   status: string;
   classes: Array<{ classeId: string }>;
+  guests: Array<{ userId: string }>;
 };
 
 function canManageLive(viewer: OnlineLiveViewer, live: LiveAccessRow) {
@@ -157,6 +172,18 @@ function canManageLive(viewer: OnlineLiveViewer, live: LiveAccessRow) {
     Boolean(viewer.teacherId && live.teacherId === viewer.teacherId)
   );
 }
+
+function seatOnLive(viewer: OnlineLiveViewer, live: LiveAccessRow) {
+  return resolveLiveSeat({
+    userId: viewer.userId,
+    studentClassId: viewer.student?.classId ?? null,
+    liveClassIds: live.classes.map((c) => c.classeId),
+    guestUserIds: live.guests.map((g) => g.userId),
+  });
+}
+
+const NOT_CONCERNED =
+  "Ce live ne vous concerne pas, ou votre invitation a été retirée.";
 
 async function loadLiveForViewer(viewer: OnlineLiveViewer, liveId: string) {
   const live = await prisma.onlineLive.findFirst({
@@ -170,20 +197,17 @@ async function loadLiveForViewer(viewer: OnlineLiveViewer, liveId: string) {
       status: true,
       startedAt: true,
       title: true,
+      kind: true,
+      schoolYearId: true,
       classes: { select: { classeId: true } },
+      guests: { where: { userId: viewer.userId }, select: { userId: true } },
     },
   });
   if (!live) throw new OnlineLiveError("Live introuvable.", 404);
   const canManage = canManageLive(viewer, live);
-  if (!canManage) {
-    const classId = viewer.student?.classId;
-    const targeted =
-      classId != null && live.classes.some((c) => c.classeId === classId);
-    if (!targeted) {
-      throw new OnlineLiveError("Ce live ne concerne pas votre classe.", 403);
-    }
-  }
-  return { live, canManage, isHost: live.hostUserId === viewer.userId };
+  const seat = seatOnLive(viewer, live);
+  if (!canManage && !seat) throw new OnlineLiveError(NOT_CONCERNED, 403);
+  return { live, canManage, seat, isHost: live.hostUserId === viewer.userId };
 }
 
 function assertManage(canManage: boolean) {
@@ -308,7 +332,91 @@ export type CreateOnlineLiveInput = {
   classIds: string[];
   scheduledAt: Date;
   chatEnabled?: boolean;
+  guests?: OnlineLiveGuestInput[];
 };
+
+/** Qui l'organisateur peut inviter : toute l'école, ou ses propres élèves. */
+async function inviteScope(
+  viewer: OnlineLiveViewer,
+  schoolYearId: string | null,
+): Promise<InviteScope> {
+  if (viewer.mode !== "manage" || (!viewer.isAdmin && !viewer.teacherId)) {
+    throw new OnlineLiveError("Réservé aux enseignants.", 403);
+  }
+  if (viewer.isAdmin || !viewer.teacherId) {
+    return { branchId: viewer.branchId, schoolYearId, studentClassIds: null };
+  }
+  const teachings = await listTeacherTeachingsForDevoirs({
+    branchId: viewer.branchId,
+    teacherId: viewer.teacherId,
+    ...(schoolYearId ? { schoolYearId } : {}),
+  });
+  return {
+    branchId: viewer.branchId,
+    schoolYearId,
+    studentClassIds: [...new Set(teachings.map((t) => t.classeId))],
+  };
+}
+
+/** Sélecteur d'invités : enseignants, personnel ou élèves de la branche. */
+export async function listOnlineLiveInvitees(
+  viewer: OnlineLiveViewer,
+  role: OnlineLiveGuestRoleValue,
+  query?: string,
+) {
+  const scope = await inviteScope(
+    viewer,
+    await currentSchoolYearId(viewer.branchId),
+  );
+  const found = await searchOnlineLiveInvitees(scope, role, query);
+  return {
+    ...found,
+    items: found.items.filter((item) => item.userId !== viewer.userId),
+  };
+}
+
+/**
+ * Retire les comptes qui ont déjà leur place : organisateur, enseignant du
+ * cours, élèves des classes ciblées (ils sont sur la feuille de présence).
+ */
+async function dropSeatedGuests(params: {
+  guests: OnlineLiveGuestInput[];
+  hostUserId: string;
+  teacherId: string | null;
+  classIds: string[];
+  schoolYearId: string | null;
+}) {
+  const userIds = params.guests.map((g) => g.userId);
+  if (userIds.length === 0) return [];
+  const memberUser = {
+    branchMember: { select: { member: { select: { userId: true } } } },
+  } as const;
+  const [teacher, enrollments] = await Promise.all([
+    params.teacherId
+      ? prisma.teacher.findUnique({
+          where: { id: params.teacherId },
+          select: memberUser,
+        })
+      : null,
+    params.classIds.length > 0
+      ? prisma.classEnrollment.findMany({
+          where: {
+            classeId: { in: params.classIds },
+            ...(params.schoolYearId ? { schoolYearId: params.schoolYearId } : {}),
+            OR: [{ statusEnrollment: true }, { statusEnrollment: null }],
+            student: { branchMember: { member: { userId: { in: userIds } } } },
+          },
+          select: { student: { select: memberUser } },
+        })
+      : [],
+  ]);
+  const seated = new Set<string | undefined>([
+    params.hostUserId,
+    teacher?.branchMember?.member.userId,
+    ...enrollments.map((e) => e.student?.branchMember.member.userId),
+  ]);
+  return params.guests.filter((g) => !seated.has(g.userId));
+}
 
 export async function createOnlineLive(
   viewer: OnlineLiveViewer,
@@ -320,9 +428,13 @@ export async function createOnlineLive(
   const title = input.title.trim().slice(0, 140);
   if (!title) throw new OnlineLiveError("Le titre est obligatoire.");
   const classIds = Array.from(new Set(input.classIds.filter(Boolean)));
-  if (classIds.length === 0) {
-    throw new OnlineLiveError("Choisissez au moins une classe.");
-  }
+  const requestedGuests = uniqueGuests(input.guests ?? []);
+  const audienceProblem = audienceError({
+    kind: input.kind,
+    classCount: classIds.length,
+    guests: requestedGuests,
+  });
+  if (audienceProblem) throw new OnlineLiveError(audienceProblem);
   if (Number.isNaN(input.scheduledAt.getTime())) {
     throw new OnlineLiveError("Date de début invalide.");
   }
@@ -383,11 +495,29 @@ export async function createOnlineLive(
     if (!cours) throw new OnlineLiveError("Cours introuvable.");
   }
 
+  const schoolYearId = await currentSchoolYearId(viewer.branchId);
+  const guests = requestedGuests.length
+    ? await dropSeatedGuests({
+        guests: await resolveGuestsToInvite(
+          await inviteScope(viewer, schoolYearId),
+          input.kind,
+          requestedGuests,
+        ),
+        hostUserId: viewer.userId,
+        teacherId,
+        classIds,
+        schoolYearId,
+      })
+    : [];
+  if (classIds.length === 0 && guests.length === 0) {
+    throw new OnlineLiveError("Invitez au moins une autre personne que vous.");
+  }
+
   const live = await prisma.onlineLive.create({
     data: {
       organizationId: viewer.organizationId,
       branchId: viewer.branchId,
-      schoolYearId: await currentSchoolYearId(viewer.branchId),
+      schoolYearId,
       kind: input.kind,
       title,
       description: input.description?.trim().slice(0, 2000) || null,
@@ -397,11 +527,96 @@ export async function createOnlineLive(
       scheduledAt: input.scheduledAt,
       chatEnabled: input.chatEnabled ?? true,
       classes: { create: classIds.map((classeId) => ({ classeId })) },
+      guests: {
+        create: guests.map((g) => ({
+          userId: g.userId,
+          role: g.role,
+          invitedById: viewer.userId,
+        })),
+      },
     },
     select: { id: true },
   });
   await seedAttendance(live.id);
   return live;
+}
+
+/** Ajoute des invités à un live prévu ou en cours ; renvoie les nouveaux. */
+export async function inviteOnlineLiveGuests(
+  viewer: OnlineLiveViewer,
+  liveId: string,
+  requested: OnlineLiveGuestInput[],
+) {
+  const { live, canManage } = await loadLiveForViewer(viewer, liveId);
+  assertManage(canManage);
+  if (live.status === "ENDED" || live.status === "CANCELLED") {
+    throw new OnlineLiveError("Ce live est terminé.");
+  }
+  const guests = await dropSeatedGuests({
+    guests: await resolveGuestsToInvite(
+      await inviteScope(viewer, live.schoolYearId),
+      live.kind,
+      requested,
+    ),
+    hostUserId: live.hostUserId,
+    teacherId: live.teacherId,
+    classIds: live.classes.map((c) => c.classeId),
+    schoolYearId: live.schoolYearId,
+  });
+  const existing = await prisma.onlineLiveGuest.findMany({
+    where: { liveId },
+    select: { userId: true },
+  });
+  const already = new Set(existing.map((g) => g.userId));
+  const added = guests.filter((g) => !already.has(g.userId));
+  if (added.length === 0) {
+    throw new OnlineLiveError("Ces personnes participent déjà à ce live.");
+  }
+  if (already.size + added.length > ONLINE_LIVE_MAX_GUESTS) {
+    throw new OnlineLiveError(`${ONLINE_LIVE_MAX_GUESTS} invités au maximum.`);
+  }
+  await prisma.onlineLiveGuest.createMany({
+    data: added.map((g) => ({
+      liveId,
+      userId: g.userId,
+      role: g.role,
+      invitedById: viewer.userId,
+    })),
+    skipDuplicates: true,
+  });
+  return {
+    userIds: added.map((g) => g.userId),
+    phase: live.status === "LIVE" ? ("started" as const) : ("scheduled" as const),
+  };
+}
+
+/** Retire une invitation : la personne est aussi sortie de la salle vidéo. */
+export async function removeOnlineLiveGuest(
+  viewer: OnlineLiveViewer,
+  liveId: string,
+  userId: string,
+) {
+  const { live, canManage } = await loadLiveForViewer(viewer, liveId);
+  assertManage(canManage);
+  if (live.status === "ENDED" || live.status === "CANCELLED") {
+    throw new OnlineLiveError("Ce live est terminé.");
+  }
+  if (live.classes.length === 0) {
+    const others = await prisma.onlineLiveGuest.count({
+      where: { liveId, userId: { not: userId } },
+    });
+    if (others === 0) {
+      throw new OnlineLiveError(
+        "C'est le dernier invité : ajoutez quelqu'un d'autre avant de le retirer.",
+      );
+    }
+  }
+  const removed = await prisma.onlineLiveGuest.deleteMany({
+    where: { liveId, userId },
+  });
+  if (removed.count > 0 && live.status === "LIVE") {
+    await removeOnlineLiveParticipant({ liveId, identity: userId });
+  }
 }
 
 export async function startOnlineLive(viewer: OnlineLiveViewer, liveId: string) {
@@ -441,6 +656,10 @@ export async function endOnlineLive(viewer: OnlineLiveViewer, liveId: string) {
       where: { liveId },
       data: { handRaisedAt: null, canSpeak: false },
     }),
+    prisma.onlineLiveGuest.updateMany({
+      where: { liveId },
+      data: { handRaisedAt: null, canSpeak: false },
+    }),
   ]);
   await closeOnlineLiveRoom(liveId);
 }
@@ -459,7 +678,7 @@ export async function issueOnlineLiveToken(
       503,
     );
   }
-  const { live, canManage } = await loadLiveForViewer(viewer, liveId);
+  const { live, canManage, seat } = await loadLiveForViewer(viewer, liveId);
   if (live.status !== "LIVE") {
     throw new OnlineLiveError("Le live n'a pas encore commencé.");
   }
@@ -468,13 +687,19 @@ export async function issueOnlineLiveToken(
     select: { name: true, prenom: true, postnom: true },
   });
   let role: "host" | "speaker" | "viewer" = canManage ? "host" : "viewer";
-  if (!canManage && viewer.student) {
-    const row = await prisma.onlineLiveAttendance.findUnique({
-      where: {
-        liveId_studentId: { liveId, studentId: viewer.student.id },
-      },
-      select: { canSpeak: true },
-    });
+  if (!canManage) {
+    const row =
+      seat === "student" && viewer.student
+        ? await prisma.onlineLiveAttendance.findUnique({
+            where: {
+              liveId_studentId: { liveId, studentId: viewer.student.id },
+            },
+            select: { canSpeak: true },
+          })
+        : await prisma.onlineLiveGuest.findUnique({
+            where: { liveId_userId: { liveId, userId: viewer.userId } },
+            select: { canSpeak: true },
+          });
     if (row?.canSpeak) role = "speaker";
   }
   const minted = await mintOnlineLiveToken({
@@ -482,19 +707,24 @@ export async function issueOnlineLiveToken(
     identity: viewer.userId,
     name: formatMessagingPersonName(user),
     role,
+    guest: !canManage && seat === "guest",
   });
   return { ...minted, role };
 }
 
 /* ------------------------------------------------------------------ */
-/* Présence élève                                                      */
+/* Présence : élèves des classes et invités                            */
 /* ------------------------------------------------------------------ */
 
 async function requireStudentRow(viewer: OnlineLiveViewer, liveId: string) {
   if (!viewer.student) {
     throw new OnlineLiveError("Réservé aux élèves de la classe.", 403);
   }
-  const { live } = await loadLiveForViewer(viewer, liveId);
+  const { live, seat } = await loadLiveForViewer(viewer, liveId);
+  // Élève invité hors de sa classe : il n'est pas sur la feuille de présence.
+  if (seat !== "student") {
+    throw new OnlineLiveError("Réservé aux élèves de la classe.", 403);
+  }
   const studentId = viewer.student.id;
   const row = await prisma.onlineLiveAttendance.upsert({
     where: { liveId_studentId: { liveId, studentId } },
@@ -509,14 +739,53 @@ async function requireStudentRow(viewer: OnlineLiveViewer, liveId: string) {
   return { live, row };
 }
 
+/** Main levée / parole d'un participant, élève de la classe ou invité. */
+async function updateMyStage(
+  viewer: OnlineLiveViewer,
+  liveId: string,
+  data: { handRaisedAt: Date | null; canSpeak?: false },
+  options: { requireLive: boolean },
+) {
+  const { live, seat } = await loadLiveForViewer(viewer, liveId);
+  if (options.requireLive && live.status !== "LIVE") {
+    throw new OnlineLiveError("Le live n'est pas en cours.");
+  }
+  if (seat === "guest") {
+    await prisma.onlineLiveGuest.updateMany({
+      where: { liveId, userId: viewer.userId },
+      data,
+    });
+    return;
+  }
+  const { row } = await requireStudentRow(viewer, liveId);
+  await prisma.onlineLiveAttendance.update({ where: { id: row.id }, data });
+}
+
 /** Battement toutes les ~20 s : en ligne + temps suivi. */
 export async function pingOnlineLive(viewer: OnlineLiveViewer, liveId: string) {
-  if (viewer.mode !== "student" || !viewer.student) return;
   // Chemin rapide (appel le plus fréquent) : accès vérifié sur l'état partagé,
   // puis UNE requête. Les colonnes sont des timestamp sans fuseau, en UTC.
   const snapshot = await loadLiveSnapshot(liveId);
-  const { live: shared } = assertSnapshotAccess(viewer, snapshot);
+  const { live: shared, seat } = assertSnapshotAccess(viewer, snapshot);
   if (shared.status !== "LIVE") return;
+  if (seat === "guest") {
+    const rows = await prisma.$queryRaw<Array<{ arrived: boolean }>>`
+      update "OnlineLiveGuest"
+         set "watchedSeconds" = "watchedSeconds" + case
+               when "lastSeenAt" is null then 0
+               else round(least(30, greatest(0,
+                      extract(epoch from (timezone('utc', now()) - "lastSeenAt")))))::int
+             end,
+             "firstJoinedAt" = coalesce("firstJoinedAt", timezone('utc', now())),
+             "lastSeenAt" = timezone('utc', now()),
+             "updatedAt" = timezone('utc', now())
+       where "liveId" = ${liveId} and "userId" = ${viewer.userId}
+      returning ("watchedSeconds" = 0) as arrived`;
+    // Première connexion : l'hôte voit l'invité arriver tout de suite.
+    if (rows[0]?.arrived) invalidateOnlineLiveState(liveId);
+    return;
+  }
+  if (seat !== "student" || !viewer.student) return;
   const updated = await prisma.$executeRaw`
     update "OnlineLiveAttendance"
        set "watchedSeconds" = "watchedSeconds" + case
@@ -551,10 +820,19 @@ export async function pingOnlineLive(viewer: OnlineLiveViewer, liveId: string) {
 }
 
 export async function leaveOnlineLive(viewer: OnlineLiveViewer, liveId: string) {
-  if (!viewer.student) return;
-  await prisma.onlineLiveAttendance.updateMany({
-    where: { liveId, studentId: viewer.student.id },
-    data: { lastSeenAt: new Date(Date.now() - ONLINE_LIVE_ONLINE_MS - 1000) },
+  const data = {
+    lastSeenAt: new Date(Date.now() - ONLINE_LIVE_ONLINE_MS - 1000),
+  };
+  if (viewer.student) {
+    await prisma.onlineLiveAttendance.updateMany({
+      where: { liveId, studentId: viewer.student.id },
+      data,
+    });
+  }
+  // Invité jamais venu : ne pas faire croire qu'il a été vu.
+  await prisma.onlineLiveGuest.updateMany({
+    where: { liveId, userId: viewer.userId, firstJoinedAt: { not: null } },
+    data,
   });
 }
 
@@ -595,14 +873,12 @@ export async function setHandRaised(
   liveId: string,
   raised: boolean,
 ) {
-  const { live, row } = await requireStudentRow(viewer, liveId);
-  if (live.status !== "LIVE") {
-    throw new OnlineLiveError("Le live n'est pas en cours.");
-  }
-  await prisma.onlineLiveAttendance.update({
-    where: { id: row.id },
-    data: { handRaisedAt: raised ? new Date() : null },
-  });
+  await updateMyStage(
+    viewer,
+    liveId,
+    { handRaisedAt: raised ? new Date() : null },
+    { requireLive: true },
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -644,6 +920,57 @@ export async function markOnlinePresent(
   return res.count;
 }
 
+/** Refuse une montée de plus quand la scène (élèves + invités) est pleine. */
+async function assertStageRoom(
+  liveId: string,
+  except: { studentId?: string; userId?: string },
+) {
+  const [students, guests] = await Promise.all([
+    prisma.onlineLiveAttendance.count({
+      where: {
+        liveId,
+        canSpeak: true,
+        ...(except.studentId ? { studentId: { not: except.studentId } } : {}),
+      },
+    }),
+    prisma.onlineLiveGuest.count({
+      where: {
+        liveId,
+        canSpeak: true,
+        ...(except.userId ? { userId: { not: except.userId } } : {}),
+      },
+    }),
+  ]);
+  if (students + guests >= ONLINE_LIVE_MAX_ON_STAGE) {
+    throw new OnlineLiveError(
+      `Scène pleine (${ONLINE_LIVE_MAX_ON_STAGE} personnes) : faites d'abord descendre quelqu'un.`,
+    );
+  }
+}
+
+/** Donne / retire la parole à un invité. */
+export async function setGuestSpeak(
+  viewer: OnlineLiveViewer,
+  liveId: string,
+  userId: string,
+  canSpeak: boolean,
+) {
+  const { live, canManage } = await loadLiveForViewer(viewer, liveId);
+  assertManage(canManage);
+  if (live.status !== "LIVE") {
+    throw new OnlineLiveError("Le live n'est pas en cours.");
+  }
+  if (canSpeak) await assertStageRoom(liveId, { userId });
+  const updated = await prisma.onlineLiveGuest.updateMany({
+    where: { liveId, userId },
+    data: { canSpeak, handRaisedAt: null },
+  });
+  if (updated.count === 0) {
+    throw new OnlineLiveError("Invité introuvable sur ce live.", 404);
+  }
+  await setOnlineLiveSpeaker({ liveId, identity: userId, canSpeak });
+}
+
 export async function setStudentSpeak(
   viewer: OnlineLiveViewer,
   liveId: string,
@@ -660,16 +987,7 @@ export async function setStudentSpeak(
     select: { id: true, userId: true },
   });
   if (!row) throw new OnlineLiveError("Élève introuvable sur ce live.", 404);
-  if (canSpeak) {
-    const onStage = await prisma.onlineLiveAttendance.count({
-      where: { liveId, canSpeak: true, studentId: { not: studentId } },
-    });
-    if (onStage >= ONLINE_LIVE_MAX_ON_STAGE) {
-      throw new OnlineLiveError(
-        `Scène pleine (${ONLINE_LIVE_MAX_ON_STAGE} élèves) : faites descendre un élève d'abord.`,
-      );
-    }
-  }
+  if (canSpeak) await assertStageRoom(liveId, { studentId });
   await prisma.onlineLiveAttendance.update({
     where: { id: row.id },
     data: { canSpeak, handRaisedAt: null },
@@ -679,13 +997,14 @@ export async function setStudentSpeak(
   }
 }
 
-/** L'élève descend lui-même de scène. */
+/** L'élève ou l'invité descend lui-même de scène. */
 export async function leaveStage(viewer: OnlineLiveViewer, liveId: string) {
-  const { row } = await requireStudentRow(viewer, liveId);
-  await prisma.onlineLiveAttendance.update({
-    where: { id: row.id },
-    data: { canSpeak: false, handRaisedAt: null },
-  });
+  await updateMyStage(
+    viewer,
+    liveId,
+    { canSpeak: false, handRaisedAt: null },
+    { requireLive: false },
+  );
   await setOnlineLiveSpeaker({ liveId, identity: viewer.userId, canSpeak: false });
 }
 
@@ -717,10 +1036,12 @@ export async function updateOnlineLiveSettings(
     });
     // Fermeture des montées : les demandes en attente tombent.
     if (settings.stageRequestsEnabled === false) {
-      await tx.onlineLiveAttendance.updateMany({
+      const pending = {
         where: { liveId, canSpeak: false, handRaisedAt: { not: null } },
         data: { handRaisedAt: null },
-      });
+      };
+      await tx.onlineLiveAttendance.updateMany(pending);
+      await tx.onlineLiveGuest.updateMany(pending);
     }
   });
 }
@@ -991,7 +1312,7 @@ const snapshots = new Map<string, { at: number; promise: Promise<LiveSnapshot> }
 type LiveSnapshot = Awaited<ReturnType<typeof fetchLiveSnapshot>>;
 
 async function fetchLiveSnapshot(liveId: string) {
-  const [live, messages, attendance] = await Promise.all([
+  const [live, messages, attendance, guests] = await Promise.all([
     prisma.onlineLive.findUnique({
       where: { id: liveId },
       select: {
@@ -1015,6 +1336,7 @@ async function fetchLiveSnapshot(liveId: string) {
         classes: {
           select: { classeId: true, classe: { select: { id: true, nameClasse: true } } },
         },
+        guests: { select: { userId: true } },
       },
     }),
     prisma.onlineLiveMessage.findMany({
@@ -1050,8 +1372,22 @@ async function fetchLiveSnapshot(liveId: string) {
         },
       },
     }),
+    prisma.onlineLiveGuest.findMany({
+      where: { liveId },
+      select: {
+        userId: true,
+        role: true,
+        notifiedAt: true,
+        firstJoinedAt: true,
+        lastSeenAt: true,
+        watchedSeconds: true,
+        handRaisedAt: true,
+        canSpeak: true,
+        user: { select: personSelect },
+      },
+    }),
   ]);
-  return { live, messages, attendance };
+  return { live, messages, attendance, guests };
 }
 
 function loadLiveSnapshot(liveId: string): Promise<LiveSnapshot> {
@@ -1083,13 +1419,20 @@ function assertSnapshotAccess(viewer: OnlineLiveViewer, snapshot: LiveSnapshot) 
     throw new OnlineLiveError("Live introuvable.", 404);
   }
   const canManage = canManageLive(viewer, live);
-  if (!canManage) {
-    const classId = viewer.student?.classId;
-    if (classId == null || !live.classes.some((c) => c.classeId === classId)) {
-      throw new OnlineLiveError("Ce live ne concerne pas votre classe.", 403);
-    }
+  const seat = seatOnLive(viewer, live);
+  if (!canManage && !seat) throw new OnlineLiveError(NOT_CONCERNED, 403);
+  return { live, canManage, seat };
+}
+
+type AttentionRow = { handRaisedAt: string | null; online: boolean; name: string };
+
+/** Mains levées d'abord, puis en ligne, puis alphabétique. */
+function byAttention(a: AttentionRow, b: AttentionRow) {
+  if (Boolean(a.handRaisedAt) !== Boolean(b.handRaisedAt)) {
+    return a.handRaisedAt ? -1 : 1;
   }
-  return { live, canManage };
+  if (a.online !== b.online) return a.online ? -1 : 1;
+  return a.name.localeCompare(b.name, "fr");
 }
 
 export async function getOnlineLiveState(
@@ -1097,16 +1440,37 @@ export async function getOnlineLiveState(
   liveId: string,
 ): Promise<OnlineLiveState> {
   const snapshot = await loadLiveSnapshot(liveId);
-  const { live, canManage } = assertSnapshotAccess(viewer, snapshot);
-  const { messages, attendance } = snapshot;
+  const { live, canManage, seat } = assertSnapshotAccess(viewer, snapshot);
+  const { messages, attendance, guests } = snapshot;
+  const participants = [...attendance, ...guests];
   const onlineSince = new Date(Date.now() - ONLINE_LIVE_ONLINE_MS);
 
   const classNames = new Map(
     live.classes.map((c) => [c.classe.id, c.classe.nameClasse]),
   );
   const isOnline = (d: Date | null) => d != null && d >= onlineSince;
-  const mine = viewer.student
-    ? attendance.find((a) => a.studentId === viewer.student!.id)
+  const mine =
+    seat === "student"
+      ? attendance.find((a) => a.studentId === viewer.student?.id)
+      : undefined;
+  const myGuest =
+    seat === "guest" ? guests.find((g) => g.userId === viewer.userId) : undefined;
+
+  const guestRows: OnlineLiveGuestRow[] | undefined = canManage
+    ? guests
+        .map((g) => ({
+          userId: g.userId,
+          role: g.role,
+          name: formatMessagingPersonName(g.user),
+          image: g.user.image,
+          notifiedAt: g.notifiedAt?.toISOString() ?? null,
+          joined: g.firstJoinedAt != null,
+          online: isOnline(g.lastSeenAt),
+          watchedSeconds: g.watchedSeconds,
+          handRaisedAt: g.handRaisedAt?.toISOString() ?? null,
+          canSpeak: g.canSpeak,
+        }))
+        .sort(byAttention)
     : undefined;
 
   const roster: OnlineLiveRosterRow[] | undefined = canManage
@@ -1128,14 +1492,7 @@ export async function getOnlineLiveState(
             canSpeak: a.canSpeak,
           };
         })
-        .sort((a, b) => {
-          // Mains levées d'abord, puis en ligne, puis alphabétique.
-          if (Boolean(a.handRaisedAt) !== Boolean(b.handRaisedAt)) {
-            return a.handRaisedAt ? -1 : 1;
-          }
-          if (a.online !== b.online) return a.online ? -1 : 1;
-          return a.name.localeCompare(b.name, "fr");
-        })
+        .sort(byAttention)
     : undefined;
 
   return {
@@ -1159,15 +1516,17 @@ export async function getOnlineLiveState(
     chatEnabled: live.chatEnabled,
     videoFilter: live.videoFilter ?? "natural",
     stageRequestsEnabled: live.stageRequestsEnabled,
-    onStageCount: attendance.filter((a) => a.canSpeak).length,
+    onStageCount: participants.filter((p) => p.canSpeak).length,
     canSyncRegister: canManage && live.kind === "COURSE" && Boolean(live.courseId),
     registerSyncedAt: live.registerSyncedAt?.toISOString() ?? null,
-    onlineCount: attendance.filter((a) => isOnline(a.lastSeenAt)).length,
+    onlineCount: participants.filter((p) => isOnline(p.lastSeenAt)).length,
     presentCount: attendance.filter(
       (a) => a.status === "PRESENT" || a.status === "LATE",
     ).length,
     studentCount: attendance.length,
-    handsRaised: attendance.filter((a) => a.handRaisedAt).length,
+    guestCount: guests.length,
+    guestJoinedCount: guests.filter((g) => g.firstJoinedAt).length,
+    handsRaised: participants.filter((p) => p.handRaisedAt).length,
     messages: messages
       .slice()
       .reverse()
@@ -1184,15 +1543,24 @@ export async function getOnlineLiveState(
       })),
     me: mine
       ? {
-          studentId: mine.studentId,
+          as: "student",
           status: mine.status,
           selfReportedAt: mine.selfReportedAt?.toISOString() ?? null,
           handRaisedAt: mine.handRaisedAt?.toISOString() ?? null,
           canSpeak: mine.canSpeak,
         }
-      : null,
+      : myGuest
+        ? {
+            as: "guest",
+            status: null,
+            selfReportedAt: null,
+            handRaisedAt: myGuest.handRaisedAt?.toISOString() ?? null,
+            canSpeak: myGuest.canSpeak,
+          }
+        : null,
     canManage,
     ...(roster ? { roster } : {}),
+    ...(guestRows ? { guests: guestRows } : {}),
   };
 }
 
@@ -1204,14 +1572,20 @@ export async function listOnlineLives(
   viewer: OnlineLiveViewer,
 ): Promise<OnlineLiveListItem[]> {
   const since = new Date(Date.now() - 30 * 24 * 3600_000);
+  const invited = { guests: { some: { userId: viewer.userId } } };
   const where =
     viewer.mode === "student"
       ? {
           branchId: viewer.branchId,
           status: { not: "CANCELLED" as const },
-          classes: {
-            some: { classeId: viewer.student?.classId ?? "__none__" },
-          },
+          OR: [
+            {
+              classes: {
+                some: { classeId: viewer.student?.classId ?? "__none__" },
+              },
+            },
+            invited,
+          ],
           scheduledAt: { gte: since },
         }
       : {
@@ -1223,6 +1597,7 @@ export async function listOnlineLives(
                 OR: [
                   { hostUserId: viewer.userId },
                   { teacherId: viewer.teacherId ?? "__none__" },
+                  { ...invited, status: { not: "CANCELLED" as const } },
                 ],
               }),
         };
@@ -1253,6 +1628,7 @@ export async function listOnlineLives(
       attendances: {
         select: { status: true, studentId: true },
       },
+      guests: { select: { userId: true, firstJoinedAt: true } },
     },
   });
 
@@ -1278,6 +1654,9 @@ export async function listOnlineLives(
         (a) => a.status === "PRESENT" || a.status === "LATE",
       ).length,
       studentCount: row.attendances.length,
+      guestCount: row.guests.length,
+      guestJoinedCount: row.guests.filter((g) => g.firstJoinedAt).length,
+      invited: row.guests.some((g) => g.userId === viewer.userId),
       canManage: canManageLive(viewer, row),
       ...(viewer.student ? { myStatus: mine?.status ?? null } : {}),
     };
@@ -1288,7 +1667,8 @@ export async function listOnlineLives(
 export async function getOnlineLiveFormOptions(viewer: OnlineLiveViewer) {
   if (viewer.mode !== "manage") return null;
   if (!viewer.isAdmin) {
-    if (!viewer.teacherId) return { classes: [], courses: [], teachings: [] };
+    // Personnel invité : il suit, il ne programme pas.
+    if (!viewer.teacherId) return null;
     const yearId = await currentSchoolYearId(viewer.branchId);
     const rows = await listTeacherTeachingsForDevoirs({
       branchId: viewer.branchId,

@@ -4,13 +4,13 @@ import {
   jsonCreated,
   jsonError,
   jsonOk,
+  mobileErrorResponse,
   requireSession,
 } from "@/lib/mobile/http";
 import {
   createConversation,
   createGroup,
   listMyConversations,
-  MessagingError,
 } from "@/lib/messaging/messaging-service";
 import type { MessagingFilter } from "@/lib/messaging/messaging-types";
 import {
@@ -56,11 +56,7 @@ export async function GET(request: Request, context: Ctx) {
     });
     return jsonOk(data);
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Erreur conversations.",
-      status,
-    );
+    return mobileErrorResponse(error, "Erreur conversations.");
   }
 }
 
@@ -116,10 +112,6 @@ export async function POST(request: Request, context: Ctx) {
     });
     return jsonCreated(data);
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Création conversation échouée.",
-      status,
-    );
+    return mobileErrorResponse(error, "Création conversation échouée.");
   }
 }

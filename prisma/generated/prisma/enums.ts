@@ -624,3 +624,12 @@ export const OnlineLiveAttendanceStatus = {
 } as const
 
 export type OnlineLiveAttendanceStatus = (typeof OnlineLiveAttendanceStatus)[keyof typeof OnlineLiveAttendanceStatus]
+
+
+export const OnlineLiveGuestRole = {
+  TEACHER: 'TEACHER',
+  STAFF: 'STAFF',
+  STUDENT: 'STUDENT'
+} as const
+
+export type OnlineLiveGuestRole = (typeof OnlineLiveGuestRole)[keyof typeof OnlineLiveGuestRole]

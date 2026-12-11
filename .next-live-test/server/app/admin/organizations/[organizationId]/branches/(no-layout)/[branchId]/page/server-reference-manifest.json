@@ -1,0 +1,560 @@
+{
+  "node": {
+    "40599fa18b31b249efeda09871b0cc22dfd2fe0d80": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "updateUserThemeAction",
+          "filename": "lib/user-theme.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "updateUserThemeAction",
+      "filename": "lib/user-theme.action.ts"
+    },
+    "607bc9df5b174997fe9c3cd3e9b79868ea47f679ca": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getMyActiveTemporaryGrantsAction",
+          "filename": "lib/auth/temporary-grants.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getMyActiveTemporaryGrantsAction",
+      "filename": "lib/auth/temporary-grants.action.ts"
+    },
+    "40ad7a8f4a46963db695f7c3be6b6d44613e1c2146": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "shouldLeavePageAfterGrantExpiryAction",
+          "filename": "lib/auth/temporary-grants.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "shouldLeavePageAfterGrantExpiryAction",
+      "filename": "lib/auth/temporary-grants.action.ts"
+    },
+    "4041b0ef9ea44d2002a2a8df4b2d14f47ad55d3320": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "restoreSessionLockContextAction",
+          "filename": "app/admin/session-lock/restore-context.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "restoreSessionLockContextAction",
+      "filename": "app/admin/session-lock/restore-context.action.ts"
+    },
+    "404bac91470af67f5218348e6a21ff74da2b7e5c9d": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "activateOrganizationSessionAction",
+          "filename": "app/admin/organizations/[organizationId]/activate-organization.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "activateOrganizationSessionAction",
+      "filename": "app/admin/organizations/[organizationId]/activate-organization.action.ts"
+    },
+    "401545537d6ba23e9c1ed50d04cf17c20233dadea7": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "checkTeacherAttendanceNeeded",
+          "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "checkTeacherAttendanceNeeded",
+      "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts"
+    },
+    "40881e012f27a9327a95d81c8a08fa18172164ff84": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getBranchNameAction",
+          "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getBranchNameAction",
+      "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts"
+    },
+    "4091ad02fdbc7fb0d8403890f3f515b5ce81050ce3": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getSidebarPermissionFlagsAction",
+          "filename": "lib/auth/sidebar-permission-flags.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getSidebarPermissionFlagsAction",
+      "filename": "lib/auth/sidebar-permission-flags.action.ts"
+    },
+    "7f5ac3a9dbeb96cd8a6b5cfbe1e90ea5b5839fc406": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "confirmNotificationRequestAction",
+          "filename": "lib/actions/notification.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "confirmNotificationRequestAction",
+      "filename": "lib/actions/notification.actions.ts"
+    },
+    "7f14c79d8a940134b21115e170a9fe41126361d956": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "deleteMyPayrollNotificationsAction",
+          "filename": "lib/actions/notification.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "deleteMyPayrollNotificationsAction",
+      "filename": "lib/actions/notification.actions.ts"
+    },
+    "7f4b7d0e73d3f817e6aa95245f3ac6e5f4dc66776f": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getNotificationInboxAction",
+          "filename": "lib/actions/notification.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getNotificationInboxAction",
+      "filename": "lib/actions/notification.actions.ts"
+    },
+    "7f5d13a868231936c9ee93cbaf1e1a147feb576c3a": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "rejectNotificationRequestAction",
+          "filename": "lib/actions/notification.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "rejectNotificationRequestAction",
+      "filename": "lib/actions/notification.actions.ts"
+    },
+    "7ffd7331e33cc611126771160c211c722f80c253c2": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "reviewJobApplicationAction",
+          "filename": "app/components/depot-candidature/job-application.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "reviewJobApplicationAction",
+      "filename": "app/components/depot-candidature/job-application.actions.ts"
+    },
+    "7ff810883b46032a0bbe202602e2abeb8270222a37": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "markAbsenceNotificationReadAction",
+          "filename": "lib/actions/absence.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "markAbsenceNotificationReadAction",
+      "filename": "lib/actions/absence.actions.ts"
+    },
+    "40370bf5ee2faf02f4eedfcae60b3e1a3e458d883b": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getBranchesNavHrefAction",
+          "filename": "lib/auth/branches-nav.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getBranchesNavHrefAction",
+      "filename": "lib/auth/branches-nav.action.ts"
+    },
+    "7f6ceef5388dce8596c52d3fca010002c316cd9825": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "reviewAbsenceJustificationAction",
+          "filename": "lib/actions/absence.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "reviewAbsenceJustificationAction",
+      "filename": "lib/actions/absence.actions.ts"
+    },
+    "7f6d1e57038eeb7342da100787c0d07055a64da837": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "submitAbsenceJustificationAction",
+          "filename": "lib/actions/absence.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "submitAbsenceJustificationAction",
+      "filename": "lib/actions/absence.actions.ts"
+    },
+    "7fb752f927c59e1ba7e988c9f8887dd4204a819da0": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getFicheScoresAction",
+          "filename": "lib/actions/grade-modification.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getFicheScoresAction",
+      "filename": "lib/actions/grade-modification.actions.ts"
+    },
+    "7f49ca1f4430b005fbefe0c386319f72640fbbf3d7": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "reviewGradeModificationAction",
+          "filename": "lib/actions/grade-modification.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "reviewGradeModificationAction",
+      "filename": "lib/actions/grade-modification.actions.ts"
+    },
+    "7f1fc381488913cf8bd01fbc421b109146ccecf0df": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "submitGradeModificationAction",
+          "filename": "lib/actions/grade-modification.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "submitGradeModificationAction",
+      "filename": "lib/actions/grade-modification.actions.ts"
+    },
+    "7f7bcf9b5d69fa1765136197e958e166c002284439": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getGradeModificationAction",
+          "filename": "lib/actions/grade-modification.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getGradeModificationAction",
+      "filename": "lib/actions/grade-modification.actions.ts"
+    },
+    "7f834b9f910337ce032abbde8d413a7f5cde22d40f": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "archiveConversationAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "archiveConversationAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f56d8abf422589da3866a0472bfe8b663fa65a9c5": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "archiveMessageAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "archiveMessageAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f335a920a36ae0c46d73eced8e84d2f3ad33f819f": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "createConversationAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "createConversationAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f37c78c8e1df19088889242c8a802a3c5eb855035": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "createGroupAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "createGroupAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f4cb02d7e73d9b9fe54466701ee05d5cf69b7150d": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getConversationMessagesAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getConversationMessagesAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f43336979ab8d9c12bcee914b0c6cbd17e1871c38": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "listMyConversationsAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "listMyConversationsAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f85032721eb063db5d210c8106512517419b88a9c": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "markConversationReadAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "markConversationReadAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f5ab38217ad1ac29fde0bce46030f0f9fac3da740": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "purgeOrganizationMessagingAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "purgeOrganizationMessagingAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f28a0cd29b2759a665d201f98ef382e7e39db0dbb": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "searchMessagingRecipientsAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "searchMessagingRecipientsAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7f9a2ade2ad93ccb5f42ac9fc31e3cce9a21aeb6b5": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "sendMessageAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "sendMessageAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "7ff8307f6be6bb88fb14a01fdaaddc13cbe95f05fd": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "toggleConversationMuteAction",
+          "filename": "lib/actions/messaging.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "toggleConversationMuteAction",
+      "filename": "lib/actions/messaging.actions.ts"
+    },
+    "40f99e202d48a1eee0cf8a4b25381ef2ec315e5dfb": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getActiveTeachersNow",
+          "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getActiveTeachersNow",
+      "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts"
+    },
+    "7f96fecf5337fa97be6a145fa2ba92b74561e8be99": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "markTeacherAttendance",
+          "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "markTeacherAttendance",
+      "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts"
+    },
+    "60dbfcfa0da091d5a88831869ec4ad1ae231728133": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "createParentFeedback",
+          "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "createParentFeedback",
+      "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts"
+    },
+    "40c16b19befe3b402cfd49df44fc4effc630e23206": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getBranchDashboardData",
+          "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getBranchDashboardData",
+      "filename": "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts"
+    },
+    "7f8467edcc8aca35c788b65659ae1402b4585731c4": {
+      "workers": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page/actions.js { ACTIONS_MODULE0 => \"[project]/lib/user-theme.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/auth/temporary-grants.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/app/admin/session-lock/restore-context.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE3 => \"[project]/app/admin/organizations/[organizationId]/activate-organization.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE4 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/attendance/attendance.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE5 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE6 => \"[project]/lib/auth/sidebar-permission-flags.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE7 => \"[project]/lib/actions/notification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE8 => \"[project]/app/components/depot-candidature/job-application.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE9 => \"[project]/lib/actions/absence.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE10 => \"[project]/lib/auth/branches-nav.action.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE11 => \"[project]/lib/actions/grade-modification.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE12 => \"[project]/lib/actions/messaging.actions.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE13 => \"[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/admin-stats.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "getAbsenceDashboardAction",
+          "filename": "lib/actions/absence.actions.ts"
+        }
+      },
+      "layer": {
+        "app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": "action-browser"
+      },
+      "exportedName": "getAbsenceDashboardAction",
+      "filename": "lib/actions/absence.actions.ts"
+    }
+  },
+  "edge": {}
+}

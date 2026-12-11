@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
+    {"offset": {"line": 9, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/kilemmarxweber/Desktop/Eteyelo/app/api/auth/%5B...all%5D/route.ts"],"sourcesContent":["import { auth } from \"@/lib/auth\";\nimport { toNextJsHandler } from \"better-auth/next-js\";\n\n\nexport const { GET, POST } = toNextJsHandler(auth);\n\n"],"names":[],"mappings":";;;;;;AAAA;AACA;;;;;;;AAGO,MAAM,EAAE,GAAG,EAAE,IAAI,EAAE,GAAG,IAAA,0LAAe,EAAC,qHAAI","debugId":null}}]
+}

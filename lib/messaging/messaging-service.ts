@@ -1472,25 +1472,51 @@ export async function listMyConversations(params: {
         where: { leftAt: null },
         include: { user: { select: userNameSelect } },
       },
-      messages: {
-        orderBy: { createdAt: "desc" },
-        take: 1,
-        include: { sender: { select: userNameSelect } },
-      },
     },
     orderBy: { updatedAt: "desc" },
     take: 80,
   });
 
-  const recipientMap = await loadRecipientMap(
-    params.organizationId,
-    Array.from(new Set(rows.flatMap((row) => row.participants.map((p) => p.userId)))),
-  );
+  const conversationIds = rows.map((row) => row.id);
+  // 3 requêtes groupées, indépendantes → en parallèle.
+  const [recipientMap, unreadByConversation, lastByConversation] =
+    await Promise.all([
+      loadRecipientMap(
+        params.organizationId,
+        Array.from(
+          new Set(rows.flatMap((row) => row.participants.map((p) => p.userId))),
+        ),
+      ),
+      countUnreadMessagesByConversation({
+        userId: params.actor.userId,
+        conversationIds,
+      }),
+      loadLastMessages(conversationIds),
+    ]);
 
-  const unreadByConversation = await countUnreadMessagesByConversation({
-    userId: params.actor.userId,
-    conversationIds: rows.map((row) => row.id),
-  });
+  // Expéditeur du dernier message : en général un participant actif (déjà
+  // chargé) ; sinon (membre parti) un seul findMany pour tous.
+  const knownUsers = new Map<
+    string,
+    (typeof rows)[number]["participants"][number]["user"]
+  >();
+  for (const row of rows) {
+    for (const p of row.participants) knownUsers.set(p.userId, p.user);
+  }
+  const missingSenderIds = Array.from(
+    new Set(
+      Array.from(lastByConversation.values())
+        .map((m) => m.senderId)
+        .filter((id) => !knownUsers.has(id)),
+    ),
+  );
+  if (missingSenderIds.length > 0) {
+    const senders = await prisma.user.findMany({
+      where: { id: { in: missingSenderIds } },
+      select: userNameSelect,
+    });
+    for (const sender of senders) knownUsers.set(sender.id, sender);
+  }
 
   const items: ConversationListItem[] = [];
   // Identifiants de contexte (ex. dossier d'absence) : staff uniquement.
@@ -1499,14 +1525,13 @@ export async function listMyConversations(params: {
   for (const row of rows) {
     const me = row.participants.find((p) => p.userId === params.actor.userId);
     if (!me) continue;
-    const last = row.messages[0];
+    const last = lastByConversation.get(row.id);
     const unreadCount = unreadByConversation.get(row.id) ?? 0;
 
+    // Calculé une fois par conversation (avant : une fois par participant).
+    const hasExplicitAdmin = row.participants.some((x) => x.role === "ADMIN");
     const participants = row.participants.map((p) => {
       const mapped = recipientMap.get(p.userId);
-      const hasExplicitAdmin = row.participants.some(
-        (x) => x.role === "ADMIN",
-      );
       const groupRole = resolveParticipantGroupRole({
         userId: p.userId,
         role: p.role,
@@ -1535,7 +1560,6 @@ export async function listMyConversations(params: {
         isSchoolNotifyBotEmail(p.user.email),
     );
 
-    const hasExplicitAdmin = row.participants.some((p) => p.role === "ADMIN");
     const myGroupRole =
       row.type === "GROUP"
         ? resolveParticipantGroupRole({
@@ -1571,7 +1595,9 @@ export async function listMyConversations(params: {
             id: last.id,
             body: previewDeletedOrBody(last.body, last.deletedAt, 120),
             senderId: last.senderId,
-            senderName: formatMessagingPersonName(last.sender),
+            senderName: formatMessagingPersonName(
+              knownUsers.get(last.senderId) ?? null,
+            ),
             createdAt: last.createdAt.toISOString(),
           }
         : null,
@@ -1642,11 +1668,18 @@ export async function getConversationMessages(params: {
     params.organizationId,
   );
 
+  // Curseur invalide → 400 propre (avant : `new Date("x")` faisait planter
+  // Prisma et renvoyait l'erreur interne au client).
+  const cursorDate = params.cursor ? new Date(params.cursor) : null;
+  if (cursorDate && Number.isNaN(cursorDate.getTime())) {
+    throw new MessagingError("Curseur invalide.");
+  }
+
   const rows = await prisma.message.findMany({
     where: {
       conversationId: params.conversationId,
       // Inclure les messages soft-deleted pour afficher la trace « retiré ».
-      ...(params.cursor ? { createdAt: { lt: new Date(params.cursor) } } : {}),
+      ...(cursorDate ? { createdAt: { lt: cursorDate } } : {}),
     },
     include: {
       sender: { select: userNameSelect },
@@ -1678,10 +1711,33 @@ export async function getConversationMessages(params: {
     take: MESSAGING_MESSAGES_PAGE_SIZE,
   });
 
-  const recipientMap = await loadRecipientMap(
-    params.organizationId,
-    Array.from(new Set(rows.map((row) => row.senderId))),
-  );
+  // Indépendantes du résultat ci-dessus → en parallèle (au lieu de 3
+  // allers-retours successifs).
+  const [recipientMap, conversationMeta, conversationPeers] =
+    await Promise.all([
+      loadRecipientMap(
+        params.organizationId,
+        Array.from(new Set(rows.map((row) => row.senderId))),
+      ),
+      prisma.conversation.findFirst({
+        where: { id: params.conversationId, deletedAt: null },
+        select: {
+          type: true,
+          createdById: true,
+          repliesLocked: true,
+          subject: true,
+        },
+      }),
+      prisma.conversationParticipant.findMany({
+        where: { conversationId: params.conversationId, leftAt: null },
+        select: {
+          userId: true,
+          role: true,
+          lastReadAt: true,
+          user: { select: { email: true } },
+        },
+      }),
+    ]);
 
   const items: MessageView[] = rows
     .slice()
@@ -1735,25 +1791,6 @@ export async function getConversationMessages(params: {
       };
     });
 
-  const conversationMeta = await prisma.conversation.findFirst({
-    where: { id: params.conversationId, deletedAt: null },
-    select: {
-      type: true,
-      createdById: true,
-      repliesLocked: true,
-      subject: true,
-    },
-  });
-
-  const conversationPeers = await prisma.conversationParticipant.findMany({
-    where: { conversationId: params.conversationId, leftAt: null },
-    select: {
-      userId: true,
-      role: true,
-      lastReadAt: true,
-      user: { select: { email: true } },
-    },
-  });
   const noReply = conversationPeers.some(
     (p) =>
       p.userId !== params.actor.userId &&
@@ -1929,11 +1966,26 @@ export async function markConversationRead(params: {
   conversationId: string;
 }) {
   assertCanUse(params.actor);
-  await getParticipantOrThrow(
+  const { participant } = await getParticipantOrThrow(
     params.conversationId,
     params.actor.userId,
     params.organizationId,
   );
+  // Rien de neuf depuis la dernière lecture → aucune écriture ni diffusion.
+  // (Le filet HTTP mobile appelait `read` toutes les 12 s : réécriture de
+  // lastReadAt + event WS « read » envoyé à chaque participant.)
+  if (participant.lastReadAt) {
+    const unseen = await prisma.message.findFirst({
+      where: {
+        conversationId: params.conversationId,
+        senderId: { not: params.actor.userId },
+        deletedAt: null,
+        createdAt: { gt: participant.lastReadAt },
+      },
+      select: { id: true },
+    });
+    if (!unseen) return;
+  }
   const lastReadAt = new Date();
   await prisma.conversationParticipant.update({
     where: {
@@ -2279,13 +2331,86 @@ export async function countUnreadConversations(params: {
   ) {
     return 0;
   }
-  const listed = await listMyConversations({
+  // Badge global = total messages non lus. Avant : construisait toute la
+  // liste (participants, annuaire, aperçus) juste pour un nombre.
+  return countUnreadMessagesForUser({
     organizationId: params.organizationId,
-    actor: params.actor,
-    filter: "unread",
+    userId: params.actor.userId,
   });
-  // Badge global = total messages non lus (pas seulement le nb de conversations).
-  return listed.unreadMessages;
+}
+
+/**
+ * Dernier message de chaque conversation, en UNE requête.
+ *
+ * Remplace `include: { messages: { take: 1 } }` dans `findMany` : sans
+ * `relationJoins`, Prisma charge les messages de toutes les conversations
+ * puis coupe en mémoire — sur 80 fils actifs cela remonte tout l'historique
+ * à chaque rafraîchissement de la liste. Ici : LATERAL + LIMIT 1 servi par
+ * l'index (conversationId, createdAt).
+ */
+async function loadLastMessages(conversationIds: string[]) {
+  const result = new Map<
+    string,
+    {
+      id: string;
+      conversationId: string;
+      body: string;
+      senderId: string;
+      createdAt: Date;
+      deletedAt: Date | null;
+    }
+  >();
+  if (conversationIds.length === 0) return result;
+  const rows = await prisma.$queryRaw<
+    Array<{
+      id: string;
+      conversationId: string;
+      body: string;
+      senderId: string;
+      createdAt: Date;
+      deletedAt: Date | null;
+    }>
+  >(Prisma.sql`
+    SELECT lm."id", lm."conversationId", lm."body", lm."senderId",
+           lm."createdAt", lm."deletedAt"
+    FROM unnest(ARRAY[${Prisma.join(conversationIds)}]::text[]) AS c(id)
+    CROSS JOIN LATERAL (
+      SELECT m."id", m."conversationId", m."body", m."senderId",
+             m."createdAt", m."deletedAt"
+      FROM "Message" m
+      WHERE m."conversationId" = c.id
+      ORDER BY m."createdAt" DESC, m."id" DESC
+      LIMIT 1
+    ) lm
+  `);
+  for (const row of rows) result.set(row.conversationId, row);
+  return result;
+}
+
+/** Total des messages non lus (badge), sans construire toute la liste. */
+async function countUnreadMessagesForUser(params: {
+  organizationId: string;
+  userId: string;
+}): Promise<number> {
+  const rows = await prisma.$queryRaw<Array<{ count: bigint | number }>>(
+    Prisma.sql`
+      SELECT COUNT(*)::int AS count
+      FROM "ConversationParticipant" p
+      INNER JOIN "Conversation" c
+        ON c."id" = p."conversationId"
+       AND c."organizationId" = ${params.organizationId}
+       AND c."deletedAt" IS NULL
+      INNER JOIN "Message" m
+        ON m."conversationId" = p."conversationId"
+       AND m."deletedAt" IS NULL
+       AND m."senderId" <> ${params.userId}
+       AND (p."lastReadAt" IS NULL OR m."createdAt" > p."lastReadAt")
+      WHERE p."userId" = ${params.userId}
+        AND p."leftAt" IS NULL
+        AND p."archivedAt" IS NULL
+    `,
+  );
+  return Number(rows[0]?.count ?? 0);
 }
 
 /**

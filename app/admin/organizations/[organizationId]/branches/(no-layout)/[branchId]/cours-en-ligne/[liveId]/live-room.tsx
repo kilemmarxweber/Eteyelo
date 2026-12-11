@@ -30,6 +30,7 @@ import {
   IconUser,
   IconUserCheck,
   IconUsers,
+  IconUsersGroup,
   IconVideo,
   IconVideoOff,
   IconVolume,
@@ -46,8 +47,11 @@ import {
   ONLINE_LIVE_STUDENT_POLL_MS,
   type OnlineLiveAttendanceValue,
   type OnlineLiveChatRow,
+  type OnlineLiveGuestRow,
+  type OnlineLiveInvitee,
   type OnlineLiveRosterRow,
   type OnlineLiveState,
+  ONLINE_LIVE_GUEST_ROLE_LABEL,
 } from "@/lib/online-live/types";
 import {
   useOnlineLiveRoom,
@@ -58,6 +62,9 @@ import {
   ONLINE_LIVE_VIDEO_FILTERS,
   type OnlineLiveVideoFilter,
 } from "@/lib/online-live/video-filters";
+
+import { GuestsPanel } from "./guests-panel";
+import { Avatar, nameColor } from "./live-avatar";
 
 /* ------------------------------------------------------------------ */
 
@@ -73,11 +80,68 @@ const STATUS_META: Record<
   EXCUSED: { short: "E", label: "Excusé", className: "bg-sky-500 text-white" },
 };
 
-const NAME_COLORS = ["#5B8CFF", "#FF7AB6", "#FFB020", "#3DDC97", "#C084FC", "#38BDF8"];
-function nameColor(id: string) {
-  let hash = 0;
-  for (const char of id) hash = (hash + char.charCodeAt(0)) % NAME_COLORS.length;
-  return NAME_COLORS[hash] ?? NAME_COLORS[0];
+/** Demande de parole : élève de la classe ou invité. */
+type StageRequest = {
+  key: string;
+  name: string;
+  image: string | null;
+  detail: string | null;
+  handRaisedAt: string;
+  /** Sans compte, la personne ne peut pas monter sur scène. */
+  canJoin: boolean;
+  action:
+    | { action: "speak"; studentId: string }
+    | { action: "speak_guest"; userId: string };
+};
+
+function stageRequests(live: OnlineLiveState): StageRequest[] {
+  const students = (live.roster ?? []).flatMap((r) =>
+    r.handRaisedAt && !r.canSpeak
+      ? [
+          {
+            key: r.studentId,
+            name: r.name,
+            image: r.image,
+            detail: r.className,
+            handRaisedAt: r.handRaisedAt,
+            canJoin: Boolean(r.userId),
+            action: { action: "speak" as const, studentId: r.studentId },
+          },
+        ]
+      : [],
+  );
+  const guests = (live.guests ?? []).flatMap((g) =>
+    g.handRaisedAt && !g.canSpeak
+      ? [
+          {
+            key: g.userId,
+            name: g.name,
+            image: g.image,
+            detail: `${ONLINE_LIVE_GUEST_ROLE_LABEL[g.role].one} invité(e)`,
+            handRaisedAt: g.handRaisedAt,
+            canJoin: true,
+            action: { action: "speak_guest" as const, userId: g.userId },
+          },
+        ]
+      : [],
+  );
+  return [...students, ...guests].sort((a, b) =>
+    a.handRaisedAt.localeCompare(b.handRaisedAt),
+  );
+}
+
+/** « 12/30 élèves présents · 3/5 invités », selon le public du live. */
+function attendanceSummary(live: OnlineLiveState) {
+  return [
+    live.studentCount > 0 || live.guestCount === 0
+      ? `${live.presentCount}/${live.studentCount} élèves présents`
+      : null,
+    live.guestCount > 0
+      ? `${live.guestJoinedCount}/${live.guestCount} invités ont rejoint`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 function formatClock(totalSec: number) {
@@ -136,6 +200,7 @@ export function LiveRoom({
   const [chat, setChat] = useState("");
   const [chatVisible, setChatVisible] = useState(true);
   const [rosterOpen, setRosterOpen] = useState(false);
+  const [guestsOpen, setGuestsOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [endOpen, setEndOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -152,6 +217,9 @@ export function LiveRoom({
   const isLive = live.status === "LIVE";
   const ended = live.status === "ENDED" || live.status === "CANCELLED";
   const endLabel = live.kind === "COURSE" ? "Terminer le cours" : "Terminer la réunion";
+  const hostLabel = live.kind === "COURSE" ? "l’enseignant" : "l’animateur";
+  const audienceLabel = live.classes.map((c) => c.name).join(", ") || "Sur invitation";
+  const isGuest = live.me?.as === "guest";
 
   /* ---------- état serveur (polling + sync LiveKit) ---------- */
   // ETag : le serveur répond 304 si rien n'a changé (ni corps, ni re-rendu).
@@ -166,6 +234,15 @@ export function LiveRoom({
           cache: "no-store",
           headers: etagRef.current ? { "if-none-match": etagRef.current } : undefined,
         });
+        if (res.status === 403) {
+          // Invitation retirée pendant le live.
+          const data = (await res.json().catch(() => ({}))) as { error?: string };
+          toast.error(data.error ?? "Vous n’avez plus accès à ce live.", {
+            id: "online-live-access",
+          });
+          router.replace(backHref);
+          return;
+        }
         if (res.status === 304 || !res.ok) return;
         const next = (await res.json()) as OnlineLiveState;
         etagRef.current = res.headers.get("etag");
@@ -178,7 +255,7 @@ export function LiveRoom({
     })();
     refreshing.current = run;
     return run;
-  }, [liveId]);
+  }, [liveId, router, backHref]);
 
   // Élèves : 5 s (les changements de l'enseignant arrivent tout de suite par
   // le signal LiveKit) ; enseignant : 3 s. Départ décalé au hasard pour que
@@ -248,9 +325,11 @@ export function LiveRoom({
     setCanShareScreen(room.screenShareSupported);
   }, [room.screenShareSupported]);
 
-  /* ---------- présence élève : ping + départ ---------- */
+  /* ---------- présence (élève, invité) : ping + départ ---------- */
+  // Un administrateur invité gère le live, mais sa venue est aussi relevée.
+  const tracksPresence = !isManage || isGuest;
   useEffect(() => {
-    if (isManage || !isLive) return;
+    if (!tracksPresence || !isLive) return;
     const ping = () => void postAction(liveId, { action: "ping" });
     ping();
     const timer = window.setInterval(ping, ONLINE_LIVE_PING_MS);
@@ -268,13 +347,13 @@ export function LiveRoom({
       window.removeEventListener("pagehide", leave);
       leave();
     };
-  }, [isManage, isLive, liveId]);
+  }, [tracksPresence, isLive, liveId]);
 
-  /* ---------- l'élève monte / descend de scène ---------- */
+  /* ---------- le participant monte / descend de scène ---------- */
   useEffect(() => {
     const can = live.me?.canSpeak ?? false;
     if (can && !prevCanSpeak.current) {
-      toast.success("Vous êtes sur scène : la classe vous voit et vous entend.");
+      toast.success("Vous êtes sur scène : tout le monde vous voit et vous entend.");
     } else if (!can && prevCanSpeak.current) {
       toast.message("Vous êtes redescendu de scène.");
     }
@@ -334,7 +413,7 @@ export function LiveRoom({
       act(
         { action: "start", notify: notifyOnStart },
         notifyOnStart
-          ? "Live démarré — élèves et parents alertés."
+          ? "Live démarré — participants alertés."
           : "Live démarré.",
       ),
     [act, notifyOnStart],
@@ -421,8 +500,23 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
       { action: "settings", stageRequestsEnabled: !live.stageRequestsEnabled },
       live.stageRequestsEnabled
         ? "Demandes de montée fermées."
-        : "Les élèves peuvent demander à monter.",
+        : "Les participants peuvent demander à monter.",
     );
+
+  const inviteGuests = (guests: OnlineLiveInvitee[], notify: boolean) =>
+    act(
+      {
+        action: "invite",
+        guests: guests.map((g) => ({ userId: g.userId, role: g.role })),
+        notify,
+      },
+      notify ? "Invitations envoyées." : "Invités ajoutés.",
+    );
+
+  const removeGuest = (guest: OnlineLiveGuestRow) => {
+    if (!window.confirm(`Retirer ${guest.name} de la liste des invités ?`)) return;
+    void act({ action: "uninvite", userId: guest.userId }, "Invitation retirée.");
+  };
 
   const leaveStageNow = async () => {
     await room.stopAllMedia();
@@ -455,11 +549,10 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
   );
   const videoFilter = findOnlineLiveVideoFilter(live.videoFilter);
   const canUseMedia = isManage || amSpeaker;
-  const notReported = !isManage && isLive && live.me && !live.me.selfReportedAt;
+  const notReported =
+    !isManage && isLive && live.me?.as === "student" && !live.me.selfReportedAt;
   const myHand = Boolean(live.me?.handRaisedAt);
-  const requests = (live.roster ?? [])
-    .filter((r) => r.handRaisedAt && !r.canSpeak)
-    .sort((a, b) => (a.handRaisedAt ?? "").localeCompare(b.handRaisedAt ?? ""));
+  const requests = stageRequests(live);
   const hasBar = isLive && canUseMedia;
 
   return (
@@ -494,7 +587,9 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-slate-900 to-black">
             <Avatar name={live.host.name} image={live.host.image} size="size-20" />
             <p className="text-sm font-semibold">
-              {mainTile.isLocal ? "Votre caméra est coupée" : "Caméra de l’enseignant coupée"}
+              {mainTile.isLocal
+                ? "Votre caméra est coupée"
+                : `Caméra de ${hostLabel} coupée`}
             </p>
             <p className="text-xs text-white/60">
               {mainTile.micOn ? "Le son reste actif" : "Micro coupé"}
@@ -533,7 +628,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
                     ? "Connexion au live…"
                     : isManage
                       ? "Activez votre caméra ou partagez votre écran pour diffuser."
-                      : "En attente de l’enseignant…"}
+                      : `En attente de ${hostLabel}…`}
                 </p>
               </>
             )}
@@ -564,7 +659,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
             <p className="text-xl font-extrabold">{live.title}</p>
             <p className="mt-1 text-sm text-white/65">
               {live.courseName ? `${live.courseName} · ` : ""}
-              {live.classes.map((c) => c.name).join(", ")}
+              {audienceLabel}
             </p>
             <p className="mt-2 text-sm text-white/80">
               Prévu le{" "}
@@ -583,7 +678,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
                   onChange={(e) => setNotifyOnStart(e.target.checked)}
                   className="size-4 accent-emerald-500"
                 />
-                Alerter élèves et parents au démarrage
+                Alerter les participants au démarrage
               </label>
               <button
                 type="button"
@@ -596,12 +691,26 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
               >
                 <IconBroadcast className="size-5" /> Démarrer le live
               </button>
+              <button
+                type="button"
+                onClick={() => setGuestsOpen(true)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold"
+              >
+                <IconUsersGroup className="size-4" />
+                {live.guestCount > 0 ? `Invités (${live.guestCount})` : "Inviter"}
+              </button>
               <p className="text-xs text-white/50">
-                {live.studentCount} élève(s) attendu(s)
+                {[
+                  live.studentCount > 0 ? `${live.studentCount} élève(s)` : null,
+                  live.guestCount > 0 ? `${live.guestCount} invité(s)` : null,
+                ]
+                  .filter(Boolean)
+                  .join(" et ") || "Personne"}{" "}
+                attendu(s)
               </p>
             </div>
           ) : (
-            <p className="max-w-sm text-sm text-white/70">
+            <p className="max-w-[24rem] text-sm text-white/70">
               Le live n’a pas encore commencé. Cette page s’actualise toute seule :
               restez ici, vous serez connecté dès le démarrage.
             </p>
@@ -622,16 +731,25 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
           </p>
           {isManage ? (
             <>
-              <p className="text-sm text-white/75">
-                {live.presentCount}/{live.studentCount} élèves présents
-              </p>
-              <button
-                type="button"
-                onClick={() => setRosterOpen(true)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold"
-              >
-                <IconUserCheck className="size-4" /> Voir / corriger la présence
-              </button>
+              <p className="text-sm text-white/75">{attendanceSummary(live)}</p>
+              {live.studentCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setRosterOpen(true)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold"
+                >
+                  <IconUserCheck className="size-4" /> Voir / corriger la présence
+                </button>
+              ) : null}
+              {live.guestCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setGuestsOpen(true)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold"
+                >
+                  <IconUsersGroup className="size-4" /> Voir les invités
+                </button>
+              ) : null}
               {live.canSyncRegister ? (
                 <RegisterButton
                   busy={busy}
@@ -640,7 +758,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
                 />
               ) : null}
             </>
-          ) : live.me ? (
+          ) : live.me?.status ? (
             <p className="text-sm text-white/75">
               Votre présence : {STATUS_META[live.me.status].label}
             </p>
@@ -688,7 +806,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
                 {live.host.name}
                 {live.courseName ? ` · ${live.courseName}` : ""}
                 {" · "}
-                {live.classes.map((c) => c.name).join(", ")}
+                {audienceLabel}
               </p>
             </div>
           </div>
@@ -705,7 +823,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
               </span>
               <span
                 className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-1 text-[11px] font-bold tabular-nums"
-                title="Élèves connectés"
+                title="Participants connectés"
               >
                 <IconEye className="size-3" />
                 {live.onlineCount}
@@ -772,7 +890,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
               onClick={() =>
                 void act(
                   { action: "hand", raised: !myHand },
-                  myHand ? "Demande annulée." : "Demande envoyée à l’enseignant ✋",
+                  myHand ? "Demande annulée." : `Demande envoyée à ${hostLabel} ✋`,
                 )
               }
               className={cn(
@@ -783,13 +901,15 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
               <IconStairsUp className="size-4" />
               {myHand
                 ? "Demande envoyée · Annuler"
-                : "Demander à monter pour répondre"}
+                : isGuest
+                  ? "Demander la parole"
+                  : "Demander à monter pour répondre"}
             </button>
           ) : null}
         </div>
       ) : null}
 
-      {!isManage && isLive && live.me?.selfReportedAt ? (
+      {!isManage && isLive && live.me?.status && live.me.selfReportedAt ? (
         <span className="absolute left-3 top-[4.4rem] z-[31] inline-flex items-center gap-1 rounded-full bg-emerald-500/85 px-2.5 py-1 text-[11px] font-bold">
           <IconCheck className="size-3" /> {STATUS_META[live.me.status].label}
         </span>
@@ -802,11 +922,13 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
           busy={busy}
           onStage={live.onStageCount}
           stageOpen={live.stageRequestsEnabled}
-          onAccept={(id) =>
-            void act({ action: "speak", studentId: id, canSpeak: true }, "Élève sur scène.")
+          onAccept={(request) =>
+            void act(
+              { ...request.action, canSpeak: true },
+              `${request.name} est sur scène.`,
+            )
           }
-          onRefuse={(id) => void act({ action: "speak", studentId: id, canSpeak: false })}
-          onSeeAll={() => setRosterOpen(true)}
+          onRefuse={(request) => void act({ ...request.action, canSpeak: false })}
         />
       ) : null}
 
@@ -847,9 +969,13 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
           )}
         >
           {chatVisible ? (
-            <ChatFeed messages={live.messages} myUserId={myUserId} />
+            <ChatFeed
+              messages={live.messages}
+              myUserId={myUserId}
+              hostTag={live.kind === "COURSE" ? "Enseignant" : "Animateur"}
+            />
           ) : null}
-          <div className="pointer-events-auto flex w-full max-w-md items-center gap-2">
+          <div className="pointer-events-auto flex w-full max-w-[28rem] items-center gap-2">
             <button
               type="button"
               aria-label={chatVisible ? "Masquer le chat" : "Afficher le chat"}
@@ -864,7 +990,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
                   value={chat}
                   maxLength={500}
                   onChange={(e) => setChat(e.target.value)}
-                  placeholder={isManage ? "Écrire à la classe…" : "Poser une question…"}
+                  placeholder={isManage ? "Écrire à tous…" : "Poser une question…"}
                   enterKeyHint="send"
                   autoComplete="off"
                   className="h-11 min-w-0 flex-1 border-0 bg-transparent text-[15px] text-white outline-none placeholder:text-white/45"
@@ -884,7 +1010,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
               </div>
             ) : (
               <p className="flex min-h-12 flex-1 items-center rounded-2xl bg-white/8 px-3 text-[13px] text-white/55">
-                Commentaires fermés par l’enseignant
+                Commentaires fermés par {hostLabel}
               </p>
             )}
           </div>
@@ -1000,12 +1126,31 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
                   <IconStairsUp className="size-5" />
                 </CtrlBtn>
                 <span className="mx-0.5 h-8 w-px shrink-0 bg-white/10" />
+                {live.classes.length > 0 ? (
+                  <CtrlBtn
+                    label={`Présence ${live.presentCount}/${live.studentCount}`}
+                    badge={
+                      requests.filter((r) => r.action.action === "speak").length ||
+                      undefined
+                    }
+                    onClick={() => setRosterOpen(true)}
+                  >
+                    <IconUsers className="size-5" />
+                  </CtrlBtn>
+                ) : null}
                 <CtrlBtn
-                  label={`Présence ${live.presentCount}/${live.studentCount}`}
-                  badge={live.handsRaised || undefined}
-                  onClick={() => setRosterOpen(true)}
+                  label={
+                    live.guestCount > 0
+                      ? `Invités ${live.guestJoinedCount}/${live.guestCount}`
+                      : "Inviter"
+                  }
+                  badge={
+                    requests.filter((r) => r.action.action === "speak_guest")
+                      .length || undefined
+                  }
+                  onClick={() => setGuestsOpen(true)}
                 >
-                  <IconUsers className="size-5" />
+                  <IconUsersGroup className="size-5" />
                 </CtrlBtn>
                 <CtrlBtn
                   label={live.chatEnabled ? "Chat ouvert" : "Chat fermé"}
@@ -1023,7 +1168,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
                 <CtrlBtn
                   label="Alerter"
                   onClick={() => {
-                    if (window.confirm("Renvoyer l’alerte aux élèves et parents ?")) {
+                    if (window.confirm("Renvoyer l’alerte à tous les participants ?")) {
                       void act({ action: "notify" }, "Alerte envoyée.");
                     }
                   }}
@@ -1065,9 +1210,11 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
               {endLabel} ?
             </p>
             <p className="mt-1 break-words text-sm text-white/65">
-              {live.presentCount}/{live.studentCount} élèves présents ·{" "}
-              {live.onlineCount} en ligne. Terminer déconnecte tout le monde ; vous
-              pourrez ensuite valider la présence dans le registre.
+              {attendanceSummary(live)} · {live.onlineCount} en ligne. Terminer
+              déconnecte tout le monde
+              {live.canSyncRegister
+                ? " ; vous pourrez ensuite valider la présence dans le registre."
+                : "."}
             </p>
             <div className="mt-5 flex flex-col gap-2 sm:flex-row-reverse sm:flex-wrap">
               <button
@@ -1095,6 +1242,23 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
             </div>
           </div>
         </div>
+      ) : null}
+
+      {/* ---------------- Panneau invités (hôte) ---------------- */}
+      {guestsOpen && isManage ? (
+        <GuestsPanel
+          live={live}
+          busy={busy}
+          onClose={() => setGuestsOpen(false)}
+          onInvite={inviteGuests}
+          onRemove={removeGuest}
+          onSpeak={(userId, canSpeak) =>
+            void act(
+              { action: "speak_guest", userId, canSpeak },
+              canSpeak ? "Invité sur scène." : "Parole retirée.",
+            )
+          }
+        />
       ) : null}
 
       {/* ---------------- Panneau présence (enseignant) ---------------- */}
@@ -1278,7 +1442,7 @@ function FilterPicker({
       <div className="mb-2 flex items-center justify-between px-1">
         <p className="text-[13px] font-extrabold">
           Filtres caméra{" "}
-          <span className="font-semibold text-white/50">· visibles par toute la classe</span>
+          <span className="font-semibold text-white/50">· visibles par tous</span>
         </p>
         <button
           type="button"
@@ -1332,15 +1496,13 @@ function StageRequestsCard({
   stageOpen,
   onAccept,
   onRefuse,
-  onSeeAll,
 }: {
-  requests: OnlineLiveRosterRow[];
+  requests: StageRequest[];
   busy: boolean;
   onStage: number;
   stageOpen: boolean;
-  onAccept: (studentId: string) => void;
-  onRefuse: (studentId: string) => void;
-  onSeeAll: () => void;
+  onAccept: (request: StageRequest) => void;
+  onRefuse: (request: StageRequest) => void;
 }) {
   const full = onStage >= ONLINE_LIVE_MAX_ON_STAGE;
   return (
@@ -1355,20 +1517,20 @@ function StageRequestsCard({
         </span>
       </div>
       <div className="max-h-48 space-y-1 overflow-y-auto [scrollbar-width:none]">
-        {requests.slice(0, 6).map((r) => (
-          <div key={r.studentId} className="flex items-center gap-2 rounded-xl bg-white/5 px-2 py-1.5">
+        {requests.map((r) => (
+          <div key={r.key} className="flex items-center gap-2 rounded-xl bg-white/5 px-2 py-1.5">
             <Avatar name={r.name} image={r.image} size="size-7" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[12px] font-bold">{r.name}</p>
-              {r.className ? (
-                <p className="truncate text-[10px] text-white/45">{r.className}</p>
+              {r.detail ? (
+                <p className="truncate text-[10px] text-white/45">{r.detail}</p>
               ) : null}
             </div>
             <button
               type="button"
-              disabled={busy || full || !r.userId}
+              disabled={busy || full || !r.canJoin}
               title={full ? "Scène pleine" : "Faire monter sur scène"}
-              onClick={() => onAccept(r.studentId)}
+              onClick={() => onAccept(r)}
               className="rounded-lg bg-emerald-500 px-2 py-1 text-[11px] font-extrabold disabled:opacity-40"
             >
               Accepter
@@ -1377,7 +1539,7 @@ function StageRequestsCard({
               type="button"
               disabled={busy}
               aria-label="Refuser"
-              onClick={() => onRefuse(r.studentId)}
+              onClick={() => onRefuse(r)}
               className="grid size-6 place-items-center rounded-lg bg-white/10 disabled:opacity-40"
             >
               <IconX className="size-3.5" />
@@ -1385,54 +1547,18 @@ function StageRequestsCard({
           </div>
         ))}
       </div>
-      {requests.length > 6 ? (
-        <button
-          type="button"
-          onClick={onSeeAll}
-          className="mt-1.5 w-full text-center text-[11px] font-bold text-white/60"
-        >
-          Voir les {requests.length} demandes
-        </button>
-      ) : null}
     </div>
-  );
-}
-
-function Avatar({
-  name,
-  image,
-  size = "size-9",
-}: {
-  name: string;
-  image: string | null;
-  size?: string;
-}) {
-  return image ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={image}
-      alt=""
-      className={cn(size, "shrink-0 rounded-full border border-white/15 object-cover")}
-    />
-  ) : (
-    <span
-      className={cn(
-        size,
-        "grid shrink-0 place-items-center rounded-full border border-white/15 text-sm font-extrabold",
-      )}
-      style={{ background: nameColor(name) }}
-    >
-      {(name || "?").slice(0, 1).toUpperCase()}
-    </span>
   );
 }
 
 function ChatFeed({
   messages,
   myUserId,
+  hostTag,
 }: {
   messages: OnlineLiveChatRow[];
   myUserId: string;
+  hostTag: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -1450,7 +1576,7 @@ function ChatFeed({
         if (el) stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
       }}
       aria-live="polite"
-      className="pointer-events-auto max-h-60 w-full max-w-md space-y-2 overflow-y-auto overscroll-contain [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_100%)]"
+      className="pointer-events-auto max-h-60 w-full max-w-[28rem] space-y-2 overflow-y-auto overscroll-contain [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_100%)]"
     >
       {messages.map((m) => (
         <div key={m.id} className="flex items-start gap-2">
@@ -1462,7 +1588,7 @@ function ChatFeed({
             >
               {m.isHost ? (
                 <span className="rounded-full bg-blue-500 px-1.5 py-0.5 text-[10px]">
-                  Enseignant
+                  {hostTag}
                 </span>
               ) : null}
               {m.user.id === myUserId ? "Vous" : m.user.name}
@@ -1591,7 +1717,7 @@ function RosterPanel({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#12121A] shadow-2xl"
+        className="flex h-full w-full max-w-[28rem] flex-col border-l border-white/10 bg-[#12121A] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">

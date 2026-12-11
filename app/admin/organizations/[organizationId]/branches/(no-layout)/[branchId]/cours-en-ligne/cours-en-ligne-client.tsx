@@ -9,6 +9,7 @@ import {
   IconCheck,
   IconPlus,
   IconUsers,
+  IconUsersGroup,
   IconVideo,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
@@ -37,10 +38,15 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { guestRolesForKind } from "@/lib/online-live/guest-policy";
 import type {
   OnlineLiveAttendanceValue,
+  OnlineLiveInvitee,
+  OnlineLiveKindValue,
   OnlineLiveListItem,
 } from "@/lib/online-live/types";
+
+import { InviteePicker } from "./invitee-picker";
 
 type Option = { id: string; label: string };
 type FormOptions = {
@@ -121,7 +127,9 @@ export function CoursEnLigneClient({
       description={
         mode === "student"
           ? "Suivez les cours en direct de votre classe et signalez votre présence."
-          : "Programmez un cours ou une réunion en direct : vos classes et leurs parents sont alertés par la messagerie."
+          : formOptions
+            ? "Programmez un cours ou une réunion en direct : vos classes, leurs parents et vos invités sont alertés."
+            : "Rejoignez les réunions en ligne auxquelles vous êtes invité(e)."
       }
       badge={
         <Badge variant="outline-primary" icon={<IconBroadcast size={14} />}>
@@ -138,14 +146,16 @@ export function CoursEnLigneClient({
       }
     >
       <div className="space-y-6 pb-10">
-        {!liveConfigured && mode === "manage" ? (
+        {!liveConfigured && formOptions ? (
           <Card className="border-warning/50 bg-warning/5 p-4 text-sm">
-            La diffusion vidéo n’est pas encore configurée (variables
-            <code className="mx-1">LIVEKIT_URL</code>,
-            <code className="mx-1">LIVEKIT_API_KEY</code>,
-            <code className="mx-1">LIVEKIT_API_SECRET</code>). Vous pouvez
-            programmer des lives, mais la vidéo ne démarrera qu’une fois
-            configurée.
+            <p>
+              La diffusion vidéo n’est pas encore configurée (variables
+              <code className="mx-1">LIVEKIT_URL</code>,
+              <code className="mx-1">LIVEKIT_API_KEY</code>,
+              <code className="mx-1">LIVEKIT_API_SECRET</code>). Vous pouvez
+              programmer des lives, mais la vidéo ne démarrera qu’une fois
+              configurée.
+            </p>
           </Card>
         ) : null}
 
@@ -236,6 +246,7 @@ function LiveCard({
 }) {
   const isLive = item.status === "LIVE";
   const ended = item.status === "ENDED" || item.status === "CANCELLED";
+  const guestOnly = item.invited && !item.canManage;
   return (
     <Card
       className={cn(
@@ -268,16 +279,31 @@ function LiveCard({
             {c.name}
           </Badge>
         ))}
+        {guestOnly ? (
+          <Badge variant="outline-primary" className="text-[11px]">
+            Vous êtes invité(e)
+          </Badge>
+        ) : item.guestCount > 0 ? (
+          <Badge
+            variant="outline"
+            className="text-[11px]"
+            icon={<IconUsersGroup size={12} />}
+          >
+            {item.guestCount} invité{item.guestCount > 1 ? "s" : ""}
+          </Badge>
+        ) : null}
       </div>
       <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1">
           <IconCalendarEvent className="size-3.5" />
           {formatWhen(item.startedAt ?? item.scheduledAt)}
         </span>
-        {mode === "manage" ? (
+        {item.canManage ? (
           <span className="inline-flex items-center gap-1">
             <IconUsers className="size-3.5" />
-            {item.presentCount}/{item.studentCount} présents
+            {item.studentCount > 0 || item.guestCount === 0
+              ? `${item.presentCount}/${item.studentCount} présents`
+              : `${item.guestJoinedCount}/${item.guestCount} ont rejoint`}
           </span>
         ) : item.myStatus && item.myStatus !== "ABSENT" ? (
           <span className="font-medium text-success">
@@ -285,7 +311,7 @@ function LiveCard({
           </span>
         ) : null}
       </div>
-      {mode === "manage" ? (
+      {mode === "manage" && (item.canManage || !ended) ? (
         <Button asChild variant={isLive ? "destructive" : "outline"} size="sm">
           <Link href={href}>
             <IconVideo className="mr-2 size-4" />
@@ -321,12 +347,13 @@ function CreateLiveDialog({
   options: NonNullable<FormOptions>;
   onCreated: (id: string, startNow: boolean) => void;
 }) {
-  const [kind, setKind] = useState<"COURSE" | "MEETING">("COURSE");
+  const [kind, setKind] = useState<OnlineLiveKindValue>("COURSE");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [courseId, setCourseId] = useState("");
   const [classIds, setClassIds] = useState<string[]>([]);
   const [scheduledAt, setScheduledAt] = useState(defaultStart);
+  const [guests, setGuests] = useState<OnlineLiveInvitee[]>([]);
   const [notify, setNotify] = useState(true);
   const [busy, setBusy] = useState(false);
 
@@ -348,9 +375,21 @@ function CreateLiveDialog({
     }
   }, [availableCourses, courseId]);
 
+  function changeKind(next: OnlineLiveKindValue) {
+    setKind(next);
+    // Un cours n'accepte que des enseignants : les autres invités tombent.
+    const allowed = guestRolesForKind(next);
+    setGuests((cur) => cur.filter((g) => allowed.includes(g.role)));
+  }
+
   async function submit(startNow: boolean) {
     if (!title.trim()) return toast.error("Donnez un titre au live.");
-    if (classIds.length === 0) return toast.error("Choisissez au moins une classe.");
+    if (kind === "COURSE" && classIds.length === 0) {
+      return toast.error("Choisissez au moins une classe.");
+    }
+    if (classIds.length === 0 && guests.length === 0) {
+      return toast.error("Choisissez au moins une classe ou une personne à inviter.");
+    }
     if (kind === "COURSE" && !courseId) return toast.error("Choisissez le cours.");
     setBusy(true);
     try {
@@ -363,6 +402,7 @@ function CreateLiveDialog({
           kind,
           courseId: kind === "COURSE" ? courseId : null,
           classIds,
+          guests: guests.map((g) => ({ userId: g.userId, role: g.role })),
           scheduledAt: startNow
             ? new Date().toISOString()
             : new Date(scheduledAt).toISOString(),
@@ -382,12 +422,13 @@ function CreateLiveDialog({
         startNow
           ? "Live créé — démarrage…"
           : notify
-            ? "Live programmé, élèves et parents alertés."
+            ? "Live programmé, participants alertés."
             : "Live programmé.",
       );
       setTitle("");
       setDescription("");
       setClassIds([]);
+      setGuests([]);
       onCreated(data.id, startNow);
     } finally {
       setBusy(false);
@@ -400,8 +441,8 @@ function CreateLiveDialog({
         <DialogHeader className="pr-6">
           <DialogTitle>Programmer un live</DialogTitle>
           <DialogDescription>
-            Les élèves des classes choisies suivront le live et signaleront leur
-            présence. Eux et leurs parents reçoivent une alerte.
+            Les élèves des classes choisies suivent le live et signalent leur
+            présence. Les personnes invitées le rejoignent avec leur compte.
           </DialogDescription>
         </DialogHeader>
 
@@ -411,7 +452,7 @@ function CreateLiveDialog({
               <button
                 key={k}
                 type="button"
-                onClick={() => setKind(k)}
+                onClick={() => changeKind(k)}
                 className={cn(
                   "rounded-lg border p-3 text-left text-sm transition",
                   kind === k ? "border-primary bg-primary/5" : "hover:bg-muted",
@@ -421,7 +462,9 @@ function CreateLiveDialog({
                   {k === "COURSE" ? "Cours en ligne" : "Réunion"}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {k === "COURSE" ? "Lié à un cours affecté" : "Classe(s), sans cours"}
+                  {k === "COURSE"
+                    ? "Classe(s) et enseignants invités"
+                    : "Enseignants, personnel, élèves ou classes"}
                 </p>
               </button>
             ))}
@@ -439,7 +482,9 @@ function CreateLiveDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label>Classes concernées</Label>
+            <Label>
+              Classes concernées{kind === "MEETING" ? " (optionnel)" : ""}
+            </Label>
             <div className="grid max-h-52 gap-1 overflow-y-auto rounded-md border p-2 sm:grid-cols-2">
               {options.classes.length === 0 ? (
                 <p className="p-2 text-sm text-muted-foreground">
@@ -487,6 +532,15 @@ function CreateLiveDialog({
           ) : null}
 
           <div className="space-y-1.5">
+            <Label>
+              {kind === "COURSE"
+                ? "Enseignants invités à suivre le cours (optionnel)"
+                : "Personnes invitées"}
+            </Label>
+            <InviteePicker kind={kind} value={guests} onChange={setGuests} />
+          </div>
+
+          <div className="space-y-1.5">
             <Label htmlFor="ol-when">Début prévu</Label>
             <Input
               id="ol-when"
@@ -507,12 +561,19 @@ function CreateLiveDialog({
             />
           </div>
 
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex items-start gap-2 text-sm">
             <Checkbox
+              className="mt-0.5"
               checked={notify}
               onCheckedChange={(v) => setNotify(v === true)}
             />
-            Alerter les élèves et leurs parents par la messagerie
+            <span>
+              Prévenir les participants
+              <span className="block text-xs text-muted-foreground">
+                Classes et parents par la messagerie de l’école (WhatsApp ou
+                Klambo) ; invités par la messagerie et par email.
+              </span>
+            </span>
           </label>
         </div>
 

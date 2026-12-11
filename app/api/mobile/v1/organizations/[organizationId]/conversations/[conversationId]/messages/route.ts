@@ -4,11 +4,11 @@ import {
   jsonCreated,
   jsonError,
   jsonOk,
+  mobileErrorResponse,
   requireSession,
 } from "@/lib/mobile/http";
 import {
   getConversationMessages,
-  MessagingError,
   sendMessage,
 } from "@/lib/messaging/messaging-service";
 import {
@@ -41,11 +41,7 @@ export async function GET(request: Request, context: Ctx) {
     });
     return jsonOk(data);
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Erreur messages.",
-      status,
-    );
+    return mobileErrorResponse(error, "Erreur messages.");
   }
 }
 
@@ -78,10 +74,6 @@ export async function POST(request: Request, context: Ctx) {
     });
     return jsonCreated(data);
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Envoi échoué.",
-      status,
-    );
+    return mobileErrorResponse(error, "Envoi échoué.");
   }
 }

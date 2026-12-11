@@ -5,20 +5,27 @@ import { z } from "zod";
 
 import { afterStudentAttendanceWrite } from "@/lib/attendance-absence";
 import { onlineLiveErrorResponse } from "@/lib/online-live/http";
-import { notifyOnlineLive } from "@/lib/online-live/notify";
+import { ONLINE_LIVE_MAX_GUESTS } from "@/lib/online-live/guest-policy";
+import {
+  notifyOnlineLive,
+  notifyOnlineLiveGuests,
+} from "@/lib/online-live/notify";
 import {
   endOnlineLive,
   getOnlineLiveState,
   invalidateOnlineLiveState,
+  inviteOnlineLiveGuests,
   issueOnlineLiveToken,
   leaveOnlineLive,
   markAttendance,
   markOnlinePresent,
   pingOnlineLive,
   postOnlineLiveMessage,
+  removeOnlineLiveGuest,
   resolveOnlineLiveViewer,
   selfReportPresence,
   setChatEnabled,
+  setGuestSpeak,
   setHandRaised,
   setStudentSpeak,
   startOnlineLive,
@@ -58,6 +65,25 @@ const actionSchema = z.discriminatedUnion("action", [
     studentId: z.string(),
     canSpeak: z.boolean(),
   }),
+  z.object({
+    action: z.literal("speak_guest"),
+    userId: z.string(),
+    canSpeak: z.boolean(),
+  }),
+  z.object({
+    action: z.literal("invite"),
+    guests: z
+      .array(
+        z.object({
+          userId: z.string().min(1),
+          role: z.enum(["TEACHER", "STAFF", "STUDENT"]),
+        }),
+      )
+      .min(1)
+      .max(ONLINE_LIVE_MAX_GUESTS),
+    notify: z.boolean().optional(),
+  }),
+  z.object({ action: z.literal("uninvite"), userId: z.string() }),
 ]);
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -183,6 +209,20 @@ export async function POST(req: Request, { params }: Ctx) {
         break;
       case "speak":
         await setStudentSpeak(viewer, id, body.studentId, body.canSpeak);
+        break;
+      case "speak_guest":
+        await setGuestSpeak(viewer, id, body.userId, body.canSpeak);
+        break;
+      case "invite": {
+        const res = await inviteOnlineLiveGuests(viewer, id, body.guests);
+        if (body.notify !== false) {
+          // Seulement les nouveaux : les autres ont déjà leur invitation.
+          after(() => notifyOnlineLiveGuests(id, res.phase, res.userIds));
+        }
+        return NextResponse.json({ added: res.userIds.length });
+      }
+      case "uninvite":
+        await removeOnlineLiveGuest(viewer, id, body.userId);
         break;
     }
     return NextResponse.json({ ok: true });

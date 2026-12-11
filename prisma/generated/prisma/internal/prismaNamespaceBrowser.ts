@@ -164,6 +164,7 @@ export const ModelName = {
   OnlineLive: 'OnlineLive',
   OnlineLiveClass: 'OnlineLiveClass',
   OnlineLiveAttendance: 'OnlineLiveAttendance',
+  OnlineLiveGuest: 'OnlineLiveGuest',
   OnlineLiveMessage: 'OnlineLiveMessage'
 } as const
 
@@ -2198,6 +2199,25 @@ export const OnlineLiveAttendanceScalarFieldEnum = {
 } as const
 
 export type OnlineLiveAttendanceScalarFieldEnum = (typeof OnlineLiveAttendanceScalarFieldEnum)[keyof typeof OnlineLiveAttendanceScalarFieldEnum]
+
+
+export const OnlineLiveGuestScalarFieldEnum = {
+  id: 'id',
+  liveId: 'liveId',
+  userId: 'userId',
+  role: 'role',
+  invitedById: 'invitedById',
+  notifiedAt: 'notifiedAt',
+  firstJoinedAt: 'firstJoinedAt',
+  lastSeenAt: 'lastSeenAt',
+  watchedSeconds: 'watchedSeconds',
+  handRaisedAt: 'handRaisedAt',
+  canSpeak: 'canSpeak',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OnlineLiveGuestScalarFieldEnum = (typeof OnlineLiveGuestScalarFieldEnum)[keyof typeof OnlineLiveGuestScalarFieldEnum]
 
 
 export const OnlineLiveMessageScalarFieldEnum = {

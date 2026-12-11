@@ -1,0 +1,19 @@
+{
+  "app": {
+    "[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/cours-en-ligne/[liveId]/page": [
+      "static/media/Geist_Variable-s.p.bb1d9210.woff2",
+      "static/media/GeistMono_Variable.p.cd2691d3.woff2"
+    ],
+    "[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/cours-en-ligne/page": [
+      "static/media/Geist_Variable-s.p.bb1d9210.woff2",
+      "static/media/GeistMono_Variable.p.cd2691d3.woff2"
+    ],
+    "[project]/app/admin/organizations/[organizationId]/branches/(no-layout)/[branchId]/page": [
+      "static/media/Geist_Variable-s.p.bb1d9210.woff2",
+      "static/media/GeistMono_Variable.p.cd2691d3.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

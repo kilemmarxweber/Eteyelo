@@ -1,0 +1,3 @@
+{
+  "/api/notifications/count/route": "app/api/notifications/count/route.js"
+}

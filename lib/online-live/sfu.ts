@@ -55,13 +55,15 @@ export async function mintOnlineLiveToken(input: {
   identity: string;
   name: string;
   role: "host" | "speaker" | "viewer";
+  /** Invité : durée courte, son accès peut être retiré (connecté, il reste). */
+  guest?: boolean;
 }) {
   const { url, apiKey, apiSecret } = credentials();
   const room = onlineLiveRoomName(input.liveId);
   const at = new AccessToken(apiKey, apiSecret, {
     identity: input.identity,
     name: input.name.trim() || input.identity,
-    ttl: "6h",
+    ttl: input.guest ? "15m" : "6h",
     metadata: JSON.stringify({ role: input.role }),
   });
   const grant: VideoGrant = {
@@ -108,6 +110,24 @@ export async function setOnlineLiveSpeaker(params: {
   } catch (error) {
     // Élève pas (encore) connecté : son prochain token portera le bon droit.
     console.warn("[online-live] updateParticipant", error);
+  }
+}
+
+/** Sort un invité retiré et annule son accès vidéo en cours (best-effort). */
+export async function removeOnlineLiveParticipant(params: {
+  liveId: string;
+  identity: string;
+}) {
+  if (!isOnlineLiveSfuConfigured()) return;
+  try {
+    await roomService().removeParticipant(
+      onlineLiveRoomName(params.liveId),
+      params.identity,
+      // Sans cela, son jeton encore valide lui permettrait de revenir.
+      { revokeTokenTs: BigInt(Math.floor(Date.now() / 1000)) },
+    );
+  } catch {
+    /* pas connecté : aucun nouveau jeton ne lui sera délivré */
   }
 }
 

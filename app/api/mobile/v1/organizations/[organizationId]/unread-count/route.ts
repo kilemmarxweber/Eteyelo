@@ -3,11 +3,11 @@ import {
   getMobileSession,
   jsonError,
   jsonOk,
+  mobileErrorResponse,
   requireSession,
 } from "@/lib/mobile/http";
 import {
   countUnreadConversations,
-  MessagingError,
 } from "@/lib/messaging/messaging-service";
 
 export const runtime = "nodejs";
@@ -27,10 +27,6 @@ export async function GET(_request: Request, context: Ctx) {
     });
     return jsonOk({ count });
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Erreur badge.",
-      status,
-    );
+    return mobileErrorResponse(error, "Erreur badge.");
   }
 }

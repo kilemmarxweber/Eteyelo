@@ -64,6 +64,7 @@
     "worker:grade": "tsx src/workers/grade.worker.ts",
     "worker:email": "tsx src/workers/email.worker.ts",
     "test:security": "tsx --test scripts/test-security-phase1.ts",
+    "test:online-live": "tsx --test scripts/test-online-live-guests.ts",
     "test:bulletin-maxima": "tsx scripts/test-bulletin-maxima.ts",
     "test:bulletin-context": "tsx scripts/test-bulletin-context.ts",
     "test:bulletin-academic-groups": "tsx scripts/test-bulletin-academic-groups.ts",

@@ -73,6 +73,7 @@ model User {
   syncDevices                  SyncDevice[]
   hostedOnlineLives            OnlineLive[]                 @relation("OnlineLiveHost")
   onlineLiveMessages           OnlineLiveMessage[]
+  onlineLiveInvitations        OnlineLiveGuest[]            @relation("OnlineLiveGuestUser")
 
   @@index([telephone])
   @@index([role])
@@ -3359,7 +3360,14 @@ enum OnlineLiveAttendanceStatus {
   EXCUSED
 }
 
-/// Cours en ligne / réunion en direct (LiveKit) pour une ou plusieurs classes.
+/// Profil au titre duquel une personne est invitée à un live.
+enum OnlineLiveGuestRole {
+  TEACHER
+  STAFF
+  STUDENT
+}
+
+/// Cours en ligne / réunion en direct (LiveKit) : classe(s) et / ou invités.
 model OnlineLive {
   id                   String                 @id @default(cuid())
   organizationId       String
@@ -3393,6 +3401,7 @@ model OnlineLive {
   updatedAt            DateTime               @updatedAt
   classes              OnlineLiveClass[]
   attendances          OnlineLiveAttendance[]
+  guests               OnlineLiveGuest[]
   messages             OnlineLiveMessage[]
 
   @@index([branchId, status, scheduledAt])
@@ -3437,6 +3446,32 @@ model OnlineLiveAttendance {
   @@unique([liveId, studentId])
   @@index([liveId, userId])
   @@index([studentId])
+}
+
+/// Invité nominatif d'un live, hors classes ciblées : enseignant qui suit un
+/// cours, ou enseignant / personnel / élève convié à une réunion.
+/// Séparé de la présence élève : n'alimente jamais le registre officiel.
+model OnlineLiveGuest {
+  id             String              @id @default(cuid())
+  liveId         String
+  live           OnlineLive          @relation(fields: [liveId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User                @relation("OnlineLiveGuestUser", fields: [userId], references: [id], onDelete: Cascade)
+  role           OnlineLiveGuestRole
+  invitedById    String?
+  /// Invitation envoyée (email et / ou messagerie école).
+  notifiedAt     DateTime?
+  firstJoinedAt  DateTime?
+  lastSeenAt     DateTime?
+  watchedSeconds Int                 @default(0)
+  handRaisedAt   DateTime?
+  /// Parole accordée par l'hôte (micro / caméra publiables).
+  canSpeak       Boolean             @default(false)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@unique([liveId, userId])
+  @@index([userId])
 }
 
 model OnlineLiveMessage {

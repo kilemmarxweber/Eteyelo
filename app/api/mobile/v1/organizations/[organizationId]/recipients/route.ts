@@ -3,11 +3,11 @@ import {
   getMobileSession,
   jsonError,
   jsonOk,
+  mobileErrorResponse,
   requireSession,
 } from "@/lib/mobile/http";
 import {
   getMessagingContact,
-  MessagingError,
   searchMessagingRecipients,
 } from "@/lib/messaging/messaging-service";
 
@@ -43,10 +43,6 @@ export async function GET(request: Request, context: Ctx) {
     });
     return jsonOk(data);
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Recherche échouée.",
-      status,
-    );
+    return mobileErrorResponse(error, "Recherche échouée.");
   }
 }

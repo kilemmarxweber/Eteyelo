@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/kilemmarxweber/Desktop/Eteyelo/app/admin/organizations/%5BorganizationId%5D/branches/%28no-layout%29/%5BbranchId%5D/loading.tsx"],"sourcesContent":["import { BranchLoadingFallback } from \"@/components/branch-loading-fallback\";\n\n/**\n * Fallback Next.js pendant la navigation RSC dans une branche.\n * L’overlay RouteChangeLoader (client-layout) couvre le clic / push ;\n * ce fichier évite un écran blanc dans la zone contenu.\n */\nexport default function BranchLoading() {\n  return <BranchLoadingFallback label=\"Chargement\" />;\n}\n"],"names":[],"mappings":";;;;;AAAA;;;AAOe,SAAS;IACtB,qBAAO,8OAAC,qKAAqB;QAAC,OAAM;;;;;;AACtC","debugId":null}}]
+}

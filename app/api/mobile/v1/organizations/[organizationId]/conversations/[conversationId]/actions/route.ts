@@ -3,6 +3,7 @@ import {
   getMobileSession,
   jsonError,
   jsonOk,
+  mobileErrorResponse,
   requireSession,
 } from "@/lib/mobile/http";
 import {
@@ -10,7 +11,6 @@ import {
   markMessagesDelivered,
   markConversationRead,
   markConversationUnread,
-  MessagingError,
   removeConversationForMe,
   setConversationArchived,
   setConversationMuted,
@@ -144,11 +144,7 @@ export async function POST(request: Request, context: Ctx) {
 
     return jsonOk({ conversationId, action: body.action });
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Action échouée.",
-      status,
-    );
+    return mobileErrorResponse(error, "Action échouée.");
   }
 }
 
@@ -167,10 +163,6 @@ export async function GET(_request: Request, context: Ctx) {
     });
     return jsonOk(data);
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Chargement impossible.",
-      status,
-    );
+    return mobileErrorResponse(error, "Chargement impossible.");
   }
 }

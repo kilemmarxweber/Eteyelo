@@ -1540,6 +1540,23 @@ export type EnumOnlineLiveAttendanceStatusWithAggregatesFilter<$PrismaModel = ne
   _max?: Prisma.NestedEnumOnlineLiveAttendanceStatusFilter<$PrismaModel>
 }
 
+export type EnumOnlineLiveGuestRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.OnlineLiveGuestRole | Prisma.EnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.OnlineLiveGuestRole[] | Prisma.ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OnlineLiveGuestRole[] | Prisma.ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOnlineLiveGuestRoleFilter<$PrismaModel> | $Enums.OnlineLiveGuestRole
+}
+
+export type EnumOnlineLiveGuestRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OnlineLiveGuestRole | Prisma.EnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.OnlineLiveGuestRole[] | Prisma.ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OnlineLiveGuestRole[] | Prisma.ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOnlineLiveGuestRoleWithAggregatesFilter<$PrismaModel> | $Enums.OnlineLiveGuestRole
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOnlineLiveGuestRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOnlineLiveGuestRoleFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -3001,6 +3018,23 @@ export type NestedEnumOnlineLiveAttendanceStatusWithAggregatesFilter<$PrismaMode
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumOnlineLiveAttendanceStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumOnlineLiveAttendanceStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumOnlineLiveGuestRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.OnlineLiveGuestRole | Prisma.EnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.OnlineLiveGuestRole[] | Prisma.ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OnlineLiveGuestRole[] | Prisma.ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOnlineLiveGuestRoleFilter<$PrismaModel> | $Enums.OnlineLiveGuestRole
+}
+
+export type NestedEnumOnlineLiveGuestRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OnlineLiveGuestRole | Prisma.EnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.OnlineLiveGuestRole[] | Prisma.ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OnlineLiveGuestRole[] | Prisma.ListEnumOnlineLiveGuestRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOnlineLiveGuestRoleWithAggregatesFilter<$PrismaModel> | $Enums.OnlineLiveGuestRole
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOnlineLiveGuestRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOnlineLiveGuestRoleFilter<$PrismaModel>
 }
 
 

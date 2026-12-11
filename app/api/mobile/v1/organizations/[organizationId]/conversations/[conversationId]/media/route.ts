@@ -61,6 +61,52 @@ function kindFromFile(file: File): MessageAttachmentKind | null {
   return null;
 }
 
+/**
+ * Vérifie la signature binaire (« magic bytes ») du fichier.
+ *
+ * MIME et extension viennent du client : un HTML/SVG renommé `photo.png`
+ * ou envoyé en `audio/mpeg` passait la liste blanche. On exige que le
+ * contenu réel corresponde au type annoncé.
+ */
+async function contentMatchesKind(
+  file: File,
+  kind: MessageAttachmentKind,
+): Promise<boolean> {
+  const b = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+  if (b.length < 4) return false;
+  const ascii = (from: number, to: number) =>
+    String.fromCharCode(...Array.from(b.subarray(from, to)));
+  const isPng = b[0] === 0x89 && ascii(1, 4) === "PNG";
+  const isJpeg = b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+  const isRiff = ascii(0, 4) === "RIFF";
+  const isWebp = isRiff && ascii(8, 12) === "WEBP";
+  const isWave = isRiff && ascii(8, 12) === "WAVE";
+  const isIsoMedia = ascii(4, 8) === "ftyp"; // mp4 / m4a / mov
+  const isEbml =
+    b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3; // webm
+  const isOgg = ascii(0, 4) === "OggS";
+  const isId3 = ascii(0, 3) === "ID3";
+  // Trame MPEG / ADTS (mp3, aac) : 11 bits de synchro à 1.
+  const isMpegFrame = b[0] === 0xff && ((b[1] ?? 0) & 0xe0) === 0xe0;
+  const isPdf = ascii(0, 4) === "%PDF";
+  const isZip = b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04; // docx
+  const isOle =
+    b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0; // doc
+
+  switch (kind) {
+    case "IMAGE":
+      return isPng || isJpeg || isWebp;
+    case "AUDIO":
+      return isId3 || isMpegFrame || isWave || isOgg || isIsoMedia || isEbml;
+    case "VIDEO":
+      return isIsoMedia || isEbml;
+    case "FILE":
+      return isPdf || isZip || isOle;
+    default:
+      return false;
+  }
+}
+
 /** Envoie un message média (multipart: file + body optionnel). */
 export async function POST(request: Request, context: Ctx) {
   try {
@@ -141,6 +187,13 @@ export async function POST(request: Request, context: Ctx) {
     if (!kind) {
       return jsonError(
         "Format non autorisé. Utilisez une image, un PDF, un audio ou une vidéo.",
+        400,
+      );
+    }
+
+    if (!(await contentMatchesKind(file, kind))) {
+      return jsonError(
+        "Le contenu du fichier ne correspond pas à son format.",
         400,
       );
     }

@@ -22,6 +22,7 @@ import {
   isCanonicalOrganizationOwnerSession,
   isOrganizationOwnerSession,
 } from "@/lib/auth/session-roles";
+import { hasOnlineLiveInvitation } from "@/lib/online-live/guests";
 import { ORG_ROLE } from "@/lib/permissions";
 import { areaRequiresClassTitulaire } from "@/lib/auth/titulaire-teaching";
 import {
@@ -179,7 +180,10 @@ export async function getSidebarPermissionFlagsAction(
     return {
       hideHrefs: await hideMessagingIfDisabled(
         organizationId,
-        hideFamilySelfScopedHrefs(session, hideHrefs),
+        hideFamilySelfScopedHrefs(
+          session,
+          await showOnlineLiveIfInvited(session.user.id, branchId, hideHrefs),
+        ),
       ),
       settingsReads,
       inscriptionRead: !hideHrefs.includes("/admin/registration"),
@@ -248,6 +252,25 @@ function hideFamilySelfScopedHrefs(session: unknown, hideHrefs: string[]) {
   const next = new Set(hideHrefs);
   for (const href of FAMILY_SELF_SCOPED_HIDDEN_HREFS) next.add(href);
   return [...next];
+}
+
+const ONLINE_LIVE_HREF = "/admin/cours-en-ligne";
+
+/** Personnel invité à un live à venir ou en cours : l'entrée de menu apparaît. */
+async function showOnlineLiveIfInvited(
+  userId: string,
+  branchId: string | null,
+  hideHrefs: string[],
+) {
+  if (!branchId || !hideHrefs.includes(ONLINE_LIVE_HREF)) return hideHrefs;
+  const invited = await hasOnlineLiveInvitation({
+    userId,
+    branchId,
+    upcomingOnly: true,
+  });
+  return invited
+    ? hideHrefs.filter((href) => href !== ONLINE_LIVE_HREF)
+    : hideHrefs;
 }
 
 async function hideMessagingIfDisabled(

@@ -3,12 +3,12 @@ import {
   getMobileSession,
   jsonError,
   jsonOk,
+  mobileErrorResponse,
   requireSession,
 } from "@/lib/mobile/http";
 import {
   deleteMessage,
   editMessage,
-  MessagingError,
 } from "@/lib/messaging/messaging-service";
 import {
   mobileEditMessageSchema,
@@ -54,11 +54,7 @@ export async function PATCH(request: Request, context: Ctx) {
 
     return jsonOk(data);
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Modification échouée.",
-      status,
-    );
+    return mobileErrorResponse(error, "Modification échouée.");
   }
 }
 
@@ -78,10 +74,6 @@ export async function DELETE(_request: Request, context: Ctx) {
 
     return jsonOk(data);
   } catch (error) {
-    const status = error instanceof MessagingError ? error.statusCode : 500;
-    return jsonError(
-      error instanceof Error ? error.message : "Suppression échouée.",
-      status,
-    );
+    return mobileErrorResponse(error, "Suppression échouée.");
   }
 }
