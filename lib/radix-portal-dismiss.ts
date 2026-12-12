@@ -25,6 +25,8 @@ export function isRadixPortaledTarget(target: EventTarget | null): boolean {
 
   return Boolean(
     target.closest("[data-eteyelo-portal]") ||
+      // Toasts : fermer une notification ne doit pas fermer la modale ouverte.
+      target.closest("[data-sonner-toaster]") ||
       target.closest("[data-radix-select-viewport]") ||
       target.closest("[data-radix-popper-content-wrapper]") ||
       target.closest("[data-radix-dropdown-menu-content]") ||

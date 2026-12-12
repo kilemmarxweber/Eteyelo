@@ -18,6 +18,7 @@ import { getBranchCycles, type Cycle } from "@/lib/cycle";
 import { getBranchNameAction } from "@/app/admin/organizations/[organizationId]/branches/(no-layout)/branche.action";
 import { getSidebarPermissionFlagsAction } from "@/lib/auth/sidebar-permission-flags.action";
 import { NotificationBell } from "@/components/notification-bell";
+import { MessagingLauncherButton } from "@/components/messaging/messaging-launcher-button";
 import { AttendanceKioskLink } from "@/components/attendance-kiosk-link";
 import { OwnerBranchesLink } from "@/components/owner-branches-link";
 import { Search } from "@/components/search";
@@ -259,6 +260,7 @@ export default function Sidebar({
             <ThemeToggle />
             <OwnerBranchesLink className="px-2" />
             <AttendanceKioskLink />
+            <MessagingLauncherButton />
             <NotificationBell />
             <Button
               variant="ghost"

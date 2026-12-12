@@ -1,5 +1,0 @@
-module.exports = [
-"[project]/messages/en/account.json (json)", ((__turbopack_context__) => {
-
-__turbopack_context__.v(JSON.parse("{\"title\":\"Account\",\"loading\":\"Loading account…\",\"sectionAccount\":\"Account\",\"sectionApp\":\"Application\",\"nameAndPhoto\":\"Name and photo\",\"email\":\"Email address\",\"language\":\"Language\",\"languageHint\":\"Interface language\",\"password\":\"Password\",\"passwordHint\":\"Change your password\",\"privacy\":\"Privacy\",\"privacyHint\":\"Data protection policy\",\"version\":\"Version\",\"reportIssue\":\"Report an issue\",\"reportHint\":\"Contact support\",\"editProfile\":\"Edit profile\",\"profileTitle\":\"Profile\",\"profileDesc\":\"Display name and photo URL (optional).\",\"localeUpdated\":\"Language: English\",\"changePhoto\":\"Change profile photo\"}"));}),
-];

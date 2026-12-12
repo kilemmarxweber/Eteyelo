@@ -1,7 +1,7 @@
 /**
  * Règles des invités d'un live (pures, sans base ni serveur) :
  * - COURS : la classe suit ; on peut inviter d'autres enseignants ;
- * - RÉUNION : enseignants, personnel et élèves, avec ou sans classe.
+ * - RÉUNION : enseignants, personnel, élèves et parents, avec ou sans classe.
  * Un invité suit, écrit et peut recevoir la parole ; il ne gère jamais le live
  * et ne figure pas dans le registre de présence des élèves.
  */
@@ -17,7 +17,7 @@ const GUEST_ROLES_BY_KIND: Record<
   readonly OnlineLiveGuestRoleValue[]
 > = {
   COURSE: ["TEACHER"],
-  MEETING: ["TEACHER", "STAFF", "STUDENT"],
+  MEETING: ["TEACHER", "STAFF", "STUDENT", "PARENT"],
 };
 
 export function guestRolesForKind(kind: OnlineLiveKindValue) {
@@ -62,7 +62,7 @@ export function guestsError(
   }
   const allowed = guestRolesForKind(kind);
   if (guests.some((g) => !allowed.includes(g.role))) {
-    return "Un cours n'accepte que des enseignants invités : créez une réunion pour le personnel ou des élèves.";
+    return "Un cours n'accepte que des enseignants invités : créez une réunion pour le personnel, des élèves ou des parents.";
   }
   return null;
 }

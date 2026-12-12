@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
-    {"offset": {"line": 9, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/kilemmarxweber/Desktop/Eteyelo/app/api/notifications/count/route.ts"],"sourcesContent":["import { NextResponse } from \"next/server\";\n\nimport { getNotificationBadgeCounts } from \"@/lib/notifications/badge-counts\";\n\nexport const dynamic = \"force-dynamic\";\n\nexport async function GET() {\n  try {\n    const data = await getNotificationBadgeCounts();\n    return NextResponse.json(data);\n  } catch {\n    return NextResponse.json({ error: \"Non autorisé\" }, { status: 401 });\n  }\n}\n"],"names":[],"mappings":";;;;;;AAAA;AAEA;;;;;;;AAEO,MAAM,UAAU;AAEhB,eAAe;IACpB,IAAI;QACF,MAAM,OAAO,MAAM,IAAA,uKAA0B;QAC7C,OAAO,gJAAY,CAAC,IAAI,CAAC;IAC3B,EAAE,OAAM;QACN,OAAO,gJAAY,CAAC,IAAI,CAAC;YAAE,OAAO;QAAe,GAAG;YAAE,QAAQ;QAAI;IACpE;AACF","debugId":null}}]
-}

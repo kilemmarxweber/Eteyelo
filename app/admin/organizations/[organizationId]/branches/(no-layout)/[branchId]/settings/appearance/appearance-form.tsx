@@ -13,7 +13,7 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import { toast } from "@/components/ui/use-toast";
+import { toast } from "sonner";
 import {
   Card,
   CardContent,
@@ -101,8 +101,9 @@ export function AppearanceForm({
 
   function onSubmit(data: AppearanceFormValues) {
     applyTheme(data.theme);
-    toast({
-      title: t("prefsUpdated"),
+    // Ancien toast Radix (use-toast) : son <Toaster> n'est monté nulle part,
+    // le message ne s'affichait jamais.
+    toast.success(t("prefsUpdated"), {
       description: t("prefsUpdatedDesc"),
     });
   }

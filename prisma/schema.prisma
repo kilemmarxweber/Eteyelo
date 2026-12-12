@@ -3365,6 +3365,8 @@ enum OnlineLiveGuestRole {
   TEACHER
   STAFF
   STUDENT
+  /// Parent d'élève : réunions seulement.
+  PARENT
 }
 
 /// Cours en ligne / réunion en direct (LiveKit) : classe(s) et / ou invités.

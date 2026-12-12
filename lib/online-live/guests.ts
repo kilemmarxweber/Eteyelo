@@ -19,24 +19,25 @@ import { splitOrgRoles } from "@/lib/messaging/messaging-policy";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/prisma/generated/prisma/client";
 
-/** Élèves : recherche obligatoire au-delà ; équipe : liste complète en pratique. */
+/** Élèves, parents : recherche au-delà ; équipe : liste complète en pratique. */
 const PAGE_SIZE: Record<OnlineLiveGuestRoleValue, number> = {
   TEACHER: 200,
   STAFF: 200,
   STUDENT: 60,
+  PARENT: 60,
 };
 
 /** Périmètre d'invitation de celui qui programme le live. */
 export type InviteScope = {
   branchId: string;
   schoolYearId: string | null;
-  /** Classes dont il peut inviter les élèves ; null = toute la branche (admin). */
+  /** Classes dont il peut inviter les élèves et leurs parents ; null = toute la branche (admin). */
   studentClassIds: string[] | null;
 };
 
 /**
  * Le compte a-t-il une invitation dans cette branche ? Ouvre l'espace « Cours
- * en ligne » au personnel invité qui n'en a pas le droit par son rôle.
+ * en ligne » au personnel et aux parents invités, sans ce droit par leur rôle.
  * `upcomingOnly` : live prévu ou en cours (entrée du menu).
  */
 export async function hasOnlineLiveInvitation(params: {
@@ -68,6 +69,75 @@ function enrollmentFilter(scope: InviteScope): Prisma.ClassEnrollmentWhereInput 
   };
 }
 
+/** Inscription dans le périmètre, dans une classe dont le nom contient `query`. */
+function enrolledInClassNamed(
+  scope: InviteScope,
+  query: string,
+): Prisma.ClassEnrollmentWhereInput {
+  return {
+    ...enrollmentFilter(scope),
+    classe: { nameClasse: { contains: query, mode: "insensitive" } },
+  };
+}
+
+const NAME_FIELDS = ["name", "prenom", "postnom"] as const;
+
+/** Chaque mot dans le nom, le prénom ou le postnom. */
+function nameMatches(words: string[]): Prisma.UserWhereInput {
+  return {
+    AND: words.map((word) => ({
+      OR: NAME_FIELDS.map((field) => ({
+        [field]: { contains: word, mode: "insensitive" as const },
+      })),
+    })),
+  };
+}
+
+/**
+ * Recherche : par nom ; élèves aussi par classe (« 6e A ») ; parents aussi par
+ * nom ou classe de l'enfant, pour inviter les parents d'une classe d'un coup.
+ */
+function searchFilter(
+  role: OnlineLiveGuestRoleValue,
+  scope: InviteScope,
+  query: string | undefined,
+): Prisma.BranchMemberWhereInput | null {
+  const text = (query ?? "").trim();
+  const words = text.split(/\s+/).filter(Boolean).slice(0, 5);
+  if (words.length === 0) return null;
+  const byName: Prisma.BranchMemberWhereInput = {
+    member: { user: nameMatches(words) },
+  };
+  if (role === "STUDENT") {
+    return {
+      OR: [
+        byName,
+        {
+          student: {
+            some: { classEnrollment: { some: enrolledInClassNamed(scope, text) } },
+          },
+        },
+      ],
+    };
+  }
+  if (role === "PARENT") {
+    const child = (where: Prisma.StudentWhereInput) => ({
+      parent: { some: { students: { some: where } } },
+    });
+    return {
+      OR: [
+        byName,
+        child({
+          classEnrollment: { some: enrollmentFilter(scope) },
+          branchMember: { member: { user: nameMatches(words) } },
+        }),
+        child({ classEnrollment: { some: enrolledInClassNamed(scope, text) } }),
+      ],
+    };
+  }
+  return byName;
+}
+
 function profileFilter(
   role: OnlineLiveGuestRoleValue,
   scope: InviteScope,
@@ -76,6 +146,18 @@ function profileFilter(
   if (role === "STUDENT") {
     return {
       student: { some: { classEnrollment: { some: enrollmentFilter(scope) } } },
+    };
+  }
+  // Parents d'au moins un élève inscrit dans le périmètre.
+  if (role === "PARENT") {
+    return {
+      parent: {
+        some: {
+          students: {
+            some: { classEnrollment: { some: enrollmentFilter(scope) } },
+          },
+        },
+      },
     };
   }
   // Personnel, et direction / caisse enregistrées sans fiche du personnel.
@@ -95,11 +177,7 @@ async function findInvitees(
   role: OnlineLiveGuestRoleValue,
   filter: { userIds?: string[]; query?: string; take?: number },
 ): Promise<OnlineLiveInvitee[]> {
-  const words = (filter.query ?? "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 5);
+  const search = searchFilter(role, scope, filter.query);
   const rows = await prisma.branchMember.findMany({
     where: {
       branchId: scope.branchId,
@@ -114,15 +192,11 @@ async function findInvitees(
               AND: [
                 { OR: [{ banned: false }, { banned: null }] },
                 { OR: [{ statusUser: true }, { statusUser: null }] },
-                ...words.map((word) => ({
-                  OR: (["name", "prenom", "postnom"] as const).map((field) => ({
-                    [field]: { contains: word, mode: "insensitive" as const },
-                  })),
-                })),
               ],
             },
           },
         },
+        ...(search ? [search] : []),
       ],
     },
     orderBy: [{ member: { user: { name: "asc" } } }, { id: "asc" }],
@@ -153,6 +227,30 @@ async function findInvitees(
           },
         },
       },
+      parent: {
+        select: {
+          students: {
+            where: { classEnrollment: { some: enrollmentFilter(scope) } },
+            orderBy: { id: "asc" },
+            select: {
+              branchMember: {
+                select: {
+                  member: {
+                    select: {
+                      user: { select: { name: true, prenom: true, postnom: true } },
+                    },
+                  },
+                },
+              },
+              classEnrollment: {
+                where: enrollmentFilter(scope),
+                take: 1,
+                select: { classe: { select: { nameClasse: true } } },
+              },
+            },
+          },
+        },
+      },
     },
   });
 
@@ -169,14 +267,37 @@ async function findInvitees(
         detail:
           role === "STUDENT"
             ? (row.student[0]?.classEnrollment[0]?.classe?.nameClasse ?? null)
-            : role === "STAFF" && roles.length > 0
-              ? orgRoleLabel(roles[0])
-              : null,
+            : role === "PARENT"
+              ? parentDetail(row.parent.flatMap((p) => p.students))
+              : role === "STAFF" && roles.length > 0
+                ? orgRoleLabel(roles[0])
+                : null,
         // Coordonnées jamais renvoyées au navigateur : seulement leur existence.
         hasPhone: Boolean(user.telephone?.trim()),
         hasEmail: isDeliverableMailbox(user.email),
       };
     });
+}
+
+/** « Parent de Junior M. (6e A), Grâce M. (4e B) +1 ». */
+function parentDetail(
+  children: Array<{
+    branchMember: {
+      member: {
+        user: { name: string | null; prenom: string | null; postnom: string | null };
+      };
+    };
+    classEnrollment: Array<{ classe: { nameClasse: string } | null }>;
+  }>,
+) {
+  if (children.length === 0) return null;
+  const names = children.map((child) => {
+    const name = formatMessagingPersonName(child.branchMember.member.user);
+    const classe = child.classEnrollment[0]?.classe?.nameClasse;
+    return classe ? `${name} (${classe})` : name;
+  });
+  const more = names.length > 2 ? ` +${names.length - 2}` : "";
+  return `Parent de ${names.slice(0, 2).join(", ")}${more}`;
 }
 
 /** Personnes que l'organisateur peut inviter (sélecteur du formulaire). */

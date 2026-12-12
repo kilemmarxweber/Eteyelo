@@ -393,7 +393,8 @@ const staticSidebarMenu: StaticMenuItem[] = [
       },
       {
         // Enseignant / élève : le groupe Enseignement leur est masqué.
-        // Parent : pas d'accès, il est alerté par la messagerie.
+        // Parent : alerté par la messagerie ; l'entrée apparaît s'il est invité
+        // à une réunion (cf. showOnlineLiveIfInvited).
         title: "onlineCourses",
         href: "/admin/cours-en-ligne",
         icon: "live",

@@ -1,3 +1,0 @@
-{
-  "/api/organizations/[organizationId]/messaging/unread-count/route": "app/api/organizations/[organizationId]/messaging/unread-count/route.js"
-}

@@ -21,10 +21,12 @@ import {
 } from "@/lib/online-live/types";
 
 import { InviteePicker } from "../invitee-picker";
+import { ShareLiveLink } from "../share-live-link";
 import { Avatar } from "./live-avatar";
 
 /**
- * Invités du live (hôte) : en ajouter, leur donner la parole, les retirer.
+ * Invités du live (hôte) : en ajouter, partager le lien, leur donner la
+ * parole, les retirer.
  * Panneau interne à la salle : une boîte de dialogue serait invisible en plein
  * écran.
  */
@@ -65,7 +67,7 @@ export function GuestsPanel({
         role="dialog"
         aria-modal="true"
         aria-labelledby="live-guests-title"
-        className="flex h-full w-full max-w-[28rem] flex-col border-l border-white/10 bg-[#12121A] shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#12121A] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
@@ -91,6 +93,18 @@ export function GuestsPanel({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+          {open ? (
+            // Secours si l'email ou la messagerie n'arrive pas.
+            <div className="dark eteyelo-ui mb-3 rounded-2xl border border-white/10 bg-background p-3 text-foreground">
+              <ShareLiveLink
+                liveId={live.id}
+                kind={live.kind}
+                title={live.title}
+                scheduledAt={live.scheduledAt}
+                hasClasses={live.classes.length > 0}
+              />
+            </div>
+          ) : null}
           {open && adding ? (
             // Jetons sombres : mêmes composants que le formulaire de création.
             <div className="dark eteyelo-ui mb-3 space-y-3 rounded-2xl border border-white/10 bg-background p-3 text-foreground">

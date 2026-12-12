@@ -17,7 +17,8 @@ export default async function CoursEnLigneLayout({
     notFound();
   }
   // Même audience que les devoirs en ligne (admin, enseignant, élève), plus le
-  // personnel invité : il ne voit que ses lives (cf. resolveOnlineLiveViewer).
+  // personnel et les parents invités : ils ne voient que leurs lives (cf.
+  // resolveOnlineLiveViewer).
   const invited = branchId
     ? await hasOnlineLiveInvitation({ userId, branchId })
     : false;

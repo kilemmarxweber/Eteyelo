@@ -3,7 +3,13 @@
 export type OnlineLiveKindValue = "COURSE" | "MEETING";
 export type OnlineLiveStatusValue = "SCHEDULED" | "LIVE" | "ENDED" | "CANCELLED";
 export type OnlineLiveAttendanceValue = "PRESENT" | "LATE" | "ABSENT" | "EXCUSED";
-export type OnlineLiveGuestRoleValue = "TEACHER" | "STAFF" | "STUDENT";
+export const ONLINE_LIVE_GUEST_ROLES = [
+  "TEACHER",
+  "STAFF",
+  "STUDENT",
+  "PARENT",
+] as const;
+export type OnlineLiveGuestRoleValue = (typeof ONLINE_LIVE_GUEST_ROLES)[number];
 
 export const ONLINE_LIVE_GUEST_ROLE_LABEL: Record<
   OnlineLiveGuestRoleValue,
@@ -12,6 +18,7 @@ export const ONLINE_LIVE_GUEST_ROLE_LABEL: Record<
   TEACHER: { one: "Enseignant", many: "Enseignants" },
   STAFF: { one: "Personnel", many: "Personnel" },
   STUDENT: { one: "Élève", many: "Élèves" },
+  PARENT: { one: "Parent", many: "Parents" },
 };
 
 /** Élève en ligne s'il a pingé récemment (comme les viewers ShipShop). */
@@ -78,7 +85,7 @@ export type OnlineLiveInvitee = {
   role: OnlineLiveGuestRoleValue;
   name: string;
   image: string | null;
-  /** Classe de l'élève ou fonction du personnel. */
+  /** Classe de l'élève, fonction du personnel ou enfants du parent. */
   detail: string | null;
   /** Joignable par la messagerie école (WhatsApp / Klambo). */
   hasPhone: boolean;

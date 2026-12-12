@@ -710,7 +710,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
               </p>
             </div>
           ) : (
-            <p className="max-w-[24rem] text-sm text-white/70">
+            <p className="max-w-sm text-sm text-white/70">
               Le live n’a pas encore commencé. Cette page s’actualise toute seule :
               restez ici, vous serez connecté dès le démarrage.
             </p>
@@ -975,7 +975,7 @@ ${absents} élève(s) seront enregistrés ABSENTS : un dossier d’absence sera 
               hostTag={live.kind === "COURSE" ? "Enseignant" : "Animateur"}
             />
           ) : null}
-          <div className="pointer-events-auto flex w-full max-w-[28rem] items-center gap-2">
+          <div className="pointer-events-auto flex w-full max-w-md items-center gap-2">
             <button
               type="button"
               aria-label={chatVisible ? "Masquer le chat" : "Afficher le chat"}
@@ -1576,7 +1576,7 @@ function ChatFeed({
         if (el) stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
       }}
       aria-live="polite"
-      className="pointer-events-auto max-h-60 w-full max-w-[28rem] space-y-2 overflow-y-auto overscroll-contain [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_100%)]"
+      className="pointer-events-auto max-h-60 w-full max-w-md space-y-2 overflow-y-auto overscroll-contain [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_100%)]"
     >
       {messages.map((m) => (
         <div key={m.id} className="flex items-start gap-2">
@@ -1717,7 +1717,7 @@ function RosterPanel({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-[28rem] flex-col border-l border-white/10 bg-[#12121A] shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#12121A] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">

@@ -89,7 +89,7 @@ export default async function RootLayout({
       <body className="min-h-svh font-sans antialiased">
         <AppIntlProvider locale={locale} messages={messages}>
           <AppLoadingProvider>{children}</AppLoadingProvider>
-          <Toaster richColors closeButton />
+          <Toaster />
           {isNodeMode() ? <NodeSyncBadge /> : null}
         </AppIntlProvider>
       </body>

@@ -218,7 +218,9 @@ const rejects = (promise: Promise<unknown>, pattern: RegExp, status?: number) =>
     return true;
   });
 
-const meetingInput = (guests: Array<{ userId: string; role: "TEACHER" | "STAFF" | "STUDENT" }>) => ({
+const meetingInput = (
+  guests: Array<{ userId: string; role: "TEACHER" | "STAFF" | "STUDENT" | "PARENT" }>,
+) => ({
   title: "Conseil de classe",
   kind: "MEETING" as const,
   classIds: [],
@@ -496,7 +498,7 @@ test("envois : mail et messagerie Klambo, une seule invitation par mail", async 
     await waitForMails(3),
     [mail("caissiere"), mail("collegue"), mail("eleve2")].sort(),
   );
-  assert.match(mails[0].data, /cours-en-ligne/);
+  assert.match(mails[0].data, /\/live\/c[a-z0-9]+/);
 
   const received = async (userId: string) =>
     prisma.message.count({
@@ -526,6 +528,60 @@ test("envois : mail et messagerie Klambo, une seule invitation par mail", async 
   await notifyOnlineLiveGuests(id, added.phase, added.userIds);
   assert.deepEqual(await waitForMails(1), [mail("tiers")]);
   assert.equal(await received(cashier.userId), 2);
+});
+
+test("parents : réunion seulement, parents des classes de l'enseignant, sans doublon", async () => {
+  const parentGuest = { userId: "p", role: "PARENT" as const };
+  assert.match(guestsError("COURSE", [parentGuest])!, /parents/);
+  assert.equal(guestsError("MEETING", [parentGuest]), null);
+
+  // Sélecteur : tous les parents (direction), ceux de ses classes (enseignant).
+  const all = (await listOnlineLiveInvitees(director, "PARENT")).items;
+  assert.deepEqual(all.map((p) => p.userId).sort(), [ids.Parent1, ids.Parent2].sort());
+  const own = (await listOnlineLiveInvitees(host, "PARENT")).items;
+  assert.deepEqual(own.map((p) => p.userId), [ids.Parent1]);
+  assert.match(own[0].detail ?? "", /^Parent de .*Eleve1 \(5e A\)$/);
+  // Recherche par classe ou par enfant (inviter les parents d'une classe).
+  const search = async (role: "PARENT" | "STUDENT", q: string) =>
+    (await listOnlineLiveInvitees(director, role, q)).items.map((p) => p.userId);
+  assert.deepEqual(await search("PARENT", "6e B"), [ids.Parent2]);
+  assert.deepEqual(await search("PARENT", "eleve1"), [ids.Parent1]);
+  assert.deepEqual(await search("STUDENT", "6e B"), [outsideStudent.userId]);
+
+  await rejects(
+    createOnlineLive(host, meetingInput([{ userId: ids.Parent2, role: "PARENT" }])),
+    /ne peut pas être invitée/,
+  );
+
+  const { id } = await createOnlineLive(director, {
+    ...meetingInput([
+      { userId: ids.Parent2, role: "PARENT" },
+      { userId: outsideStudent.userId, role: "STUDENT" },
+    ]),
+    title: "Réunion des parents",
+  });
+
+  // Le parent invité entre comme invité (vue « personnel invité »).
+  const parent = viewer(ids.Parent2, {});
+  assert.equal(
+    await hasOnlineLiveInvitation({ userId: ids.Parent2, branchId: org.branchId, upcomingOnly: true }),
+    true,
+  );
+  assert.ok((await listOnlineLives(parent)).some((l) => l.id === id && l.invited));
+  assert.equal((await getOnlineLiveState(parent, id)).me?.as, "guest");
+
+  // Mail aux deux ; messagerie : une seule carte pour le parent, pas en plus
+  // « votre enfant est invité ».
+  mails.length = 0;
+  await notifyOnlineLive(id, "scheduled");
+  assert.deepEqual(await waitForMails(2), [mail("eleve2"), mail("parent2")].sort());
+  const cards = await prisma.message.count({
+    where: {
+      body: { contains: "Réunion des parents" },
+      conversation: { participants: { some: { userId: ids.Parent2 } } },
+    },
+  });
+  assert.equal(cards, 1);
 });
 
 test("canaux indépendants : mail seul quand la messagerie est coupée pour ce flux", async () => {

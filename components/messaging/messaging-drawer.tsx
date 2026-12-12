@@ -2,9 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import { MessageSquare } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { MessagingWorkspace } from "@/components/messaging/messaging-workspace";
 import { authClient } from "@/lib/auth-client";
 import {
@@ -15,29 +13,19 @@ import {
   MESSAGING_DRAWER_OPEN_EVENT,
   type MessagingDrawerOpenDetail,
 } from "@/lib/notification-events";
+import {
+  MESSAGING_DRAWER_TOGGLE_EVENT,
+  publishMessagingLauncher,
+} from "@/lib/messaging/messaging-launcher";
 import { useMessagingRefreshListener } from "@/lib/messaging/use-messaging-refresh-listener";
 import { shouldPreventDismissOutside } from "@/lib/radix-portal-dismiss";
 import { cn } from "@/lib/utils";
 
-function UnreadBadge({ count }: { count: number }) {
-  if (count <= 0) return null;
-  return (
-    <span className="absolute -right-1 -top-1 flex h-4 min-w-4">
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />
-      <span
-        aria-label={`${count} conversation${count > 1 ? "s" : ""} non lue${count > 1 ? "s" : ""}`}
-        className={cn(
-          "relative inline-flex h-4 min-w-4 items-center justify-center",
-          "rounded-full bg-destructive px-1 text-[10px] font-bold leading-none text-white",
-          "ring-2 ring-background",
-        )}
-      >
-        {count > 99 ? "99+" : count}
-      </span>
-    </span>
-  );
-}
-
+/**
+ * Panneau de messagerie de la branche. Il s'ouvre depuis le bouton des
+ * en-têtes (MessagingLauncherButton, à côté de la cloche) ou par
+ * `openMessagingDrawer()` ; une bulle flottante cachait les boutons des pages.
+ */
 export function MessagingDrawer() {
   const params = useParams<{ organizationId: string; branchId: string }>();
   const { data: session, isPending } = authClient.useSession();
@@ -57,7 +45,6 @@ export function MessagingDrawer() {
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [contextType, setContextType] = useState<string | null>(null);
   const [contextId, setContextId] = useState<string | null>(null);
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -91,6 +78,29 @@ export function MessagingDrawer() {
     Boolean(mounted && organizationId && allowed && currentUserId),
   );
 
+  const available = Boolean(
+    mounted && !isPending && organizationId && allowed && currentUserId,
+  );
+
+  // Boutons des en-têtes : visibles seulement si le panneau peut s'ouvrir.
+  useEffect(() => {
+    publishMessagingLauncher({ available, open, unread });
+  }, [available, open, unread]);
+
+  useEffect(
+    () => () => publishMessagingLauncher({ available: false, open: false, unread: 0 }),
+    [],
+  );
+
+  useEffect(() => {
+    // Comme Échap ou un clic dehors : la conversation ouverte est gardée.
+    function onToggle() {
+      setOpen((current) => !current);
+    }
+    window.addEventListener(MESSAGING_DRAWER_TOGGLE_EVENT, onToggle);
+    return () => window.removeEventListener(MESSAGING_DRAWER_TOGGLE_EVENT, onToggle);
+  }, []);
+
   useEffect(() => {
     function onOpen(event: Event) {
       const detail = (event as CustomEvent<MessagingDrawerOpenDetail>).detail;
@@ -113,7 +123,10 @@ export function MessagingDrawer() {
     function onPointerDown(event: PointerEvent) {
       const target = event.target;
       if (!(target instanceof Node)) return;
-      if (buttonRef.current?.contains(target)) return;
+      // Le bouton d'en-tête gère lui-même l'ouverture / fermeture.
+      if (target instanceof Element && target.closest("[data-messaging-trigger]")) {
+        return;
+      }
       if (panelRef.current?.contains(target)) return;
       if (shouldPreventDismissOutside(event.target)) return;
       if (
@@ -135,47 +148,12 @@ export function MessagingDrawer() {
     };
   }, [open]);
 
-  if (!mounted || isPending || !organizationId || !allowed || !currentUserId) {
+  if (!available || !organizationId) {
     return null;
   }
 
   return (
     <>
-      <Button
-        ref={buttonRef}
-        type="button"
-        variant="secondary"
-        size="icon"
-        onClick={() => {
-          setOpen((current) => {
-            const next = !current;
-            if (!next) {
-              setConversationId(null);
-              setContextType(null);
-              setContextId(null);
-            }
-            return next;
-          });
-        }}
-        aria-expanded={open}
-        aria-controls="messaging-drawer-panel"
-        aria-label={
-          unread > 0
-            ? `Messagerie, ${unread} non lu${unread > 1 ? "s" : ""}`
-            : "Messagerie"
-        }
-        className={cn(
-          "fixed z-40 size-11 rounded-full border border-border bg-background text-primary shadow-lg",
-          "hover:bg-accent hover:text-primary",
-          "right-3 top-[4.35rem] md:right-8 md:top-[3.65rem]",
-          open && "hidden",
-        )}
-        aria-hidden={open}
-      >
-        <MessageSquare className="size-5" />
-        <UnreadBadge count={unread} />
-      </Button>
-
       {open ? (
         <div
           id="messaging-drawer-panel"

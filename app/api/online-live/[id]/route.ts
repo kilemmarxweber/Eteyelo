@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { afterStudentAttendanceWrite } from "@/lib/attendance-absence";
 import { onlineLiveErrorResponse } from "@/lib/online-live/http";
+import { ONLINE_LIVE_GUEST_ROLES } from "@/lib/online-live/types";
 import { ONLINE_LIVE_MAX_GUESTS } from "@/lib/online-live/guest-policy";
 import {
   notifyOnlineLive,
@@ -76,7 +77,7 @@ const actionSchema = z.discriminatedUnion("action", [
       .array(
         z.object({
           userId: z.string().min(1),
-          role: z.enum(["TEACHER", "STAFF", "STUDENT"]),
+          role: z.enum(ONLINE_LIVE_GUEST_ROLES),
         }),
       )
       .min(1)

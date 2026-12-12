@@ -2,6 +2,7 @@ import { after, NextResponse } from "next/server";
 import { z } from "zod";
 
 import { onlineLiveErrorResponse } from "@/lib/online-live/http";
+import { ONLINE_LIVE_GUEST_ROLES } from "@/lib/online-live/types";
 import { ONLINE_LIVE_MAX_GUESTS } from "@/lib/online-live/guest-policy";
 import { notifyOnlineLive } from "@/lib/online-live/notify";
 import {
@@ -23,7 +24,7 @@ const createSchema = z.object({
     .array(
       z.object({
         userId: z.string().min(1),
-        role: z.enum(["TEACHER", "STAFF", "STUDENT"]),
+        role: z.enum(ONLINE_LIVE_GUEST_ROLES),
       }),
     )
     .max(ONLINE_LIVE_MAX_GUESTS)

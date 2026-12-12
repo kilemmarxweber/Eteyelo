@@ -40,11 +40,10 @@
     "**/*.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next-prod/types/**/*.ts",
     ".next/types/**/*.ts",
     "app/admin/classEnrollment/layout.tsx",
     "next-env.d.ts",
-    ".next-live-test/types/**/*.ts"
+    ".next-prod/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

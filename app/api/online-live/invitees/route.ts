@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { onlineLiveErrorResponse } from "@/lib/online-live/http";
+import { ONLINE_LIVE_GUEST_ROLES } from "@/lib/online-live/types";
 import {
   listOnlineLiveInvitees,
   resolveOnlineLiveViewer,
@@ -10,7 +11,7 @@ import {
 export const dynamic = "force-dynamic";
 
 const querySchema = z.object({
-  role: z.enum(["TEACHER", "STAFF", "STUDENT"]),
+  role: z.enum(ONLINE_LIVE_GUEST_ROLES),
   q: z.string().max(80).optional(),
 });
 

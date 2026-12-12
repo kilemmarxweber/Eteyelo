@@ -107,7 +107,7 @@ function storeViewerProfile(
 
 export async function resolveOnlineLiveViewer(): Promise<OnlineLiveViewer> {
   const access = await enforceOnlineAssignmentAccess({
-    // Membre du personnel aussi parent d'élève : admis s'il est invité.
+    // Parent (ou membre du personnel aussi parent) : admis s'il est invité.
     admitParent: hasOnlineLiveInvitation,
   });
   const isAdmin = canManageOrganization(access.session);
@@ -358,7 +358,7 @@ async function inviteScope(
   };
 }
 
-/** Sélecteur d'invités : enseignants, personnel ou élèves de la branche. */
+/** Sélecteur d'invités : enseignants, personnel, élèves ou parents de la branche. */
 export async function listOnlineLiveInvitees(
   viewer: OnlineLiveViewer,
   role: OnlineLiveGuestRoleValue,

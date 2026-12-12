@@ -8,6 +8,7 @@ import {
   IconCalendarEvent,
   IconCheck,
   IconPlus,
+  IconShare,
   IconUsers,
   IconUsersGroup,
   IconVideo,
@@ -47,6 +48,7 @@ import type {
 } from "@/lib/online-live/types";
 
 import { InviteePicker } from "./invitee-picker";
+import { copyOnlineLiveLink, ShareLiveLink } from "./share-live-link";
 
 type Option = { id: string; label: string };
 type FormOptions = {
@@ -247,6 +249,8 @@ function LiveCard({
   const isLive = item.status === "LIVE";
   const ended = item.status === "ENDED" || item.status === "CANCELLED";
   const guestOnly = item.invited && !item.canManage;
+  const canShare = item.canManage && !ended;
+  const [sharing, setSharing] = useState(false);
   return (
     <Card
       className={cn(
@@ -312,18 +316,37 @@ function LiveCard({
         ) : null}
       </div>
       {mode === "manage" && (item.canManage || !ended) ? (
-        <Button asChild variant={isLive ? "destructive" : "outline"} size="sm">
-          <Link href={href}>
-            <IconVideo className="mr-2 size-4" />
-            {isLive
-              ? "Rejoindre le live"
-              : ended
-                ? "Voir la présence"
-                : item.canManage
-                  ? "Ouvrir / démarrer"
-                  : "Ouvrir"}
-          </Link>
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            asChild
+            variant={isLive ? "destructive" : "outline"}
+            size="sm"
+            className="min-w-0 flex-1"
+          >
+            <Link href={href}>
+              <IconVideo className="mr-2 size-4" />
+              {isLive
+                ? "Rejoindre le live"
+                : ended
+                  ? "Voir la présence"
+                  : item.canManage
+                    ? "Ouvrir / démarrer"
+                    : "Ouvrir"}
+            </Link>
+          </Button>
+          {canShare ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              title="Partager le lien"
+              onClick={() => setSharing(true)}
+            >
+              <IconShare className="size-4" />
+              Lien
+            </Button>
+          ) : null}
+        </div>
       ) : isLive ? (
         <Button asChild variant="destructive" size="sm">
           <Link href={href}>
@@ -331,6 +354,26 @@ function LiveCard({
             Rejoindre le live
           </Link>
         </Button>
+      ) : null}
+      {canShare ? (
+        <Dialog open={sharing} onOpenChange={setSharing}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Partager le lien</DialogTitle>
+              <DialogDescription>
+                Si l’email ou la messagerie n’arrive pas, envoyez ce lien par
+                un autre moyen.
+              </DialogDescription>
+            </DialogHeader>
+            <ShareLiveLink
+              liveId={item.id}
+              kind={item.kind}
+              title={item.title}
+              scheduledAt={item.scheduledAt}
+              hasClasses={item.classes.length > 0}
+            />
+          </DialogContent>
+        </Dialog>
       ) : null}
     </Card>
   );
@@ -418,12 +461,21 @@ function CreateLiveDialog({
         toast.error(data.error ?? "Création impossible.");
         return;
       }
+      const liveId = data.id;
       toast.success(
         startNow
           ? "Live créé — démarrage…"
           : notify
             ? "Live programmé, participants alertés."
             : "Live programmé.",
+        startNow
+          ? undefined
+          : {
+              action: {
+                label: "Copier le lien",
+                onClick: () => void copyOnlineLiveLink(liveId),
+              },
+            },
       );
       setTitle("");
       setDescription("");
@@ -464,7 +516,7 @@ function CreateLiveDialog({
                 <p className="text-xs text-muted-foreground">
                   {k === "COURSE"
                     ? "Classe(s) et enseignants invités"
-                    : "Enseignants, personnel, élèves ou classes"}
+                    : "Enseignants, personnel, élèves, parents ou classes"}
                 </p>
               </button>
             ))}

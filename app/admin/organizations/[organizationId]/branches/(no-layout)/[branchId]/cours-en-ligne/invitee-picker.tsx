@@ -22,9 +22,20 @@ import {
 
 type Result = { items: OnlineLiveInvitee[]; hasMore: boolean };
 
+const SEARCH_HINT: Record<OnlineLiveGuestRoleValue, string> = {
+  TEACHER: "Rechercher par nom…",
+  STAFF: "Rechercher par nom…",
+  STUDENT: "Nom de l’élève ou classe (ex. 6e A)…",
+  PARENT: "Nom du parent, de l’enfant ou classe…",
+};
+
+/** Grandes listes : « Tout sélectionner » seulement une fois filtrées. */
+const LARGE_LIST_ROLES = new Set<OnlineLiveGuestRoleValue>(["STUDENT", "PARENT"]);
+
 /**
- * Choix des invités d'un live : onglets enseignants / personnel / élèves selon
- * le type de live, recherche par nom, sélection conservée d'un onglet à l'autre.
+ * Choix des invités d'un live : onglets enseignants / personnel / élèves /
+ * parents selon le type de live, recherche par nom (ou classe), sélection
+ * conservée d'un onglet à l'autre.
  */
 export function InviteePicker({
   kind,
@@ -84,6 +95,10 @@ export function InviteePicker({
   const excluded = useMemo(() => new Set(excludeUserIds), [excludeUserIds]);
   const rows = (result?.items ?? []).filter((item) => !excluded.has(item.userId));
   const allSelected = rows.length > 0 && rows.every((r) => selected.has(r.userId));
+  // Élèves / parents : après une recherche (une classe, un nom), pas sur la
+  // liste brute de toute l'école.
+  const canSelectAll =
+    rows.length > 1 && (!LARGE_LIST_ROLES.has(role) || query.trim().length > 0);
 
   const toggle = (item: OnlineLiveInvitee, checked: boolean) =>
     onChange(
@@ -109,7 +124,7 @@ export function InviteePicker({
         <div
           role="tablist"
           aria-label="Type d’invité"
-          className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1"
+          className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-1 rounded-lg bg-muted p-1"
         >
           {roles.map((r) => {
             const count = value.filter((v) => v.role === r).length;
@@ -143,7 +158,7 @@ export function InviteePicker({
         maxLength={80}
         onChange={(e) => setQuery(e.target.value)}
         startIcon={<IconSearch className="size-4" />}
-        placeholder="Rechercher par nom…"
+        placeholder={SEARCH_HINT[role]}
         aria-label="Rechercher une personne à inviter"
         autoComplete="off"
       />
@@ -156,12 +171,12 @@ export function InviteePicker({
         ) : rows.length === 0 ? (
           <p className="p-3 text-sm text-muted-foreground">
             {query.trim()
-              ? "Aucune personne trouvée avec ce nom."
+              ? "Aucune personne trouvée pour cette recherche."
               : "Personne à inviter ici."}
           </p>
         ) : (
           <>
-            {role !== "STUDENT" && rows.length > 1 ? (
+            {canSelectAll ? (
               <label className="flex cursor-pointer items-center gap-2 rounded border-b px-2 py-2 text-sm font-medium hover:bg-muted">
                 <Checkbox checked={allSelected} onCheckedChange={toggleAll} />
                 Tout sélectionner ({rows.length})
@@ -189,7 +204,11 @@ export function InviteePicker({
             ))}
             {result.hasMore ? (
               <p className="px-2 py-2 text-xs text-muted-foreground">
-                Liste partielle : tapez un nom pour trouver les autres.
+                Liste partielle : précisez la recherche pour trouver les autres.
+              </p>
+            ) : LARGE_LIST_ROLES.has(role) && !query.trim() && rows.length > 1 ? (
+              <p className="px-2 py-2 text-xs text-muted-foreground">
+                Astuce : tapez une classe (ex. 6e A) puis « Tout sélectionner ».
               </p>
             ) : null}
           </>

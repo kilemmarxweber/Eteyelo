@@ -9,6 +9,7 @@ import { UserNav } from "@/components/user-nav";
 import { Search } from "@/components/search";
 import { NotificationBell } from "@/components/notification-bell";
 import { MessagingDrawer } from "@/components/messaging/messaging-drawer";
+import { MessagingLauncherButton } from "@/components/messaging/messaging-launcher-button";
 import { DesktopNotificationWatcher } from "@/components/desktop-notification-watcher";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { OwnerBranchesLink } from "@/components/owner-branches-link";
@@ -74,6 +75,7 @@ function BranchShell({ children }: { children: React.ReactNode }) {
           <ThemeToggle />
           <OwnerBranchesLink />
           <AttendanceKioskLink />
+          <MessagingLauncherButton />
           <NotificationBell />
           <UserNav />
         </div>

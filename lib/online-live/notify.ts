@@ -8,6 +8,7 @@ import { resolveNotificationChannels } from "@/lib/notification-channels";
 import { prepareNotifyDelivery } from "@/lib/notify/notify-message-card";
 import { prisma } from "@/lib/prisma";
 import { shouldEmailGuest } from "@/lib/online-live/guest-policy";
+import { onlineLiveSharePath } from "@/lib/online-live/share";
 import { listOnlineLiveTargets } from "@/lib/online-live/service";
 import { APP_TIMEZONE } from "@/lib/timezone";
 import { sendTransactionalWhatsApp } from "@/lib/zindua";
@@ -62,9 +63,8 @@ async function loadLiveNotice(liveId: string, phase: OnlineLiveNotifyPhase) {
       phase === "started"
         ? `🔴 ${what} en direct`
         : `${what} ${meeting ? "programmée" : "programmé"}`,
-    liveUrl: getSignInUrl(
-      `/admin/organizations/${live.organizationId}/branches/${live.branchId}/cours-en-ligne/${live.id}`,
-    ),
+    // Lien court : connexion si besoin, puis retour dans la salle.
+    liveUrl: getSignInUrl(onlineLiveSharePath(live.id)),
     rows: [
       { label: "Sujet", value: live.title },
       live.cours ? { label: "Cours", value: live.cours.nameCours } : null,
@@ -253,9 +253,14 @@ async function notifyGuests(notice: LiveNotice, userIds?: string[]) {
         }),
       );
     }
-    // La messagerie Klambo n'est pas ouverte aux élèves : prévenir le parent.
+    // La messagerie Klambo n'est pas ouverte aux élèves : prévenir le parent,
+    // sauf s'il est lui-même invité (il vient de recevoir son invitation).
+    const invitedPhones = new Set(
+      guests.map((g) => g.user.telephone?.trim()).filter(Boolean),
+    );
     const studentGuests = guests.filter((g) => g.role === "STUDENT");
     for (const parent of await listGuestParents(live.branchId, studentGuests)) {
+      if (invitedPhones.has(parent.phone)) continue;
       const kids = parent.children.join(", ");
       sends.push(
         sendNotice(notice, parent.phone, {
